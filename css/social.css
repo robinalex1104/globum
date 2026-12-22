@@ -224,7 +224,7 @@ svg.mrz{display:block;width:calc(100% - 36px);height:auto;margin:16px 18px 4px;p
 .atw .inp{padding-left:31px}
 .rerr{color:var(--pin);font-weight:600;font-size:13px}
 .rhint{color:var(--soft);font-size:13px;line-height:1.35}
-.intro.reg .ibt{position:sticky;bottom:0;min-height:0;padding:12px 0 18px;background:linear-gradient(transparent,var(--paper) 14px)}
+.intro.reg .ibt{position:static;min-height:0;padding:12px 0 18px;background:linear-gradient(transparent,var(--paper) 14px)}
 /* Standort-Hinweis auf der Karte: oben unter den Filtern, weg vom Knopf „Neues Album“ */
 #herecard{top:130px;bottom:auto;flex-wrap:nowrap;align-items:flex-start;gap:12px;padding:14px 44px 14px 14px;border-radius:18px;animation:hcin .35s cubic-bezier(.2,.8,.3,1)}
 @keyframes hcin{from{opacity:0;transform:translateY(-8px)}}
