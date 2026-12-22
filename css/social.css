@@ -345,10 +345,12 @@ body.kb #nav,body.kb #fab{display:none}
 .itop svg circle{fill:var(--paper);stroke:var(--pin);stroke-width:2.2}.itop svg text{font:700 14px Figtree,sans-serif;fill:var(--pin);text-anchor:middle;stroke:none}
 .itop svg .d circle,.itop svg .n circle{fill:var(--pin)}.itop svg .d text,.itop svg .n text{fill:var(--onpin)}.itop svg .n circle{stroke-width:5;stroke:color-mix(in srgb,var(--pin) 30%,var(--paper))}
 /* Erste Reise: Urlaubsbilder ziehen im Fenster vorbei */
-.ishow{overflow:hidden}.istrip{display:grid;gap:10px;border-radius:46%/34.5%;overflow:hidden;height:100%;-webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.istrip img{width:100%;aspect-ratio:.82;object-fit:cover;border-radius:16px;display:block;animation:reigen 36s linear infinite}
-@keyframes reigen{to{transform:translateY(calc(-1200% - 120px))}}
+.ishow{overflow:hidden}.istrip{display:flex;gap:10px;border-radius:46%/34.5%;overflow:hidden;height:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.istrip img{flex:none;height:100%;aspect-ratio:.62;object-fit:cover;border-radius:16px;display:block;animation:reigen 48s linear infinite}
+@keyframes reigen{to{transform:translateX(calc(-1200% - 120px))}}
 @media(prefers-reduced-motion:reduce){.istrip img{animation:none}}
+/* Passwort-Regeln untereinander */
+.pwr{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:14px;color:var(--soft)}.pwr li{display:flex;align-items:center;gap:8px}.pwr li>svg,.pwr li>i{width:18px;height:18px;flex:none}.pwr li>i{border:1.6px solid currentColor;border-radius:50%;width:12px;height:12px;margin:3px}.pwr .ok{color:#2e9e5b}.pwr .no{color:#d64545}[data-theme=dark] .pwr .ok{color:#5fcf8b}[data-theme=dark] .pwr .no{color:#ff7a7a}
 /* Geburtsdatum: Feld und Räder */
 .bpick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:52px;font-size:17px;color:var(--ink)}.bpick.leer{color:var(--soft)}.bpick svg{width:20px;height:20px;flex:none;color:var(--pen)}
 .dradn{position:relative;display:grid;grid-template-columns:.8fr 1.6fr 1fr;gap:6px;height:220px;margin:4px 0}
