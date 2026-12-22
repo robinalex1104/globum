@@ -18,7 +18,7 @@ async function loadState(){buildFR();
     S=await req(db.transaction('kv').objectStore('kv').get('state'));firstRun=!S;
     const st=db.transaction('blobs').objectStore('blobs'),[k,b]=await Promise.all([req(st.getAllKeys()),req(st.getAll())]);k.forEach((id,i)=>urls[id]=URL.createObjectURL(b[i]));
   }catch(e){db=null}
-  S||=freshState();S.sug||=freshSug();migrate();S.dots||=[];S.social||=freshSocial();upgrade();S.trash||=[];S.social.posts=S.social.posts.filter(p=>S.albums.some(a=>a.id===p.alb)||S.trash.some(e=>e.a.id===p.alb));
+  S||=freshState();S.sug||=freshSug();migrate();S.dots||=[];S.social||=freshSocial();upgrade();if(OHNE_BEISPIELE)leerStart();S.trash||=[];S.social.posts=S.social.posts.filter(p=>S.albums.some(a=>a.id===p.alb)||S.trash.some(e=>e.a.id===p.alb));
 }
 // Stand von vorher übernehmen: eigene Alben bleiben, Beispielalben werden durch die neuen ersetzt
 function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a=>a.id.startsWith('s-'));S.albums=[...(had?f.albums:[]),...S.albums.filter(a=>!a.id.startsWith('s-'))];
@@ -42,3 +42,10 @@ const ar=p=>p.ar||(p.land?1.5:.75);
 const cover=a=>a.own||a.photos.find(p=>p.id===a.cover)||a.photos[0]||a.stays.flatMap(s=>s.photos)[0];
 const pos=a=>a.fy!=null?`object-position:${a.fx}% ${a.fy}%`:'';
 const covImg=(a,cls='',x='')=>{const c=cover(a);return c?`<img class="${cls}" src="${url(c)}" alt="" style="${pos(a)}" ${x}>`:`<span class="${cls} nocov">${IC.photo}</span>`};
+
+// Web-Version für Freunde (github.io): ohne erfundene Freunde, Beispielreisen, Fensterplätze und Mitteilungen. Zum Testen am PC: localStorage globum.leer = 1
+const OHNE_BEISPIELE=location.hostname.endsWith('github.io')||localStorage.getItem('globum.leer')==='1';
+function leerStart(){if(firstRun){S.albums=[];S.ticks={c:{},r:{}};S.sug=[];S.dots=[]}const x=S.social,netz=u=>/^k/.test(u);
+  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>S.albums.some(a=>a.id===id));x.nx=(x.nx||[]).filter(n=>netz(n.by));
+  if(firstRun)x.posts=[];S.albums=S.albums.filter(a=>!a.id.startsWith('s-'));
+  for(const u in USERS)if(!USERS[u].net)delete USERS[u];FR=[];FPOSTS.length=0;FNOTES.length=0;for(const u in FSTORIES)delete FSTORIES[u]}
