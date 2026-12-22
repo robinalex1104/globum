@@ -133,12 +133,31 @@ function contactsSheet(){const h=HUE(),inApp=n=>Object.keys(USERS).find(u=>USERS
     async pick(){try{const r=await navigator.contacts.select(['name','tel','email'],{multiple:true});KONT=r.map(c=>({n:c.name?.[0]||c.tel?.[0]||c.email?.[0]||'Kontakt',tel:c.tel?.[0],mail:c.email?.[0]}));draw()}catch(e){}}});
   window.kontFrei=()=>{KONT=null;if(how()!=='ja')toast('Ohne Erlaubnis kannst du trotzdem den Link teilen');draw()};
   s.onclose=()=>{window.kontFrei=null;drawFriends?.()};
-  $('#sheets').addEventListener('input',e=>{if(!e.target.classList.contains('ksuch'))return;q=e.target.value;const p=e.target.selectionStart;draw();const n=$('.ksuch');n?.focus();n?.setSelectionRange(p,p)});draw()}
+  if(!window.ksuchAn){window.ksuchAn=1;$('#sheets').addEventListener('input',e=>window.ksuchF?.(e))}window.ksuchF=e=>{if(!e.target.classList.contains('ksuch'))return;q=e.target.value;const p=e.target.selectionStart;draw();const n=$('.ksuch');n?.focus();n?.setSelectionRange(p,p)};draw()}
+// Teilen-Ziele: in der Android-App nur Apps, die auf dem Handy sind, im Browser über deren Webadressen
+const TEILEN=[['wa','WhatsApp','com.whatsapp','#25D366','<path d="M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.300z"/><path d="M9.3 8.800c.2 2.600 2.300 4.800 4.900 5.200l1.100-1.200-1.600-.9-.8.700c-1-.4-1.900-1.300-2.300-2.300l.7-.8-.9-1.600z" fill="#fff" stroke="none"/>',t=>`https://wa.me/?text=${encodeURIComponent(t)}`],
+  ['ig','Instagram','com.instagram.android','linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)','<rect x="4.500" y="4.500" width="15" height="15" rx="4.500"/><circle cx="12" cy="12" r="3.500"/><path d="M16.600 7.400h.01" stroke-width="2.400"/>',null],
+  ['fb','Facebook','com.facebook.katana','#1877F2','<path d="M13.500 20v-7h2.400l.4-2.800h-2.800V8.600c0-.8.300-1.400 1.400-1.400h1.500V4.700a19 19 0 0 0-2.200-.1c-2.200 0-3.700 1.300-3.700 3.800v1.800H8v2.800h2.500v7" fill="#fff" stroke="none"/>',()=>`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(GLOBUM_LINK)}`],
+  ['ms','Messenger','com.facebook.orca','linear-gradient(45deg,#0099FF,#A033FF 60%,#FF5280)','<path d="M12 4C7.500 4 4 7.300 4 11.700c0 2.300 1 4.300 2.500 5.700V20l2.400-1.300c1 .3 2 .4 3.100.4 4.500 0 8-3.300 8-7.700S16.500 4 12 4z"/><path d="m7.500 13.600 2.700-2.900 2 1.800 2.400-2.700-2.700 2.900-2-1.800z" fill="#fff"/>',null],
+  ['tg','Telegram','org.telegram.messenger','#229ED9','<path d="M19.500 5 3.800 11.200l4.700 1.600 1.800 5.400 2.600-3 4.400 3.300z"/><path d="m8.500 12.800 8-5.300-5.900 6.700"/>',t=>`https://t.me/share/url?url=${encodeURIComponent(GLOBUM_LINK)}&text=${encodeURIComponent(t.replace(GLOBUM_LINK,'').trim())}`],
+  ['sg','Signal','org.thoughtcrime.securesms','#3A76F0','<path d="M12 4a8 8 0 0 0-6.800 12.200L4.500 19.500l3.300-.8A8 8 0 1 0 12 4z"/>',null],
+  ['sc','Snapchat','com.snapchat.android','#FFFC00','<path d="M12 4.500c2.600 0 4.200 1.900 4.200 4.300v1.700l1.600-.4-.3 1.300-1.600.8c.6 1.700 1.800 2.700 3.100 3.100-.7.800-2 .9-2.600 1.100l-.3 1.100-1.600-.2c-.8.600-1.500 1.300-2.500 1.300s-1.700-.7-2.500-1.300l-1.600.2-.3-1.100c-.6-.2-1.900-.3-2.600-1.100 1.300-.4 2.500-1.400 3.100-3.100l-1.600-.8-.3-1.300 1.600.4V8.800c0-2.400 1.600-4.300 4.200-4.300z" stroke="#222" fill="#fff"/>',null],
+  ['sms','SMS','sms','#5B6B7F','<path d="M4.500 6.500h15v9.500h-9L6 19.500V16H4.500z"/><path d="M8.500 11.300h.01M12 11.300h.01M15.500 11.300h.01" stroke-width="2.200"/>',t=>`sms:?&body=${encodeURIComponent(t)}`],
+  ['mail','E-Mail','mail','#8A6B4F','<rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7.500 8 6 8-6"/>',t=>`mailto:?subject=${encodeURIComponent('Komm zu '+APPN)}&body=${encodeURIComponent(t)}`],
+  ['cp','Kopieren','','#6B7280','<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',null],
+  ['mehr','Mehr','','#6B7280','<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>',null]];
 function inviteSheet(c){const n=c?.n||'',vn=n.split(' ')[0],tx=`${vn?'Hey '+vn+'! ':''}Ich sammle meine Reisen jetzt bei ${APPN}: Alben auf der Karte, und wir können unsere Trips gegenseitig ansehen. Komm dazu! ${GLOBUM_LINK}`,h=HUE();
-  const s=sheet(n?`${esc(n)} einladen`:'Einladen',`<textarea id="ivt" class="inp" rows="5" aria-label="Einladung">${esc(tx)}</textarea><p class="small">Der Link öffnet ${APPN} im Browser, das klappt auf Android und auf dem iPhone. Abschicken tippst du selbst.</p>`,{
-    sms(){h.teilen($('#ivt').value,c.tel);s.close()},
-    async go(){const t=$('#ivt').value;if(h)return h.teilen(t,'');if(navigator.share){try{await navigator.share({text:t})}catch(e){}return}try{await navigator.clipboard.writeText(t);toast('Text kopiert')}catch(e){$('#ivt').select();toast('Markiert, jetzt kopieren')}}},
-    `${h&&c?.tel?'<button class="btn" data-do="sms">Per SMS schicken</button><button class="btn ghost" data-do="go">Anders teilen</button>':`<button class="btn" data-do="go">${h||navigator.share?'Teilen':'Text kopieren'}</button>`}`)}
+  const da=h?.apps?h.apps(TEILEN.map(x=>x[2]).filter(p=>p.includes('.')).join(',')).split(','):[];
+  const ziele=TEILEN.filter(([k,,p,,,w])=>k==='cp'||(k==='mehr'?!!(h||navigator.share):h?!p.includes('.')||da.includes(p):!!w));
+  const sms=h&&c?.tel?`<button class="btn" data-do="sms">Per SMS an ${esc(vn||n)}</button>`:'';
+  const s=sheet(n?`${esc(n)} einladen`:'Einladen',`<textarea id="ivt" class="inp" rows="5" aria-label="Einladung">${esc(tx)}</textarea><p class="small">Der Link öffnet ${APPN} im Browser, das klappt auf Android und auf dem iPhone. Abschicken tippst du selbst.</p>${sms}<div class="teilen" role="list">${ziele.map(([k,l,,f,i])=>`<button role="listitem" data-do="an|${k}"><i style="background:${f}">${I(i)}</i><small>${l}</small></button>`).join('')}</div>`,{
+    sms(){h.teilen($('#ivt').value,c.tel)},
+    async an(k){const t=$('#ivt').value,z=TEILEN.find(x=>x[0]===k);
+      if(k==='cp'){try{await navigator.clipboard.writeText(t);toast('Text mit Link kopiert')}catch(e){$('#ivt').select();toast('Markiert, jetzt kopieren')}return}
+      if(k==='ig'&&!h){try{await navigator.clipboard.writeText(t)}catch(e){}}
+      if(h)return k==='mehr'?h.teilen(t,''):h.teilenMit(t,z[2]);
+      if(k==='mehr'){try{await navigator.share({text:t})}catch(e){}return}
+      const u=z[5](t);if(/^(sms|mailto):/.test(u))location.href=u;else window.open(u,'_blank','noopener')}});}
 // Profil
 const userPosts=u=>[...X().posts,...FPOSTS].filter(p=>{const a=album(p.alb);return a&&!isRep(p.id)&&(p.by===u||mems(a).includes(u))}).sort((a,b)=>b.t-a.t);
 const gridHTML=(u,l)=>{let y=0;return l.length?`<div class="trips">${l.map(p=>{const a=album(p.alb),n=Object.keys(stamps(p)).length,yy=year(a),h=yy!==y?`<h3>${yy}</h3>`:'';y=yy;return`${h}<button class="strip" data-act="posts|${u}|${p.id}">${covImg(a)}<span><b>${esc(a.title.replace(' '+yy,''))}</b><small>${[a.places.length>1?a.places.length+' Stationen':esc(CBY[a.places[0]?.k]?.n||a.places[0]?.n||''),joint(a)?'mit '+esc(sayNames(mems(a).filter(x=>x!==u)).replace(/^Du/,'dir').replace(/ du$/,' dir')):n?`${n} Stempel`:''].filter(Boolean).join(', ')}</small></span></button>`}).join('')}</div>`:''};

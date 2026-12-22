@@ -373,3 +373,6 @@ body.kb #nav,body.kb #fab{display:none}
 .rcheck{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:14px;border-radius:16px;background:var(--card);width:100%;line-height:1.35;outline:2px solid transparent;outline-offset:-2px}.rcheck.bad{outline-color:var(--pin)}.rcheck .ck{flex:none}
 .recht h3{font-size:19px;margin:6px 0 0}.recht p,.recht li{line-height:1.45;font-size:15.5px}.recht ul{padding-left:20px;display:grid;gap:4px}.recht .ph{color:var(--pin);font-weight:600}
 .rtab{overflow-x:auto;margin:0 -22px;padding:0 22px}.rtab table{border-collapse:collapse;font-size:14px;min-width:520px}.rtab th,.rtab td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}.rtab th{font-weight:700}
+
+/* Einladen: Apps zum Teilen */
+.teilen{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:16px}.teilen button{display:grid;justify-items:center;gap:6px;min-height:44px}.teilen i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}.teilen i svg{width:26px;height:26px}.teilen small{font-size:12.5px;color:var(--soft)}
