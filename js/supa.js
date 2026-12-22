@@ -1,0 +1,65 @@
+// Echter Server mit Supabase. Ersetzt den kleinen Test-Server aus serve.py, die App merkt davon kaum etwas:
+// netCall() fragt statt /api/... die Funktionen in supabase/schema.sql (hallo, tun, abholen, weg).
+// Ohne Zusatzbibliothek, nur fetch. Anmeldung über Supabase Auth mit E-Mail und Passwort.
+// Hier stehen nur die öffentliche Adresse und der öffentliche "anon"-Schlüssel. Der geheime service_role-Schlüssel gehört nie in die App.
+// Zum Testen ohne echtes Projekt: localStorage 'globum.supa' = {"url":"http://127.0.0.1:8080","key":"test"} nutzt die Nachbildung in serve.py
+const SUPA=(()=>{try{const o=JSON.parse(localStorage.getItem('globum.supa')||'null');if(o?.url)return o}catch(e){}return{url:'https://vsqrlcopepfpypetikdl.supabase.co',key:'sb_publishable_6uuAYkg37xffUnvFcmN9FA_nRkZpTd2'}})();
+const SBKEY='globum.sb';
+const supaReady=()=>!!(SUPA.url&&SUPA.key);
+const supaOn=()=>supaReady()&&S.netOn&&S.netMode==='supa';
+let sbSess=(()=>{try{return JSON.parse(localStorage.getItem(SBKEY)||'null')}catch(e){return null}})();
+function sbKeep(s){sbSess=s?{at:s.access_token,rt:s.refresh_token,exp:Date.now()+(s.expires_in||3600)*1000,uid:s.user?.id||sbSess?.uid}:null;s?localStorage.setItem(SBKEY,JSON.stringify(sbSess)):localStorage.removeItem(SBKEY)}
+
+async function sbAuth(path,body){
+  try{const r=await fetch(SUPA.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json',...(sbSess&&path==='logout'?{authorization:'Bearer '+sbSess.at}:{})},body:JSON.stringify(body||{})});
+    const j=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,...j}}catch(e){return{ok:false,status:0}}}
+// Gültiger Zugangsschlüssel, bei Bedarf erneuert (er läuft nach einer Stunde ab)
+async function sbToken(){if(!sbSess)return null;if(Date.now()<sbSess.exp-60000)return sbSess.at;
+  const r=await sbAuth('token?grant_type=refresh_token',{refresh_token:sbSess.rt});if(r.ok){sbKeep(r);return sbSess.at}if(r.status===0)return sbSess.at;sbKeep(null);return null}
+async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,status:401,fehler:'Bitte neu anmelden'};
+  try{const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(args||{})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)return{ok:false,status:r.status,fehler:j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+
+// Übersetzung der Test-Netz-Aufrufe
+async function supaCall(path,body){
+  if(path==='hallo')return sbRpc('hallo',{name:body.name,handle:body.handle,bio:body.bio||'',offen:!!body.offen,geburt:/^\d{4}-\d\d-\d\d$/.test(X().me.born||'')?X().me.born:null});
+  if(path.startsWith('post?'))return sbRpc('abholen',{nach:+new URLSearchParams(path.slice(5)).get('nach')||0});
+  if(path==='tun')return sbRpc('tun',{typ:body.typ,an:body.an||null,daten:body.daten||{}});
+  if(path==='gemerkt')return sbRpc('gemerkt',{ids:body.ids,ohne:body.ohne||[]});
+  if(path==='weg'){const r=await sbRpc('weg');if(r.ok)sbKeep(null);return r}
+  return{ok:false,status:404,fehler:'Gibt es nicht'}}
+(()=>{const old=netCall;netCall=async(path,body)=>{if(!supaOn())return old(path,body);const r=await supaCall(path,body);netOffline(r.status===0);if(r.status===401&&!sbSess)supaLost();return r}})();
+// Beim Wechsel zwischen Test-Netz und Server: Konten, Freunde und Beiträge des alten Netzes vergessen
+function netForget(){const n=X().net;for(const u in USERS)if(USERS[u].net)USERS[u].gone=1;const keep=u=>!isNet(u);X().friends=X().friends.filter(keep);X().req=X().req.filter(keep);X().sent=X().sent.filter(keep);
+  if(n){n.posts?.forEach(p=>{const i=FPOSTS.indexOf(FPOSTS.find(x=>x.id===p.id));if(i>=0)FPOSTS.splice(i,1)});n.albums?.forEach(a=>{const i=FR.findIndex(x=>x.id===a.id);if(i>=0)FR.splice(i,1)})}}
+function supaLost(){netStop();toast('Die Anmeldung am Server ist abgelaufen. Bitte neu verbinden')}
+
+// Verbinden: anmelden oder neues Konto anlegen. Danach läuft alles wie im Test-Netz, nur echt
+function supaSheet(){if(!supaReady())return toast('Noch keine Server-Adresse eingetragen (supa.js)');
+  const me=X().me;let err='',busy=false,mode='in',mail=me.email||'',pw='';
+  const s=sheet('Globum-Server','',{async go(){if(busy)return;mail=$('#sbm').value.trim();pw=$('#sbp').value;if(!/^\S+@\S+\.\S+$/.test(mail)){err='Bitte eine E-Mail-Adresse eingeben';return draw()}
+      if(mode==='neu'){const w=pwWeak(pw);if(w){err=w;return draw()}}
+      busy=true;draw();let r=mode==='neu'?await sbAuth('signup',{email:mail,password:pw}):await sbAuth('token?grant_type=password',{email:mail,password:pw});busy=false;
+      if(r.status===0){err='Keine Verbindung zum Server';return draw()}
+      if(!r.ok){err=/already|registered|exists/i.test(r.msg||r.error_description||r.message||'')?'Diese E-Mail ist schon angemeldet. Tippe auf „Anmelden“':/invalid/i.test(r.error_description||r.msg||r.error||'')?'E-Mail oder Passwort stimmt nicht':(r.msg||r.error_description||'Hat nicht geklappt');return draw()}
+      if(!r.access_token){err='';s.close();return sheet('Fast geschafft','<p>Globum hat dir eine E-Mail geschickt. Tippe dort auf den Link und melde dich danach hier an.</p>')}
+      supaStart(r);s.close();toast('Mit dem Globum-Server verbunden')},
+    neu(){mail=$('#sbm').value;pw=$('#sbp').value;mode=mode==='neu'?'in':'neu';err='';draw()},
+    async aus(){await sbAuth('logout');sbKeep(null);S.netOn=false;save();netStop();s.close();toast('Vom Server abgemeldet')}},'');
+  const draw=()=>{s.foot(sbSess&&supaOn()?'<button class="btn ghost" data-do="aus">Abmelden</button>':`<button class="btn" data-do="go" ${busy?'disabled':''}>${busy?'Einen Moment …':mode==='neu'?'Konto anlegen':'Anmelden'}</button>`);
+    s.draw(sbSess&&supaOn()?`<p class="small">Verbunden. Freunde, Beiträge und Chats laufen über den Globum-Server.</p>`:`
+    <p class="small">${mode==='neu'?'Neues Konto auf dem Globum-Server anlegen.':'Mit deinem Konto auf dem Globum-Server anmelden.'}</p>
+    <label class="f"><span>E-Mail</span><input id="sbm" class="inp" type="email" autocomplete="email" value="${esc(mail)}"></label>
+    <label class="f"><span>Passwort</span><span class="pww"><input id="sbp" class="inp" type="password" autocomplete="${mode==='neu'?'new-password':'current-password'}" value="${esc(pw)}">${PWEYE}</span>${mode==='neu'?'<small class="rhint">Mindestens 8 Zeichen, Buchstaben und eine Zahl.</small>':''}</label>
+    ${err?`<small class="rerr" role="alert">${esc(err)}</small>`:''}
+    <p><button class="btn ghost" data-do="neu">${mode==='neu'?'Ich habe schon ein Konto':'Neues Konto anlegen'}</button></p>`)};
+  draw()}
+
+// Nach erfolgreicher Anmeldung am Server: Sitzung merken und das Netz starten
+function supaStart(r){sbKeep(r);if(X().net?.id!=='k'+sbSess.uid){netForget();X().net={id:'k'+sbSess.uid,seq:0,albums:[],posts:[],users:{}}}S.netOn=true;S.netMode='supa';save();netInit()}
+// Bei der Anmeldung in der App gleich das Server-Konto: neu anlegen oder, wenn es die E-Mail schon gibt, mit demselben Passwort anmelden.
+// Gibt einen Fehlertext für das Formular zurück oder '' wenn alles geklappt hat
+async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let r=neu?await sbAuth('signup',{email:mail,password:pw}):null;
+  if(!r||!r.ok&&/already|registered|exists/i.test(r.msg||r.error_description||r.message||''))r=await sbAuth('token?grant_type=password',{email:mail,password:pw});
+  if(r.status===0)return'Keine Verbindung zum Server. Bitte gleich nochmal versuchen';if(!r.ok)return neu?'Diese E-Mail hat schon ein Konto mit einem anderen Passwort':'E-Mail oder Passwort stimmt nicht';
+  if(!r.access_token)return'Bestätige zuerst den Link in der E-Mail von Globum';supaStart(r);return''}

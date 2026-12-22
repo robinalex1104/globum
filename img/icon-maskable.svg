@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<clipPath id="win"><rect x="128" y="78" width="256" height="356" rx="122" ry="128"/></clipPath>
+<clipPath id="earth"><circle cx="256" cy="540" r="250"/></clipPath>
+</defs><rect width="512" height="512" fill="#1f4168"/><g transform="translate(64 64) scale(.75)">
+<rect x="96" y="44" width="320" height="424" rx="154" ry="162" fill="#fffaf0"/>
+<g clip-path="url(#win)">
+ <rect x="120" y="70" width="272" height="372" fill="#a8d3cd"/>
+ <rect x="120" y="70" width="272" height="120" fill="#8fc3c4"/>
+ <circle cx="256" cy="540" r="264" fill="#d3ebe6"/>
+ <circle cx="256" cy="540" r="250" fill="#3f8796"/>
+ <g clip-path="url(#earth)">
+  <path d="M112 330c36-28 84-42 124-30 30 9 40 34 20 52-24 22-62 18-88 34-22 14-44 30-70 26z" fill="#8bb174"/>
+  <path d="M276 306c34-14 80-14 118 4v84c-26-8-50-2-68 12-26 20-58 8-60-20-2-34-6-66 10-80z" fill="#e2c27d"/>
+  <path d="M320 330c18-8 42-6 60 4-10 16-36 22-58 12z" fill="#8bb174"/>
+  <path d="M190 398c14-6 30-4 40 4-8 8-26 10-40 4z" fill="#8bb174"/>
+ </g>
+</g>
+</g></svg>

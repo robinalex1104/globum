@@ -1,0 +1,56 @@
+// Karten-, Orts- und Länderdaten
+const LAND={};let C=[],CBY={},WORLD=[],LAKES=[],CITIES=[],REG=[],REGBY={},regReady;
+const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+const ringsOf=f=>f.geometry?(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[]):[];
+const feats=t=>topojson.feature(t,Object.values(t.objects)[0]).features.map(f=>{let b=[180,90,-180,-90];for(const p of ringsOf(f))for(const[x,y]of p[0]){if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(x>b[2])b[2]=x;if(y>b[3])b[3]=y}f.b=b;return f});
+const inRing=(r,x,y)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[p,q]=r[j];if(b>y!==q>y&&x<(p-a)*(y-b)/(q-b)+a)c=!c}return c};
+function locate(fs,lat,lon){const hit=fs.find(f=>lon>=f.b[0]&&lon<=f.b[2]&&lat>=f.b[1]&&lat<=f.b[3]&&ringsOf(f).some(p=>inRing(p[0],lon,lat)&&!p.slice(1).some(h=>inRing(h,lon,lat))));if(hit)return hit;
+  let best=null,bd=.35;for(const f of fs){if(lon<f.b[0]-.4||lon>f.b[2]+.4||lat<f.b[1]-.4||lat>f.b[3]+.4)continue;for(const p of ringsOf(f))for(const[x,y]of p[0]){const d=Math.hypot((x-lon)*.65,y-lat);if(d<bd){bd=d;best=f}}}return best}
+async function loadGeo(){const[c,w]=await Promise.all([getJSON('data/countries.json'),getJSON('data/world.json')]);C=c.sort((a,b)=>a.n.localeCompare(b.n,'de'));C.forEach(x=>CBY[x.a3]=x);WORLD=feats(w)}
+async function loadMore(){const[l,t]=await Promise.all([getJSON('data/lakes.json'),getJSON('data/cities.json')]);LAKES=feats(l);CITIES=t.map(([n,lat,lon,k,z,alt])=>({n,lat,lon,k,z,alt}))}
+const loadRegions=()=>regReady||=getJSON('data/regions.json').then(t=>{REG=feats(t);for(const f of REG)(REGBY[f.properties.k]||=[]).push(f);for(const k in REGBY)REGBY[k].sort((a,b)=>a.properties.r.localeCompare(b.properties.r,'de'))});
+const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
+function findPlaces(q){q=fold(q.trim());if(q.length<2)return[];const o=[];for(const c of CITIES){const n=fold(c.n),a=fold(c.alt||'');const s=n.startsWith(q)||a.startsWith(q)?0:n.includes(q)?1:-1;if(s>=0)o.push([s*20+c.z,c])}return o.sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1])}
+// Besucht = von Hand gesetzt oder aus Alben abgeleitet
+let seenC={},seenR={},fromAlbum={};
+function computeSeen(){const dc={},dr={};fromAlbum={};for(const a of S.albums){const pts=proof(a),done={};for(const p of pts){const key=p.lat+','+p.lon;if(done[key])continue;done[key]=1;const k=p.k||a.places.find(q=>km(p,q)<3)?.k||locate(WORLD,p.lat,p.lon)?.properties.k;if(k){dc[k]=1;(fromAlbum[k]||=new Set).add(a.id)}const r=REG.length&&locate(k&&REGBY[k]||REG,p.lat,p.lon);if(r)dr[r.properties.k+'|'+r.properties.r]=1}}
+  // Von Hand abgehakt wird nichts mehr (alte Häkchen in S.ticks bleiben gespeichert, zählen aber nicht), auch Kartenpunkte zählen nicht
+  seenR={};for(const k in dr){seenR[k]=1;dc[k.split('|')[0]]=1}seenC={};for(const k in dc)if(CBY[k])seenC[k]=1;for(const k in seenR)if(!seenC[k.split('|')[0]])delete seenR[k]}
+const cssv=n=>{const e=document.body.appendChild(document.createElement('i'));e.style.color=`var(${n})`;const c=getComputedStyle(e).color;e.remove();return c};
+const merc=(lon,lat)=>[lon*Math.PI/180,-Math.log(Math.tan(Math.PI/4+Math.max(-84,Math.min(84,lat))*Math.PI/360))];
+function projector(b,w,h,pad){const[x0,y0]=merc(b[0],b[3]),[x1,y1]=merc(b[2],b[1]),k=Math.min((w-2*pad)/(x1-x0||.01),(h-2*pad)/(y1-y0||.01)),ox=(w-k*(x1-x0))/2-k*x0,oy=(h-k*(y1-y0))/2-k*y0;return(lon,lat)=>{const[x,y]=merc(lon,lat);return[+(x*k+ox).toFixed(1),+(y*k+oy).toFixed(1)]}}
+const pathOf=(f,pr)=>ringsOf(f).map(p=>p.map(r=>'M'+r.map(q=>pr(...q).join()).join('L')+'Z').join('')).join('');
+// Stationsnamen unter, über oder neben den Punkt setzen, ohne dass sie sich überdecken
+function labelSpots(pts,ws,h,gap,busy=[],lim=1e9){const used=[...busy,...pts.map(p=>[p[0]-7,p[1]-7,p[0]+7,p[1]+7])];return pts.map((p,i)=>{const w=ws[i],d=gap+h/2;for(const o of[[0,d],[0,-d],[w/2+gap,0],[-w/2-gap,0],[0,d+h],[0,-d-h]]){const b=[p[0]+o[0]-w/2,p[1]+o[1]-h/2,p[0]+o[0]+w/2,p[1]+o[1]+h/2];if((lim>1e8||b[0]>=4&&b[2]<=lim-4)&&!used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1])){used.push(b);return o}}return null})}
+// Ganzes Land zu einem Ort: das Festland, dazu die Insel, auf der der Ort liegt. Ferne Gebiete stehen für sich
+const ringBox=r=>{let a=180,b=90,c=-180,d=-90;for(const[x,y]of r){if(x<a)a=x;if(y<b)b=y;if(x>c)c=x;if(y>d)d=y}return[a,b,c,d]},boxGap=(a,b)=>Math.max(a[0]-b[2],b[0]-a[2],a[1]-b[3],b[1]-a[3],0),boxJoin=(a,b)=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])];
+function landBox(p){const g=WORLD.find(f=>f.properties.k===p.k)||WORLD.length&&locate(WORLD,p.lat,p.lon);if(!g)return null;const f=LAND[g.properties.k]||g;if(!f.rb){f.rb=ringsOf(f).map(r=>ringBox(r[0]));f.grow={}}
+  const rs=f.rb,size=b=>(b[2]-b[0])*(b[3]-b[1]),pt=[p.lon,p.lat,p.lon,p.lat];let bi=0,oi=0,od=1e9;rs.forEach((b,i)=>{if(size(b)>size(rs[bi]))bi=i;const d=inRing(ringsOf(f)[i][0],p.lon,p.lat)?-1:boxGap(b,pt);if(d<od){od=d;oi=i}});
+  // Nachbarinseln gehören dazu, solange sie nicht zu weit weg sind
+  const grow=i=>f.grow[i]||=(()=>{let u=rs[i];const gap=Math.max(.5,Math.min(3,Math.hypot(u[2]-u[0],u[3]-u[1])*.25)),left=new Set(rs.keys());for(let ch=true;ch;){ch=false;for(const n of left)if(boxGap(u,rs[n])<=gap&&boxGap(rs[i],rs[n])<=gap*2.5){u=boxJoin(u,rs[n]);left.delete(n);ch=true}}return u})();
+  const main=grow(bi),near=km(p,{lat:Math.max(main[1],Math.min(main[3],p.lat)),lon:Math.max(main[0],Math.min(main[2],p.lon))})<2500;return boxJoin(boxJoin(near?main:grow(oi),rs[oi]),pt)}
+// Genaue Umrisse je Land (OpenStreetMap), erst geladen, wenn man sie sieht
+let landIx;const landF={},landPack=async k=>{const n=(await(landIx||=getJSON('data/land/index.json').catch(e=>{landIx=null;throw e})))[k];if(n==null)throw 0;return(await(landF[n]||=getJSON(`data/land/p${String(n).padStart(2,'0')}.json`).catch(e=>{delete landF[n];throw e})))[k]};
+const landP={};const loadLand=k=>landP[k]||=landPack(k).then(P=>{const b=[180,90,-180,-90],un=r=>{const o=[];let x=0,y=0;for(let i=0;i<r.length;i+=2){x+=r[i];y+=r[i+1];o.push([x/1e4,y/1e4])}return o},c=P.map(p=>p.map(un));for(const p of c)for(const[x,y]of p[0]){if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(x>b[2])b[2]=x;if(y>b[3])b[3]=y}landN++;return LAND[k]={type:'Feature',properties:{k},geometry:{type:'MultiPolygon',coordinates:c},b}}).catch(()=>{delete landP[k];return null});
+// Pfad ohne Punkte, die in dieser Größe niemand sieht
+const finePath=(f,pr)=>ringsOf(f).map(p=>p.map((r,h)=>{let lx=1e9,ly=1e9,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const o=[];for(const q of r){const[x,y]=pr(q[0],q[1]);if(Math.abs(x-lx)+Math.abs(y-ly)<.9)continue;lx=x;ly=y;o.push(x+','+y);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return o.length<3||x1-x0+y1-y0<(h?11:1.6)?'':'M'+o.join('L')+'Z'}).join('')).join('');
+// Alle Länder einer Reise zusammen, jeweils ganz
+function tripBox(places){let u=null;for(const p of places){const b=landBox(p);if(!b)return null;u=u?[Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])]:b}return u}
+// Kleine Karte: zeigt immer das ganze Land und wo darin die Reise liegt
+const minis=new Map;let miniN=0;
+function miniMap(places,w=640,h=420,track){if(!places.length)return'';const id=++miniN;minis.set(id,[places,w,h,track]);if(minis.size>600)minis.delete(minis.keys().next().value);return`<div class="mini" data-mini="${id}">${miniSVG(places,w,h,track)}</div>`}
+const miniBox=places=>{const c=tripBox(places)||places.reduce((b,p)=>[Math.min(b[0],p.lon-2),Math.min(b[1],p.lat-1.4),Math.max(b[2],p.lon+2),Math.max(b[3],p.lat+1.4)],[180,90,-180,-90]),m=Math.max(.08,Math.max(c[2]-c[0],c[3]-c[1])*.05);return[c[0]-m,Math.max(-80,c[1]-m),c[2]+m,Math.min(83,c[3]+m)]};
+const miniLands=b=>{const gx=Math.max(1,b[2]-b[0]),gy=Math.max(1,(b[3]-b[1])*1.2),v=[b[0]-gx,b[1]-gy,b[2]+gx,b[3]+gy];return WORLD.filter(f=>f.b[0]<v[2]&&f.b[2]>v[0]&&f.b[1]<v[3]&&f.b[3]>v[1])};
+// Kleine Karten kosten mit den genauen Umrissen viel Zeit. Gleiche Karte, gleiches Bild: deshalb zwischenspeichern.
+// Der Schlüssel enthält, wie viele genaue Umrisse schon geladen sind, damit nachgeladene Länder neu gezeichnet werden.
+const miniCache=new Map;let landN=0;
+function miniSVG(places,w,h,track){const k=[w,h,landN,WORLD.length,places.map(p=>p.k+'@'+p.lat+','+p.lon).join(';'),track?.length>1?track.length+':'+track[0]+':'+track[track.length-1]:''].join('|');let v=miniCache.get(k);if(v===undefined){v=miniSVGraw(places,w,h,track);if(miniCache.size>400)miniCache.delete(miniCache.keys().next().value);miniCache.set(k,v)}return v}
+function miniSVGraw(places,w,h,track){const tr=track?.length>1?smooth(track):places.map(p=>[p.lat,p.lon]),b=miniBox(places),pr=projector(b,w,h,20),ks=new Set(places.map(p=>p.k)),land=miniLands(b).sort((x,y)=>ks.has(x.properties.k)-ks.has(y.properties.k)).map(f=>`<path class="ln ${ks.has(f.properties.k)?'hl':''}" fill-rule="evenodd" d="${finePath(LAND[f.properties.k]||f,pr)}"/>`).join(''),pts=places.map(p=>pr(p.lon,p.lat)),q=tr.map(p=>pr(p[1],p[0])).concat(pts),x0=Math.min(...q.map(p=>p[0])),x1=Math.max(...q.map(p=>p[0])),y0=Math.min(...q.map(p=>p[1])),y1=Math.max(...q.map(p=>p[1])),ext=Math.hypot(x1-x0,y1-y0),near=places.length>1&&ext<w*.1,cx=(x0+x1)/2,cy=(y0+y1)/2,R=Math.max(w*.05,ext/2+w*.028);
+  const nm=near?[[places[0].n,places[places.length-1].n].filter((n,i,a)=>a.indexOf(n)===i).join(' – ')]:places.map(p=>p.n),at=near?[[cx,cy]]:pts;
+  return`<svg viewBox="0 0 ${w} ${h}" class="one" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Karte: ${esc(places.map(p=>p.n).join(', '))}">${land}${near?`<circle class="rg" cx="${cx}" cy="${cy}" r="${R.toFixed(1)}"/>`:''}${pts.length>1?`<path class="rt" ${near?'style="stroke-width:3"':''} d="M${tr.map(p=>pr(p[1],p[0]).join()).join('L')}"/>`:''}${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${near?5:places.length>1&&ext<w*.3?6.5:8}"/>`).join('')}${labelSpots(at,nm.map(n=>n.length*9+8),22,near?R+2:14).map((o,i)=>o&&`<text x="${Math.max(nm[i].length*4.6+6,Math.min(w-nm[i].length*4.6-6,at[i][0]+o[0]))}" y="${at[i][1]+o[1]+6}" text-anchor="middle">${esc(nm[i])}</text>`).join('')}</svg>`}
+// Sobald eine kleine Karte zu sehen ist, genaue Umrisse nachladen. Bei sehr großen Ausschnitten sieht man keinen Unterschied
+const miniSee=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){miniSee.unobserve(e.target);sharpen(e.target)}},{rootMargin:'200px'});
+async function sharpen(el){const a=minis.get(+el.dataset.mini);if(!a||!WORLD.length)return;const b=miniBox(a[0]);if(b[2]-b[0]>34)return;const ks=miniLands(b).filter(f=>f.b[0]<b[2]&&f.b[2]>b[0]&&f.b[1]<b[3]&&f.b[3]>b[1]).map(f=>f.properties.k);await Promise.all([...new Set(ks)].map(loadLand));if(el.isConnected)el.innerHTML=miniSVG(...a)}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.dataset.mini)miniSee.observe(n);for(const e of n.querySelectorAll('[data-mini]'))miniSee.observe(e)}}).observe(document.documentElement,{childList:true,subtree:true});
+

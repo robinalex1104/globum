@@ -1,0 +1,4905 @@
+Zhengzhou|34.758|113.649|CN|4253913
+Zibo|36.791|118.063|CN|3129228
+Zhongshan|21.32|110.572|CN|3121275
+Zhu Cheng City|35.995|119.403|CN|1000000
+Zhabei|31.259|121.46|CN|840000
+Zhumadian|32.979|114.029|CN|720000
+Zhuzhou|27.833|113.15|CN|709358
+Zhangjiakou|40.81|114.879|CN|692602
+Zigong|29.342|104.777|CN|689961
+Zhanjiang|21.281|110.343|CN|637790
+Zhenjiang|32.211|119.455|CN|632552
+Zhangzhou|24.513|117.656|CN|589831
+Zhuhai|22.277|113.568|CN|501199
+Zunyi|27.687|106.907|CN|466292
+Zhoukou|33.633|114.633|CN|377061
+Zhangjiakou Shi Xuanhua Qu|40.61|115.045|CN|373422
+Zhaoqing|23.049|112.461|CN|361969
+Zürich|47.367|8.55|CH|341730
+Zeytinburnu|40.994|28.904|TR|288743
+Zhytomyr|50.265|28.677|UA|282192
+Vykhino-Zhulebino|55.702|37.812|RU|216000
+Zelenograd|55.983|37.181|RU|215727
+Zinder|13.807|8.988|NE|191424
+Zlatoust|55.171|59.651|RU|191366
+Zoucheng|35.401|116.966|CN|190537
+Zhenzhou|32.28|119.17|CN|176006
+Zenica|44.202|17.904|BA|164423
+Ziguinchor|12.568|-16.273|SN|159778
+Zhicheng|30.296|111.505|CN|159383
+Zemun|44.846|20.401|RS|155591
+Zhaodong|46.068|125.983|CN|154406
+Zhulebino|55.7|37.85|RU|150000
+Zheleznodorozhnyy|55.744|38.017|RU|141648
+Zhalantun|48.009|122.737|CN|132224
+Zugló|47.518|19.105|HU|130000
+Zyablikovo|55.617|37.767|RU|129000
+Az Zubayr|30.392|47.702|IQ|122676
+Zhoucun|36.817|117.817|CN|122402
+Zyuzino|55.656|37.568|RU|121000
+Zhaoyuan|37.365|120.41|CN|120000
+Orekhovo-Zuyevo|55.807|38.962|RU|120000
+Zielona Góra|51.935|15.506|PL|118433
+Zoetermeer|52.057|4.493|NL|115845
+Zwolle|52.513|6.094|NL|111805
+Zhuji|29.719|120.242|CN|110721
+Zliten|32.467|14.569|LY|109972
+Zhaotong|27.317|103.717|CN|109400
+Zhongxiang|31.166|112.583|CN|108883
+Zhezqazghan|47.783|67.767|KZ|104357
+Zhanaozen|43.341|52.862|KZ|103598
+Zonguldak|41.451|31.793|TR|100229
+Zhangye|38.934|100.452|CN|100000
+Zelenodolsk|55.844|48.518|RU|99600
+Zwickau|50.727|12.488|DE|98796
+Zheleznogorsk|52.331|35.371|RU|97900
+Zhukovskiy|55.595|38.12|RU|97200
+Jastrzębie Zdrój|49.955|18.575|PL|95813
+Zheleznogorsk|56.251|93.532|RU|93834
+Zhengjiatun|43.506|123.506|CN|93666
+Zefta|30.714|31.244|EG|92667
+Zhongshu|24.517|103.767|CN|91750
+Zipaquirá|5.022|-74.005|CO|91235
+Zhaogezhuang|39.765|118.412|CN|86555
+Zhangjiajie|29.129|110.478|CN|86083
+Žilina|49.223|18.739|SK|85985
+Amsterdam-Zuidoost|52.307|4.972|NL|84811
+Zhoushan|29.989|122.205|CN|84380
+Heróica Zitácuaro|19.436|-100.357|MX|84307
+Zomba|-15.386|35.319|MW|80932
+Zhuanghe|39.701|122.991|CN|80384
+Zrenjanin|45.384|20.382|RS|79773
+Zhuangyuan|37.306|120.827|CN|79106
+Zlín|49.226|17.671|CZ|78759
+Zhlobin|52.893|30.024|BY|73089
+Zugdidi|42.509|41.871|GE|73006
+Zhoucheng|35.912|116.312|CN|72070
+Zelenogorsk|56.112|94.599|RU|71354
+Zográfos|37.976|23.769|GR|71026
+Zhenlai|45.85|123.297|CN|67760
+Velsen-Zuid|52.46|4.65|NL|67758
+Ixtapa-Zihuatanejo|17.643|-101.552|MX|67408
+Bergen op Zoom|51.495|4.292|NL|66256
+Zhangjiagang|31.865|120.539|CN|66039
+Zhicheng|31.008|119.909|CN|63753
+Żory|50.045|18.701|PL|63174
+Zhaozhou|45.683|125.317|CN|62373
+Zhaobaoshan|29.97|121.688|CN|61979
+Oroqen Zizhiqi|50.567|123.717|CN|61582
+Horad Zhodzina|54.099|28.333|BY|61007
+Zeist|52.09|5.233|NL|60949
+Zhijiang|30.421|111.753|CN|60169
+Zushi|35.295|139.578|JP|60055
+Zhujiajiao|31.108|121.057|CN|60000
+Zhaoyuan|45.5|125.133|CN|59370
+Zehlendorf|52.433|13.25|DE|58469
+Zgierz|51.856|19.406|PL|58036
+Zhongxing|33.704|118.679|CN|57338
+Zhigulevsk|53.4|49.495|RU|57094
+San Carlos del Zulia|9.001|-71.927|VE|56582
+Zijinglu|34.76|112.971|CN|56033
+Zile|40.303|35.886|TR|55680
+Zinacantepec|19.284|-99.734|MX|54220
+Az Zulfī|26.299|44.815|SA|53144
+Zhovti Vody|48.345|33.504|UA|51559
+Żoliborz|52.269|20.986|PL|50934
+Zumpango|19.797|-99.099|MX|50742
+Zhob|31.341|69.449|PK|50537
+Ziway|7.933|38.717|ET|49416
+Zwijndrecht|51.818|4.633|NL|45696
+Centar Župa|41.478|20.559|MK|45412
+Zuwārah|32.931|12.082|LY|45000
+Zyryanovsk|49.727|84.273|KZ|44929
+Zduńska Wola|51.599|18.94|PL|44515
+Zvolen|48.574|19.153|SK|44502
+Zouila|35.501|11.061|TN|44349
+Zelenokumsk|44.407|43.881|RU|41306
+Żyrardów|52.049|20.446|PL|41179
+Ness Ziona|31.929|34.799|IL|38700
+Zouerate|22.735|-12.471|MR|38000
+Zutphen|52.138|6.201|NL|36188
+Zhmerynka|49.037|28.112|UA|35960
+Zvishavane|-20.327|30.066|ZW|35896
+Znojmo|48.855|16.049|CZ|35280
+Zweibrücken|49.247|7.37|DE|35221
+Zuénoula|7.43|-6.051|CI|34435
+Zharkent|44.167|80.007|KZ|34422
+Zhangatas|43.562|69.734|KZ|33492
+Zima|53.92|102.044|RU|33323
+Zgorzelec|51.149|15.008|PL|33247
+Zintan|31.932|12.253|LY|33000
+Żywiec|49.685|19.192|PL|32132
+Znamensk|48.584|45.734|RU|31922
+Zira|30.969|74.991|IN|31350
+Tlajomulco de Zúñiga|20.474|-103.447|MX|30273
+Zunheboto|25.967|94.517|IN|29499
+Zeitz|51.05|12.137|DE|29469
+Zernograd|46.845|40.308|RU|29268
+Zheleznogorsk-Ilimskiy|56.577|104.122|RU|28456
+Znomenka|48.713|32.665|UA|28318
+Zolotonosha|49.668|32.04|UA|27722
+Bad Zwischenahn|53.183|8|DE|27550
+Zomin Shaharchasi|39.961|68.396|UZ|27077
+Zeya|53.736|127.257|RU|26999
+Zionsville|39.951|-86.262|US|26296
+Zevenaar|51.93|6.071|NL|26063
+Zittau|50.898|14.808|DE|25785
+Zirndorf|49.442|10.954|DE|25734
+Zwedru|6.068|-8.136|LR|25678
+Zhongxing New Village|23.959|120.685|TW|25549
+Zelino|41.98|21.064|MK|25422
+Zverevo|48.021|40.123|RU|24978
+Zumpango del Río|17.654|-99.527|MX|24719
+Zheleznovodsk|44.139|43.02|RU|24632
+Zungeru|9.807|6.152|NG|24447
+Zottegem|50.87|3.811|BE|24434
+Mevasseret Ẕiyyon|31.802|35.151|IL|24409
+Zuru|11.435|5.235|NG|24338
+Zion|42.446|-87.833|US|24117
+Zorgo|12.249|-0.615|BF|23892
+Zdolbuniv|50.521|26.243|UA|23697
+Zug|47.172|8.517|CH|23435
+Zwevegem|50.813|3.338|BE|23358
+Zeribet el Oued|34.683|6.511|DZ|23187
+Zolochiv|49.806|24.894|UA|22608
+Ādīs Zemen|12.117|37.783|ET|22522
+Zhouzhuang|31.118|120.844|CN|22000
+Zedelgem|51.142|3.137|BE|21968
+Zemoura|35.723|0.755|DZ|21770
+Dassa-Zoumé|7.75|2.183|BJ|21672
+Zelenchukskaya|43.858|41.589|RU|21117
+Zemst|50.983|4.461|BE|21096
+Az Zuwaytīnah|30.952|20.12|LY|21015
+Žďár nad Sázavou|49.563|15.939|CZ|20847
+Zoersel|51.268|4.713|BE|20642
+Zele|51.066|4.04|BE|20236
+Zulpich|50.694|6.654|DE|20208
+Zhosaly|45.488|64.078|KZ|20065
+Lake Zurich|42.197|-88.093|US|19993
+Zonhoven|50.991|5.368|BE|19922
+Zinjibār|13.129|45.381|YE|19879
+Bordj Zemoura|36.275|4.857|DZ|19782
+Zhukovka|53.533|33.725|RU|19690
+San Juan Zitlaltepec|19.812|-99.145|MX|19600
+Žiar nad Hronom|48.592|18.85|SK|19392
+Zvenihorodka|49.079|30.968|UA|19161
+Zuhres|48.011|38.264|UA|19121
+Zeewolde|52.33|5.542|NL|19022
+Hacı Zeynalabdin|40.623|49.559|AZ|19019
+Złotów|53.363|17.041|PL|18395
+N'zeto|-7.231|12.867|AO|18352
+Zwijndrecht|51.22|4.327|BE|18249
+Zhirnovsk|50.984|44.773|RU|17887
+Zubia|37.119|-3.584|ES|17803
+Zeerust|-25.537|26.075|ZA|17708
+Zimovniki|47.147|42.472|RU|17678
+Zeralda|36.712|2.842|DZ|17563
+Zielonka|52.304|21.16|PL|17518
+Zossen|52.216|13.449|DE|17138
+Busko-Zdrój|50.471|20.719|PL|17095
+Zvečan|42.907|20.84|XK|17000
+Az Zuwāydah|31.44|34.381|PS|16688
+Złotoryja|51.126|15.92|PL|16612
+Zvenigorod|55.734|36.859|RU|16395
+Mennzel Bou Zelfa|36.683|10.584|TN|16231
+Zmiyiv|49.675|36.348|UA|16095
+Zherdevka|51.849|41.461|RU|16019
+Zola Predosa|44.49|11.218|IT|15965
+Zinapécuaro|19.86|-100.829|MX|15875
+Zerbst|51.966|12.085|DE|15680
+Zelenogradsk|54.959|20.477|RU|15644
+Zlaté Moravce|48.386|18.401|SK|15618
+Zinacatepec|18.335|-97.246|MX|15592
+Clausthal-Zellerfeld|51.809|10.338|DE|15345
+Zhashkiv|49.245|30.11|UA|15264
+Zimnicea|43.656|25.365|RO|15228
+Polyarnyye Zori|67.366|32.498|RU|15092
+Cieplice Śląskie Zdrój|50.865|15.684|PL|15000
+Zelenogorsk|60.2|29.702|RU|14958
+Zubin Potok|42.914|20.69|XK|14900
+Zehdenick|52.979|13.332|DE|14809
+Zulte|50.92|3.449|BE|14670
+Zephyrhills|28.234|-82.181|US|14611
+Żnin|52.85|17.72|PL|14008
+Zemio|5.031|25.136|CF|14000
+Ziro|27.595|93.839|IN|13893
+Groß-Zimmern|49.874|8.829|DE|13870
+Županja|45.078|18.698|HR|13842
+Zeulenroda|50.653|11.984|DE|13763
+Bettola-Zeloforomagno|45.431|9.309|IT|13761
+Živinice|44.449|18.65|BA|13641
+Zhytkavichy|52.217|27.856|BY|13630
+El Zulia|7.932|-72.601|CO|13521
+Zdzieszowice|50.425|18.123|PL|13401
+Zizur Mayor|42.788|-1.691|ES|13345
+Złocieniec|53.533|16.011|PL|13337
+Znamenskoye|57.128|73.828|RU|13300
+Zimapan|20.738|-99.382|MX|13243
+Rabka-Zdrój|49.609|19.967|PL|13071
+Zhovkva|50.058|23.973|UA|12973
+Zbarazh|49.664|25.776|UA|12736
+Ziniaré|12.582|-1.297|BF|12703
+Zeven|53.297|9.277|DE|12607
+Zuidwijk|51.875|4.485|NL|12490
+Zvenigovo|55.975|48.013|RU|12484
+Ashby-de-la-Zouch|52.746|-1.473|GB|12370
+Zella-Mehlis|50.656|10.66|DE|12361
+Zhukovo|55.032|36.744|RU|12300
+Krynica-Zdrój|49.422|20.959|PL|12270
+Zorritos|-3.68|-80.678|PE|12261
+Zevio|45.372|11.129|IT|12035
+Znamenka|52.898|35.977|RU|11995
+Zgorzelisko|51.138|17.134|PL|11967
+Zuyevka|58.405|51.134|RU|11953
+Zemetchino|53.497|42.616|RU|11928
+Zelzate|51.19|3.808|BE|11901
+Givat Zeev|31.861|35.169|PS|11764
+Zhetibay|43.594|52.079|KZ|11731
+Zschopau|50.748|13.077|DE|11705
+Zetel|53.417|7.983|DE|11684
+Zonnebeke|50.873|2.987|BE|11581
+Żejtun|35.856|14.533|MT|11549
+Zwönitz|50.63|12.81|DE|11547
+Zmeinogorsk|51.158|82.195|RU|11514
+Zofingen|47.288|7.946|CH|11451
+Zolochiv|50.28|35.982|UA|11160
+Haz-Zebbug|35.872|14.441|MT|11063
+Zimatlán de Álvarez|16.869|-96.784|MX|10986
+Zhabinka|52.198|24.012|BY|10921
+Santa María Zolotepec|19.417|-99.493|MX|10656
+Zierikzee|51.65|3.919|NL|10483
+Zwiesel|49.017|13.238|DE|10327
+Zetland|-33.907|151.209|AU|10269
+Kudowa-Zdrój|50.443|16.244|PL|10176
+Zubova Polyana|54.077|42.837|RU|10119
+Zindah Jān|34.343|61.747|AF|10104
+Zumarraga|43.089|-2.314|ES|10104
+Zyrya|40.366|50.292|AZ|10099
+Zeuthen|52.348|13.622|DE|10084
+Zunil|14.785|-91.483|GT|9986
+General Zuazua|25.895|-100.108|MX|9898
+Zymohiria|48.585|38.938|UA|9807
+Zvëzdnyy|57.733|56.315|RU|9800
+Brisas de Zicatela|15.837|-97.042|MX|9771
+Zlatni Pyasatsi|43.285|28.042|BG|9760
+Znamenskoye|43.679|45.129|RU|9641
+Zheshart|62.073|49.573|RU|9534
+Zorleni|46.267|27.717|RO|9511
+Zefyri|38.066|23.717|GR|9454
+Zierbena|43.35|-3.083|ES|9418
+San Zeno-San Giuseppe|45.757|11.762|IT|9334
+Ziębice|50.601|17.041|PL|9328
+Zuchwil|47.202|7.566|CH|9268
+Villa Zempoala|19.444|-96.408|MX|9249
+Żurrieq|35.831|14.474|MT|9149
+Zollikofen|46.999|7.458|CH|9121
+Żuromin|53.066|19.909|PL|9019
+Żychlin|52.244|19.626|PL|9009
+Znamenka|52.417|41.431|RU|8915
+Zwenkau|51.219|12.33|DE|8905
+Zhezkent|50.931|81.362|KZ|8896
+Zillmere|-27.356|153.045|AU|8860
+Zumaia|43.295|-2.253|ES|8751
+Połczyn-Zdrój|53.764|16.096|PL|8682
+Zorneding|48.084|11.824|DE|8581
+Žepče|44.427|18.038|BA|8502
+Zlatna|46.106|23.232|RO|8393
+Zhänibek|49.422|46.847|KZ|8212
+Zirl|47.274|11.24|AT|8162
+Zomergem|51.12|3.565|BE|8158
+Zhatay|62.16|129.828|RU|8131
+Zwoleń|51.355|21.588|PL|8048
+Zell|48.692|8.063|DE|8043
+Zvornik|44.386|19.102|BA|8026
+Zelów|51.465|19.22|PL|8003
+Zoutleeuw|50.833|5.104|BE|7897
+Zheleznodorozhnyy|57.905|102.778|RU|7629
+Zell am See|47.323|12.798|AT|7619
+Želiezovce|48.051|18.654|SK|7522
+Zubtsov|56.175|34.589|RU|7397
+Zimatepec|19.421|-98.165|MX|7378
+Zheleznodorozhnyy|55.102|61.549|RU|7337
+Zlatograd|41.38|25.096|BG|7331
+Zirc|47.264|17.874|HU|7314
+Zelenoborskiy|66.845|32.362|RU|7207
+Zbąszyń|52.251|15.925|PL|7185
+Zboriv|49.665|25.141|UA|7159
+Zwingenberg|49.724|8.611|DE|7082
+Zuidhorn|53.247|6.403|NL|7075
+Polanica-Zdrój|50.404|16.513|PL|6966
+Zutendaal|50.933|5.575|BE|6962
+Guillermo Zúñiga|24.015|-99.201|MX|6961
+Zholymbet|51.742|71.712|KZ|6876
+Zongolica|18.667|-96.997|MX|6874
+Zundert|51.472|4.656|NL|6835
+Zhumysker|49.333|49.4|KZ|6834
+Zempoala|19.916|-98.666|MX|6798
+Zierenberg|51.369|9.302|DE|6782
+Saint-Zotique|45.25|-74.249|CA|6773
+Gueltat Zemmour|25.143|-12.372|MA|6740
+Zermatt|46.02|7.749|CH|6629
+Zhangwan|26.711|119.592|CN|6590
+Zingem|50.904|3.653|BE|6588
+Żmigród|51.467|16.906|PL|6542
+Zmeyskaya|43.336|44.157|RU|6533
+San Zenón|9.242|-74.5|CO|6520
+San Zenone degli Ezzelini|45.78|11.837|IT|6506
+Żukowo|54.342|18.365|PL|6494
+Železný Brod|50.643|15.254|CZ|6442
+Zusmarshausen|48.4|10.599|DE|6384
+Zgurovka|50.503|31.785|UA|6369
+Zellingen|49.897|9.817|DE|6365
+Goczałkowice Zdrój|49.945|18.969|PL|6321
+Zuni Pueblo|35.073|-108.851|US|6302
+Zmiyëvka|52.667|36.374|RU|6288
+Zyryanskoye|56.831|86.627|RU|6285
+Zitlaltépec|19.204|-97.907|MX|6280
+Zvoriştea|47.833|26.283|RO|6275
+Zona Industriale|40.848|14.284|IT|6241
+Zuya|45.054|34.322|UA|6230
+Zell im Wiesental|47.706|7.852|DE|6206
+Zuid-Scharwoude|52.687|4.808|NL|6165
+Lądek-Zdrój|50.344|16.879|PL|6140
+Zelo Buon Persico|45.412|9.432|IT|6140
+Zuera|41.868|-0.79|ES|6098
+Zhirnov|48.171|41.126|RU|6069
+Zitlala|17.69|-99.186|MX|6065
+Zimmern ob Rottweil|48.167|8.594|DE|6061
+Zhanga Buqtyrma|49.63|83.525|KZ|6026
+Zeil|50.01|10.595|DE|6016
+Zschorlau|50.567|12.65|DE|5944
+Zilair|52.233|57.439|RU|5872
+Zephyrhills West|28.231|-82.206|US|5865
+Mount Zion|39.771|-88.874|US|5862
+Zuni|41.217|14.131|IT|5856
+Zeitlarn|49.078|12.112|DE|5849
+Zeithain|51.334|13.338|DE|5839
+Zero Branco|45.6|12.164|IT|5838
+Zollikon|47.34|8.574|CH|5812
+Piwniczna-Zdrój|49.441|20.714|PL|5793
+Zuiderburen|53.173|5.843|NL|5790
+Zlatitsa|42.717|24.133|BG|5786
+Željezno Polje|44.399|17.941|BA|5783
+Zelhem|52.007|6.349|NL|5760
+Zhizdra|53.746|34.74|RU|5737
+Zogno|45.794|9.66|IT|5694
+Zetea|46.383|25.367|RO|5670
+Zeeland|42.813|-86.019|US|5626
+Szczawno-Zdrój|50.804|16.257|PL|5586
+San Pedro Zictepec|19.037|-99.578|MX|5571
+Zdvinsk|54.702|78.661|RU|5539
+Zorya|45.991|29.692|UA|5528
+Zubří|49.466|18.092|CZ|5409
+Złotniki|51.138|16.889|PL|5373
+Zykovo|55.955|93.161|RU|5365
+Zimmerman|45.443|-93.59|US|5350
+Zvečka|44.64|20.164|RS|5321
+Zeelst|51.424|5.416|NL|5280
+Zephyrhills South|28.215|-82.189|US|5276
+Zhigalovo|54.811|105.158|RU|5272
+Zelarino|45.515|12.208|IT|5260
+Zlynka|52.427|31.738|RU|5260
+Zelenogorskiy|55.033|87|RU|5249
+Zhelezinka|53.539|75.313|KZ|5225
+Zemeş|46.583|26.417|RO|5171
+Żołynia|50.162|22.308|PL|5145
+Zbąszynek|52.243|15.817|PL|5073
+Jedlina-Zdrój|50.72|16.346|PL|5062
+Zebrzydowice|49.878|18.611|PL|5046
+Zhaqsy|51.911|67.317|KZ|5001
+Zhdanovichy|53.943|27.425|BY|5000
+Zlynka|48.485|31.539|UA|4981
+Zebulon|35.824|-78.315|US|4964
+Zruč nad Sázavou|49.74|15.106|CZ|4925
+Zborište|45.146|16.017|BA|4922
+Zubutli-Miatli|43.199|46.812|RU|4918
+Canova-San Zeno|45.721|9.4|IT|4915
+Zeytinliova|38.991|27.676|TR|4905
+Duszniki-Zdrój|50.403|16.391|PL|4888
+Zolotukhino|52.084|36.378|RU|4886
+Zdovbytsya|50.496|26.241|UA|4858
+Zharkovskiy|55.849|32.27|RU|4833
+Fontane-Zurane-Gresine|45.633|10.047|IT|4806
+Zimmi|7.314|-11.308|SL|4796
+Zsámbék|47.548|18.72|HU|4791
+Zeeland|51.697|5.676|NL|4750
+Ziduri|45.3|27.083|RO|4736
+Żurawica|49.823|22.789|PL|4702
+Ẕur Hadassa|31.719|35.097|IL|4700
+Gornje Živinice|44.429|18.617|BA|4661
+Zoar|-33.496|21.444|ZA|4659
+Znamensk|54.614|21.227|RU|4600
+Zyukayka|58.204|54.708|RU|4556
+Zmajevo|45.454|19.691|RS|4547
+Zeebrugge|51.329|3.182|BE|4500
+Zduny|51.646|17.377|PL|4498
+Świeradów-Zdrój|50.909|15.343|PL|4492
+San Zeno Naviglio|45.493|10.218|IT|4490
+Zovuni|40.511|44.439|AM|4484
+Zeltweg|47.183|14.75|AT|4463
+Zumpahuacán|18.916|-99.566|MX|4450
+Zlaté Hory|50.264|17.396|CZ|4446
+Kalwaria Zebrzydowska|49.868|19.677|PL|4429
+Zumikon|47.332|8.623|CH|4424
+Zimandu Nou|46.283|21.4|RO|4412
+Zell|50.029|7.182|DE|4402
+Zhalghyztobe|49.211|81.216|KZ|4400
+Zverinogolovskoye|54.454|64.852|RU|4400
+Zevgolateió|37.933|22.8|GR|4363
+San Miguel Zozutla|18.754|-97.655|MX|4351
+Zongozotla|19.979|-97.728|MX|4266
+Zonnemaat|51.931|6.062|NL|4250
+Zoeterwoude-Dorp|52.12|4.496|NL|4230
+Zuzwil|47.475|9.112|CH|4226
+Bad Zurzach|47.588|8.294|CH|4213
+Zollikerberg|47.345|8.601|CH|4187
+Żelechów|51.811|21.897|PL|4087
+Zirgan|53.222|55.919|RU|4083
+Žiežmariai|54.807|24.441|LT|4060
+Zörbig|51.629|12.117|DE|4052
+Zell am Main|49.812|9.87|DE|4035
+Zolling|48.45|11.767|DE|4029
+Zelenikovo|41.884|21.588|MK|4020
+Zuidlaren|53.094|6.682|NL|3905
+Zwettl Stadt|48.607|15.167|AT|3900
+Zbýšov|49.155|16.35|CZ|3890
+Zinacantán|16.76|-92.723|MX|3876
+Zdice|49.912|13.977|CZ|3816
+Zoquite|22.785|-102.422|MX|3788
+Zhireken|52.827|117.307|RU|3766
+Zschadrass|51.138|12.818|DE|3763
+Zhaishi Miaozu Dongzuxiang|26.501|110.044|CN|3750
+Ostseebad Zinnowitz|54.077|13.911|DE|3736
+Kholm-Zhirkovskiy|55.519|33.473|RU|3726
+Živinice|44.548|17.374|BA|3718
+Zelienople|40.795|-80.137|US|3709
+Zibido San Giacomo|45.36|9.111|IT|3705
+Zugliano-Terenzano-Cargnacco|46.008|13.217|IT|3687
+Zuid-Berghuizen|52.301|6.933|NL|3680
+Zliv|49.066|14.366|CZ|3656
+Zolotkovo|55.528|41.105|RU|3655
+Zyryanka|65.735|150.894|RU|3627
+Žiri|46.042|14.107|SI|3588
+San Nicolás Zoyapetlayoca|18.924|-97.865|MX|3579
+Zornheim|49.89|8.225|DE|3559
+Novyye Zori|53.248|83.425|RU|3469
+Zesgehuchten|51.417|5.55|NL|3460
+Zhinvali|42.132|44.773|GE|3446
+Złoczew|51.417|18.604|PL|3439
+Zonderwijk|51.411|5.394|NL|3435
+Żernica|50.248|18.615|PL|3400
+Zschepplin|51.5|12.6|DE|3373
+Zumbrota|44.294|-92.669|US|3365
+Zletovo|41.989|22.236|MK|3340
+Zwierzyniec|50.614|22.975|PL|3297
+Zsombó|46.326|19.975|HU|3268
+Zhemtala|43.284|43.656|RU|3266
+Zblewo|53.934|18.323|PL|3263
+Zirándaro de los Chávez|18.476|-100.979|MX|3254
+Zhigansk|66.766|123.374|RU|3237
+Zrnovci|41.854|22.444|MK|3236
+Žrnovnica|43.521|16.559|HR|3222
+Zozocolco de Hidalgo|20.14|-97.576|MX|3221
+Zicuirán|18.878|-101.969|MX|3215
+Zugliano|45.73|11.524|IT|3209
+San Zenone al Lambro|45.327|9.356|IT|3203
+Zingst|54.436|12.689|DE|3198
+Zhitnevo|55.342|37.915|RU|3193
+Zeytindağ|38.967|27.072|TR|3192
+Zenzeli|45.924|47.047|RU|3147
+Zudilovo|53.493|83.894|RU|3144
+Zillah|46.402|-120.262|US|3138
+Zöblitz|50.659|13.23|DE|3134
+Zemlyansk|51.904|38.733|RU|3111
+Zurumbeneo|19.7|-101.011|MX|3086
+Žirovnice|49.253|15.188|CZ|3085
+Železniki|46.225|14.172|SI|3075
+Židlochovice|49.04|16.619|CZ|3075
+Žitište|45.485|20.55|RS|3060
+Ziemetshausen|48.292|10.535|DE|3049
+Zhdankovskiy|53.753|38.18|RU|3046
+Zelenets|61.885|50.749|RU|3040
+Zizers|46.936|9.565|CH|3009
+Zhiletovo|54.692|36.022|RU|2998
+Grisignano di Zocco|45.487|11.708|IT|2988
+Zubrzyca Górna|49.562|19.65|PL|2987
+Zetten|51.928|5.714|NL|2985
+Zell unter Aichelberg|48.649|9.571|DE|2984
+Zheleznodorozhnyy|54.36|21.306|RU|2984
+Zirahuén|19.453|-101.732|MX|2942
+Zharyk|48.857|72.836|KZ|2940
+Zielonki|50.121|19.922|PL|2936
+Zschornewitz|51.716|12.4|DE|2936
+Zreče|46.382|15.379|SI|2935
+Złoty Stok|50.445|16.876|PL|2925
+Zlatar|46.094|16.071|HR|2903
+Zemmer|49.9|6.7|DE|2900
+Zembrzyce|49.775|19.601|PL|2900
+Zhuravka|50.481|32.595|UA|2900
+Zhavoronki|55.649|37.101|RU|2899
+Ziesar|52.266|12.29|DE|2875
+Zoquitlán|18.335|-97.017|MX|2865
+Zhuoyang|26.63|119.022|CN|2830
+Zellwood|28.731|-81.601|US|2817
+Žlutice|50.092|13.163|CZ|2817
+Zweisimmen|46.555|7.373|CH|2813
+Zoyatzingo|19.09|-98.784|MX|2795
+Zistersdorf|48.543|16.761|AT|2792
+Ciénega de Zimatlán|16.893|-96.768|MX|2753
+Zunilito|14.613|-91.51|GT|2745
+Zuid-Beijerland|51.751|4.368|NL|2740
+Zuienkerke|51.265|3.155|BE|2736
+Ždánice|49.067|17.028|CZ|2721
+Zipári|36.877|27.205|GR|2706
+Horyniec-Zdrój|50.192|23.363|PL|2700
+Zebrzydowice|50.1|18.5|PL|2700
+Zújar|37.543|-2.842|ES|2699
+Zhelyabovka|45.399|34.758|UA|2669
+Zhuravki|45.126|35.215|UA|2666
+Zilzie|-23.289|150.798|AU|2658
+Zona Urbana Ejido Isla Mujeres|21.225|-86.854|MX|2653
+Zhukovka|56.483|37.517|RU|2647
+Gerbole-Zucche|44.986|7.517|IT|2645
+Zopoco|19.84|-102.075|MX|2642
+Zunzgen|47.449|7.808|CH|2632
+Zbiroh|49.86|13.773|CZ|2625
+Santa Ana Zegache|16.837|-96.729|MX|2617
+Zelënyy Bor|53.622|91.615|RU|2604
+Zephyrhills North|28.252|-82.166|US|2600
+Zhilëvo|55.014|38.011|RU|2600
+San Nicolás Zecalacoayan|19.199|-98.488|MX|2575
+Zipiajo|19.794|-101.552|MX|2562
+Zoatecpan|19.934|-97.62|MX|2556
+Zell|47.583|12.15|AT|2551
+Zolotoye Pole|45.128|34.991|UA|2543
+Zillisheim|47.696|7.297|FR|2537
+Néa Zíchni|41.032|23.829|GR|2530
+Zhongdeng|39.591|117.353|CN|2485
+Zsámbok|47.544|19.61|HU|2474
+Zlataritsa|43.05|25.9|BG|2468
+Trzcińsko Zdrój|52.965|14.607|PL|2466
+Cosniga-Zoppè|45.888|12.36|IT|2456
+Zmeyka|44.143|43.121|RU|2455
+Zhaogezhuang|39.784|117.196|CN|2442
+San Martín de Zula|20.409|-102.728|MX|2428
+Zschortau|51.479|12.359|DE|2412
+Złotniki Kujawskie|52.899|18.146|PL|2400
+Ẕur Moshe|32.298|34.913|IL|2400
+Zlătunoaia|47.65|27.007|RO|2386
+Žehra|48.98|20.792|SK|2360
+Zbrosławice|50.416|18.754|PL|2345
+Zlatibor|43.729|19.7|RS|2344
+Zolotyy Potik|48.91|25.339|UA|2343
+Żelistrzewo|54.678|18.417|PL|2340
+Zhiryatino|53.223|33.731|RU|2324
+Zelyony Gorod|56.178|44.074|RU|2322
+Zeltingen-Rachtig|49.95|7.017|DE|2321
+Komysh-Zorya|47.328|36.693|UA|2321
+Żurowa|49.826|21.169|PL|2321
+Zurgena|37.342|-2.04|ES|2317
+Zeddam|51.903|6.26|NL|2305
+San Andrés Ziróndaro|19.669|-101.632|MX|2302
+Zhuqi|26.149|119.102|CN|2300
+Zula|19.22|-98.889|MX|2292
+Zeilarn|48.3|12.843|DE|2291
+Zevenhuizen|52.218|5.978|NL|2290
+Zomba|46.411|18.566|HU|2286
+Zeiskam|49.233|8.247|DE|2283
+Zell im Fichtelgebirge|50.135|11.823|DE|2275
+San Gabriel Zepayautla|19.013|-99.552|MX|2263
+Zhongchao|26.137|109.22|CN|2262
+Zuidbroek|53.163|6.861|NL|2255
+Zelenoborsk|61.471|64.043|RU|2252
+Zotoltitlán|17.714|-99.292|MX|2247
+Zurndorf|47.983|17.003|AT|2247
+Zoppola|45.966|12.768|IT|2241
+Nuevo Zirosto|19.548|-102.347|MX|2239
+Kop van Zuid|51.906|4.487|NL|2235
+Zlonice|50.288|14.092|CZ|2232
+Zeitlofs|50.262|9.672|DE|2228
+Zubovo|60.318|36.971|RU|2209
+Zevenhoven|52.182|4.779|NL|2200
+Zhuangtou|39.658|117.292|CN|2194
+Zwingen|47.438|7.53|CH|2162
+Zelenogradskiy|56.1|37.917|RU|2155
+Zielitz|52.29|11.676|DE|2154
+Zwiefalten|48.234|9.462|DE|2148
+Zmijavci|43.411|17.206|HR|2140
+Žitoše|41.42|21.291|MK|2131
+Zhushi|27.088|110.677|CN|2130
+Żerków|52.069|17.563|PL|2127
+Zoagli|44.337|9.267|IT|2126
+Zoccorino-Vergo|45.697|9.254|IT|2115
+Zemen|42.479|22.749|BG|2107
+Żórawina|50.981|17.037|PL|2100
+Zhadovka|53.575|46.95|RU|2098
+Železná Ruda|49.137|13.235|CZ|2096
+Neuhof an der Zenn|49.457|10.645|DE|2091
+Zuzenhausen|49.296|8.823|DE|2083
+Zirahuato de los Bernal|19.521|-100.407|MX|2075
+Zubūbah|32.543|35.223|PS|2063
+Zdounky|49.228|17.319|CZ|2055
+Zion|40.914|-77.685|US|2030
+Zhaoguli|39.167|117.242|CN|2004
+Zhabagly|42.438|70.478|KZ|2000
+Zonno|10.784|-0.784|GH|2000
+Zwolle|31.632|-93.644|US|1972
+Zizin|45.637|25.779|RO|1950
+Znamenskoye|53.279|35.691|RU|1950
+Zináparo|20.173|-101.998|MX|1947
+Zollino|40.206|18.248|IT|1945
+Zell|47.137|7.925|CH|1943
+Zebrzydowice|49.89|19.673|PL|1939
+San Vicente Zoyatlán|17.323|-98.364|MX|1911
+Žebrák|49.876|13.897|CZ|1909
+Zilupe|56.386|28.122|LV|1897
+Zbůch|49.678|13.226|CZ|1890
+Zonza|41.749|9.171|FR|1888
+Zelenogorskoye|45.012|34.468|UA|1877
+Zozocolco de Guerrero|20.104|-97.569|MX|1873
+Zeillern|48.13|14.808|AT|1865
+Iwonicz-Zdrój|49.563|21.79|PL|1860
+Zebil|44.946|28.769|RO|1853
+Zscherndorf|51.611|12.268|DE|1852
+Aschau im Zillertal|47.266|11.895|AT|1840
+Zbuczyn|52.09|22.438|PL|1836
+Ziquítaro|20.062|-101.89|MX|1823
+Zolfo Springs|27.493|-81.796|US|1803
+Loma de Zempoala|20.292|-101.08|MX|1800
+Zhirovichi|53.013|25.344|BY|1800
+Zhemchug|51.686|102.459|RU|1800
+Zentlalpan|19.15|-98.785|MX|1792
+Zorita|39.285|-5.7|ES|1779
+Zeilberg|51.455|5.819|NL|1775
+Zocca|44.346|10.993|IT|1773
+Żebbuġ|36.072|14.236|MT|1770
+Zhongxinqiao|39.038|117.561|CN|1768
+Zeigler|37.899|-89.052|US|1765
+Zell am Ziller|47.233|11.883|AT|1758
+Zicuicho|19.663|-102.333|MX|1755
+Zgornji Duplek|46.514|15.721|SI|1752
+Zutkerque|50.853|2.068|FR|1749
+Zwölfaxing|48.11|16.463|AT|1744
+Zungri|38.657|15.984|IT|1741
+Mount Zion|33.634|-85.187|US|1737
+Zoquiapan|19.318|-98.85|MX|1720
+Zweiflingen|49.256|9.518|DE|1716
+Zepponami|42.525|12.054|IT|1707
+Acaxtlahuacán de Albino Zertuche|18.017|-98.54|MX|1707
+Zonianá|35.295|24.829|GR|1703
+Zinna|51.568|12.954|DE|1696
+Zernien|53.068|10.883|DE|1695
+Zubrzyca Dolna|49.527|19.673|PL|1690
+Santa María Zoquitlán|16.559|-96.353|MX|1686
+Zorlesco|45.2|9.616|IT|1684
+Zerf|49.6|6.683|DE|1683
+Zona Urbana Ejidal|18.532|-96.589|MX|1676
+Ziano di Fiemme|46.286|11.565|IT|1661
+Zuydcoote|51.061|2.493|FR|1660
+Ziersdorf|48.53|15.927|AT|1653
+Ziltendorf|52.206|14.624|DE|1639
+Santa Ana Zirosto|19.535|-102.324|MX|1634
+Zborovice|49.249|17.285|CZ|1619
+Ramsau im Zillertal|47.204|11.875|AT|1617
+Zdíkov|49.085|13.697|CZ|1616
+Zeleneč|50.134|14.661|CZ|1615
+Zscherben|51.336|11.97|DE|1613
+Kamenné Žehrovice|50.127|14.018|CZ|1606
+Zscherben|51.467|11.871|DE|1600
+Zhiguli|53.358|49.301|RU|1588
+Zilwaukee|43.476|-83.921|US|1577
+Zegge|51.557|4.518|NL|1575
+Želetava|49.142|15.673|CZ|1573
+Zeccone|45.258|9.201|IT|1568
+Zlechov|49.074|17.379|CZ|1567
+Zempoala|20.087|-97.999|MX|1550
+Santa Ana Zicatecoyan|18.572|-100.22|MX|1547
+Zgłobień|50.013|21.855|PL|1542
+Obermodern-Zutzendorf|48.85|7.533|FR|1542
+Zwota|50.351|12.422|DE|1541
+Zell-Arzberg|47.952|14.793|AT|1536
+Zminjak|44.757|19.471|RS|1536
+Zhvanets|48.55|26.487|UA|1529
+Zothé|20.37|-99.716|MX|1519
+Mount Zion|33.361|-83.008|US|1514
+Żegocina|49.814|20.42|PL|1500
+Zębowice|50.763|18.344|PL|1500
+Forno di Zoldo|46.35|12.179|IT|1485
+Zoquitlán|17.342|-98.949|MX|1485
+Zygós|41.013|24.381|GR|1485
+Zgornje Bitnje|46.22|14.337|SI|1480
+Zipacón|4.759|-74.38|CO|1480
+Zona Industriale|43.262|13.488|IT|1478
+Zhuravli|45.252|33.641|UA|1475
+Zovaber|40.567|44.79|AM|1470
+Zwaanshoek|52.312|4.617|NL|1455
+Zerind|46.617|21.517|RO|1442
+Zelo Surrigone|45.388|8.985|IT|1441
+Żerniki Wrocławskie|51.033|17.057|PL|1427
+Ždralovi|45.876|16.875|HR|1423
+Zurow|53.864|11.614|DE|1421
+Žihle|50.045|13.375|CZ|1419
+Žitenice|50.555|14.157|CZ|1407
+Nowy Żmigród|49.604|21.524|PL|1406
+Az Zubaydāt|32.173|35.53|PS|1403
+Zhenhaicun|24.259|118.092|CN|1400
+Żyrzyn|51.499|22.092|PL|1400
+Żyraków|50.085|21.396|PL|1400
+Moravský Žižkov|48.833|16.931|CZ|1396
+Zorak|40.092|44.394|AM|1390
+Zoquiapa|17.545|-99.277|MX|1390
+Zlătărei|44.631|24.258|RO|1387
+Zeri|44.354|9.763|IT|1382
+Zbraslavice|49.812|15.183|CZ|1378
+Bad Zell|48.349|14.669|AT|1378
+Zeiselmauer|48.329|16.176|AT|1376
+Sankt Andrä am Zicksee|47.784|16.942|AT|1371
+Zhuravlyovka|45.177|33.997|UA|1368
+Złota|49.881|20.693|PL|1368
+Žrnovo|42.951|17.114|HR|1368
+Zhongfang|27.411|109.932|CN|1360
+Zengjia|32.62|106.101|CN|1350
+Ziesendorf|53.994|12.039|DE|1350
+Zoquitipán|20.909|-98.432|MX|1346
+Zharikovo|44.588|131.728|RU|1342
+Žulová|50.309|17.099|CZ|1332
+Ždiar|49.271|20.262|SK|1330
+Zhankhoteko|43.564|43.211|RU|1324
+Znamenka|51.882|23.655|BY|1324
+Žiželice|50.132|15.393|CZ|1322
+Klein-Zundert|51.481|4.654|NL|1320
+Zirimícuaro|19.408|-101.958|MX|1315
+Zoutelande|51.502|3.485|NL|1315
+Zdiby|50.168|14.451|CZ|1314
+Zocea|20.438|-99.357|MX|1311
+Zhuzhoujiang Miaozuxiang|26.675|110.072|CN|1310
+Zumpango|19.558|-98.224|MX|1304
+Zopilotepe|14.6|-86.267|HN|1300
+Zwierzyń|52.832|15.568|PL|1300
+Zhujiachang|27.358|108.938|CN|1295
+Zdrapți|46.156|22.87|RO|1294
+Zusamaltheim|48.531|10.636|DE|1290
+Želešice|49.117|16.581|CZ|1284
+Žemaičių Naumiestis|55.359|21.704|LT|1284
+Žujince|42.316|21.702|RS|1284
+Ried im Zillertal|47.3|11.867|AT|1280
+Züssow|53.977|13.549|DE|1274
+Zgornje Pirniče|46.143|14.432|SI|1267
+Žleby|49.89|15.489|CZ|1267
+Hooge Zwaluwe|51.688|4.744|NL|1265
+Zorești|45.182|26.703|RO|1263
+Zimbor|47|23.267|RO|1262
+Imeni Zhelyabova|58.954|36.596|RU|1261
+Zimnicele|43.661|25.413|RO|1259
+Zoyatitla|19.823|-97.818|MX|1257
+Żelazków|51.854|18.174|PL|1250
+Żurawiczki|50.014|22.499|PL|1247
+Zermeghedo|45.476|11.374|IT|1245
+Zevenbergschen Hoek|51.672|4.679|NL|1245
+Zuilichem|51.809|5.136|NL|1245
+San Zeno di Montagna|45.637|10.732|IT|1243
+Zwaagdijk-Oost|52.708|5.14|NL|1240
+Zillingdorf|47.85|16.333|AT|1239
+Zizicazapa|17.516|-99.153|MX|1239
+Zocoteaca de León|16.638|-98.003|MX|1237
+Zbytków|49.923|18.727|PL|1236
+Zorge|51.633|10.633|DE|1230
+Zell an der Pram|48.316|13.629|AT|1228
+Zegerscappel|50.883|2.4|FR|1228
+Zybiny|45.237|34.65|UA|1220
+Zoutkamp|53.339|6.304|NL|1215
+Zbraslav|49.222|16.294|CZ|1211
+Zuoz|46.602|9.96|CH|1209
+Zgornja Polskava|46.426|15.612|SI|1208
+Zdenci Brdovečki|45.867|15.75|HR|1204
+Zequentic|16.717|-92.827|MX|1201
+Złota|50.382|20.594|PL|1200
+Zvëzdnyy|56.749|106.48|RU|1200
+Ziroudani|-12.332|43.778|KM|1197
+Zmeu|47.192|27.179|RO|1189
+Žďár|50.544|15.08|CZ|1181
+Zhongfang|26.601|119.426|CN|1180
+Zenting|48.791|13.26|DE|1179
+Zorlenţu Mare|45.451|21.956|RO|1176
+Zoravan|40.356|44.522|AM|1167
+Zwochau|51.465|12.268|DE|1167
+Zeanuri|43.1|-2.75|ES|1163
+Zolonquiapa|18.576|-98.527|MX|1159
+Zebulon|33.102|-84.343|US|1153
+Želiv|49.53|15.222|CZ|1152
+Dossenheim-sur-Zinsel|48.806|7.403|FR|1146
+Zellerndorf|48.697|15.958|AT|1144
+Zumpango|17.935|-98.683|MX|1144
+Dolní Životice|49.897|17.78|CZ|1143
+Zuccoli|-12.507|131.007|AU|1133
+Zerfaliu|39.961|8.71|IT|1125
+Zihuateutla|20.251|-97.888|MX|1124
+Zell-Markt|47.959|14.783|AT|1119
+Zoyatlán|16.709|-98.733|MX|1119
+Zvole|49.935|14.418|CZ|1114
+Zhongzhai|27.195|109.269|CN|1110
+Zelocotitlán|17.446|-99.106|MX|1109
+Potok Złoty|50.707|19.431|PL|1101
+Zbójna|53.243|21.788|PL|1100
+Złotniki|52.494|16.845|PL|1100
+Zmiennica|49.677|21.966|PL|1100
+Zorkino|45.548|34.71|UA|1099
+Železnice|50.473|15.385|CZ|1094
+Zorile|44.379|25.807|RO|1092
+Zdziechowice Drugie|50.785|22.11|PL|1091
+Zenson di Piave|45.68|12.489|IT|1086
+La Zumbadora|15.017|-88.9|HN|1086
+Zotoluca|19.611|-98.511|MX|1084
+Zimmersheim|47.721|7.388|FR|1080
+Zilacayotitlán|17.295|-98.55|MX|1079
+San Miguel Zoapan|19.084|-97.354|MX|1077
+Zöschen|51.358|12.117|DE|1074
+Zoh-Laguna|18.593|-89.417|MX|1074
+Kafr Zībād|32.226|35.072|PS|1068
+Zoyotla|19.928|-97.694|MX|1066
+Zdenci|45.589|17.95|HR|1063
+San Zeno|45.634|10.73|IT|1063
+Zykovo|54.069|45.086|RU|1059
+Zijtaart|51.593|5.542|NL|1055
+Zernez|46.699|10.093|CH|1053
+Žužemberk|45.834|14.929|SI|1053
+Zyembin|54.358|28.221|BY|1049
+Zetaquira|5.282|-73.169|CO|1047
+Žeravice|49.023|17.237|CZ|1043
+Altamira de Zináparo|18.582|-90.256|MX|1040
+Zwentendorf|48.345|15.91|AT|1039
+Zeddiani|39.989|8.596|IT|1035
+Zena|42.017|-74.076|US|1031
+Zeme|45.197|8.667|IT|1023
+Zernovoye|45.324|34.481|UA|1023
+San Joaquín Zorrillos|20.621|-103.015|MX|1020
+Zhaludok|53.597|24.983|BY|1017
+Zidurile|44.582|25.555|RO|1016
+Zoquiopan|20.009|-97.596|MX|1012
+Ziertheim|48.652|10.399|DE|1011
+Zoelen|51.913|5.403|NL|1010
+Donja Zdenčina|45.667|15.767|HR|1009
+Zencani|46.927|25.334|RO|1001
+Žlutava|49.2|17.49|CZ|1001
+Zimino|45.508|33.514|UA|1000
+Zinasco Vecchio|45.128|9.03|IT|984
+Ariceștii Zeletin|45.222|26.18|RO|982
+Zhemchuzhina|45.275|34.658|UA|971
+Zheleznodorozhnoye|44.717|33.804|UA|970
+Zernovoye|45.288|33.864|UA|944
+Zillingtal|47.814|16.409|AT|933
+Zibello|45.018|10.13|IT|910
+Solec-Zdrój|50.366|20.89|PL|900
+Bruzzano Zeffirio|38.013|16.083|IT|894
+Dąbrowa Zielona|50.844|19.557|PL|881
+Zwettl an der Rodl|48.466|14.271|AT|870
+Zone|45.763|10.116|IT|867
+Zerbolò|45.207|9.014|IT|861
+Zbójno|53.008|19.157|PL|841
+Strass im Zillertal|47.396|11.82|AT|836
+Zuheros|37.543|-4.315|ES|827
+Almonacid de Zorita|40.329|-2.85|ES|825
+Żółkiewka|50.91|22.835|PL|790
+Hart im Zillertal|47.351|11.865|AT|789
+Albalate de Zorita|40.308|-2.843|ES|780
+Zungoli|41.128|15.203|IT|757
+Ziarat|30.382|67.726|PK|733
+Zöbern|47.515|16.131|AT|729
+Zumaglia|45.594|8.089|IT|690
+Zławieś Wielka|53.096|18.329|PL|682
+Žminj|45.143|13.909|HR|676
+Zontecomatlán de López y Fuentes|20.762|-98.343|MX|672
+Zemlyanichnoye|44.974|34.836|UA|660
+Zell am Moos|47.9|13.317|AT|631
+Žirovnica|46.405|14.14|SI|601
+San Zenone al Po|45.109|9.362|IT|593
+Bruck am Ziller|47.39|11.851|AT|590
+Zederhaus|47.156|13.506|AT|583
+Ziano Piacentino|45.0|9.395|IT|574
+Zotes del Páramo|42.273|-5.736|ES|572
+Zgornje Jezersko|46.394|14.507|SI|568
+Zgornja Kungota|46.639|15.616|SI|535
+Pieve di Zignago|44.278|9.746|IT|515
+Zgornje Gorje|46.38|14.069|SI|500
+Żelechlinek|51.712|20.035|PL|474
+Zuglio|46.458|13.026|IT|455
+Zettling|46.952|15.434|AT|444
+Zerbo|45.11|9.396|IT|435
+San Zenone|45.642|10.147|IT|427
+Zimone|45.449|8.037|IT|424
+Žetale|46.274|15.827|SI|392
+Zellberg|47.233|11.85|AT|383
+San Lucas Zoquiápam|18.137|-96.905|MX|380
+Santiago Zoochila|17.221|-96.242|MX|374
+Zerlach|46.946|15.651|AT|361
+Zubiena|45.493|7.996|IT|345
+Zumpano|39.311|16.293|IT|343
+Zuclo|46.034|10.751|IT|326
+Kulm am Zirbitz|47.058|14.487|AT|299
+Zubieta|43.125|-1.742|ES|292
+Zelyonoye|44.596|34.009|UA|280
+Zuccarello|44.11|8.118|IT|279
+Zoppè di Cadore|46.386|12.174|IT|265
+Zorita de la Frontera|41.015|-5.197|ES|256
+Zöblen|47.508|10.48|AT|231
+Zugarramurdi|43.27|-1.541|ES|227
+Zeutschach|47.067|14.367|AT|213
+Zucaina|40.117|-0.417|ES|196
+Zell am Pettenfirst|48.08|13.599|AT|193
+Zúñiga|42.692|-2.3|ES|191
+Zelbio|45.905|9.181|IT|181
+Zovencedo|45.429|11.504|IT|154
+Zenevredo|45.054|9.327|IT|141
+Zorita del Maestrazgo|40.728|-0.167|ES|132
+Zorita de los Canes|40.331|-2.888|ES|99
+Zolla|45.717|13.81|IT|68
+Zuñeda|42.605|-3.226|ES|61
+Zerba|44.666|9.288|IT|60
+Zorraquín|42.326|-3.039|ES|53
+Mali Zvornik|44.373|19.107|RS|4
+Zbraslav|48.633|14.433|CZ|
+Zboněk|49.524|16.586|CZ|
+Zbraslavec|49.484|16.528|CZ|
+Zbýšov|49.131|16.806|CZ|
+Zblovice|48.958|15.705|CZ|
+Zborov|48.936|14.565|CZ|
+Zbudov|49.092|14.308|CZ|
+Zbonín|49.447|14.179|CZ|
+Zběšičky|49.392|14.427|CZ|
+Zběšice|49.359|14.415|CZ|
+Zbelítov|49.457|14.329|CZ|
+Zbislav|49.5|14.383|CZ|
+Zbytiny|48.943|13.978|CZ|
+Zbelítov|49.376|14.688|CZ|
+Zbožice|49.657|15.565|CZ|
+Zboží|49.719|15.456|CZ|
+Zborná|49.439|15.574|CZ|
+Zbilidy|49.444|15.423|CZ|
+Zbinohy|49.487|15.48|CZ|
+Zbraslav|50.036|13.141|CZ|
+Zboží|50.485|15.453|CZ|
+Zbečník|50.481|16.167|CZ|
+Zblov|50.413|16.073|CZ|
+Zboží|50.431|15.847|CZ|
+Zbyny|50.554|14.616|CZ|
+Zbirohy|50.649|15.231|CZ|
+Zborov|49.944|16.836|CZ|
+Zbyslavice|49.651|18.003|CZ|
+Zbyslavec|49.902|15.577|CZ|
+Zbyhněvice|49.889|15.721|CZ|
+Zbožnov|49.854|16.02|CZ|
+Zbraněves|50.013|15.47|CZ|
+Zbudov|50.111|16.539|CZ|
+Zbyslav|49.417|13.427|CZ|
+Zborovy|49.381|13.516|CZ|
+Zbynice|49.287|13.501|CZ|
+Zbožnice|49.795|14.639|CZ|
+Zbořený Kostelec|49.852|14.595|CZ|
+Zbraň|50.14|15.364|CZ|
+Zbizuby|49.823|15.022|CZ|
+Zbýšov|49.812|15.353|CZ|
+Zbyslav|49.943|15.472|CZ|
+Zbudovice|49.848|15.38|CZ|
+Zbožíčko|50.226|14.94|CZ|
+Zbuzany|50.024|14.287|CZ|
+Zbenice|49.592|14.089|CZ|
+Zberaz|49.675|14.44|CZ|
+Zbečno|50.042|13.92|CZ|
+Zbrašín|50.299|13.766|CZ|
+Zbir|36.072|4.804|DZ|
+Zbir|35.907|5.0|DZ|
+Zbjeg|45.073|17.899|HR|
+Žbandaj|45.208|13.682|HR|
+Zbičina|44.899|14.348|HR|
+Zbišina|44.868|14.397|HR|
+Zbjegovača|45.46|16.884|HR|
+Zbelava|46.284|16.409|HR|
+Zbarų k.|55.533|23.233|LT|
+Zborecižno k.|55.483|23.333|LT|
+Zboniškės k.|55.15|26.167|LT|
+Zbedas|56.212|26.86|LV|
+Zberoaia|46.969|28.107|MD|
+Zbaków Górny|51.61|16.708|PL|
+Zbaków Dolny|51.618|16.735|PL|
+Zbylutów|51.14|15.663|PL|
+Zbytowa|51.115|17.429|PL|
+Zborowice|50.804|17.174|PL|
+Zbrachlin|52.788|18.871|PL|
+Zbiczno|53.335|19.371|PL|
+Zbójenko|53.018|19.136|PL|
+Zbytkowo|52.737|19.16|PL|
+Zbyszewo|52.659|19.279|PL|
+Zbytowo|52.599|18.091|PL|
+Zblęg|52.622|18.787|PL|
+Zborowiec|52.535|18.525|PL|
+Zborowczyk|52.539|18.538|PL|
+Zboże|53.394|17.52|PL|
+Zbrachlin|53.311|18.251|PL|
+Zbijewo-Parcele|52.368|18.985|PL|
+Zbijewo|52.358|18.999|PL|
+Zbijewskie Parcele|52.36|18.977|PL|
+Żbijowa|51.44|19.413|PL|
+Zbyszek|51.395|19.175|PL|
+Zborów|51.401|18.924|PL|
+Zbylczyce|52.068|18.927|PL|
+Zbyłowice|51.16|19.868|PL|
+Zbęk|51.163|18.423|PL|
+Zborowskie|51.665|18.824|PL|
+Zbójno|51.487|23.121|PL|
+Zbędowice|51.352|22.018|PL|
+Zbulitów Duży|51.764|22.692|PL|
+Zbulitów Mały|51.764|22.722|PL|
+Zbereże|51.401|23.677|PL|
+Zbydniów|49.837|20.328|PL|
+Zbludza|49.594|20.353|PL|
+Żbikowice|49.741|20.581|PL|
+Zbyszyce|49.709|20.674|PL|
+Zbylitowska Góra|49.988|20.908|PL|
+Zborowice|49.759|20.973|PL|
+Zborczyce|49.969|20.207|PL|
+Zbrosza Mała|51.726|20.976|PL|
+Zbrosza Duża|51.758|20.959|PL|
+Zbyszków|51.898|21.171|PL|
+Zbyczyn|51.549|21.782|PL|
+Zbyszyno|52.655|20.229|PL|
+Zbrochy|53.13|20.818|PL|
+Żbiki|52.93|20.914|PL|
+Żbiki-Antosy|52.952|20.886|PL|
+Żbiki-Gawronki|52.942|20.906|PL|
+Żbiki-Kierzki|52.926|20.886|PL|
+Żbiki-Starki|52.937|20.887|PL|
+Zberoż|53.065|20.743|PL|
+Zbożenna|51.365|20.686|PL|
+Zbroszki|52.647|20.963|PL|
+Zbójno|52.754|19.753|PL|
+Zbijów Duży|51.174|20.991|PL|
+Zbijów Mały|51.165|21.017|PL|
+Zbiroża|51.953|20.591|PL|
+Zboiska|51.986|20.563|PL|
+Zbica|50.971|17.864|PL|
+Zboiska|49.571|21.695|PL|
+Zboiska|49.514|22.111|PL|
+Zbydniów|50.634|21.939|PL|
+Zbucz|52.742|23.428|PL|
+Zblutowo|53.408|22.77|PL|
+Zbrzeźnica|53.024|22.163|PL|
+Zbysław|54.241|17.481|PL|
+Zbrzyca|53.876|17.502|PL|
+Zbeniny|53.751|17.621|PL|
+Zbrzyca|53.686|17.318|PL|
+Zbyszewo|54.33|16.918|PL|
+Zbychowo|54.555|18.312|PL|
+Zberezka|50.962|19.424|PL|
+Zbory|51.035|18.902|PL|
+Zbrojewsko|50.997|18.753|PL|
+Zborowskie|50.775|18.672|PL|
+Zbludowice|50.447|20.724|PL|
+Zbrodzice|50.49|20.763|PL|
+Zborów|50.385|20.896|PL|
+Zborówek|50.392|21.105|PL|
+Zborówek Nowy|50.404|21.09|PL|
+Zbeltowice|50.254|20.569|PL|
+Zbrza|50.736|20.569|PL|
+Zbójno|51.149|20.133|PL|
+Zbigniewice-Kolonia|50.618|21.501|PL|
+Zbigniewice|50.614|21.5|PL|
+Zbrojów|51.106|20.714|PL|
+Zbrza|50.943|21.14|PL|
+Zbyszewice|52.913|17.13|PL|
+Zborów|51.844|18.202|PL|
+Zbiersk-Cukrownia|51.953|18.136|PL|
+Zbiersk-Kolonia|51.951|18.165|PL|
+Zbiersk|51.956|18.121|PL|
+Zbyczyna|51.198|17.816|PL|
+Zbijewek-Parcele|52.35|18.988|PL|
+Zbijewo-Kolonia|52.364|18.969|PL|
+Zbójno|52.3|18.929|PL|
+Zberzynek|52.421|18.134|PL|
+Zberzyn|52.434|18.124|PL|
+Zbęchy|52.005|16.908|PL|
+Zbęchy-Pole|51.987|16.908|PL|
+Zbarzewo|51.875|16.37|PL|
+Zbytki|51.876|16.815|PL|
+Żbiki|51.984|17.811|PL|
+Zbierkowo|52.451|17.322|PL|
+Zborowo|52.371|16.63|PL|
+Żbiki|51.602|17.205|PL|
+Zberki|52.263|17.431|PL|
+Zbrudzewo|52.121|17.046|PL|
+Zborów|51.868|18.663|PL|
+Zbietka|52.758|17.279|PL|
+Zbrojewo|53.547|15.714|PL|
+Zbyszewice|53.694|15.116|PL|
+Zbytki|53.894|15.916|PL|
+Zbegu|45.093|22.412|RO|
+Zbereni|47.38|26.841|RO|
+Zberoaia|46.927|28.041|RO|
+Zboiu|44.127|26.309|RO|
+Žbince|48.667|21.882|SK|
+Zbudza|48.814|21.893|SK|
+Zbehňov|48.69|21.63|SK|
+Zbrojníky|48.115|18.704|SK|
+Zbrojníky - Pežerňa|48.125|18.704|SK|
+Zbehy|48.366|18.018|SK|
+Zborov|49.369|21.308|SK|
+Zbudské Dlhé|49.077|21.96|SK|
+Zbudská Belá|49.153|21.941|SK|
+Zbojné|49.14|21.996|SK|
+Zboj|49.029|22.484|SK|
+Zborov nad Bystricou|49.38|18.887|SK|
+Zbyňov|49.121|18.649|SK|
+Žďár|49.422|16.698|CZ|
+Žďárná|49.469|16.759|CZ|
+Zdravá Voda|49.069|16.95|CZ|
+Zdíky|48.707|14.461|CZ|
+Žďár|48.758|14.495|CZ|
+Žďár|49.254|15.077|CZ|
+Zdešov|49.228|15.126|CZ|
+Žďárské Chalupy|49.226|14.243|CZ|
+Žďár|49.233|14.228|CZ|
+Zdenice|49.01|14.031|CZ|
+Zdíkovec|49.097|13.689|CZ|
+Ždírec|49.629|15.642|CZ|
+Zdislavice|49.539|15.421|CZ|
+Ždírec nad Doubravou|49.698|15.818|CZ|
+Ždánice|49.795|15.554|CZ|
+Zdeslavice|49.741|15.318|CZ|
+Zdeňkov|49.14|15.62|CZ|
+Ždánice|49.547|16.262|CZ|
+Žďárec|49.499|16.074|CZ|
+Žďárek|50.218|12.989|CZ|
+Zdechovice|50.225|15.562|CZ|
+Žďárky|50.468|16.227|CZ|
+Žďár nad Metují|50.541|16.214|CZ|
+Zdoňov|50.634|16.14|CZ|
+Žďár|50.433|15.957|CZ|
+Zdobnice|50.239|16.409|CZ|
+Zdelov|50.101|16.142|CZ|
+Žďár nad Orlicí|50.12|16.069|CZ|
+Ždírnice|50.557|15.718|CZ|
+Zdobín|50.415|15.705|CZ|
+Ždírec|50.516|14.624|CZ|
+Žďár|50.504|14.677|CZ|
+Ždírecký Důl|50.504|14.639|CZ|
+Žďár|50.733|15.242|CZ|
+Žďárek|50.64|15.111|CZ|
+Zdislava|50.765|14.876|CZ|
+Žďár|50.534|15.514|CZ|
+Ždírec|50.617|15.392|CZ|
+Žďár u Kumburku|50.501|15.405|CZ|
+Zdětín|49.506|16.989|CZ|
+Žďárský Potok|49.972|17.232|CZ|
+Zdechovice|49.91|15.687|CZ|
+Žďárec u Seče|49.827|15.694|CZ|
+Zdislav|49.886|16.025|CZ|
+Zderaz|49.828|16.1|CZ|
+Žďárec u Skutče|49.827|15.989|CZ|
+Zdechovice|50.013|15.47|CZ|
+Ždánov|49.461|12.854|CZ|
+Zdeslav|49.419|13.16|CZ|
+Zderaz|49.482|13.309|CZ|
+Žďár|49.38|13.555|CZ|
+Zdebořice|49.365|13.413|CZ|
+Ždánov|49.15|13.583|CZ|
+Žďár|49.554|13.582|CZ|
+Ždírec|49.554|13.572|CZ|
+Zdemyslice|49.607|13.52|CZ|
+Žďár|49.857|12.581|CZ|
+Zdiměřice|49.555|14.913|CZ|
+Zdebuzeves|49.777|14.959|CZ|
+Zderadice|49.729|14.561|CZ|
+Zdislavice|49.687|14.975|CZ|
+Zdeboř|49.647|14.635|CZ|
+Zdejcina-Beroun|49.98|14.037|CZ|
+Ždánice|49.969|14.959|CZ|
+Zdeslavice|49.867|15.234|CZ|
+Zderadinky|49.8|15.029|CZ|
+Zderadiny|49.805|15.038|CZ|
+Zdětín|50.313|14.812|CZ|
+Zdiměřice|49.979|14.532|CZ|
+Zdaboř-Příbram V|49.691|14.034|CZ|
+Zduchovice|49.639|14.209|CZ|
+Žďár|49.715|14.391|CZ|
+Zderaz|50.138|13.577|CZ|
+Žďár|50.058|13.459|CZ|
+Zdeslav|50.045|13.561|CZ|
+Žďáry|50.058|13.678|CZ|
+Ždov|50.292|13.24|CZ|
+Žďárek|50.725|14.009|CZ|
+Žďár|50.728|14.022|CZ|
+Zdislavice|49.224|17.261|CZ|
+Zděchov|49.261|18.078|CZ|
+ZDF Hauptstadtstudio Berlin|52.517|13.387|DE|
+ZDF Landesstudio Bayern|48.191|11.656|DE|
+ZDF Sendezentrum|49.964|8.206|DE|
+Zdenčec|45.812|16.683|HR|
+Zdenčac|45.615|16.959|HR|
+Zdenac|45.252|15.338|HR|
+Ždala|46.167|17.145|HR|
+Zdihovo|45.422|15.224|HR|
+Ždrapanj|43.849|15.933|HR|
+Ždrilo|44.209|15.473|HR|
+Ždrelac|44.014|15.269|HR|
+Zdihovo|45.683|15.65|HR|
+Zdoniškės k.|55.885|22.455|LT|
+Zdoniškių k.|55.017|25.1|LT|
+Zdziesławice|51.544|16.522|PL|
+Żdanów|50.558|16.649|PL|
+Zduny|52.819|18.556|PL|
+Zdroje|53.242|19.615|PL|
+Zduny|53.126|19.554|PL|
+Zdrogowo|53.242|17.425|PL|
+Zdrojewo|53.622|18.675|PL|
+Zdroje|53.606|18.166|PL|
+Zdzisławin|52.368|18.856|PL|
+Zdrojówka|52.442|18.749|PL|
+Zdziersk|52.939|17.918|PL|
+Zdzieszulice Górne|51.346|19.417|PL|
+Zdzieszulice Dolne|51.336|19.41|PL|
+Zduny|52.029|19.098|PL|
+Żdżary|52.055|19.581|PL|
+Zduny|52.148|19.809|PL|
+Zduńska Dąbrowa|52.147|19.791|PL|
+Zdyszewice|51.255|20.097|PL|
+Żdżary|51.482|20.478|PL|
+Zdziechów|51.776|19.187|PL|
+Zdziechów-Kolonia|51.782|19.19|PL|
+Zdziechów Nowy|51.789|19.196|PL|
+Zdrzychów|51.856|19.08|PL|
+Zdania|51.134|19.386|PL|
+Zdzierczyzna|51.334|18.346|PL|
+Żdżary|51.221|18.26|PL|
+Zdziłowice|50.812|22.526|PL|
+Zdzisławice|50.654|22.587|PL|
+Żdżanne|51.02|23.385|PL|
+Zdrapy|50.983|22.331|PL|
+Zdrapy|51.039|22.515|PL|
+Żdżary|51.947|22.22|PL|
+Żdżarka|51.456|23.427|PL|
+Żdanów|50.688|23.228|PL|
+Żdanówek|50.678|23.201|PL|
+Zdroisko|52.818|15.399|PL|
+Zdzisław|52.184|15.843|PL|
+Żdżary|50.193|21.095|PL|
+Zdynia|49.485|21.273|PL|
+Zdzięsławice|50.145|20.027|PL|
+Zdonia|49.834|20.795|PL|
+Zdrochec|50.138|20.827|PL|
+Żdżarki|51.577|20.564|PL|
+Żdżary|51.658|20.463|PL|
+Zdunków|51.456|21.799|PL|
+Zdroje|53.031|20.39|PL|
+Zdunek|53.333|21.317|PL|
+Zdziembórz|52.695|19.509|PL|
+Zdziar Mały|52.624|20.028|PL|
+Zdziar Wielki|52.632|20.05|PL|
+Zdziar-Łopatki|52.636|20.063|PL|
+Zdziar-Las|52.614|20.027|PL|
+Zdwórz|52.434|19.665|PL|
+Zdunówek|52.778|20.184|PL|
+Zdunowo|52.505|20.511|PL|
+Zdziarka|52.396|20.357|PL|
+Zdziwój Nowy|53.286|20.768|PL|
+Zdziwój Stary|53.295|20.762|PL|
+Zdonków|51.333|20.704|PL|
+Zdziechów|51.422|21.052|PL|
+Żdżary|51.462|21.393|PL|
+Zdany|52.104|22.409|PL|
+Żdżar|52.192|21.948|PL|
+Żdżarów|52.245|20.173|PL|
+Zdziechów|51.272|20.904|PL|
+Zdziebórz|52.594|21.285|PL|
+Zdrojki|53.092|19.692|PL|
+Zdzieszyn|51.964|20.456|PL|
+Zdziechowice|51.094|18.397|PL|
+Żdżary|50.04|21.209|PL|
+Zdziarzec|50.169|21.266|PL|
+Zdziary|50.571|22.261|PL|
+Zdżary|50.13|21.638|PL|
+Zdziechowice Pierwsze|50.796|22.113|PL|
+Zdroje|53.371|23.171|PL|
+Zdroje|53.246|23.481|PL|
+Zdrody Stare|52.944|22.784|PL|
+Zdrody Nowe|52.952|22.782|PL|
+Zdrojki|52.861|22.958|PL|
+Zdręby|54.115|22.719|PL|
+Zdrójki|53.804|17.306|PL|
+Zdunowice|54.198|17.807|PL|
+Zdrębowo|54.19|17.948|PL|
+Zdroje|54.138|17.735|PL|
+Zdrzewno|54.673|17.707|PL|
+Zdrada|54.721|18.321|PL|
+Zduny|54.012|18.627|PL|
+Zdrójki|53.711|18.339|PL|
+Zdrójno|53.752|18.261|PL|
+Zdrowa|50.936|19.322|PL|
+Zdów|50.604|19.529|PL|
+Zdanowice|50.666|20.167|PL|
+Zdanów|50.704|21.558|PL|
+Zdzieci Nowe|50.435|21.215|PL|
+Zdzieci Stare|50.422|21.222|PL|
+Zdrojek|53.21|19.947|PL|
+Zdunki|53.746|22.345|PL|
+Zdedy|53.761|22.195|PL|
+Zdrojek|53.383|20.561|PL|
+Zdrojek|53.731|20.161|PL|
+Zduny|53.965|19.757|PL|
+Zdunowo|53.502|21.67|PL|
+Zdory|53.716|21.78|PL|
+Zdrużno|53.617|21.474|PL|
+Zdziechowa|52.59|17.556|PL|
+Zdrój|52.224|16.328|PL|
+Zduny|51.742|18.16|PL|
+Żdżary|52.142|18.282|PL|
+Zdrojki|52.318|18.565|PL|
+Zdziętawy|51.696|17.146|PL|
+Zdroje|52.724|16.268|PL|
+Zdziechowice|52.304|17.286|PL|
+Żdżary|51.869|18.488|PL|
+Żdżenice|51.977|18.409|PL|
+Zdrogowo|52.113|16.207|PL|
+Żdżary|52.147|17.777|PL|
+Zdanów|53.221|15.717|PL|
+Zdrójno|53.121|15.619|PL|
+Zdziersko|53.568|16.323|PL|
+Żdżary|53.582|14.795|PL|
+Zdrój|53.902|15.214|PL|
+Żdżar|54.137|16.664|PL|
+Zdzieszewo|54.09|16.688|PL|
+Zduny|53.984|16.841|PL|
+Żdżar|53.717|16.376|PL|
+Zdroiska|53.746|15.987|PL|
+Zdroje|53.725|16.161|PL|
+Zdbice|53.377|16.501|PL|
+Zdbowo|53.22|16.209|PL|
+Zdzisławice|53.658|15.722|PL|
+Zdravinje|43.498|21.446|RS|
+Zdole|45.977|15.546|SI|
+Ždaňa|48.601|21.349|SK|
+Zdoba|48.708|21.331|SK|
+Zerok-Alakadari|33.158|69.313|AF|
+Zerqan|41.502|20.361|AL|
+Zejmen|41.708|19.689|AL|
+Zelenikovo|42.4|25.083|BG|
+Zepu|38.189|77.271|CN|
+Zestoa|43.24|-2.258|ES|
+Zerain|43.012|-2.273|ES|
+Zegama|42.976|-2.291|ES|
+Zemunik Donji|44.107|15.381|HR|
+Zehak|30.894|61.68|IR|
+Zentsujichó|34.227|133.778|JP|
+Zelmeņi|56.452|23.352|LV|
+Zerkten|31.445|-7.392|MA|
+Zepita|-16.5|-69.1|PE|
+Zeytinlik|41.11|41.858|TR|
+Zeytinbağı|40.391|28.796|TR|
+Zea|8.377|-71.784|VE|
+ZENON PEREIRA|-31.567|-61.9|AR|
+Zemendorf|47.763|16.451|AT|
+Zell|46.691|14.352|AT|
+Zeiselberg|46.65|14.383|AT|
+Zetterei|46.61|14.408|AT|
+Zensweg|46.779|14.358|AT|
+Zedl bei Kraig|46.824|14.316|AT|
+Zensberg|46.788|14.453|AT|
+Zeindorf|46.81|14.504|AT|
+Zedl|46.859|14.34|AT|
+Zeltschach|46.852|14.3|AT|
+Zedroß|46.84|14.268|AT|
+Zeltschachberg|46.986|14.459|AT|
+Zelsach|46.855|13.47|AT|
+Zettin|46.613|13.947|AT|
+Zellach|46.861|14.855|AT|
+Zellbach|46.713|14.813|AT|
+Zeil|46.65|14.883|AT|
+Zedlitzberg|46.767|14.017|AT|
+Zedlitzdorf|46.799|13.922|AT|
+Zell-Pfarre|46.472|14.389|AT|
+Zehenthöf|48.7|15.017|AT|
+Zeil|48.65|14.85|AT|
+Zemling|48.533|15.8|AT|
+Zettlitz|48.833|15.6|AT|
+Zettenreith|48.817|15.567|AT|
+Zeiselberg|48.467|15.7|AT|
+Zeißing|48.308|15.349|AT|
+Zelking|48.183|15.25|AT|
+Zehentegg|48.317|15.283|AT|
+Zeining|48.345|15.307|AT|
+Zell|48.131|15.745|AT|
+Zendorf|48.217|15.55|AT|
+Zehethof|48.06|15.28|AT|
+Zehnbach|48.048|15.135|AT|
+Zehethof|48.087|15.034|AT|
+Zehetgrub|48.07|15.042|AT|
+Zemmendorf|48.867|15.517|AT|
+Zellenbach|47.879|15.888|AT|
+Zeisberg|48.128|12.95|AT|
+Zeisental|47.991|13.16|AT|
+Zeiledt|48.15|13.153|AT|
+Zechleiten|48.22|13.248|AT|
+Zeilerberg|48.328|14.503|AT|
+Zelletau|48.509|14.526|AT|
+Zellhof|48.361|14.672|AT|
+Zeißerding|48.171|13.634|AT|
+Zelli|48.27|13.815|AT|
+Zenndorf|48.028|14.1|AT|
+Zehetner|47.959|14.275|AT|
+Zeitlham|48.166|14.201|AT|
+Zeinersdorf|48.276|14.529|AT|
+Zeitling|48.252|14.618|AT|
+Zeilach|48.157|13.495|AT|
+Zeißendorf|48.424|14.087|AT|
+Zeilberg|48.514|13.583|AT|
+Zeil|48.467|14.342|AT|
+Zeurz|48.413|14.41|AT|
+Zehentpoint|48.061|13.631|AT|
+Zell|47.867|13.517|AT|
+Zeiling|48.018|13.527|AT|
+Zeller-Fusch|47.228|12.825|AT|
+Zehndorf|46.833|15.4|AT|
+Zeierling|46.833|15.267|AT|
+Zeiringgraben|47.25|14.45|AT|
+Zeil bei Stubenberg|47.25|15.783|AT|
+Zeil-Pöllau|47.324|15.838|AT|
+Zeilerviertel|47.356|15.909|AT|
+Zehensdorf|46.825|15.727|AT|
+Zelting|46.708|16.023|AT|
+Zettersfeld|46.865|12.781|AT|
+Zedlach|47.0|12.483|AT|
+Zellbergeben|47.233|11.883|AT|
+Zeehan|-41.888|145.339|AU|
+Zeerust|-36.274|145.398|AU|
+Zellik|50.884|4.273|BE|
+Zelem|50.977|5.107|BE|
+Zepperen|50.821|5.248|BE|
+Zeveneken|51.108|3.89|BE|
+Zegelsem|50.819|3.718|BE|
+Zeveren|50.996|3.499|BE|
+Zevergem|50.979|3.693|BE|
+Zevekote|51.138|2.921|BE|
+Zerkegem|51.166|3.07|BE|
+Zétrud-Lumay|50.757|4.887|BE|
+Zé Doca|-3.226|-46.057|BR|
+Zetzwil|47.288|8.162|CH|
+Zeihen|47.471|8.093|CH|
+Zeiningen|47.543|7.876|CH|
+Zeglingen|47.412|7.912|CH|
+Zénauva|46.723|7.187|CH|
+Zell LU|47.139|7.932|CH|
+Zezikon|47.535|9.017|CH|
+Zeneggen|46.274|7.861|CH|
+Zell ZH|47.451|8.83|CH|
+Zürich ETH-Zentrum|47.383|8.531|CH|
+Žernovník|49.407|16.546|CZ|
+Žerůtky|49.44|16.537|CZ|
+Žebětín|49.207|16.488|CZ|
+Žernůvka|49.333|16.383|CZ|
+Železné|49.36|16.45|CZ|
+Želetice|49.014|17.008|CZ|
+Žeraviny|48.908|17.392|CZ|
+Zelená Hora|49.329|17.014|CZ|
+Žerotice|48.927|16.169|CZ|
+Želetice|48.936|16.183|CZ|
+Žerůtky|48.906|15.963|CZ|
+Žebrákov|49.531|14.221|CZ|
+Žernovice|49.029|14.04|CZ|
+Želibořice|49.098|13.97|CZ|
+Želnava|48.812|13.965|CZ|
+Zechovice|49.157|13.865|CZ|
+Želeč|49.318|14.647|CZ|
+Zelená Ves|49.545|14.959|CZ|
+Železné Horky|49.636|15.741|CZ|
+Žebrákov|49.686|15.374|CZ|
+Zelený Háj|50.154|12.305|CZ|
+Zelená|50.166|12.38|CZ|
+Zelená Hora|50.347|12.508|CZ|
+Želkovice|50.328|15.749|CZ|
+Želí|50.196|15.677|CZ|
+Žeretice|50.353|15.412|CZ|
+Zelenecká Lhota|50.402|15.179|CZ|
+Želejov|50.431|15.662|CZ|
+Žernov|50.43|16.057|CZ|
+Želeč|50.649|15.231|CZ|
+Želejov|50.617|15.392|CZ|
+Želechy|50.552|15.383|CZ|
+Žernov|50.557|15.27|CZ|
+Žešov|49.437|17.113|CZ|
+Želeč|49.346|17.098|CZ|
+Žerůvky|49.541|17.184|CZ|
+Želechovice|49.754|17.144|CZ|
+Žerotín|49.724|17.187|CZ|
+Žeravice-Přerov XII|49.402|17.477|CZ|
+Želatovice|49.444|17.506|CZ|
+Železná|50.128|17.362|CZ|
+Žermanice|49.739|18.443|CZ|
+Zelinkovice|49.663|18.292|CZ|
+Ženklava|49.564|18.107|CZ|
+Zelené Předměstí|50.01|15.827|CZ|
+Želívsko|49.641|16.57|CZ|
+Železná|49.586|12.588|CZ|
+Zelená Lhota|49.243|13.173|CZ|
+Želčany|49.565|13.456|CZ|
+Zelená Hora|49.565|13.456|CZ|
+Zelené|49.537|13.343|CZ|
+Žerovice|49.582|13.302|CZ|
+Zemětice|49.578|13.186|CZ|
+Želvice|49.466|13.629|CZ|
+Železný Újezd|49.561|13.673|CZ|
+Žernovník|49.976|13.016|CZ|
+Žebnice|49.957|13.394|CZ|
+Žebráky|49.72|12.582|CZ|
+Zechov|49.717|14.777|CZ|
+Železná|50.01|14.091|CZ|
+Želkovice|49.878|14.039|CZ|
+Želenice|50.21|14.165|CZ|
+Želevčice|50.258|14.103|CZ|
+Želivec|49.761|15.131|CZ|
+Žehušice|49.969|15.407|CZ|
+Zehuby|49.871|15.481|CZ|
+Zelčín|50.325|14.439|CZ|
+Želízy|50.424|14.465|CZ|
+Zeměchy|50.23|14.266|CZ|
+Žehrov|50.531|15.1|CZ|
+Žebice|50.412|14.712|CZ|
+Žerčice|50.374|15.036|CZ|
+Žehuň|50.204|15.09|CZ|
+Žernovka|50.001|14.757|CZ|
+Želivec|49.921|14.582|CZ|
+Žežice|49.656|13.997|CZ|
+Žemličkova Lhota|49.563|14.368|CZ|
+Žebrák|49.704|14.249|CZ|
+Zelená|50.447|13.322|CZ|
+Želina|50.364|13.292|CZ|
+Želechovice|50.476|14.042|CZ|
+Zelený|50.585|14.306|CZ|
+Železná|50.259|13.523|CZ|
+Želeč|50.238|13.558|CZ|
+Žerotín|50.286|13.912|CZ|
+Želevice|50.396|13.953|CZ|
+Zeměchy|50.329|13.75|CZ|
+Želkovice|50.464|13.877|CZ|
+Želenice|50.528|13.726|CZ|
+Želénky|50.599|13.781|CZ|
+Žežice|50.686|14.071|CZ|
+Želechovice nad Dřevnicí|49.217|17.745|CZ|
+Žeranovice|49.291|17.604|CZ|
+Zeckerin|51.711|13.632|DE|
+Zeestow|52.573|12.959|DE|
+Gieshof-Zelliner Loose|52.724|14.317|DE|
+Zeschdorf|52.421|14.387|DE|
+Zeschdorf Döbberin|52.441|14.374|DE|
+Zeschdorf Petershagen|52.398|14.342|DE|
+Zeschdorf Alt Zeschdorf|52.425|14.447|DE|
+Zechin Friedrichsaue|52.598|14.473|DE|
+Zechin|52.608|14.453|DE|
+Zechin Zechin|52.612|14.458|DE|
+Zechin Buschdorf|52.602|14.44|DE|
+Zeesen|52.279|13.638|DE|
+Zernsdorf|52.304|13.697|DE|
+Friedland Zeust|52.133|14.267|DE|
+Zepernick|52.651|13.541|DE|
+Zerpenschleuse|52.852|13.528|DE|
+Zehlendorf|52.784|13.388|DE|
+Rheinsberg Zechlinerhütte|53.15|12.883|DE|
+Rheinsberg Zechow|53.05|12.917|DE|
+Rheinsberg Flecken Zechlin|53.15|12.767|DE|
+Rheinsberg Dorf Zechlin|53.133|12.767|DE|
+Zernitz-Lohm|52.875|12.342|DE|
+Zentrales Testamentsregister|52.512|13.395|DE|
+Jobcenter Steglitz-Zehlendorf|52.452|13.321|DE|
+Zentrales Mahngericht|52.55|13.375|DE|
+Bezirksamt Steglitz-Zehlendorf von Berlin|52.434|13.259|DE|
+Fünfte Vermögensverwaltungsgesellschaft Zeus mbH|48.724|9.17|DE|
+Hauptzollamt Stuttgart Zentralstellen|48.789|9.209|DE|
+Carl Zeiss|48.783|10.101|DE|
+Zentralinstitut für Seelische Gesundheit|49.492|8.465|DE|
+Zell am Harmersbach|48.346|8.067|DE|
+Reha-Zentrum|47.908|7.7|DE|
+Helmholtz Zentrum München|48.221|11.589|DE|
+Zell|49.144|12.414|DE|
+Zell|50.133|11.8|DE|
+Zeil am Main|50.002|10.61|DE|
+Lindauer Zeitung|47.545|9.682|DE|
+Zentralkrankenhaus Bremen-Ost|53.066|8.943|DE|
+Zentralverband der Deutschen Elektrohandwerke|50.129|8.649|DE|
+Europäische Zentralbank|50.11|8.703|DE|
+Verband Hessischer Zeitungsverleger|50.188|8.746|DE|
+ZEUS Vermittlungsgesellschaft mbH|53.574|10.015|DE|
+Bergedorfer Zeitung|53.48|10.207|DE|
+Zettemin|53.647|12.83|DE|
+Zepkow|53.302|12.491|DE|
+Zerrenthin|53.494|14.09|DE|
+Zemitz|53.978|13.755|DE|
+Zempin|54.064|13.954|DE|
+Zepelin|53.835|12.046|DE|
+Zehna|53.716|12.138|DE|
+Zetel Zetel|53.395|7.95|DE|
+Zetel Neuenburg|53.389|7.955|DE|
+Waddeweitz Zebelin|52.993|11.009|DE|
+Zentrum für Nachwuchsgewinnung|53.521|8.067|DE|
+Allgemeine Zeitung|52.963|10.581|DE|
+Zentrale Paketermittlung|51.214|7.058|DE|
+Bau-und Liegenschaftsbetrieb NRW Zentrale|51.251|6.796|DE|
+REWE Zentralfinanz eG|50.946|6.959|DE|
+Zentralstelle für Arbeitsvermittlung|50.711|7.059|DE|
+Bundesverband Deutscher Zeitungsverleger|50.702|7.14|DE|
+Westdeutsche Genossenschafts- Zentralbank eG|51.944|7.613|DE|
+BARMER Zentrum Häusliche Krankenpflege|51.516|7.46|DE|
+KKH- Kaufmännische Krankenkasse Regional-Zentrum|51.514|7.465|DE|
+Zenith Maschinenfabrik|50.783|8.015|DE|
+Zentrale Zahlstelle Justiz|51.679|7.827|DE|
+Zendscheid|50.1|6.6|DE|
+Zehnhausen bei Wallmerod|50.476|7.924|DE|
+Zehnhausen bei Rennerod|50.647|8.06|DE|
+Zettingen|50.233|7.2|DE|
+Zell-Zellertal|49.649|8.14|DE|
+Harxheim-Zellertal|49.643|8.134|DE|
+Niefernheim-Zellertal|49.643|8.149|DE|
+REHA-Zentrum Bernkastel-Kues|49.92|7.051|DE|
+Klein Zecher|53.583|10.867|DE|
+Diera-Zehren|51.2|13.425|DE|
+Zettlitz|51.067|12.833|DE|
+Mitteldeutscher Rundfunk Zentrale Leipzig|51.316|12.383|DE|
+Zehbitz|51.675|12.132|DE|
+Zeuchfeld|51.236|11.829|DE|
+Zemnick|51.865|12.844|DE|
+Zens|51.939|11.723|DE|
+Zernitz|52.016|12.085|DE|
+Zeppernick|52.126|12.022|DE|
+Zeddenick|52.139|11.898|DE|
+Zethlingen|52.704|11.29|DE|
+Zedlitz|50.817|12.033|DE|
+Zella|50.672|10.108|DE|
+Zemoul|36.185|1.533|DZ|
+Zeboudja|36.351|1.431|DZ|
+Zeboudjet Allel|36.514|1.578|DZ|
+Zerarka|36.099|1.332|DZ|
+Zekarif|36.153|1.051|DZ|
+Zeraig|36.135|1.12|DZ|
+Zenatria|36.37|1.109|DZ|
+Zenaitia|36.257|1.28|DZ|
+Zelgou|36.384|1.368|DZ|
+Zemoura|36.384|1.368|DZ|
+Zebabdja|36.174|1.49|DZ|
+Zerari|33.932|2.143|DZ|
+Zeraib|34.066|2.07|DZ|
+Zerak|35.889|7.111|DZ|
+Zekak|35.889|7.111|DZ|
+Zerdala|35.664|7.299|DZ|
+Zeribet Hamed|34.654|6.693|DZ|
+Zeghamra|29.988|-2.485|DZ|
+Zerikia|36.535|3.07|DZ|
+Zebana|36.535|3.07|DZ|
+Zemaitmia|36.499|3.269|DZ|
+Zerouala|36.62|3.223|DZ|
+Zeraoua|36.523|3.68|DZ|
+Zeriba|36.224|4.103|DZ|
+Zerarka|36.483|3.433|DZ|
+Zeboudja|36.359|3.595|DZ|
+Zemala|36.359|3.595|DZ|
+Zebara|36.333|3.92|DZ|
+Zerouane|34.486|7.519|DZ|
+Zehahfa|34.967|-2.031|DZ|
+Zenaina|35.031|-1.145|DZ|
+Zelboun|34.961|-1.395|DZ|
+Zenata|34.99|-1.464|DZ|
+Zediga|34.961|-1.395|DZ|
+Zekri Moussa Adjaidja|34.682|-1.479|DZ|
+Zeboudja|36.763|4.165|DZ|
+Zekri|36.78|4.592|DZ|
+Zeboudj Kara|36.696|4.181|DZ|
+Zerrouda|36.652|4.307|DZ|
+Zeralda|36.745|3.18|DZ|
+Zeralda Bd Souidani|36.81|3.255|DZ|
+Zeraia|35.963|5.393|DZ|
+Zeraoune|35.03|0.059|DZ|
+Zerdazas|36.903|6.878|DZ|
+Zelifa|35.383|-0.418|DZ|
+Zerouala|35.242|-0.522|DZ|
+Zenatia|36.232|6.943|DZ|
+Zerida|36.266|6.938|DZ|
+Zehana|36.235|7.023|DZ|
+Zeraoutia|36.211|3.311|DZ|
+Zerkata|35.946|1.994|DZ|
+Zearir|36.166|3.098|DZ|
+Zengor|36.199|2.922|DZ|
+Zemala|35.999|2.915|DZ|
+Zemlane|35.873|3.511|DZ|
+Zeddona|35.962|3.155|DZ|
+Zeghar|36.092|3.175|DZ|
+Zebara|36.244|2.933|DZ|
+Zehaouria|35.916|0.301|DZ|
+Zerarka|35.916|0.301|DZ|
+Zerarka|35.477|4.445|DZ|
+Zerzour|35.188|4.104|DZ|
+Zenanda|35.5|0.223|DZ|
+Zemamra|35.361|0.131|DZ|
+Zeghdana|35.36|0.422|DZ|
+Zelabna|35.328|-0.081|DZ|
+Zerakna|35.438|0.621|DZ|
+Zemala|35.259|0.338|DZ|
+Zegagda|35.118|0.316|DZ|
+Zegdou|35.586|-0.08|DZ|
+Zerdali|35.561|0.263|DZ|
+Zelamta|35.292|0.476|DZ|
+Zegaiguia|35.426|0.3|DZ|
+Zemaacha|35.404|0.166|DZ|
+Zemahfa|35.352|0.42|DZ|
+Zenzela|35.352|0.42|DZ|
+Zeguagueda|35.404|0.166|DZ|
+Zellaga|35.406|0.3|DZ|
+Zet|33.23|6.051|DZ|
+Zeguendou|36.072|4.804|DZ|
+Zemala|36.072|4.804|DZ|
+Zehar|36.163|4.915|DZ|
+Zeguier|35.979|4.747|DZ|
+Zerarga|36.047|5.106|DZ|
+Zembia|36.04|4.954|DZ|
+Zerziha|36.014|4.903|DZ|
+Zeghadna|35.907|5.0|DZ|
+Zekhanene|36.323|4.72|DZ|
+Zenouna|36.323|4.72|DZ|
+Zemmouri|36.785|3.604|DZ|
+Zemmouri El Bahri|36.803|3.565|DZ|
+Zerizer|36.727|7.895|DZ|
+Zeraibia|36.817|8.5|DZ|
+Zeghaia|36.464|6.154|DZ|
+Zemra|36.343|6.08|DZ|
+Zekara|36.2|1.696|DZ|
+Zemoule|36.373|2.458|DZ|
+Zerarka|36.21|1.67|DZ|
+Zehahfa|36.179|1.98|DZ|
+Zeguendria|36.314|1.847|DZ|
+Zeboudja|36.097|2.049|DZ|
+Zemour|36.077|2.097|DZ|
+Zeddine|36.162|1.842|DZ|
+Zekakra|36.288|1.767|DZ|
+Zemala|36.215|1.752|DZ|
+Zelfana|32.398|4.225|DZ|
+Zenaitia|35.907|0.904|DZ|
+Zedairia|35.68|0.792|DZ|
+Zemmoura|35.68|0.792|DZ|
+Zeraoula|35.636|0.504|DZ|
+Zehairia|35.708|0.741|DZ|
+Zeghailia|35.746|0.696|DZ|
+Zenainia|35.943|0.886|DZ|
+Zeluan|43.591|-5.914|ES|
+Zeneta|38.009|-0.999|ES|
+Zeberi|43.13|-1.644|ES|
+Zenotz|42.976|-1.676|ES|
+Zeinka-Zearregi|43.256|-2.553|ES|
+Zelaieta|43.355|-2.65|ES|
+Zeberio|43.148|-2.851|ES|
+Zekuiano|42.754|-2.439|ES|
+Zestafe|42.971|-2.705|ES|
+Zerio|42.853|-2.59|ES|
+Zenzano|42.313|-2.369|ES|
+Zermezeele|50.825|2.451|FR|
+Zetting|49.081|7.131|FR|
+Zellwiller|48.397|7.497|FR|
+Zeinheim|48.673|7.486|FR|
+Zehnacker|48.671|7.451|FR|
+Zellenberg|48.169|7.32|FR|
+Zérubia|41.753|9.075|FR|
+Zévaco|41.892|9.049|FR|
+Zeals|51.086|-2.312|GB|
+Zeal Monachorum|50.821|-3.819|GB|
+Zennor|50.191|-5.566|GB|
+Zelah|50.323|-5.079|GB|
+Želiski|45.048|13.977|HR|
+Zeci|45.115|13.862|HR|
+Ženodraga|45.23|13.719|HR|
+Zečev Varoš|45.11|15.661|HR|
+Željava|44.855|15.74|HR|
+Železna Gora|46.496|16.351|HR|
+Zebanec Selo|46.479|16.412|HR|
+Zeleno Polje|45.77|18.504|HR|
+Zelčin|45.616|18.361|HR|
+Žejane|45.439|14.195|HR|
+Zelin Mrzlovodički|45.386|14.686|HR|
+Zelin Crnoluški|45.404|14.788|HR|
+Žestilac|45.128|14.578|HR|
+Zečevo Rogozničko|43.554|15.938|HR|
+Zečevo|43.983|15.867|HR|
+Zelovo|43.731|16.539|HR|
+Žedno|43.505|16.289|HR|
+Žeževica|43.452|16.939|HR|
+Žena Glava|43.033|16.14|HR|
+Zelendvor|46.361|16.144|HR|
+Željeznica|46.245|16.153|HR|
+Zemunik Gornji|44.109|15.431|HR|
+Žerava|44.204|15.255|HR|
+Zelengrad|44.15|15.722|HR|
+Žejinci|45.953|15.855|HR|
+Zelina Breška|45.72|16.408|HR|
+Zetkan|45.822|16.541|HR|
+Željezno Žumberačko|45.714|15.476|HR|
+Žerjavinec|45.867|16.167|HR|
+Zengővárkony|46.173|18.432|HU|
+Zemplénagárd|48.357|22.081|HU|
+Zebegény|47.8|18.911|HU|
+Zebecke|46.643|16.686|HU|
+Zenzalino|44.883|11.826|IT|
+Zeloforomagno|45.431|9.309|IT|
+Zerbolo'|45.207|9.014|IT|
+Zelo|45.049|11.411|IT|
+Zerman|45.578|12.269|IT|
+Zennari|45.377|12.334|IT|
+Žemaitėlių k.|54.4|24.05|LT|
+Zervynų k.|54.254|24.496|LT|
+Žeimių k.|54.167|24.167|LT|
+Želniūnų k.|54.25|24.55|LT|
+Žemaitkiemio k.|54.233|23.517|LT|
+Zebrėnų k.|54.233|23.517|LT|
+Zelionkos k.|54.213|23.62|LT|
+Žemaitkiemio k.|54.617|24.033|LT|
+Žeimelių k.|55.183|24.433|LT|
+Žeimiai|55.183|24.217|LT|
+Žeimių glžk. st.|55.183|24.217|LT|
+Žėbiškių k.|55.092|23.625|LT|
+Žemaitkiemio k.|55.1|23.8|LT|
+Žeimelių k.|55.283|24.25|LT|
+Žemųjų Kaplių k.|55.283|24.25|LT|
+Zembiškio k.|55.4|23.733|LT|
+Žebgraužių k.|55.4|23.733|LT|
+Žemaičių k.|55.4|23.867|LT|
+Želkūnų k.|54.6|24.167|LT|
+Žemygalos k.|55.415|23.141|LT|
+Zeigių k.|55.717|21.117|LT|
+Žemgrindžių k.|55.717|21.117|LT|
+Žemgulių k.|55.583|21.817|LT|
+Želvių k.|56.017|21.25|LT|
+Žeimių k.|56.067|21.567|LT|
+Žebrokų k.|56.167|21.583|LT|
+Žemytės k.|56.192|21.315|LT|
+Žemaitkiemio k.|55.138|21.909|LT|
+Žemaitkiemio k.|55.386|21.763|LT|
+Želsvos k.|54.483|23.35|LT|
+Žeimio k.|55.067|23.442|LT|
+Žemoji Panemunė|55.05|23.467|LT|
+Žečkalnių k.|54.938|23.162|LT|
+Žėglių k.|54.8|23.017|LT|
+Žegunių k.|55.833|24.967|LT|
+Žemaitėlių k.|55.933|24.9|LT|
+Žemantiškių k.|55.55|24.1|LT|
+Želniškių k.|55.55|24.1|LT|
+Želiūnų k.|55.967|25.583|LT|
+Žeimių k.|55.817|25.5|LT|
+Žėkų k.|56.102|25.326|LT|
+Žerkščių k.|56.2|22.7|LT|
+Žeimių k.|56.307|23.386|LT|
+Žebrių k.|55.634|22.934|LT|
+Žeimalių k.|55.634|22.934|LT|
+Želvių k.|55.78|22.655|LT|
+Žeberių k.|55.78|22.655|LT|
+Žemosios Tūravos k.|55.594|22.739|LT|
+Žeimelis|56.272|24.0|LT|
+Žeimių k.|55.842|23.517|LT|
+Žeimių k.|55.933|23.317|LT|
+Žemalėnų k.|56.003|22.937|LT|
+Žemučių k.|55.287|21.828|LT|
+Želmenų k.|54.942|22.995|LT|
+Žemalės k.|56.233|22.517|LT|
+Žernių k.|56.117|22.017|LT|
+Žemaičių Kalvarija|56.117|22.017|LT|
+Žeberių k.|55.719|21.931|LT|
+Želvaičių k.|55.981|22.247|LT|
+Žeimuvėnų k.|55.946|22.399|LT|
+Želtiškių k.|55.417|25.267|LT|
+Zerkiškių k.|55.517|24.75|LT|
+Žempučių k.|55.6|24.85|LT|
+Žemaitėlių k.|55.7|24.983|LT|
+Zengiškių k.|55.7|26.45|LT|
+Žėgiškių k.|55.7|26.45|LT|
+Zelvos k.|55.583|26.133|LT|
+Žeimių k.|55.397|26.393|LT|
+Želmeniškės k.|55.397|26.393|LT|
+Žeimių k.|55.167|25.55|LT|
+Žeimelių k.|55.167|25.55|LT|
+Želvos k.|55.184|25.379|LT|
+Žebriškių k.|55.6|25.833|LT|
+Žemųjų Karklėnų k.|54.695|25.407|LT|
+Žemlių k.|54.6|25.733|LT|
+Žemaitėlių k.|54.6|25.733|LT|
+Žemųjų Rusokų k.|54.689|25.28|LT|
+Žemagulių k.|54.689|25.28|LT|
+Žėkiškių k.|54.825|25.508|LT|
+Žemaitėlių k.|54.825|25.508|LT|
+Zelvės k.|54.767|24.8|LT|
+Žebertonių k.|54.785|24.663|LT|
+Žerebėnų k.|54.638|24.934|LT|
+Žėronių k.|54.517|24.833|LT|
+Žemųjų Semeniukų k.|54.609|24.728|LT|
+Želva|55.217|25.1|LT|
+Žemųjų Svirnių k.|55.3|24.867|LT|
+Žemaitkiemis|55.3|24.967|LT|
+Žemaitkiemio k.|55.3|24.967|LT|
+Žeimių k.|55.283|24.958|LT|
+Žeruolių k.|55.283|24.958|LT|
+Žemaitėlių k.|54.167|25.0|LT|
+Žemaitiškių vienk.|54.313|25.293|LT|
+Želabų k.|55.15|26.167|LT|
+Zeliankų k.|55.15|26.167|LT|
+Žėplos k.|55.075|24.967|LT|
+Žemųjų Viesų k.|55.075|24.967|LT|
+Zemkopības institūts|56.645|25.121|LV|
+Zeltiņi|57.359|26.777|LV|
+Zeltupe|56.834|27.382|LV|
+Zeļči|57.07|27.64|LV|
+Žeikari|57.084|25.74|LV|
+Zebrene|56.604|22.884|LV|
+Zemgale|56.583|23.553|LV|
+Zeļonščina|55.858|27.516|LV|
+Zeiļi|55.973|27.059|LV|
+Zeliški|56.024|27.591|LV|
+Zeļļi|56.057|27.53|LV|
+Zeņkova|56.189|27.668|LV|
+Zeiļova|56.185|27.961|LV|
+Zeļčeva|56.527|27.516|LV|
+Zeiļi|56.512|27.727|LV|
+Zeiļova|56.37|27.773|LV|
+Železnieki|56.461|27.667|LV|
+Zeļči|56.74|27.815|LV|
+Žeikari|56.814|27.512|LV|
+Zeltiņi|56.548|27.89|LV|
+Zeiles|56.212|26.702|LV|
+Želvi|56.218|26.739|LV|
+Zelta Dibens|56.372|26.742|LV|
+Zeimuļi-Puzāki|56.468|26.818|LV|
+Zeiliņi|56.265|26.868|LV|
+Zeinišķi|56.212|26.86|LV|
+Zeļtovka|56.202|26.464|LV|
+Zeltiņi|56.554|27.285|LV|
+Zemesgols|56.521|27.439|LV|
+Zeļonija Gora|56.372|27.428|LV|
+Zeltiņi|56.569|27.498|LV|
+Zelenpole|56.262|27.502|LV|
+Zeļonki|56.321|27.419|LV|
+Zemski|56.427|27.075|LV|
+Zentene|57.135|22.976|LV|
+Zemīte|56.928|22.794|LV|
+Zepi|56.336|26.268|LV|
+Zemgale|55.715|26.47|LV|
+Zeiļi|56.085|26.653|LV|
+Zemnicki|56.085|26.653|LV|
+Zeltapurvs|56.01|26.408|LV|
+Zelta kalns|55.763|26.377|LV|
+Zemgale|55.909|26.352|LV|
+Zeme|57.258|24.415|LV|
+Zegzel|34.842|-2.355|MA|
+Zellidja Boubker|34.474|-1.73|MA|
+Zeghanghane|35.156|-3.002|MA|
+Zerarda|33.97|-4.38|MA|
+Zemamra Chaouia|32.754|-7.799|MA|
+Zemrane|32.063|-7.385|MA|
+Zemrane Cherqia|32.303|-7.747|MA|
+Zerovjane|41.915|20.948|MK|
+Zeglane|42.263|21.911|MK|
+Żebbuġ|35.874|14.436|MT|
+Zeijerveld|53.034|6.519|NL|
+Zeijerveen|53.014|6.521|NL|
+Zeegse|53.069|6.651|NL|
+Zeijen|53.047|6.544|NL|
+Zennewijnen|51.86|5.408|NL|
+Zevenhuizen|53.122|6.344|NL|
+Zeerijp|53.349|6.76|NL|
+Zevenbergen|51.646|4.599|NL|
+Zegveld|52.116|4.835|NL|
+Zevenhuizen|52.008|4.585|NL|
+Zenderen|52.323|6.724|NL|
+Zenla|-6.108|-77.686|PE|
+Zetenas|-6.503|-77.784|PE|
+Zegze Pampa|-9.471|-77.485|PE|
+Zea|-13.889|-71.158|PE|
+Zevallos|-13.893|-75.657|PE|
+Zelandia|-6.7|-76.694|PE|
+Zehri|27.365|64.941|PK|
+Zeedi|27.373|66.327|PK|
+Żeliszów|51.192|15.635|PL|
+Zebrzydowa|51.241|15.392|PL|
+Zębowice|51.04|16.209|PL|
+Żelazno|50.375|16.671|PL|
+Żerów|51.221|15.965|PL|
+Żerkowice|51.155|15.567|PL|
+Żeleźniki|51.459|17.41|PL|
+Żelazny Most|51.477|16.174|PL|
+Żeleźnik|50.742|17.179|PL|
+Żelowice|50.725|16.908|PL|
+Zebrzydów|50.873|16.611|PL|
+Żelazów|50.977|16.289|PL|
+Żerków|51.298|16.702|PL|
+Żerkówek|51.288|16.696|PL|
+Zębice|51.008|17.162|PL|
+Żerniki Wielkie|50.96|17.028|PL|
+Żerniki Małe|51.002|16.908|PL|
+Żerzuszyce|50.92|16.776|PL|
+Zembrze|53.296|19.657|PL|
+Zegartowice|53.243|18.521|PL|
+Żelechlin|52.904|18.246|PL|
+Żerniki|52.711|18.255|PL|
+Żegotki|52.676|18.208|PL|
+Żędowo|52.934|17.73|PL|
+Zębówiec|52.972|18.905|PL|
+Zębowo|53.007|18.923|PL|
+Zelgno-Bezdół|53.227|18.705|PL|
+Zelgno|53.205|18.709|PL|
+Zęgwirt|53.131|18.612|PL|
+Żerniki|52.784|17.547|PL|
+Żelichów|51.316|19.253|PL|
+Zelówek|51.484|19.24|PL|
+Żeronice|52.147|19.606|PL|
+Żeromin|51.602|19.593|PL|
+Żelazowice|51.311|20.229|PL|
+Żeronie|51.524|19.467|PL|
+Żerechowa|51.236|19.745|PL|
+Zelgoszcz|51.995|18.89|PL|
+Żerniki|51.814|18.929|PL|
+Żencin|51.147|19.663|PL|
+Żeleźnica|50.978|20.017|PL|
+Żelazna|51.669|20.608|PL|
+Żelisław-Kolonia|51.634|18.454|PL|
+Żelisław|51.631|18.444|PL|
+Żerechów|51.758|18.586|PL|
+Żelazna|51.868|20.133|PL|
+Żelechlin|51.704|20.014|PL|
+Żelazo|51.394|18.323|PL|
+Zelgoszcz|51.887|19.535|PL|
+Żelgoszcz|51.957|19.244|PL|
+Żeszczynka|51.797|23.293|PL|
+Żerocin|51.95|22.911|PL|
+Żelebsko|50.627|22.786|PL|
+Zemborzyce Tereszyńskie|51.188|22.439|PL|
+Zemborzyce Dolne|51.186|22.47|PL|
+Zemborzyce Podleśne|51.188|22.494|PL|
+Zemborzyce Wojciechowskie|51.171|22.466|PL|
+Zezulin Drugi|51.379|22.899|PL|
+Zezulin Pierwszy|51.359|22.856|PL|
+Zezulin Niższy|51.352|22.836|PL|
+Zembry|52.043|22.525|PL|
+Żerdź|51.524|22.072|PL|
+Żelizna|51.867|22.948|PL|
+Żegotów|51.081|22.88|PL|
+Żerniki|50.476|23.752|PL|
+Żenichów|51.935|14.751|PL|
+Zemsko|52.537|15.46|PL|
+Żeleźnica|53.049|15.931|PL|
+Żelechów|52.315|15.349|PL|
+Żelisław|51.566|15.41|PL|
+Żerków|49.895|20.681|PL|
+Żelazówka|50.137|20.984|PL|
+Żelichów|50.226|20.819|PL|
+Zelczyna|49.963|19.762|PL|
+Zerwana|50.177|19.989|PL|
+Zelków|50.158|19.805|PL|
+Żerkowice|50.191|19.957|PL|
+Żerosławice|49.837|20.238|PL|
+Zegartowice|49.831|20.188|PL|
+Żeleźnikowa Mała|49.537|20.721|PL|
+Żegiestów|49.375|20.8|PL|
+Żegiestów-Zdrój|49.361|20.808|PL|
+Zederman|50.248|19.661|PL|
+Żębocin|50.17|20.319|PL|
+Żeleźnia|52.838|20.312|PL|
+Zeńbok|52.976|20.576|PL|
+Żelazna|52.002|21.573|PL|
+Żelechów|52.028|20.737|PL|
+Żelazna|51.879|21.159|PL|
+Żelechów|51.878|21.181|PL|
+Żelazna Stara|51.796|21.328|PL|
+Żelazna Nowa|51.799|21.336|PL|
+Zegrze Południowe|52.455|21.006|PL|
+Zegrze|52.461|21.032|PL|
+Zemborzyn Pierwszy|51.054|21.721|PL|
+Zemborzyn Drugi|51.073|21.695|PL|
+Zelki Dąbrowe|52.825|21.052|PL|
+Żebrówka|52.253|21.761|PL|
+Żerań Duży|53.009|21.488|PL|
+Żebry-Perosy|53.005|21.455|PL|
+Żebry-Chudek|53.083|21.437|PL|
+Żebry-Żabin|53.036|21.413|PL|
+Żerań Mały|53.001|21.492|PL|
+Żebry-Ostrowy|53.063|21.438|PL|
+Żebry-Wierzchlas|53.047|21.383|PL|
+Żebry-Stara Wieś|53.029|21.436|PL|
+Żebry-Sławki|53.027|21.412|PL|
+Żelazy-Brokowo|52.796|22.267|PL|
+Żebry-Kolonia|52.678|22.357|PL|
+Żebry-Laskowiec|52.694|22.343|PL|
+Żerniki|52.633|19.515|PL|
+Żelechy|52.672|20.435|PL|
+Żelazna Prywatna|53.229|21.146|PL|
+Żelazna Rządowa|53.232|21.132|PL|
+Żelazna Rządowa-Gutocha|53.237|21.153|PL|
+Żebry-Kordy|53.046|20.69|PL|
+Żebry-Idźki|53.036|20.695|PL|
+Żebry-Marcisze|53.046|20.7|PL|
+Zembrzus Wielki|53.024|20.685|PL|
+Żebry-Falbogi|52.724|20.884|PL|
+Żebry-Wiatraki|52.713|20.886|PL|
+Żebry-Włosty|52.717|20.903|PL|
+Żeromin Drugi|52.752|20.935|PL|
+Zenonów|51.338|21.176|PL|
+Żerdź|51.475|20.876|PL|
+Żelków-Kolonia|52.145|22.215|PL|
+Żebrak|52.07|22.088|PL|
+Żelków|52.13|22.18|PL|
+Żebraczka|52.008|21.9|PL|
+Zemły|52.309|22.128|PL|
+Żeliszew Duży|52.13|21.99|PL|
+Żeliszew Podkościelny|52.139|22.008|PL|
+Żelazowa Wola|52.257|20.32|PL|
+Zembrów|52.527|22.306|PL|
+Żeleźniki|52.459|22.057|PL|
+Żelazów|52.402|21.883|PL|
+Żelaźnia|53.109|19.887|PL|
+Żelazna|50.684|17.455|PL|
+Żelazna|50.728|17.852|PL|
+Żędowice|50.581|18.509|PL|
+Żeglce|49.661|21.652|PL|
+Żerdenka|49.389|22.317|PL|
+Żednia|53.089|23.469|PL|
+Żebry|53.477|22.374|PL|
+Żebry|53.474|21.961|PL|
+Żebrki|53.494|22.205|PL|
+Żelazki|53.358|22.226|PL|
+Żebry-Kolonia|53.079|21.991|PL|
+Żebry|53.092|21.984|PL|
+Żelechy|53.179|22.243|PL|
+Żegary|54.14|23.418|PL|
+Zelwa|54.023|23.441|PL|
+Żery-Czubiki|52.597|22.667|PL|
+Żery-Pilaki|52.593|22.666|PL|
+Żery Bystre|52.605|22.655|PL|
+Żerczyce|52.474|23.088|PL|
+Żelazkowizna|54.307|22.796|PL|
+Żebry Wielkie|52.707|22.502|PL|
+Żelisławki|54.158|18.651|PL|
+Żelewiec|54.079|17.672|PL|
+Żebrowo|53.934|17.944|PL|
+Zebrdowo|53.626|19.001|PL|
+Żelazkowo|54.55|17.612|PL|
+Żelichowo|54.233|19.134|PL|
+Żelazo|54.649|17.255|PL|
+Żelkowo|54.59|17.206|PL|
+Zębowo|54.445|16.884|PL|
+Żelkówko|54.342|17.094|PL|
+Żelkowiec|54.315|17.04|PL|
+Żelki|54.34|17.064|PL|
+Żelice|54.22|16.921|PL|
+Zelgoszcz|53.832|18.436|PL|
+Żelazno|54.725|17.858|PL|
+Zęblewo|54.451|18.119|PL|
+Zelewo|54.627|18.075|PL|
+Żelisławice|50.512|19.261|PL|
+Żerdzina|50.869|18.753|PL|
+Żerdziny|50.097|18.153|PL|
+Zendek|50.504|19.103|PL|
+Żelazko|50.416|19.564|PL|
+Żerniki Górne|50.464|20.792|PL|
+Żerniki Dolne|50.502|20.944|PL|
+Żerniki|50.726|20.36|PL|
+Zegartowice|50.553|20.401|PL|
+Zemborzyn Kościelny|51.043|21.727|PL|
+Żerniki|50.787|21.261|PL|
+Zębiec|51.079|21.225|PL|
+Żelisławiczki|50.805|19.872|PL|
+Żelisławice|50.813|19.86|PL|
+Żelazna Góra|54.392|20.037|PL|
+Żelazki|53.753|22.456|PL|
+Zelki|53.885|22.09|PL|
+Żegoty|54.031|20.683|PL|
+Zełwągi|53.801|21.497|PL|
+Żelazno|53.476|20.39|PL|
+Zembrzus-Mokry Grunt|53.278|20.647|PL|
+Zezuty|53.659|20.321|PL|
+Zezuj|53.642|20.363|PL|
+Zerbuń|53.934|20.837|PL|
+Żelazki|54.218|22.463|PL|
+Żerdziny|54.358|22.786|PL|
+Żelichowo|52.999|16.084|PL|
+Żelazkowo|52.481|17.658|PL|
+Zemsko|52.271|16.578|PL|
+Żerniki|52.064|17.675|PL|
+Żerniki|51.871|17.996|PL|
+Żegocin|51.827|18.061|PL|
+Żeromin|52.291|18.581|PL|
+Żelazno|51.935|16.887|PL|
+Żegrowo|52.031|16.476|PL|
+Żegrówko|52.043|16.466|PL|
+Zębowo|52.466|16.082|PL|
+Żerniki|52.645|16.912|PL|
+Zelgniewo|53.187|16.954|PL|
+Żelazno|53.138|17.364|PL|
+Żegocin|52.0|17.782|PL|
+Żerniki|52.328|17.037|PL|
+Żegowo|52.379|16.539|PL|
+Żelazków|52.301|17.974|PL|
+Żeronice|51.943|18.63|PL|
+Żeroniczki|51.953|18.622|PL|
+Żelazka|52.777|17.142|PL|
+Żelice|52.836|17.073|PL|
+Żeleźnica|53.275|16.948|PL|
+Żelimucha|54.064|15.977|PL|
+Żeleźno|54.054|16.06|PL|
+Żeliszewo|53.214|15.548|PL|
+Żeńsko|53.108|15.449|PL|
+Żeńsko|53.41|16.071|PL|
+Żerdno|53.616|16.23|PL|
+Żelisławie|53.535|16.157|PL|
+Żelisławiec|53.275|14.67|PL|
+Żelewo|53.29|14.867|PL|
+Żelechowo|53.059|14.536|PL|
+Żelichów|52.852|14.291|PL|
+Zegrzyn|54.066|16.224|PL|
+Zegrze Pomorskie|54.049|16.22|PL|
+Żelice|53.038|15.034|PL|
+Żegocino|54.283|16.6|PL|
+Żelmowo|53.651|15.367|PL|
+Żerzyno|53.749|15.32|PL|
+Zendo|40.892|-8.292|PT|
+Zevedinho|40.704|-8.335|PT|
+Zebreiros|40.729|-8.385|PT|
+Zebro de Baixo|37.399|-8.115|PT|
+Zebro de Cima|37.399|-8.115|PT|
+Zebros|37.593|-8.456|PT|
+Zebral|41.661|-8.026|PT|
+Zebreiro|41.739|-8.396|PT|
+Zeive|41.912|-6.898|PT|
+Zedes|41.281|-7.301|PT|
+Zebras|40.024|-7.394|PT|
+Zebreira|39.845|-7.067|PT|
+Zé Pateo|39.984|-7.897|PT|
+Zebro|39.959|-7.72|PT|
+Zevão|39.676|-8.146|PT|
+Zebro|37.292|-8.695|PT|
+Zebro de Baixo|37.292|-8.695|PT|
+Zebrinho|39.074|-8.51|PT|
+Zebro|39.077|-8.474|PT|
+Zebra|41.9|-8.433|PT|
+Zebral|41.79|-7.684|PT|
+Zebras|41.465|-7.384|PT|
+Zeballos Cue|-25.23|-57.57|PY|
+Zerindu Mic|46.631|21.638|RO|
+Zece Hotare|46.894|22.483|RO|
+Zeletin|45.261|26.228|RO|
+Zerveşti|45.407|22.292|RO|
+Zeicani|45.502|22.728|RO|
+Zece Prăjini|46.939|27.183|RO|
+Zegujani|44.809|22.915|RO|
+Zegaia|44.633|22.834|RO|
+Zehnder Road|1.282|103.787|SG|
+Zemiansky Vrbovok|48.335|19.146|SK|
+Želovce|48.124|19.356|SK|
+Železná Breznica|48.616|19.013|SK|
+Zemplínska Široká|48.693|21.977|SK|
+Zemplínske Kopčany|48.59|21.921|SK|
+Zemplínska Šírava|48.808|22.0|SK|
+Zemplínske Hradište|48.584|21.737|SK|
+Zemplínsky Branč|48.543|21.72|SK|
+Zemplínske Jastrabie|48.5|21.783|SK|
+Zemplínska Nová Ves|48.57|21.67|SK|
+Zemplín|48.44|21.81|SK|
+Zemplínska Teplica|48.647|21.572|SK|
+Zemianska Olča|47.808|17.866|SK|
+Žemberovce|48.267|18.75|SK|
+Žemliare|48.148|18.604|SK|
+Zemné|47.984|17.995|SK|
+Žehňa|48.918|21.341|SK|
+Zemplínske Hámre|48.95|22.167|SK|
+Želmanovce|49.118|21.428|SK|
+Železník|49.093|21.502|SK|
+Zemianske Sady|48.33|17.82|SK|
+Zeleneč|48.329|17.595|SK|
+Zemianske Podhradie|48.84|17.834|SK|
+Zemianske Kostoľany|48.688|18.527|SK|
+Železnô|49.067|19.447|SK|
+Zemianska Dedina|49.323|19.515|SK|
+Zeytinköy|37.823|38.682|TR|
+Zeytinada|36.141|32.47|TR|
+Zekeriyaköy|41.111|42.076|TR|
+Zeytincik|40.967|41.767|TR|
+Zeytinköy|37.7|27.783|TR|
+Zeytinli|39.616|26.947|TR|
+Zemzemiye|39.866|30.271|TR|
+Zeynelli|39.206|40.197|TR|
+Zeyneller|40.763|32.318|TR|
+Zeytinli|39.843|26.51|TR|
+Zerdalilik|39.892|26.502|TR|
+Zeybekçayiri|39.882|27.009|TR|
+Zeytinliköy|40.19|25.872|TR|
+Zeyrek|38.474|40.847|TR|
+Zeyrek|40.315|40.991|TR|
+Zeyköy|39.603|31.494|TR|
+Zeytinoba|36.717|36.443|TR|
+Zeytinçukuru|36.7|33.36|TR|
+Zeybekler|36.862|34.39|TR|
+Zeyne|36.445|33.529|TR|
+Zeyrek|41.035|28.948|TR|
+Zeytinlik|40.964|28.827|TR|
+Zeamet|38.716|27.424|TR|
+Zeytinler|38.362|26.639|TR|
+Zeytineli|38.242|26.504|TR|
+Zeytinköy|38.0|27.2|TR|
+Zeytinova|38.257|27.604|TR|
+Zeytinlibağ|38.978|27.892|TR|
+Zeynepuşaği|37.692|37.297|TR|
+Zeytin|37.384|27.996|TR|
+Zeytinalani|36.931|28.72|TR|
+Zeytinlik|41.176|40.983|TR|
+Zeytinköy|41.6|35.7|TR|
+Zengi|39.956|36.851|TR|
+Zenberek|41.01|39.239|TR|
+Zenginova|36.684|39.166|TR|
+Zeyrek|37.067|38.358|TR|
+Zengen|37.824|34.244|TR|
+Zeytinli|37.23|40.841|TR|
+Zeytinbeli|36.812|35.74|TR|
+Zekeriyaköy|40.666|33.91|TR|
+Zeytinli|36.919|37.386|TR|
+Zeytinbaği|36.913|36.978|TR|
+Zekeriyaköy|40.779|30.945|TR|
+Zeytinlik|40.051|34.636|TR|
+Zeybekköy|41.015|41.048|TR|
+Zenia|40.215|-123.391|US|
+Zearing|42.154|-93.293|US|
+Zenda|37.437|-98.287|US|
+Zeeland|46.005|-99.772|US|
+Zephyr Cove|39.02|-119.911|US|
+Zephyr|31.669|-98.818|US|
+Zenda|42.514|-88.484|US|
+Zeballos|-32.046|-57.416|UY|
+Zghartā|34.397|35.895|LB|
+Zgurn|46.784|13.536|AT|
+ZG Raiffeisen eG|48.996|8.405|DE|
+Zgrabljići|45.179|13.781|HR|
+Žgaljići|45.057|14.553|HR|
+Žgombići|45.128|14.578|HR|
+Zgališće|45.852|16.57|HR|
+Zgurić Brdo|45.517|15.983|HR|
+Zgurita|48.115|28.021|MD|
+Zgardesti|47.531|28.194|MD|
+Zgoda|52.858|18.748|PL|
+Zgniłobłoty|53.292|19.208|PL|
+Zgniły Głuszynek|52.54|18.67|PL|
+Zgniłka|53.328|17.403|PL|
+Zgłowiączka|52.511|18.788|PL|
+Zgoda|52.387|19.276|PL|
+Zgórze|52.315|19.363|PL|
+Zgoda|52.224|19.669|PL|
+Zgórze|52.281|19.087|PL|
+Zgoda|52.049|19.67|PL|
+Zglinna Duża|51.85|20.175|PL|
+Zglinna Mała|51.858|20.195|PL|
+Zgniłe Błoto|51.808|19.227|PL|
+Zgniła Struga|51.217|23.041|PL|
+Zgórznica|51.978|21.979|PL|
+Zgoda|51.091|21.852|PL|
+Zgórzyńskie|51.31|22.146|PL|
+Zgłobice|49.975|20.928|PL|
+Zgórze|51.887|21.763|PL|
+Zglechów|52.095|21.659|PL|
+Zgliczyn Witowy|52.946|20.047|PL|
+Zgliczyn-Glinki|52.964|20.052|PL|
+Zgorzałowo|52.893|21.733|PL|
+Zgleczewo Panieńskie|52.702|22.179|PL|
+Zgleczewo Szlacheckie|52.703|22.196|PL|
+Zgorzała|52.099|20.988|PL|
+Zglenice Małe|52.788|19.611|PL|
+Zglenice-Budy|52.808|19.568|PL|
+Zglenice Duże|52.796|19.607|PL|
+Zgagowo-Wieś|52.846|19.843|PL|
+Zgrzebichy|52.52|21.86|PL|
+Zgliczyn Pobodzy|52.951|20.028|PL|
+Zgoda|50.004|22.757|PL|
+Zgórsko|50.242|21.297|PL|
+Zgierszczańskie|53.564|23.169|PL|
+Zgnity Most|53.926|17.336|PL|
+Zgorzałe|54.238|17.992|PL|
+Zgierz|54.64|17.405|PL|
+Zgojewko|54.554|17.231|PL|
+Zgojewo|54.57|17.218|PL|
+Zgórsko|50.827|20.52|PL|
+Zgon|53.65|21.394|PL|
+Zgniłocha|53.564|20.563|PL|
+Zgorzelec|51.151|17.883|PL|
+Zgoda|52.108|18.245|PL|
+Zgliniec|51.969|16.728|PL|
+Zgierzynka|52.466|16.242|PL|
+Zgorzel|53.113|15.734|PL|
+Zgoda|52.924|14.824|PL|
+Zgripceşti|44.938|25.077|RO|
+Zgribeşti|45.533|22.026|RO|
+Zgura|46.569|27.94|RO|
+Zgubea|44.921|23.908|RO|
+Zgornja Velka|46.675|15.769|SI|
+Zgornja Korena|46.524|15.772|SI|
+Zgornji Leskovec|46.33|15.937|SI|
+Zgornja Ložnica|46.383|15.517|SI|
+Zgornja Besnica|46.267|14.283|SI|
+Zhepë|40.678|20.287|AL|
+Zharrëz|40.709|19.65|AL|
+Zhowagoin|28.659|97.451|CN|
+Zhedao|24.819|98.276|CN|
+Zhangfeng|24.221|97.787|CN|
+Zhamog|29.867|95.759|CN|
+Zhadong|29.65|84.167|CN|
+Zhaosu|43.123|81.076|CN|
+Zhuyang|30.737|107.201|CN|
+Zhuxi Chengguanzhen|32.326|109.723|CN|
+Zhushan Chengguanzhen|32.222|110.236|CN|
+Zhouqu Chengguanzhen|33.784|104.363|CN|
+Zhoukou|31.035|106.401|CN|
+Zhongzhou|30.294|108.033|CN|
+Zhongxin|26.617|101.272|CN|
+Zhongwei|37.511|105.191|CN|
+Zhongshu|25.027|103.663|CN|
+Zhongshan|24.533|111.3|CN|
+Zhongmu Chengguanzhen|34.711|113.966|CN|
+Zhonghe|28.45|108.989|CN|
+Zhongduo|28.847|108.764|CN|
+Zhongba|31.778|104.739|CN|
+Zhijin|26.667|105.768|CN|
+Zhijiang|27.458|109.659|CN|
+Zhifang|30.35|114.317|CN|
+Zhenyuan Chengguanzhen|35.678|107.196|CN|
+Zhenping Chengguanzhen|33.033|112.233|CN|
+Zhenyang|32.604|114.383|CN|
+Zhecheng Chengguanzhen|34.105|115.318|CN|
+Zhaxi|27.851|104.969|CN|
+Zhaozhen|30.856|104.436|CN|
+Zhaoren|35.207|107.791|CN|
+Zhaoping|24.172|110.787|CN|
+Zhangjiapan|37.602|108.797|CN|
+Zhangjiachuan|34.988|106.209|CN|
+Zhangguizhuang|39.09|117.307|CN|
+Zhanggu|30.869|101.888|CN|
+Zhangcheng|25.847|118.937|CN|
+Zhihe|36.78|110.64|CN|
+Zhushan|29.995|109.479|CN|
+Zhongcheng|28.31|105.231|CN|
+Zhangwan|32.083|112.167|CN|
+Zhangjiang|28.911|111.48|CN|
+Zherong|27.24|119.894|CN|
+Zhouning|27.107|119.335|CN|
+Zhaoyu|37.355|112.317|CN|
+Zhangping|25.3|117.415|CN|
+Zhiqing Songduo|33.433|101.433|CN|
+Zhongzhan|35.241|113.16|CN|
+Zhongyuanlu|35.768|115.061|CN|
+Zhize|21.755|111.614|CN|
+Zhuozishan|40.899|112.56|CN|
+Zhuolu|40.369|115.216|CN|
+Zhangbei|41.153|114.708|CN|
+Zhongcheng|28.591|103.94|CN|
+Zhongshan|22.523|113.379|CN|
+Zhaoxian|28.706|115.736|CN|
+Zhongshan Donglu|34.38|107.146|CN|
+Zhengdonglu|32.193|119.471|CN|
+Zhugang|28.138|121.226|CN|
+Zhongshanlu|29.357|105.904|CN|
+Zhanqian|46.8|130.375|CN|
+Zhonghualu|35.605|104.597|CN|
+Zhangyelu|36.058|103.823|CN|
+Zhubei|24.838|121.008|TW|
+Zhydachiv|49.385|24.143|UA|
+Zharez|40.71|19.639|AL|
+Zhilanja|21.44|92.01|BD|
+Zhoř|49.465|16.631|CZ|
+Zhoř|49.501|14.383|CZ|
+Zhoř u Tábora|49.358|14.657|CZ|
+Zhoř u Mladé Vožice|49.543|14.764|CZ|
+Zhoř|49.5|14.95|CZ|
+Zhořec|49.49|14.963|CZ|
+Zhoř|49.787|15.508|CZ|
+Zhoř|49.443|15.771|CZ|
+Zhoř|49.853|16.053|CZ|
+Zhoř|49.902|16.384|CZ|
+Zhůří|49.083|13.55|CZ|
+Zhůř|49.533|13.517|CZ|
+Zhořec|50.007|13.14|CZ|
+Zhoř|49.66|12.97|CZ|
+Zhořec|49.91|12.905|CZ|
+Zhorný|49.711|14.476|CZ|
+Žhery|50.085|14.943|CZ|
+Zhoř|49.817|15.267|CZ|
+Zhoř|49.662|14.151|CZ|
+Zhoř|50.025|13.66|CZ|
+Zhidmad|-2.929|-78.899|EC|
+Zhud-Juncal|-2.442|-78.936|EC|
+Zhiliga|33.611|-6.618|MA|
+Zīārat-e Shāh Maqşūd|31.985|65.474|AF|
+Zīrakī|37.592|70.558|AF|
+Zitenga|12.748|-1.31|BF|
+Zito|30.739|95.836|CN|
+Ziyang Chengguanzhen|32.519|108.532|CN|
+Zitong|30.178|105.83|CN|
+Ziketan|35.586|99.988|CN|
+Zijin|33.289|111.474|CN|
+Ziyang|29.25|117.855|CN|
+Zishui|32.008|114.901|CN|
+Ziyuan|26.037|110.641|CN|
+Zizurkil|43.199|-2.074|ES|
+Ziordia|42.871|-2.23|ES|
+Zinat|35.43|-5.4|MA|
+Zing|8.991|11.748|NG|
+Žitorađa|43.19|21.713|RS|
+Zigopor|40.947|41.495|TR|
+Ziyodin Shaharchasi|40.031|65.666|UZ|
+Ziegelsdorf|46.67|14.204|AT|
+Zinsdorf|46.65|14.417|AT|
+Zienitzen|46.967|14.333|AT|
+Zirkitzen|46.813|13.813|AT|
+Zirknitz|46.982|12.914|AT|
+Ziebl|46.644|13.769|AT|
+Zirkitz|46.767|14.183|AT|
+Zingelsberg|46.709|14.136|AT|
+Zissersdorf|48.831|15.624|AT|
+Zitternberg|48.586|15.662|AT|
+Zissersdorf|48.4|16.133|AT|
+Zierings|48.606|15.339|AT|
+Zintring|48.285|15.346|AT|
+Zinsenhof|48.147|15.255|AT|
+Zimmerau|48.1|15.2|AT|
+Ziernreith|48.93|15.491|AT|
+Zillingdorf-Bergwerk|47.844|16.381|AT|
+Zissingdorf|48.467|14.631|AT|
+Zierreit|48.409|13.77|AT|
+Steinbach am Ziehberg|47.893|14.03|AT|
+Zimetsberg|48.215|13.415|AT|
+Zinöck|48.542|13.794|AT|
+Zimmerleiten|48.484|13.72|AT|
+Zinngießing|48.345|14.369|AT|
+Ziegelwies|48.019|13.666|AT|
+Ziegelhaid|48.019|13.466|AT|
+Zipf|48.037|13.503|AT|
+Ziegelstadl|47.957|13.431|AT|
+Ziegelstadl|48.127|13.975|AT|
+Zieglau|47.751|13.087|AT|
+Zilling|47.85|13.1|AT|
+Zirknitz|46.949|15.261|AT|
+Zieregg|46.686|15.613|AT|
+Ziegenberg|47.067|15.9|AT|
+Ziprein|46.9|15.667|AT|
+Zieglstadl|47.133|11.45|AT|
+Zimmermoos|47.428|11.904|AT|
+Ziyadli|40.771|46.364|AZ|
+Zichem|51.002|4.983|BE|
+Zichen-Zussen-Bolder|50.794|5.625|BE|
+Zillebeke|50.835|2.922|BE|
+Zielebach|47.158|7.573|CH|
+Zimmerwald|46.88|7.462|CH|
+Ziefen|47.429|7.703|CH|
+Zignau|46.734|9.01|CH|
+Zillis|46.638|9.47|CH|
+Ziegelbrücke|47.136|9.062|CH|
+Zihlschlacht|47.521|9.261|CH|
+Zinal|46.103|7.646|CH|
+Žižkov|50.083|14.45|CZ|
+Židenice|49.197|16.647|CZ|
+Žimutice|49.204|14.51|CZ|
+Žíteč|49.002|14.916|CZ|
+Žíchovec|49.077|14.046|CZ|
+Žitná|49.039|14.131|CZ|
+Žírec|49.084|13.721|CZ|
+Žíšov|49.2|14.693|CZ|
+Žirov|49.464|15.324|CZ|
+Žižkovo Pole|49.611|15.735|CZ|
+Žírovice|50.14|12.358|CZ|
+Žíželeves|50.332|15.758|CZ|
+Žižkovec|50.15|15.711|CZ|
+Žitětín|50.355|15.331|CZ|
+Židovice|50.295|15.32|CZ|
+Žirecká Podstráň|50.406|15.842|CZ|
+Žireč|50.414|15.851|CZ|
+Žizníkov|50.678|14.579|CZ|
+Žibřidice|50.738|14.868|CZ|
+Životice|49.77|18.476|CZ|
+Žilina|49.585|18.033|CZ|
+Životice u Nového Jičína|49.56|18.045|CZ|
+Žimrovice|49.859|17.853|CZ|
+Žižín|50.019|15.847|CZ|
+Živanice|50.062|15.649|CZ|
+Žíka|49.998|16.064|CZ|
+Žipotín|49.765|16.765|CZ|
+Žichlínek|49.884|16.636|CZ|
+Žichlínské Předměstí|49.909|16.642|CZ|
+Zichov|49.484|13.141|CZ|
+Žiznětice|49.289|13.19|CZ|
+Žichovice|49.267|13.628|CZ|
+Žihobce|49.215|13.632|CZ|
+Žikov|49.232|13.457|CZ|
+Životice|49.467|13.685|CZ|
+Žinkovy|49.483|13.489|CZ|
+Žilov|49.84|13.313|CZ|
+Žichlice|49.84|13.459|CZ|
+Žíňany|49.822|14.718|CZ|
+Žíňánky|49.826|14.71|CZ|
+Žinice|49.645|14.738|CZ|
+Živohošť|49.752|14.41|CZ|
+Žibkov|49.556|14.637|CZ|
+Žilina|50.1|14.006|CZ|
+Zichovec|50.271|13.926|CZ|
+Žižice|50.246|14.154|CZ|
+Zibohlavy|50.002|15.158|CZ|
+Žižkov|49.867|15.234|CZ|
+Žíšov|49.904|15.064|CZ|
+Živonín|50.38|14.636|CZ|
+Židněves|50.412|14.995|CZ|
+Žitovlice|50.294|15.137|CZ|
+Životice|49.611|14.054|CZ|
+Zimoř|50.578|14.314|CZ|
+Židovice|50.446|14.233|CZ|
+Žiželice|50.367|13.54|CZ|
+Židovice|50.444|13.864|CZ|
+Žichov|50.479|13.79|CZ|
+Žim|50.585|13.965|CZ|
+Žilín|49.088|17.789|CZ|
+Žitková|48.98|17.88|CZ|
+Ziltendorf Aurith|52.25|14.683|DE|
+Ziltendorf Ernst-Thälmann-Siedlung|52.233|14.633|DE|
+Zinndorf|52.502|13.922|DE|
+Rehfelde Zinndorf|52.503|13.926|DE|
+Gosen Neu Zittau|52.367|13.75|DE|
+Ziethen|52.967|13.917|DE|
+Zichow|53.189|14.039|DE|
+Zitty Verlag|52.505|13.381|DE|
+ZIEHL-ABEGG SE|49.282|9.683|DE|
+Zimmern unter der Burg|48.221|8.719|DE|
+Zivilsenate des Oberlandesgerichts|51.311|9.495|DE|
+Zirzow|53.583|13.197|DE|
+Zislow|53.432|12.313|DE|
+Ziethen|53.888|13.675|DE|
+Zinzow|53.713|13.545|DE|
+Zirchow|53.891|14.139|DE|
+Zinnowitz|54.067|13.9|DE|
+Zirkow|54.389|13.54|DE|
+Zickhusen|53.759|11.414|DE|
+Zierzow|53.283|11.683|DE|
+Ziegendorf|53.296|11.814|DE|
+Zierow|53.926|11.376|DE|
+Göhrde Zienitz|53.108|10.885|DE|
+Zilshausen|50.117|7.383|DE|
+Zimmerschied|50.35|7.783|DE|
+Ziegenhain|50.683|7.533|DE|
+Ziethen|53.694|10.809|DE|
+Ziegra-Knobelsdorf|51.092|13.075|DE|
+Ziegelroda|51.333|11.466|DE|
+Zickeritz|51.635|11.734|DE|
+Zieko|51.914|12.413|DE|
+Zilly|51.946|10.826|DE|
+Ziepel|52.149|11.871|DE|
+Ziemendorf|52.914|11.489|DE|
+Zichtau|52.606|11.299|DE|
+Ziegelheim|50.933|12.55|DE|
+Zimmern|51.0|11.633|DE|
+Ziegenrück|50.608|11.65|DE|
+Zimmernsupra|50.983|10.867|DE|
+Zitouna|35.583|7.788|DZ|
+Zina|36.31|4.51|DZ|
+Zirni|36.348|4.689|DZ|
+Ziatenne|34.643|-1.522|DZ|
+Zitouna|36.862|4.365|DZ|
+Zimoula|36.644|4.286|DZ|
+Zina|34.947|3.244|DZ|
+Ziama Mansouriah|36.673|5.481|DZ|
+Zitouna|36.99|6.46|DZ|
+Zighoud Youcef|36.533|6.712|DZ|
+Ziadia|36.416|6.554|DZ|
+Zine|36.131|0.467|DZ|
+Zitoun|35.188|4.104|DZ|
+Ziade|35.493|0.368|DZ|
+Zitoun|36.102|4.483|DZ|
+Zitouni|36.163|4.915|DZ|
+Zitouna|36.668|8.234|DZ|
+Zitouna|36.458|6.043|DZ|
+Ziadir|36.318|1.883|DZ|
+Ziatine|36.139|2.185|DZ|
+Ziad|35.994|2.146|DZ|
+Zilbeti|42.985|-1.464|ES|
+Ziga|43.119|-1.571|ES|
+Zigaurre|43.123|-1.559|ES|
+Ziortza-Goierria-|43.247|-2.521|ES|
+Zikuñaga|43.263|-1.968|ES|
+Zimizarga|43.36|-1.805|ES|
+Zigoitia|42.973|-2.66|ES|
+Ziorraga|43.033|-2.963|ES|
+Ziriano|42.93|-2.674|ES|
+Zilling|48.784|7.211|FR|
+Zimming|49.124|6.588|FR|
+Zinswiller|48.92|7.59|FR|
+Zittersheim|48.899|7.348|FR|
+Zimmerbach|48.074|7.236|FR|
+Zincourt|48.307|6.439|FR|
+Zicavo|41.908|9.129|FR|
+Zigliara|41.846|8.994|FR|
+Zilia|42.53|8.902|FR|
+Živike|45.151|17.676|HR|
+Žikovići|45.241|13.695|HR|
+Zimić|45.28|15.687|HR|
+Živković Kosa|45.28|15.687|HR|
+Zinajevac|45.358|15.446|HR|
+Žibrinovec|46.103|16.515|HR|
+Židovinjak|46.058|15.994|HR|
+Žiškovec|46.449|16.434|HR|
+Žigerovci|45.374|17.549|HR|
+Zidarići|45.128|14.578|HR|
+Žirje|43.657|15.653|HR|
+Žitnić|43.833|16.133|HR|
+Zirčica|45.542|16.381|HR|
+Živaja|45.246|16.723|HR|
+Živogošće|43.179|17.173|HR|
+Žigrovec|46.241|16.351|HR|
+Žiroslavlje|45.796|17.543|HR|
+Žitomir|46.015|16.196|HR|
+Žitkovčica|45.598|16.046|HR|
+Žitarka|45.752|15.79|HR|
+Ziliz|48.25|20.8|HU|
+Zichyújfalu|47.133|18.683|HU|
+Zimány|46.425|17.909|HU|
+Zics|46.679|17.977|HU|
+Zinga|39.261|16.917|IT|
+Ziracco|46.112|13.343|IT|
+Zignago|44.278|9.746|IT|
+Zinola|44.314|8.454|IT|
+Zingonia|45.591|9.605|IT|
+Zingone|45.438|9.234|IT|
+Zingone Di Trezzano Sul Naviglio|45.438|9.234|IT|
+Zinasco Nuovo|45.122|9.001|IT|
+Zinasco|45.128|9.03|IT|
+Zia Lisa|37.67|14.885|IT|
+Zisa|38.132|13.336|IT|
+Zinggen|46.63|11.469|IT|
+Zianigo|45.47|12.09|IT|
+Zimella|45.331|11.377|IT|
+Zion Mall|0.391|35.468|KE|
+Ziwa|0.944|34.846|KE|
+Žiogelių k.|54.017|23.967|LT|
+Židonių k.|54.367|24.333|LT|
+Žilinčiskių k.|54.367|24.333|LT|
+Živulčiškės k.|54.4|24.007|LT|
+Zizėnų k.|54.3|24.033|LT|
+Žiūkų k.|54.5|24.25|LT|
+Žiūrų k.|54.167|24.167|LT|
+Žilinų k.|54.254|24.496|LT|
+Žilinėlių k.|54.254|24.496|LT|
+Žilvičių k.|54.233|23.817|LT|
+Žinėnų k.|55.183|24.433|LT|
+Žieveliškių k.|55.183|24.217|LT|
+Žiūkiškių k.|54.8|24.45|LT|
+Žiežmarių vienk.|54.8|24.45|LT|
+Žirgaičių k.|54.8|24.45|LT|
+Žiūronų k.|54.844|24.309|LT|
+Žibavičių k.|54.867|24.6|LT|
+Žiegždrių k.|54.952|23.764|LT|
+Zizų k.|54.917|23.667|LT|
+Žiogaičių k.|55.25|23.833|LT|
+Žitaičių k.|55.4|23.733|LT|
+Žilvyčių k.|55.45|24.033|LT|
+Žirnenkos k.|55.45|24.033|LT|
+Žilionių k.|55.35|24.4|LT|
+Žiūronių k.|54.533|23.883|LT|
+Žiegždžių k.|54.533|23.883|LT|
+Žideikonių k.|54.6|24.167|LT|
+Žičkiškės k.|55.374|23.122|LT|
+Žieveliškės k.|55.403|22.898|LT|
+Žibulių k.|55.415|23.141|LT|
+Žiobrių k.|55.717|21.117|LT|
+Žiaukų k.|55.554|21.327|LT|
+Žibininkų k.|55.97|21.386|LT|
+Žiogelių k.|56.017|21.25|LT|
+Žirnikų k.|56.192|21.315|LT|
+Zidlingų k.|55.349|21.483|LT|
+Žiogaičių k.|55.359|21.702|LT|
+Žiogų k.|55.52|21.621|LT|
+Žirniškių k.|54.602|23.419|LT|
+Živavodės k.|54.602|23.419|LT|
+Žiūrų k.|54.652|23.032|LT|
+Žirgėnų k.|54.454|22.711|LT|
+Žiogaičių k.|54.602|23.419|LT|
+Žirnių k.|54.95|23.05|LT|
+Žilių k.|54.938|23.162|LT|
+Žiūrių k.|54.938|23.162|LT|
+Zizonių k.|56.2|24.75|LT|
+Zizonių vienk.|56.041|24.966|LT|
+Žirgeliškių k.|56.041|24.966|LT|
+Žiūriškių k.|55.833|24.967|LT|
+Žiogų k.|55.883|25.2|LT|
+Žiežmariškių k.|55.933|24.9|LT|
+Žilių k.|55.933|24.9|LT|
+Žižmelių k.|55.708|24.442|LT|
+Žižmių k.|55.708|24.442|LT|
+Žibartonių k.|55.617|24.125|LT|
+Žibartonių vienk.|55.617|24.125|LT|
+Žiaunų k.|55.833|24.7|LT|
+Žiliškių k.|55.833|24.7|LT|
+Žiližių k.|56.059|24.404|LT|
+Žiukų k.|56.025|24.169|LT|
+Židonių k.|56.025|24.169|LT|
+Žižmių k.|56.167|24.211|LT|
+Žilpamūšio k.|56.083|24.526|LT|
+Zirnajų k.|55.967|25.583|LT|
+Žiogiškio k.|55.967|25.583|LT|
+Žiūkeliškių k.|55.783|25.683|LT|
+Žilių k.|55.917|25.483|LT|
+Žiobiškio k.|56.102|25.326|LT|
+Žiopelių k.|56.25|22.75|LT|
+Ziniūnų k.|56.24|23.615|LT|
+Žiurių k.|56.359|23.25|LT|
+Žilaičių k.|55.567|22.95|LT|
+Žibuoklių k.|55.603|22.69|LT|
+Žiaunės k.|55.811|22.883|LT|
+Žirginės k.|55.642|22.837|LT|
+Žilaičių k.|55.6|23.2|LT|
+Žirnainių k.|55.594|22.739|LT|
+Zigmantiškių k.|56.07|23.877|LT|
+Žičiūnų k.|56.272|24.0|LT|
+Zimbiškių k.|56.086|23.973|LT|
+Žiūronų k.|55.842|23.517|LT|
+Žinėnų k.|55.842|23.517|LT|
+Žilionių k.|55.7|23.875|LT|
+Žitiškių k.|55.583|23.417|LT|
+Zigmantinės k.|55.933|23.317|LT|
+Žilių k.|56.003|22.937|LT|
+Žiogų k.|56.074|23.235|LT|
+Žiogai|56.048|23.216|LT|
+Žiburių k.|55.244|22.466|LT|
+Žilučių k.|55.311|22.031|LT|
+Žilių k.|55.564|22.451|LT|
+Žirniškių k.|55.076|22.58|LT|
+Žindaičių k.|55.074|22.384|LT|
+Žibintų k.|55.083|23.283|LT|
+Žiogaičių k.|56.317|22.333|LT|
+Židikų k.|56.418|22.11|LT|
+Žibikų k.|56.233|22.517|LT|
+Žilaičių k.|55.719|21.931|LT|
+Žilvičių k.|55.981|22.247|LT|
+Žiogės k.|55.885|22.455|LT|
+Žiograkalnio k.|55.895|22.526|LT|
+Žibučių k.|55.417|25.267|LT|
+Žilvičių k.|55.417|25.267|LT|
+Žiogų k.|55.417|25.267|LT|
+Zizdros k.|55.417|25.192|LT|
+Žibučių k.|55.433|24.917|LT|
+Žiurlių k.|55.517|24.75|LT|
+Žiedonių k.|55.6|24.85|LT|
+Zigmantavos k.|55.583|25.317|LT|
+Zirnajų k.|55.667|25.85|LT|
+Žibakių k.|55.533|26.433|LT|
+Zigmantiškių k.|55.533|26.383|LT|
+Žilėniškio k.|55.397|26.393|LT|
+Žiūrų k.|55.233|25.417|LT|
+Žičkų k.|55.2|25.483|LT|
+Žičkelių k.|55.2|25.483|LT|
+Žiediškių k.|55.067|25.65|LT|
+Žiediškėlės k.|55.067|25.65|LT|
+Žibėčių l k.|55.184|25.379|LT|
+Žibėčių ll k.|55.184|25.379|LT|
+Žiežulių k.|55.184|25.379|LT|
+Žiezdrių k.|55.45|25.817|LT|
+Žiezdrelės k.|55.35|25.817|LT|
+Žirgapievio vs.|55.6|25.833|LT|
+Žitniškių k.|54.8|25.533|LT|
+Žilviškių k.|54.825|25.508|LT|
+Žingių k.|54.825|25.508|LT|
+Žirginių vienk.|54.667|24.667|LT|
+Žiežmarkos vienk.|54.767|24.8|LT|
+Žikaronių k.|54.609|24.728|LT|
+Zinkiškių k.|54.638|24.934|LT|
+Žiežulio k.|54.667|24.667|LT|
+Žilinčiškių k.|54.609|24.728|LT|
+Žižmų k.|54.2|25.617|LT|
+Ziboliškės k.|55.15|26.167|LT|
+Žirneliškės k.|55.0|25.783|LT|
+Žingių vienk.|55.0|25.783|LT|
+Zibalai|55.1|24.983|LT|
+Žindulių k.|55.075|24.967|LT|
+Žiūrų k.|55.075|24.967|LT|
+Žibėnų k.|55.056|25.011|LT|
+Žieveliškių k.|55.067|24.7|LT|
+Žičkų k.|55.083|24.767|LT|
+Zittig|49.745|6.345|LU|
+Ziedāni|56.611|25.361|LV|
+Ziedugravas|56.645|25.121|LV|
+Ziemeri|57.533|27.061|LV|
+Zirgadobe|57.053|27.482|LV|
+Žīgurova|57.243|27.692|LV|
+Žīguri|57.243|27.692|LV|
+Ziedoņi|56.412|24.105|LV|
+Zīlāni|56.271|25.993|LV|
+Ziedkalne|56.435|23.48|LV|
+Zīperi|56.048|27.265|LV|
+Zimaši|55.844|27.101|LV|
+Zigmaņi|56.189|27.512|LV|
+Ziemeļblāzma|57.365|24.472|LV|
+Ziļi|56.452|27.758|LV|
+Zirgi|56.257|27.791|LV|
+Zibla|56.801|27.736|LV|
+Žiževa|56.364|28.133|LV|
+Ziļi|56.377|28.113|LV|
+Zitiški|56.584|27.72|LV|
+Zilais Akmens|56.162|27.179|LV|
+Zibergova|56.264|26.594|LV|
+Zīmeļi|56.547|27.247|LV|
+Zīdi|56.41|27.386|LV|
+Zimkas|56.663|27.146|LV|
+Zileņi|56.651|27.303|LV|
+Zīmeļovka|56.598|27.081|LV|
+Zirkova|56.58|27.084|LV|
+Žierkļi|56.212|27.216|LV|
+Zirņi|56.675|22.216|LV|
+Zilaiskalns|57.558|25.208|LV|
+Ziras|57.172|21.576|LV|
+Zirdzinieki|56.087|26.519|LV|
+Židina|55.927|26.9|LV|
+Ziemeļu Ivanova|56.099|26.413|LV|
+Ziemupe|56.748|21.077|LV|
+Zirara|34.492|-5.508|MA|
+Ziaida|33.496|-7.099|MA|
+Zirnesti|46.011|28.163|MD|
+Zimbreni|46.837|28.848|MD|
+Zirovnica|41.674|20.586|MK|
+Zidilovo|42.225|22.396|MK|
+Zilakoma|-12.091|34.056|MW|
+Zingwangwa|-15.819|35.015|MW|
+Zieuwent|52.007|6.518|NL|
+Zijldijk|53.394|6.759|NL|
+Zijdewind|52.742|4.839|NL|
+Zijderveld|51.942|5.137|NL|
+Zizo|-12.347|-76.165|PE|
+Zipizu|-10.557|-75.415|PE|
+Ziarat Kaka Sahib|33.925|72.036|PK|
+Zimnik|51.01|16.256|PL|
+Zimne Wody|50.386|16.335|PL|
+Zielone Ludowe|50.401|16.351|PL|
+Ziemnice|51.2|16.245|PL|
+Zimna Woda|51.318|16.106|PL|
+Zimnica|51.155|17.391|PL|
+Zielenice|50.826|16.987|PL|
+Zielony Dom|51.501|16.929|PL|
+Zielonka|51.271|15.144|PL|
+Zieleniec|52.685|18.853|PL|
+Zielonka|53.057|17.951|PL|
+Zielonczyn|53.154|17.806|PL|
+Zielnowo|53.378|18.866|PL|
+Ziemowity|52.617|18.157|PL|
+Zielonowo|52.964|17.796|PL|
+Zielińsk|52.657|18.696|PL|
+Zielonka|53.4|17.71|PL|
+Zieleńszczyzna|52.849|18.99|PL|
+Zimny Zdrój|52.933|18.905|PL|
+Zielonka|53.661|17.935|PL|
+Zielona Łąka|53.655|17.938|PL|
+Zielonka|53.582|18.128|PL|
+Zieleń|53.207|18.943|PL|
+Zieleniewo|52.405|18.982|PL|
+Zieleniew|52.151|19.379|PL|
+Zieleniew|52.197|19.195|PL|
+Zieleniec|52.319|19.196|PL|
+Zielęcice|51.574|19.076|PL|
+Zimne|52.062|19.027|PL|
+Zielkowice|52.087|19.973|PL|
+Zielona Góra|51.709|19.679|PL|
+Ziębów|51.427|20.218|PL|
+Zimne Wody|51.568|19.272|PL|
+Zielęcin|51.218|19.093|PL|
+Zieleń|51.963|18.772|PL|
+Zielonka|50.978|19.427|PL|
+Zielone|51.712|20.157|PL|
+Ziemięcin|51.838|18.546|PL|
+Zielęcin|51.736|18.519|PL|
+Ziemiary|52.052|20.184|PL|
+Ziąbki|52.115|20.16|PL|
+Ziewanice|51.988|19.691|PL|
+Zielonka|50.829|22.164|PL|
+Zielona|50.997|22.673|PL|
+Ziółków|51.332|22.813|PL|
+Zimna Woda|51.797|22.235|PL|
+Zieleniec|51.734|22.885|PL|
+Zienki|51.472|23.085|PL|
+Zielony Kąt|51.653|22.138|PL|
+Zielonka|51.641|21.818|PL|
+Zimno|50.507|23.723|PL|
+Zimno-Kolonia|50.508|23.706|PL|
+Zielone|50.499|23.285|PL|
+Zielomyśl|52.528|15.772|PL|
+Zielony Bór|52.298|14.678|PL|
+Zielątkowo|52.761|15.68|PL|
+Zimna Brzeźnica|51.653|15.82|PL|
+Ziębikowo|51.799|14.899|PL|
+Zieleniec|51.728|14.981|PL|
+Zielona|50.11|20.454|PL|
+Zięby|49.655|20.183|PL|
+Ziemianiny|49.698|20.171|PL|
+Ziębowo|49.786|19.977|PL|
+Zimnodół|50.248|19.617|PL|
+Zielona|50.16|20.155|PL|
+Zielenice|50.286|20.187|PL|
+Zielona|52.718|20.551|PL|
+Ziemięcin|51.824|20.674|PL|
+Zieleniec|51.588|21.224|PL|
+Zienie|52.171|22.827|PL|
+Ziemaki|53.004|21.348|PL|
+Zimnowoda|52.279|21.782|PL|
+Zieluminek|52.912|20.138|PL|
+Ziomek|53.213|21.232|PL|
+Zielona|52.935|20.854|PL|
+Zielonki|52.88|20.933|PL|
+Zielonka|51.391|20.529|PL|
+Ziomaki|52.226|22.136|PL|
+Zielonki-Parcela|52.248|20.821|PL|
+Zielonki-Wieś|52.257|20.814|PL|
+Zieleniec|52.604|21.837|PL|
+Zielonka Nowa|51.349|21.633|PL|
+Zielonka Stara|51.343|21.641|PL|
+Ziemiany|52.873|20.047|PL|
+Zieluń-Osada|53.175|19.851|PL|
+Zieluń|53.176|19.858|PL|
+Zielona|53.091|19.966|PL|
+Zimolza|52.97|19.834|PL|
+Zimna Woda|51.944|20.605|PL|
+Zimnice|51.901|20.552|PL|
+Zielonkowice|50.728|17.268|PL|
+Zielęcice|50.868|17.413|PL|
+Zielina|50.439|17.793|PL|
+Zieleniec|50.924|17.82|PL|
+Ziemiełowice|51.042|17.742|PL|
+Zielony Dąb|51.023|17.687|PL|
+Zimnice Wielkie|50.56|17.934|PL|
+Zimnice Małe|50.569|17.943|PL|
+Zielona|50.601|18.325|PL|
+Zimna Wódka|50.437|18.314|PL|
+Zimna Woda|49.758|21.563|PL|
+Zielonka|50.267|22.029|PL|
+Ziempniów|50.325|21.244|PL|
+Zielona|53.152|23.305|PL|
+Zielona|53.056|23.838|PL|
+Zimnochy-Świechy|52.946|23.079|PL|
+Zimnochy-Susły|52.941|23.072|PL|
+Zimna|53.483|21.688|PL|
+Zielony Gaj|53.525|23.265|PL|
+Zielone Kamedulskie|54.083|22.878|PL|
+Zielone Królewskie|54.064|22.869|PL|
+Zielone Drugie|54.055|22.848|PL|
+Ziółkowo|53.94|22.772|PL|
+Zielony Dwór|54.195|17.702|PL|
+Zielin Górny|54.27|17.122|PL|
+Zielin|54.245|17.099|PL|
+Zielona Chocina|53.893|17.402|PL|
+Zielona Huta|53.844|17.409|PL|
+Zielątkowo|53.721|17.415|PL|
+Zielona Wieś|54.129|18.188|PL|
+Zimne Zdroje|54.12|18.236|PL|
+Zielenin|54.124|18.092|PL|
+Zimny Dwór|54.019|17.71|PL|
+Zimowiska|54.56|16.913|PL|
+Zielona Góra|53.878|18.464|PL|
+Zimne Zdroje|53.823|18.16|PL|
+Zielnowo|54.617|18.041|PL|
+Zielonki|53.98|19.157|PL|
+Zimnowoda|51.024|18.73|PL|
+Ziemięcice|50.369|18.705|PL|
+Ziętek|50.574|18.648|PL|
+Zielonki|50.352|20.916|PL|
+Zielonki|50.547|20.128|PL|
+Zięblice|50.3|20.555|PL|
+Zielonka|50.731|21.246|PL|
+Ziemblice|50.553|21.106|PL|
+Zimnowoda|50.632|21.239|PL|
+Zięby|54.272|20.354|PL|
+Zielonka|53.171|19.765|PL|
+Zielno|54.003|19.783|PL|
+Zielonka Pasłęcka|53.994|19.697|PL|
+Zielony Grąd|54.089|19.605|PL|
+Zimnochy|54.026|19.961|PL|
+Zielony Gaj|54.074|21.849|PL|
+Zielony Lasek|53.875|21.596|PL|
+Zielkowo|53.585|19.732|PL|
+Zieleń|53.744|19.451|PL|
+Zielony Lasek|53.671|21.434|PL|
+Zimna Woda|53.452|20.593|PL|
+Zielonówek|54.033|22.465|PL|
+Zielonowo|53.602|20.379|PL|
+Ziemaki|53.773|19.864|PL|
+Zielonka|53.596|21.035|PL|
+Zimna Woda|53.671|21.163|PL|
+Zielone|53.507|21.224|PL|
+Zieleniec Mały|53.431|21.088|PL|
+Zieleniec|53.423|21.114|PL|
+Ziemiany|54.264|22.089|PL|
+Zielony Ostrów|54.317|21.569|PL|
+Zielonowo|52.917|16.32|PL|
+Zieleń|52.547|17.834|PL|
+Ziółkowo|51.833|17.061|PL|
+Zimnowoda|51.879|17.301|PL|
+Ziemlin|51.741|16.925|PL|
+Ziemin|52.098|16.375|PL|
+Zielęcin|52.172|16.383|PL|
+Zielenie|52.282|18.585|PL|
+Zieleniec|52.261|18.975|PL|
+Ziemięcin|52.453|18.492|PL|
+Zielonka|52.441|18.561|PL|
+Ziemnice|51.937|16.764|PL|
+Zielona Chojna|52.612|15.935|PL|
+Zielona Góra|53.135|17.278|PL|
+Zielona Łąka|51.873|17.801|PL|
+Zielątkowo|52.559|16.801|PL|
+Zielonka|52.554|17.112|PL|
+Zimin|52.296|17.155|PL|
+Zielona Wieś|51.573|16.947|PL|
+Zielonagóra|52.714|16.526|PL|
+Zielniczki|52.267|17.255|PL|
+Zielniki|52.254|17.269|PL|
+Zimotki|51.999|18.656|PL|
+Zieliniec|52.257|17.649|PL|
+Zimochowiec|52.116|17.739|PL|
+Zieleniewo|53.109|15.621|PL|
+Ziemsko|53.469|15.695|PL|
+Zielonczyn|53.698|14.666|PL|
+Zielin|53.943|15.216|PL|
+Zielin|52.805|14.572|PL|
+Zielonka|53.895|14.987|PL|
+Zieleniewo|54.149|15.55|PL|
+Zieleniewo|54.003|16.339|PL|
+Ziębrze|54.188|16.004|PL|
+Zielenica|54.242|16.619|PL|
+Zielnowo|54.434|16.489|PL|
+Zieleniewo|53.354|14.931|PL|
+Ziemomyśl B|53.189|15.3|PL|
+Ziemomyśl A|53.178|15.325|PL|
+Zielonowo|53.864|16.562|PL|
+Zido|41.864|-7.039|PT|
+Zimbreira|37.103|-8.674|PT|
+Zimbral de Cima|37.233|-8.144|PT|
+Zimbreira|37.244|-8.3|PT|
+Zimbral|37.194|-7.667|PT|
+Zimbral|37.096|-8.831|PT|
+Zimbreiros|32.75|-16.817|PT|
+Zibreira da Fé|39.014|-9.17|PT|
+Zibreira de Fetais|39.035|-9.16|PT|
+Zibreira|39.073|-9.186|PT|
+Zimbreira|39.576|-7.834|PT|
+Zimbreirinhas|39.563|-7.907|PT|
+Zibreira|39.483|-8.61|PT|
+Zimão|41.444|-7.661|PT|
+Zimbru|46.336|22.389|RO|
+Zimandcuz|46.256|21.382|RO|
+Zigoneni|45.092|24.68|RO|
+Zidurile|44.578|25.168|RO|
+Zilişteanca|45.25|26.87|RO|
+Zimbru|46.056|27.767|RO|
+Zimţi|46.76|25.049|RO|
+Zizinca|46.545|27.747|RO|
+Zimbru|44.318|26.936|RO|
+Žitkovac|43.511|21.692|RS|
+Žitni Potok|43.09|21.575|RS|
+Žirovnica|44.118|21.026|RS|
+Žiča|43.694|20.654|RS|
+Zinkgruvan|58.817|15.083|SE|
+Zion Road|1.291|103.833|SG|
+Zion Close|1.293|103.831|SG|
+Zidani Most|46.088|15.173|SI|
+Žibritov|48.391|18.984|SK|
+Žiar|48.438|20.273|SK|
+Žíp|48.364|20.203|SK|
+Žírovce|48.793|21.468|SK|
+Žirany|48.378|18.175|SK|
+Žitavce|48.202|18.301|SK|
+Žihárec|48.072|17.887|SK|
+Žikava|48.444|18.382|SK|
+Žitavany|48.4|18.419|SK|
+Žipov|48.966|21.085|SK|
+Žitná-Radiša|48.767|18.349|SK|
+Žiar|49.131|19.665|SK|
+Ziyaretpayamli|37.766|38.326|TR|
+Ziyaret|37.735|38.58|TR|
+Zirekli|39.042|42.974|TR|
+Zincirkale|39.246|42.7|TR|
+Ziyaret|39.22|42.903|TR|
+Ziyaret|39.803|42.984|TR|
+Ziyaret|40.685|35.869|TR|
+Zirlankaya|37.021|31.023|TR|
+Ziyaret|41.208|42.286|TR|
+Ziyaretli|37.667|28.317|TR|
+Ziyaret|38.2|39.643|TR|
+Ziyaret|38.333|40.562|TR|
+Ziyaret|40.276|41.316|TR|
+Ziyaret|36.161|36.351|TR|
+Zincirlikuyu|38.317|27.322|TR|
+Zincirlikuyu|41.04|34.203|TR|
+Zile|38.303|35.459|TR|
+Zincidere|38.636|35.59|TR|
+Ziraman|38.808|28.733|TR|
+Ziyanlar|38.228|28.682|TR|
+Ziyaret|38.905|41.245|TR|
+Zilkale|40.929|40.958|TR|
+Zincirliköprü|41.01|40.575|TR|
+Ziamet|41.047|30.357|TR|
+Zincirlitaş|40.793|40.247|TR|
+Ziyaret|39.33|39.062|TR|
+Zincirliçay|37.849|39.578|TR|
+Ziyaret|36.857|38.03|TR|
+Zivanli|37.217|38.388|TR|
+Zincirkiran|38.546|44.111|TR|
+Zincir|39.885|34.291|TR|
+Zigana|40.613|39.365|TR|
+Zincirli|38.004|32.837|TR|
+Zincirlikuyu|38.929|33.114|TR|
+Ziyaret|38.237|41.257|TR|
+Ziyaret|38.154|41.73|TR|
+Ziyapaşa|37.176|35.205|TR|
+Zincirli|37.104|36.676|TR|
+Ziyaret|37.475|37.702|TR|
+Zindancilar|41.206|31.534|TR|
+Ziyaretköy|41.785|32.743|TR|
+Ziyamet|40.326|37.556|TR|
+Zirconia|35.215|-82.457|US|
+Zionville|36.319|-81.748|US|
+Zionhill|40.484|-75.394|US|
+Zionsville|40.473|-75.526|US|
+Zieglerville|40.29|-75.503|US|
+Zion Grove|40.914|-76.193|US|
+Zjazuļova|56.065|27.808|LV|
+Zjabki|56.568|27.089|LV|
+Zladisch|46.876|12.965|AT|
+Zlatting|46.883|13.5|AT|
+Zlan|46.717|13.583|AT|
+Zlabern|48.717|16.533|AT|
+Zlem|47.551|14.022|AT|
+Zlatten|47.367|15.317|AT|
+Zličín|50.062|14.29|CZ|
+Žleby|49.465|16.631|CZ|
+Zlatá Koruna|48.855|14.37|CZ|
+Žlábek|48.761|14.087|CZ|
+Žlíbky|48.745|14.298|CZ|
+Zlivice|49.357|14.104|CZ|
+Zlešice|49.139|13.86|CZ|
+Zlukov|49.193|14.745|CZ|
+Zlátenka|49.423|15.059|CZ|
+Zlatkov|49.492|16.256|CZ|
+Zlatý Kopec|50.437|12.845|CZ|
+Zlatá|50.113|12.566|CZ|
+Zliv|50.36|15.233|CZ|
+Žlunice|50.302|15.382|CZ|
+Zlíčko|50.484|16.221|CZ|
+Zlíč|50.414|16.064|CZ|
+Zlatá Olešnice|50.62|15.948|CZ|
+Zlatá Olešnice|50.709|15.354|CZ|
+Žlábek|50.568|15.296|CZ|
+Zlatý Potok|50.079|16.815|CZ|
+Zlatníky|49.943|17.83|CZ|
+Žlebské Chvalovice|49.893|15.567|CZ|
+Žlebská Lhotka|49.899|15.555|CZ|
+Žlíbek|49.163|13.576|CZ|
+Zliv|49.83|12.803|CZ|
+Zlenice|49.879|14.733|CZ|
+Žloukovice|50.015|13.956|CZ|
+Zliv|49.768|15.025|CZ|
+Zlosyň|50.278|14.369|CZ|
+Zlončice|50.229|14.358|CZ|
+Zlonín|50.216|14.508|CZ|
+Zlatá|50.042|14.725|CZ|
+Zlatníky|49.96|14.48|CZ|
+Zlovědice|50.265|13.394|CZ|
+Zlínské Paseky|49.224|17.667|CZ|
+Zlámanka|49.239|17.377|CZ|
+Zlobice|49.302|17.313|CZ|
+Zlámanec|49.13|17.628|CZ|
+Zleć|46.074|15.908|HR|
+Zlatar-Bistrica|46.011|16.095|HR|
+Zlatna Greda|45.722|18.866|HR|
+Zlobin|45.294|14.653|HR|
+Zlarin|43.697|15.836|HR|
+Zlogonje|46.259|15.986|HR|
+Žlebina|45.796|17.543|HR|
+Žlebec Gorički|45.892|15.739|HR|
+Žlebec Pušćanski|45.91|15.778|HR|
+Žlibinų k.|55.911|21.844|LT|
+Žliobiškio k.|55.7|24.983|LT|
+Žlaugtų k.|54.313|25.293|LT|
+Žlobnova|56.32|27.973|LV|
+Zlotnišķi|56.12|27.027|LV|
+Zlēkas|57.124|21.829|LV|
+Zloti|46.694|28.898|MD|
+Złotno|50.421|16.393|PL|
+Złotniki|51.158|16.155|PL|
+Złotniki Lubańskie|51.013|15.34|PL|
+Złoty Potok|51.012|15.371|PL|
+Złotów|51.357|17.285|PL|
+Złotówek|51.354|17.246|PL|
+Zła Wieś|53.238|18.233|PL|
+Złotowo|52.561|18.387|PL|
+Złotopole|52.871|19.149|PL|
+Złowody|52.732|19.206|PL|
+Zławieś Mała|53.106|18.334|PL|
+Złotoria|52.991|18.713|PL|
+Złotowo|52.871|18.035|PL|
+Złotniki|52.749|17.708|PL|
+Żłobnica|51.224|19.251|PL|
+Zleszyn|52.191|19.599|PL|
+Złotniki|52.221|19.487|PL|
+Złaków Kościelny|52.196|19.816|PL|
+Złaków Borowy|52.229|19.801|PL|
+Złotniki|51.874|19.065|PL|
+Złotniki-Kolonia|51.889|19.049|PL|
+Złotowizna|51.535|18.597|PL|
+Złote|51.458|18.485|PL|
+Złota|51.773|20.147|PL|
+Złota Góra|51.16|18.436|PL|
+Żłobek|51.459|23.566|PL|
+Złojec|50.776|23.11|PL|
+Złoty Potok|52.216|15.367|PL|
+Złotnik|51.691|15.202|PL|
+Złotniki|50.1|20.271|PL|
+Złydachy|49.61|20.205|PL|
+Złotne|49.503|20.752|PL|
+Złockie|49.371|20.889|PL|
+Złota Góra|51.853|20.8|PL|
+Złotowo|52.99|20.125|PL|
+Złota Góra|53.308|21.617|PL|
+Złotki-Stara Wieś|52.751|22.433|PL|
+Złotki-Pułapki|52.752|22.438|PL|
+Złotki-Przeczki|52.754|22.432|PL|
+Złotokłos|52.005|20.907|PL|
+Złotopole|52.697|20.119|PL|
+Złotopolice|52.47|20.511|PL|
+Złota|52.196|20.078|PL|
+Złotki|52.64|21.98|PL|
+Złe Borki|52.864|19.991|PL|
+Żłobizna|50.84|17.457|PL|
+Złotówka|50.888|17.542|PL|
+Złotogłowice|50.509|17.373|PL|
+Złotniki|50.601|17.893|PL|
+Źlinice|50.586|17.935|PL|
+Żłobek|49.344|22.687|PL|
+Złotniki|50.322|21.414|PL|
+Złota Wieś|53.264|23.238|PL|
+Złotoria|53.275|23.255|PL|
+Złotniki|52.971|23.157|PL|
+Złotoria|53.174|22.932|PL|
+Żłobin|54.089|23.251|PL|
+Złota Góra|53.901|17.426|PL|
+Złotowo|53.791|17.997|PL|
+Złe Mięso|53.827|18.106|PL|
+Zła Wieś|54.192|18.604|PL|
+Złota Góra|54.275|18.093|PL|
+Złotowo|54.022|19.217|PL|
+Złoty Potok|50.708|19.434|PL|
+Złochowice|50.918|18.822|PL|
+Złożeniec|50.43|19.647|PL|
+Złatna|49.499|19.182|PL|
+Złotniki|50.754|20.248|PL|
+Złota Woda|50.779|21.046|PL|
+Złota|50.659|21.678|PL|
+Złotnica|54.032|19.306|PL|
+Złotowo|53.515|19.812|PL|
+Złote Pole|54.199|21.494|PL|
+Złota Góra|53.437|20.614|PL|
+Złotna|53.993|19.902|PL|
+Złotniki Wielkie|51.89|18.176|PL|
+Złotniki Małe|51.886|18.143|PL|
+Złotniki Małe-Kolonia|51.894|18.138|PL|
+Złotniki|51.789|18.359|PL|
+Złota|52.215|18.834|PL|
+Złotków|52.397|18.127|PL|
+Złotkowy|52.054|18.2|PL|
+Złotowo|52.441|18.465|PL|
+Złotkowo|52.512|16.838|PL|
+Złotniczki|52.498|17.241|PL|
+Złotoryjsko|52.569|16.962|PL|
+Złakowo|54.524|16.724|PL|
+Złotowo|53.214|16.099|PL|
+Zlătari|46.507|27.117|RO|
+Zlagna|45.378|22.3|RO|
+Zlatiţa|45.527|22.444|RO|
+Zlătari|44.457|23.751|RO|
+Zlodica|47.367|26.937|RO|
+Zlagna|46.033|24.473|RO|
+Zlata|43.875|25.023|RO|
+Zlot|44.008|21.985|RS|
+Zlatica|45.386|20.583|RS|
+Zlodol|43.934|19.673|RS|
+Zlatari|43.387|21.158|RS|
+Zlatno|48.519|19.819|SK|
+Zlatá Idka|48.753|21.005|SK|
+Zlatná na Ostrove|47.767|17.967|SK|
+Zlatno|48.465|18.313|SK|
+Zlaté|49.34|21.201|SK|
+Zlatá Baňa|48.953|21.421|SK|
+Zlatník|48.967|21.542|SK|
+Zlaté Klasy|48.122|17.421|SK|
+Žlkovce|48.461|17.718|SK|
+Zlatníky|48.713|18.123|SK|
+Zliechov|48.952|18.435|SK|
+Zmuck|46.982|14.312|AT|
+Zmuln|46.703|14.243|AT|
+Zmöllach|47.35|14.967|AT|
+Zmišovice|49.496|15.19|CZ|
+Zminný|50.027|15.865|CZ|
+Zmala|36.251|1.24|DZ|
+Zmajevac|45.802|18.809|HR|
+Žman|43.972|15.113|HR|
+Žmirklių k.|54.0|23.65|LT|
+Žmirklių k.|56.359|23.25|LT|
+Žmuidzini|55.973|27.059|LV|
+Żmigród-Wodociągi|51.486|16.932|PL|
+Żmigródek Pod Lasem|51.494|16.888|PL|
+Żmigródek|51.487|16.914|PL|
+Żmijewo|53.3|19.397|PL|
+Żmijewko|53.313|19.386|PL|
+Zmyślona|51.233|18.809|PL|
+Zmożna Wola|51.304|19.721|PL|
+Zmyślona|51.158|18.485|PL|
+Zmyślona|51.334|18.274|PL|
+Żmudź|51.024|23.673|PL|
+Żmijowiska|51.219|21.885|PL|
+Żmiarki|51.607|23.016|PL|
+Żminne|51.66|22.786|PL|
+Żmiąca|49.747|20.516|PL|
+Żmijewo-Trojany|53.014|20.499|PL|
+Żmijewo Kościelne|53.021|20.489|PL|
+Żmijewo-Ponki|53.002|20.489|PL|
+Żmijewo-Kuce|53.002|20.53|PL|
+Żmijewo-Gaje|52.995|20.503|PL|
+Żmijewek-Mans|52.997|21.809|PL|
+Żmijewo-Zagroby|52.997|21.822|PL|
+Żmijewek Włościański|52.994|21.797|PL|
+Żmijków|51.401|20.897|PL|
+Zmysłówka|49.603|21.899|PL|
+Zmysłówka|50.156|22.405|PL|
+Żmijowiska|50.026|23.19|PL|
+Zmarłe|50.918|19.966|PL|
+Zmyślanka|51.758|18.214|PL|
+Zmyślona Słupska|51.219|18.067|PL|
+Żmijowiec|52.664|15.828|PL|
+Zmyślona Parzynowska|51.357|17.875|PL|
+Zmyślona Ligocka|51.396|17.758|PL|
+Zmysłowo|51.702|16.947|PL|
+Zmysłowo|51.636|17.204|PL|
+Zmysłowo|52.288|17.232|PL|
+Zmogotin|45.097|22.471|RO|
+Zmeuret|45.34|26.155|RO|
+Zmeurătu|45.15|24.183|RO|
+Zňátky|49.192|16.142|CZ|
+Znětínek|49.47|15.927|CZ|
+Znosim|49.7|14.87|CZ|
+Žnjidarići - Znidarici|45.401|13.719|HR|
+Znož|46.121|16.081|HR|
+Znicos k.|54.3|23.433|LT|
+Znotiņi|56.264|26.594|LV|
+Znūteņi|56.677|27.345|LV|
+Znaniewo|52.518|18.67|PL|
+Żnin-Wieś|52.848|17.693|PL|
+Żniatyn|50.478|23.978|PL|
+Znamirowice|49.736|20.697|PL|
+Znamiączki|52.792|21.543|PL|
+Znoski|53.374|22.771|PL|
+Znakowo|54.023|17.205|PL|
+Znojów|50.765|20.726|PL|
+Zorkot|33.541|69.734|AF|
+Zoukougbeu|6.762|-6.864|CI|
+Zouan-Hounien|6.919|-8.207|CI|
+Zongga|29|85.25|CN|
+Zongyang|30.699|117.204|CN|
+Zoumi|34.803|-5.345|MA|
+Zoogocho|17.24|-96.243|MX|
+Zonkwa|9.785|8.291|NG|
+Zombo|2.514|30.909|UG|
+Zolakar|40.126|45.374|AM|
+Zovk|40.207|44.694|AM|
+Zovuni|40.238|44.505|AM|
+ZORRO HUARCUNA|-28.267|-64.942|AR|
+ZONDA|-31.55|-68.733|AR|
+ZONA RURAL DE MIRASOL|-36.17|-63.913|AR|
+ZONA RURAL DE VERTIZ|-35.663|-63.763|AR|
+ZONA URBANA NORTE|-35.933|-64.375|AR|
+St. Michael am Zollfeld|46.718|14.381|AT|
+Zollfeld|46.7|14.35|AT|
+Zosen|46.958|14.554|AT|
+Zojach|46.783|14.217|AT|
+Zödl|46.818|13.698|AT|
+Zogelsgraben|47.925|14.981|AT|
+Zogelsdorf|48.617|15.817|AT|
+Zöbing|48.483|15.683|AT|
+Zögersbach|47.993|15.547|AT|
+Zöbring|48.317|15.15|AT|
+Zogelsdorf|48.214|15.228|AT|
+Zöfing|48.281|16.022|AT|
+Zottmann|48.291|14.454|AT|
+Zoitzach|47.167|13.817|AT|
+Zöbing|47.017|15.75|AT|
+Zoerle-Parwijs|51.09|4.871|BE|
+Zolder|51.025|5.31|BE|
+Zonnegem|50.927|3.909|BE|
+Zoutenaaie|51.048|2.755|BE|
+Zortéa|-27.497|-51.509|BR|
+Zofingen PostFinance|47.289|7.963|CH|
+Zofingen PF|47.289|7.963|CH|
+Zofingen Postfinance UBS|47.289|7.963|CH|
+Zofingen PF UBS|47.289|7.963|CH|
+Zofingen PF UBS Verarb.|47.289|7.963|CH|
+Zollbrück|46.975|7.766|CH|
+Zollikon Dorf|47.343|8.595|CH|
+Zona Bananera|10.796|-74.178|CO|
+Zoopigi|34.863|33.016|CY|
+Zouvalka|49.27|17.012|CZ|
+Žofina Huť|48.806|14.899|CZ|
+Žofín|50.886|14.551|CZ|
+Žopy|49.333|17.609|CZ|
+Zollchow|52.528|12.21|DE|
+Zootzen|53.153|13.211|DE|
+Landratsamt Zollernalbkreis|48.274|8.857|DE|
+AOK - Die Gesundheitskasse Zollernalb|48.278|8.853|DE|
+Zöschingen|48.674|10.325|DE|
+Zölkow|53.563|11.821|DE|
+Zotzenheim|49.867|7.967|DE|
+Dresden Gompitz, Zöllmen|51.041|13.611|DE|
+Zorbau|51.192|12.023|DE|
+Zörnigall|51.87|12.755|DE|
+Zobbenitz|52.404|11.368|DE|
+Zöllnitz|50.873|11.641|DE|
+Zona Universitaria|18.688|-69.99|DO|
+Zona Colonial|18.592|-69.894|DO|
+Zona Franca de Los Alcarrizos|19.15|-70.7|DO|
+Zona Franca Industrial de Herrera|18.503|-69.914|DO|
+Zone Industrielle|36.106|1.203|DZ|
+Zorg Seghir|35.889|7.111|DZ|
+Zorg El Kebir|35.889|7.111|DZ|
+Zounina|36.651|4.705|DZ|
+Zoubai|36.653|4.967|DZ|
+Zouzfana|32.008|-1.248|DZ|
+Zoubia|32.135|-1.02|DZ|
+Zouzamane|36.365|4.069|DZ|
+Zouatna|36.483|3.433|DZ|
+Zouabria|36.448|3.526|DZ|
+Zouaouna|36.359|3.595|DZ|
+Zouitine|35.668|8.012|DZ|
+Zone Ouest|34.906|-1.299|DZ|
+Zorgane|34.724|-1.658|DZ|
+Zourig|35.14|-0.613|DZ|
+Zouia|34.599|-1.783|DZ|
+Zourana|34.682|-1.479|DZ|
+Zoubihet|35.407|1.974|DZ|
+Zoubga|36.546|4.26|DZ|
+Zoubga|36.709|4.466|DZ|
+Zone Des Parcs|36.716|4.226|DZ|
+Zone Industrielle|36.719|3.275|DZ|
+Zouava|36.745|3.18|DZ|
+Zouitna|36.586|5.721|DZ|
+Zouitna|36.412|6.596|DZ|
+Zouamik|36.166|3.098|DZ|
+Zoubiria|36.07|2.901|DZ|
+Zounday|35.962|3.155|DZ|
+Zorg|35.78|0.128|DZ|
+Zouabine|35.892|0.233|DZ|
+Zouadnia|35.792|0.161|DZ|
+Zorgue|35.404|0.166|DZ|
+Zoua|35.48|0.456|DZ|
+Zouaoucha|36.197|4.788|DZ|
+Zouggara|36.6|3.486|DZ|
+Zoghrami Ali|36.823|8.341|DZ|
+Zoui|35.296|7.355|DZ|
+Zouabi|36.188|7.961|DZ|
+Zouabi|36.227|6.047|DZ|
+Zougara|36.068|2.48|DZ|
+Zoudj Smaa|36.077|2.097|DZ|
+Zouatnia|36.119|2.07|DZ|
+Zouggala|36.146|2.006|DZ|
+Zouina|35.406|-0.881|DZ|
+Zouanif Fouaga|35.25|-1.55|DZ|
+Zouanif Tehata|35.25|-1.55|DZ|
+Zouitel|32.504|3.91|DZ|
+Zouil|32.365|3.829|DZ|
+Zouabi|35.721|0.77|DZ|
+Zoubeida|35.905|0.584|DZ|
+Zouaidia|35.568|0.604|DZ|
+Zofre|37.185|-2.205|ES|
+Zorrilla|36.815|-4.17|ES|
+Zorera De Porcio|43.224|-5.888|ES|
+Zorera De Las Llamas|43.224|-5.888|ES|
+Zorerina|43.432|-6.691|ES|
+Zoreda Baja|43.266|-5.571|ES|
+Zoreda Alta|43.266|-5.571|ES|
+Zorita De Los Molinos|40.769|-4.699|ES|
+Zorita Del Paramo|42.603|-4.359|ES|
+Zorita|41.042|-5.756|ES|
+Zorita De Valverdon|41.042|-5.756|ES|
+Zorita De La Loma|42.238|-5.022|ES|
+Zorio|38.696|-2.4|ES|
+Zolle|42.888|-7.638|ES|
+Zos|42.042|-7.665|ES|
+Zolina|42.768|-1.584|ES|
+Zoroquiain|42.74|-1.497|ES|
+Zollo-Elexalde|43.192|-2.939|ES|
+Zoteux|50.611|1.879|FR|
+Zouafques|50.813|2.053|FR|
+Zommange|48.824|6.804|FR|
+Zoufftgen|49.462|6.133|FR|
+Zoebersdorf|48.794|7.525|FR|
+Zoza|41.718|9.07|FR|
+Zoljani|45.132|18.32|HR|
+Žonti|45.412|13.906|HR|
+Zoričići|45.23|13.719|HR|
+Zorkovac na Kupi|45.639|15.404|HR|
+Zorkovac|45.583|15.517|HR|
+Zorkovac Vivodinski|45.639|15.404|HR|
+Zoljan|45.487|18.16|HR|
+Zoretići|45.373|14.471|HR|
+Zokov Gaj|45.594|17.878|HR|
+Zók|46.009|18.097|HU|
+Zola|44.49|11.218|IT|
+Zocco|45.496|10.004|IT|
+Zoccorino|45.697|9.254|IT|
+Zoie|45.11|7.093|IT|
+Zornasco|46.117|8.516|IT|
+Zolfare|37.539|13.646|IT|
+Zone|44.049|10.373|IT|
+Zoldo Alto|46.375|12.127|IT|
+Zoppe' Di Cadore|46.386|12.174|IT|
+Zoppe'|45.888|12.406|IT|
+Zombe|-1.451|38.235|KE|
+Žostautų k.|54.8|24.45|LT|
+Žostautų k.|55.266|23.643|LT|
+Zopelskių k.|55.533|23.233|LT|
+Zomčinės k.|54.602|23.419|LT|
+Zovodos k.|54.4|23.233|LT|
+Žoliškio k.|56.083|24.526|LT|
+Žostarčių k.|55.842|23.517|LT|
+Zoliškių k.|55.311|22.031|LT|
+Zobelijos k.|55.491|22.181|LT|
+Zobielų k.|56.05|21.817|LT|
+Zorūbų k.|55.719|21.931|LT|
+Zoviškių k.|55.683|25.367|LT|
+Zokorių k.|55.687|26.107|LT|
+Zosuli|56.825|27.195|LV|
+Žogi|56.818|27.306|LV|
+Zobukalns|57.053|27.482|LV|
+Zogadi|57.07|27.64|LV|
+Žogova|57.237|27.806|LV|
+Zorģi|56.565|24.167|LV|
+Zofina|56.37|27.773|LV|
+Zobļova|56.814|27.512|LV|
+Žoglova|56.225|28.095|LV|
+Zolva|56.212|26.86|LV|
+Zosini|56.336|26.268|LV|
+Žogotas|56.396|27.429|LV|
+Žogotas|56.682|27.02|LV|
+Žogoti|56.647|27.378|LV|
+Zosna|56.328|27.337|LV|
+Žogotas|56.72|27.367|LV|
+Žocene|57.542|22.71|LV|
+Žogi|56.336|26.268|LV|
+Zoumi|35.084|-5.005|MA|
+Zoco Jemis De Anyera|35.713|-5.697|MA|
+Zouada|35.047|-6.059|MA|
+Zoudj Bghal|34.603|-2.218|MA|
+Zoualet|33.918|-5.741|MA|
+Zouair|32.453|-6.292|MA|
+Zolotievca|46.736|29.19|MD|
+Zolonceni|47.246|29.138|MD|
+Zorile|47.457|28.738|MD|
+Zolozolo|-11.854|33.608|MW|
+Zolekere|-10.803|33.805|MW|
+Zomba Mountain Reserve|-15.43|35.418|MW|
+Zomba CBD|-15.43|35.418|MW|
+Zorgvlied|52.921|6.254|NL|
+Zoelmond|51.942|5.309|NL|
+Zonnemaire|51.714|3.948|NL|
+Zoeterwoude|52.119|4.498|NL|
+Zona Libre|9.367|-79.77|PA|
+Zoto Pampa|-8.79|-77.507|PE|
+Zona|-16.006|-71.828|PE|
+Zorralla|-15.152|-71.797|PE|
+Zoca|-15.29|-73.07|PE|
+Zorin|-6.593|-79.177|PE|
+Zonanga Alta|-5.813|-78.85|PE|
+Zognad|-6.804|-78.734|PE|
+Zonapata|-13.086|-72.026|PE|
+Zorrapata|-13.051|-72.473|PE|
+Zorrapata|-13.108|-73.121|PE|
+Zonakishiato|-12.453|-73.175|PE|
+Zonabamba|-12.627|-75.014|PE|
+Zonapampa|-12.627|-75.014|PE|
+Zoracucho|-12.817|-74.829|PE|
+Zora|-12.553|-75.08|PE|
+Zoraqocha|-13.409|-74.946|PE|
+Zora|-13.906|-75.057|PE|
+Zorropag Estancia|-10.398|-76.123|PE|
+Zona A|-8.794|-76.304|PE|
+Zona E el Triunfo|-8.78|-76.457|PE|
+Zona D|-8.847|-76.348|PE|
+Zona C|-8.769|-76.481|PE|
+Zona B|-8.809|-76.368|PE|
+Zorro Huayin|-10.311|-76.528|PE|
+Zotani Perene Bajo Zotani|-10.85|-74.941|PE|
+Zona Patria|-10.893|-75.148|PE|
+Zorag|-11.728|-75.789|PE|
+Zorrillo|-7.784|-77.841|PE|
+Zorrocoto|-6.848|-79.902|PE|
+Zorronto|-6.833|-79.319|PE|
+Zonamasa|-12.006|-76.246|PE|
+Zonza|-10.792|-77.3|PE|
+Zora Cota|-16.336|-70.456|PE|
+Zoralaya|-16.299|-70.439|PE|
+Zorro Pununan|-10.84|-76.22|PE|
+Zona Letigio|-5.399|-80.611|PE|
+Zona Ventura|-5.423|-80.609|PE|
+Zorritos|-4.437|-80.272|PE|
+Zorritos|-4.825|-80.063|PE|
+Zoña|-4.643|-80.409|PE|
+Zona Lago|-15.28|-69.846|PE|
+Zona Baja Aziruni|-15.786|-70.576|PE|
+Zona Alta Aziruni|-15.825|-70.689|PE|
+Zona Media Aziruni|-15.822|-70.63|PE|
+Zona Agricola|-8.449|-74.554|PE|
+Zorrillos|-8.434|-75.212|PE|
+Zona Patria|-8.471|-75.075|PE|
+Zofiówka|51.559|15.986|PL|
+Żółkiewka|50.976|16.307|PL|
+Żołnowo|52.768|18.77|PL|
+Zosin|52.784|18.825|PL|
+Żołędowo|53.216|18.067|PL|
+Zosin|52.983|19.153|PL|
+Zofijówka|52.614|18.169|PL|
+Żółwiny|52.563|18.235|PL|
+Zofiewo|53.093|19.608|PL|
+Żółwiniec|53.554|17.854|PL|
+Zofiówka|51.492|19.432|PL|
+Zosinów|52.185|19.702|PL|
+Zosinek|52.246|19.157|PL|
+Zofiówka|51.767|19.149|PL|
+Zosin|51.467|19.443|PL|
+Zofiów|51.77|20.461|PL|
+Zofianów|51.784|20.38|PL|
+Zofia|51.28|18.809|PL|
+Żółtańce-Kolonia|51.117|23.444|PL|
+Żółtańce|51.107|23.425|PL|
+Zosin|50.855|24.111|PL|
+Zofianka Górna|50.697|22.458|PL|
+Zofianka Dolna|50.699|22.489|PL|
+Zosin|51.081|23.02|PL|
+Żółkiew-Kolonia|50.906|22.825|PL|
+Żółkiew|50.885|22.852|PL|
+Żółkiewka-Osada|50.912|22.834|PL|
+Zofipole|50.968|21.885|PL|
+Zofian|51.391|22.412|PL|
+Zofianówka|51.541|22.352|PL|
+Zosin|51.186|22.316|PL|
+Zofiówka|51.305|22.829|PL|
+Zofijówka|51.743|22.369|PL|
+Zofibór|51.832|22.361|PL|
+Zosin|51.135|22.022|PL|
+Zofianka|51.267|22.114|PL|
+Zosinek|51.082|22.216|PL|
+Zosinowo|51.87|22.654|PL|
+Zosin|51.612|22.126|PL|
+Żółwin|52.46|15.641|PL|
+Żółwin|52.812|15.638|PL|
+Zofipole|50.087|20.235|PL|
+Żochy|52.766|20.584|PL|
+Zofiówka|51.765|20.696|PL|
+Zofiówka|51.155|21.537|PL|
+Żochy|52.97|21.827|PL|
+Żochowo|52.88|21.991|PL|
+Żochowo Stare|52.634|20.096|PL|
+Żochówek|52.628|20.119|PL|
+Zofiówka|52.423|19.695|PL|
+Żołędowo|52.593|20.638|PL|
+Żółwin|52.104|20.732|PL|
+Żochowo|52.841|19.578|PL|
+Żółtowo|52.773|19.581|PL|
+Zosin|52.229|20.316|PL|
+Żółkwy|52.405|22.405|PL|
+Żochy|52.566|22.089|PL|
+Zofinin|52.417|21.648|PL|
+Zopowy-Osiedle|50.168|17.756|PL|
+Zopowy|50.153|17.758|PL|
+Zorzów|50.99|17.874|PL|
+Zofijówka|51.017|17.893|PL|
+Żółków|49.709|21.475|PL|
+Żohatyn|49.728|22.344|PL|
+Żółtki-Kolonia|53.164|23.001|PL|
+Żółtki|53.166|22.975|PL|
+Żołoćki|52.639|22.938|PL|
+Zosin|53.143|22.124|PL|
+Żodzie|53.437|22.744|PL|
+Zofiówka|53.341|22.984|PL|
+Żołna|53.906|17.24|PL|
+Żółno|54.156|17.803|PL|
+Żoruchowo|54.57|17.191|PL|
+Żochowo|54.454|17.4|PL|
+Zofiówka|50.605|20.923|PL|
+Zołcza-Ugory|50.366|20.96|PL|
+Zofiówka|50.828|20.955|PL|
+Zochcinek|50.816|21.396|PL|
+Zochcin|50.828|21.37|PL|
+Zofiówka|50.38|21.155|PL|
+Żołędnik|54.241|20.448|PL|
+Żółwiniec|54.064|19.442|PL|
+Zocie|53.93|22.746|PL|
+Żoń|52.92|17.152|PL|
+Zofiowo|52.914|16.511|PL|
+Żółcz|52.415|17.602|PL|
+Żółków|52.064|17.579|PL|
+Zosin|51.308|17.971|PL|
+Żółwieniec|52.407|18.343|PL|
+Zosinki|52.032|18.155|PL|
+Zofia|52.37|18.488|PL|
+Żołędzin|52.749|16.938|PL|
+Żołędnica|51.653|16.893|PL|
+Żodyń|52.115|15.991|PL|
+Żółwino|53.285|15.685|PL|
+Żółwinko|53.132|15.77|PL|
+Żółte|53.59|15.839|PL|
+Żółcin|53.593|15.82|PL|
+Żołędowo|53.416|15.849|PL|
+Żółwia|53.555|14.867|PL|
+Żółwia Błoć|53.598|14.862|PL|
+Żórawki|53.224|14.498|PL|
+Żórawie|53.218|14.517|PL|
+Żółcino|53.995|14.772|PL|
+Żółwino|53.95|14.587|PL|
+Żółtew|53.513|14.453|PL|
+Żółtnica|53.673|16.806|PL|
+Żołędno|53.782|15.984|PL|
+Zona da Estação|37.655|-8.404|PT|
+Zoio|41.748|-6.92|PT|
+Zouparria do Monte|40.29|-8.438|PT|
+Zouparria do Campo|40.231|-8.524|PT|
+Zorro|40.203|-8.354|PT|
+Zorrinhos de Baixo|37.418|-7.514|PT|
+Zorrinhos de Cima|37.418|-7.514|PT|
+Zona Franca Industrial|32.705|-16.766|PT|
+Zorrão|40.402|-7.519|PT|
+Zorro|39.772|-8.27|PT|
+Zona de Expansão|38.028|-8.427|PT|
+Zonho|40.817|-7.819|PT|
+Zona Granja Mi Abuela|-25.477|-54.768|PY|
+Zona Estancia Itavo|-25.048|-54.699|PY|
+Zona de Estancias|-22.462|-57.294|PY|
+Zona San Carlos|-22.278|-57.287|PY|
+Zona Estancias|-22.258|-57.688|PY|
+Zona de Estancias|-23.366|-56.434|PY|
+Zona de Estancias|-22.605|-56.966|PY|
+Zona de Estancias|-22.831|-56.813|PY|
+Zona de Estancias|-24.967|-56.856|PY|
+Zorrilla Kue|-25.772|-56.277|PY|
+Zona de Estancias Dr. Bottrell|-25.6|-56.392|PY|
+Zona Alta|-27.331|-55.868|PY|
+Zona Aka Karaja|-26.988|-55.459|PY|
+Zona de Estancias|-26.61|-56.916|PY|
+Zona de Estancias|-26.469|-57.123|PY|
+Zona de Estancias Villa Franca|-26.471|-58.139|PY|
+Zorrilla Kue|-25.676|-56.878|PY|
+Zona Alta|-25.451|-57.16|PY|
+Zona Montelindo|-23.953|-58.495|PY|
+Zona Rio Negro|-24.141|-58.472|PY|
+Zona Pozo Azul|-24.048|-58.03|PY|
+Zona Moisés Galeano|-24.327|-58.304|PY|
+Zona Tacuara|-24.708|-57.949|PY|
+Zona Estancia Golondrina|-24.971|-57.756|PY|
+Zona Confuso|-24.992|-57.595|PY|
+Zona Cerrito|-24.9|-57.536|PY|
+Zona Pechugón|-24.765|-57.663|PY|
+Zona Pinasco|-22.402|-58.49|PY|
+Zona Zalazar|-22.857|-58.941|PY|
+Zona Rio Verde|-23.157|-59.139|PY|
+Zona la Patria|-22.826|-58.527|PY|
+Zona Ceibo|-22.957|-58.076|PY|
+Zona Puerto Militar|-23.489|-57.776|PY|
+Zona Montelindo|-23.695|-58.629|PY|
+Zona Santa Catalina|-23.76|-58.025|PY|
+Zona Buena Vista|-24.006|-57.517|PY|
+Zona Estancia Villa Rey|-24.67|-57.342|PY|
+Zona Pfanell|-24.374|-57.387|PY|
+Zona Rio Verde Villa Hayes|-25.074|-57.488|PY|
+Zona Remansito|-25.134|-57.623|PY|
+Zona Chaco'i|-25.227|-57.633|PY|
+Zona Beterete Kue|-25.319|-57.684|PY|
+Zona de Ninfa - Sub-Urbano|-24.747|-58.411|PY|
+Zona de Ninfa|-24.8|-58.283|PY|
+Zona de Ganadera Espinillo|-24.96|-57.992|PY|
+Zona Pariri|-25.125|-57.769|PY|
+Zona Laguna Pora|-22.425|-59.235|PY|
+Zona Rosa Mística|-22.771|-59.392|PY|
+Zona Cruce Pioneros|-22.669|-59.758|PY|
+Zona Campo Aceval|-23.152|-59.872|PY|
+Zona Lolita|-23.081|-59.708|PY|
+Zona Zalazar|-22.933|-59.322|PY|
+Zona Paratodo|-23.206|-59.555|PY|
+Zona Gondra|-23.278|-59.876|PY|
+Zona Ávalos Sánchez|-23.464|-59.938|PY|
+Zona Cruce Douglas|-23.466|-59.576|PY|
+Zona Gral. Díaz|-23.677|-60.249|PY|
+Zona General Díaz|-23.731|-60.567|PY|
+Zona Tte Rojas Silva|-23.918|-60.189|PY|
+Zona Esteban Martínez|-23.997|-59.71|PY|
+Zona San Isidro|-23.678|-59.317|PY|
+Zona Cabo Cano|-24.369|-59.346|PY|
+Zona Fortín Caballero|-24.05|-59.365|PY|
+Zona la Esperanza|-23.894|-58.908|PY|
+Zona Cadete Pando|-24.348|-58.939|PY|
+Zona Triángulo|-24.547|-58.737|PY|
+Zona Estero Guasu|-24.595|-58.577|PY|
+Zona Cabo Talavera|-24.754|-58.551|PY|
+Zona de Estancias Norte|-23.662|-57.077|PY|
+Zolabarrieta|-24.064|-57.026|PY|
+Zona Florida|-20.672|-59.154|PY|
+Zona Tte. Martínez|-20.735|-59.576|PY|
+Zona Jaguarete Kora|-20.655|-58.342|PY|
+Zona Corralito|-20.388|-58.776|PY|
+Zona Toro Pampa Este|-20.924|-58.346|PY|
+Zona Ribera Olimpo|-20.932|-58.027|PY|
+Zona Toro Pampa Oeste|-20.957|-58.71|PY|
+Zona Montanía|-21.605|-59.792|PY|
+Zona Puerto Guarani|-21.195|-58.004|PY|
+Zona Rieder|-21.281|-58.65|PY|
+Zona Centinela|-21.837|-58.974|PY|
+Zona Puerto Casado|-22.213|-58.078|PY|
+Zona Yacyreta|-19.926|-58.551|PY|
+Zona Agua Dulce|-19.783|-59.443|PY|
+Zona Bahía Negra Poty|-20.218|-58.255|PY|
+Zona Cruce a Carmelo Peralta|-21.607|-58.543|PY|
+Zona Ribera Carmelo Peralta|-21.571|-58.138|PY|
+Zona General Garay|-20.898|-61.971|PY|
+Zona Teniente Pico|-21.051|-60.667|PY|
+Zona la Patria|-20.962|-61.34|PY|
+Zona Hernandarias|-21.891|-61.468|PY|
+Zona Remonia|-22.113|-60.542|PY|
+Zona la Rosaleda|-22.088|-60.895|PY|
+Zona Ochoa|-21.833|-60.837|PY|
+Zona Campo Karen|-22.097|-61.316|PY|
+Zona Pozo Hondo Sub-Urbano|-22.373|-62.515|PY|
+Zona Pozo Hondo|-22.176|-62.406|PY|
+Zona Mayor Infante Rivarola|-21.714|-62.143|PY|
+Zona Pedro P Peña|-22.465|-62.164|PY|
+Zona Pelicano|-22.477|-61.864|PY|
+Zona  Pratts Gill|-22.268|-61.702|PY|
+Zona Mbutureta|-22.346|-61.124|PY|
+Zona Joel Estigarribia|-22.608|-61.334|PY|
+Zona Campo Vía|-22.821|-60.323|PY|
+Zona Campo Grande|-22.987|-60.135|PY|
+Zona Ayala Velázquez|-22.907|-61.184|PY|
+Zona Agropil|-23.128|-61.481|PY|
+Zona el Solitario|-22.773|-61.796|PY|
+Zona Margariño|-23.218|-60.985|PY|
+Zona Santa Marta|-23.253|-60.459|PY|
+Zona Ávalos Sánchez|-23.455|-60.3|PY|
+Zona Teniente Pico|-21.077|-60.358|PY|
+Zona Teniente Martínez|-21.143|-59.989|PY|
+Zona Teniente Montanía|-21.837|-60.233|PY|
+Zona Kalal|-22.248|-59.792|PY|
+Zoreni|46.897|24.276|RO|
+Zoiţani|48.056|26.966|RO|
+Zoiţa|45.3|27.033|RO|
+Zorile|45.493|22.063|RO|
+Zoina|45.057|22.454|RO|
+Zorlencior|45.476|22.01|RO|
+Zorenii de Vale|46.788|24.076|RO|
+Zorile|44.075|27.935|RO|
+Zoltan|45.918|25.852|RO|
+Zorzila|44.935|22.996|RO|
+Zorleşti|45.091|23.72|RO|
+Zorleasca|44.42|24.46|RO|
+Zolt|45.756|22.257|RO|
+Zorani|45.872|22.279|RO|
+Zombor|48.137|19.447|SK|
+Zohor|48.317|16.983|SK|
+Zorlu|41.294|41.71|TR|
+Zobu|39.213|29.619|TR|
+Zorabat|39.113|41.406|TR|
+Zoğalli|39.825|37.777|TR|
+Zoğalliçukur|40.608|36.538|TR|
+Zorlu|36.733|38.953|TR|
+Zöhrecik|36.89|37.891|TR|
+Zopran|41.125|32.636|TR|
+Zoe|37.687|-83.67|US|
+Zortman|47.77|-108.592|US|
+Zoar|40.614|-81.422|US|
+Zrnětín|49.792|16.198|CZ|
+Zruč|49.807|13.425|CZ|
+Zrara Djillali Ghanem|36.792|3.052|DZ|
+Zrazria|35.979|4.747|DZ|
+Zrazih|36.077|2.097|DZ|
+Zraknia|35.797|0.76|DZ|
+Zrinski Topolovac|46.018|16.756|HR|
+Zrinska|45.8|17.15|HR|
+Žrnovac|45.45|14.942|HR|
+Žreme|45.368|16.606|HR|
+Zrinski Brđani|45.123|16.326|HR|
+Zrin|45.192|16.369|HR|
+Zrinska Draga|45.123|16.326|HR|
+Zrinj Lukački|45.861|17.39|HR|
+Zrmanja Vrelo|44.194|16.057|HR|
+Zrmanja|44.154|16.068|HR|
+Zrinšćina|46.008|16.343|HR|
+Zrizer|34.587|-4.618|MA|
+Zrigate|31.688|-4.178|MA|
+Źródła|51.16|16.726|PL|
+Źródła|52.805|19.435|PL|
+Zrazim|52.786|17.529|PL|
+Źrebięta|52.147|18.944|PL|
+Zrąbiec|51.006|19.654|PL|
+Zrąb|50.813|23.319|PL|
+Źrebce|50.751|22.932|PL|
+Źródła|50.038|19.509|PL|
+Zręczyce|49.889|20.219|PL|
+Zręcin|49.665|21.69|PL|
+Żrobki|53.767|22.75|PL|
+Zrębice Drugie|50.721|19.328|PL|
+Zrębice Pierwsze|50.73|19.335|PL|
+Zrecze Duże|50.608|20.803|PL|
+Zrecze Małe|50.608|20.782|PL|
+Zrecze Chałupczańskie|50.597|20.803|PL|
+Zrębin|50.443|21.235|PL|
+Żrekie|52.217|18.369|PL|
+Zschaitz-Ottewig|51.175|13.2|DE|
+Hartenstein Zschocken|50.671|12.651|DE|
+Sandersdorf Zscherndorf|51.617|12.267|DE|
+Zsadány|46.917|21.5|HU|
+Zsana|46.406|19.681|HU|
+Zsujta|48.5|21.283|HU|
+Zsebeháza|47.511|17.191|HU|
+Zsira|47.458|16.677|HU|
+Zsáka|47.133|21.433|HU|
+Zselickislak|46.311|17.799|HU|
+Zselicszentpál|46.308|17.82|HU|
+Zselickisfalud|46.273|17.742|HU|
+Zsurk|48.412|22.22|HU|
+Zsarolyán|47.949|22.591|HU|
+Zsédeny|47.342|16.903|HU|
+Zsennye|47.113|16.815|HU|
+Zurmat|33.438|69.028|AF|
+Zuitou|34.062|107.313|CN|
+Zuitai|33.331|105.605|CN|
+Zunhua|40.179|117.959|CN|
+Zufre|37.833|-6.333|ES|
+Žumberak|45.75|15.433|HR|
+Zurmi|12.777|6.784|NG|
+Zurite|-13.455|-72.256|PE|
+Zumarraga|11.639|124.842|PH|
+Zurzuna|41.121|43.13|TR|
+ZUBERBUHLER|-27.717|-61.367|AR|
+ZULEMITA|-39.717|-70.592|AR|
+ZURITA|-26.683|-65.727|AR|
+Zuchen|46.636|13.457|AT|
+Zuleithen|48.146|15.656|AT|
+Züggen|47.433|16.217|AT|
+Zudersdorf|48.345|14.604|AT|
+Zulissen|48.583|14.417|AT|
+Zupfing|48.248|13.671|AT|
+Zuckau|48.059|13.531|AT|
+Zugtal|47.233|14.483|AT|
+Zumsteins|-37.084|142.412|AU|
+Zuytdorp|-27.71|114.165|AU|
+Züvüc|38.863|48.335|AZ|
+Zulzeke|50.792|3.571|BE|
+Zuidschote|50.916|2.837|BE|
+Zufikon|47.345|8.358|CH|
+Zuzgen|47.524|7.9|CH|
+Zuzwil BE|47.05|7.467|CH|
+Zumholz|46.757|7.294|CH|
+Züberwangen|47.465|9.089|CH|
+Zuzwil SG|47.475|9.111|CH|
+Zuckenriet|47.487|9.164|CH|
+Zullwil|47.388|7.604|CH|
+Zuben|47.603|9.231|CH|
+Zugerberg|47.141|8.532|CH|
+Egg b. Zürich|47.294|8.69|CH|
+Zürich|47.395|8.449|CH|
+Zürich Mülligen SC|47.395|8.449|CH|
+Zürich PF|47.383|8.531|CH|
+Zürich CS PZ|47.383|8.531|CH|
+Zürich Voice Publishing|47.383|8.531|CH|
+Zürich Voice Pub|47.383|8.531|CH|
+Zürich Helsana|47.383|8.531|CH|
+Zürich Versich.|47.383|8.531|CH|
+Zürich R Digest|47.383|8.531|CH|
+Zürich Reader's Digest|47.383|8.531|CH|
+Zürich ETH-Hönggerberg|47.383|8.531|CH|
+Zürich IBRS local|47.383|8.531|CH|
+Zürich Sonderdienste|47.383|8.531|CH|
+Žumberk|48.797|14.683|CZ|
+Zubčická Lhotka|48.801|14.428|CZ|
+Zubčice|48.794|14.407|CZ|
+Županovice|48.957|15.506|CZ|
+Zubří|49.571|16.124|CZ|
+Žumberk|49.873|15.858|CZ|
+Zubří|49.777|15.801|CZ|
+Zuklín|49.158|13.652|CZ|
+Županovice|49.708|14.299|CZ|
+Zubrnice|50.65|14.22|CZ|
+Zühlsdorf|52.73|13.388|DE|
+Rheinsberg Zühlen|53.083|12.817|DE|
+Volksbank Zuffenhausen eG|48.832|9.17|DE|
+Stuttgart Zuffenhausen|48.833|9.166|DE|
+Zusatzversorgungskasse der bayerischen Gemeinden|48.149|11.622|DE|
+Zusatzversorgungskasse des Baugewerbes|50.07|8.253|DE|
+Züsedom|53.444|14.018|DE|
+Zudar|54.261|13.35|DE|
+Zülow|53.577|11.271|DE|
+Züsow|53.922|11.675|DE|
+Zurich Gruppe Deutschland|50.728|7.096|DE|
+Züsch|49.65|7.0|DE|
+Zuchau|51.854|11.852|DE|
+Zur Rose Pharma Abt. VfG|51.469|11.991|DE|
+Zumbahua|-0.783|-78.722|EC|
+Zumba|-4.863|-79.131|EC|
+Zurmi|-4.251|-78.746|EC|
+Zumbi|-3.894|-78.78|EC|
+Zurreon|37.274|-4.488|ES|
+Zujaira|37.257|-3.805|ES|
+Zurita|41.953|0.46|ES|
+Zureda|43.091|-5.849|ES|
+Zurita|43.346|-3.989|ES|
+Zumel|42.449|-3.814|ES|
+Zurbitu|42.773|-2.773|ES|
+Zuzones|41.622|-3.458|ES|
+Zuares Del Paramo|42.328|-5.683|ES|
+Zulema|39.243|-1.383|ES|
+Zurbaran|39.016|-5.807|ES|
+Zumento|42.513|-7.565|ES|
+Zuñiga|37.799|-1.705|ES|
+Zulema|40.437|-3.324|ES|
+Zubielqui|42.679|-2.067|ES|
+Zufia|42.666|-2.104|ES|
+Zudaire|42.773|-2.134|ES|
+Zulueta|42.745|-1.579|ES|
+Zunzarren|42.85|-1.45|ES|
+Zubiri|42.931|-1.504|ES|
+Zuriain|42.879|-1.567|ES|
+Zuhatzu|42.91|-1.877|ES|
+Zurbao|42.871|-2.618|ES|
+Zubero|43.288|-2.558|ES|
+Zuloaga|43.147|-2.941|ES|
+Zubialde|43.148|-2.852|ES|
+Zubierreka|43.024|-2.177|ES|
+Zubillaga|43.061|-2.441|ES|
+Zubialde|43.269|-2.235|ES|
+Zuia|42.957|-2.82|ES|
+Zumeltzu|42.807|-2.756|ES|
+Zuhatzu|42.84|-2.722|ES|
+Zuazo De Vitoria|42.84|-2.722|ES|
+Zumelzu|42.808|-2.756|ES|
+Zuhatzu Donemiliaga|42.871|-2.412|ES|
+Zuazo De San Millan|42.871|-2.412|ES|
+Zubillaga|42.716|-2.979|ES|
+Zudibiarte|42.865|-2.313|ES|
+Zuhatzu-Kuartango|42.87|-2.887|ES|
+Zuaza|43.1|-3.05|ES|
+Zurbano|42.871|-2.618|ES|
+Zuytpeene|50.795|2.43|FR|
+Zudausques|50.749|2.148|FR|
+Zuani|42.271|9.346|FR|
+ZUNULITO|14.478|-91.328|GT|
+Žuberkovac|45.262|17.217|HR|
+Žuljana|42.894|17.456|HR|
+Žužići|45.232|13.79|HR|
+Županići|45.101|14.057|HR|
+Žuntići|45.115|13.862|HR|
+Žudetići|45.23|13.719|HR|
+Žubrinci|45.358|15.446|HR|
+Žutnica|46.139|15.87|HR|
+Žuta Lokva|44.97|15.064|HR|
+Zubovići|44.524|14.981|HR|
+Županje|45.14|14.633|HR|
+Župić|45.415|16.255|HR|
+Zut|45.029|16.282|HR|
+Župa|43.324|17.132|HR|
+Župa Srednja|43.356|17.14|HR|
+Županec|46.273|16.735|HR|
+Žubrica|45.767|17.55|HR|
+Žunci|45.95|16.433|HR|
+Žukovec|45.852|16.57|HR|
+Zubogy|48.383|20.583|HU|
+Zurgonadio|38.295|15.982|IT|
+Zuppino|40.578|15.283|IT|
+Zugliano|46.008|13.217|IT|
+Zurane|45.633|10.047|IT|
+Zucche|44.986|7.517|IT|
+Zuccaro|45.743|8.346|IT|
+Zuri|40.12|8.876|IT|
+Zuel|46.524|12.148|IT|
+Žuvintų k.|54.4|23.65|LT|
+Zūbiškių k.|54.867|24.6|LT|
+Žuvų k.|54.867|24.6|LT|
+Žuvintos k.|54.717|24.05|LT|
+Zuikaimio k.|55.471|22.929|LT|
+Žudgalio k.|56.067|21.567|LT|
+Žutautų k.|55.921|21.477|LT|
+Zuikiškių k.|54.65|23.467|LT|
+Zubrių k.|54.4|23.233|LT|
+Zūkų k.|54.967|23.5|LT|
+Žuklijų k.|55.067|23.442|LT|
+Zubrių k.|54.938|23.162|LT|
+Zuikinės k.|54.938|23.162|LT|
+Zuikinės k.|55.079|22.976|LT|
+Žumbriockių k.|55.708|24.442|LT|
+Žudžių k.|55.708|24.442|LT|
+Zubrelių k.|56.15|22.8|LT|
+Zubrių k.|56.15|22.8|LT|
+Žukančių k.|56.359|23.25|LT|
+Žūčių k.|56.359|23.25|LT|
+Žukaučiznos k.|55.603|22.69|LT|
+Žutautų k.|55.811|22.883|LT|
+Žuvininkų k.|55.933|23.317|LT|
+Zuikiškės k.|55.833|23.05|LT|
+Žukų k.|55.093|21.892|LT|
+Zuikiškės k.|55.233|22.267|LT|
+Zuikiškių k.|55.244|22.466|LT|
+Žukaičių k.|55.263|22.721|LT|
+Zubrickų k.|55.083|23.283|LT|
+Žukauskų k.|55.667|24.817|LT|
+Žudžgalio k.|55.667|24.817|LT|
+Žūkliškių k.|55.75|25.85|LT|
+Zuikų k.|55.25|26.433|LT|
+Zubiškės k.|55.397|26.393|LT|
+Zujevkos k.|55.217|25.283|LT|
+Zujūnų k.|54.689|25.28|LT|
+Žudiškių k.|54.867|25.067|LT|
+Žudiškių k.|54.689|25.28|LT|
+Žukonių k.|54.85|25.483|LT|
+Žuvyčių k.|54.667|24.667|LT|
+Žukiškių k.|54.638|24.934|LT|
+Žūkų k.|54.638|24.934|LT|
+Žuklijų k.|54.517|24.833|LT|
+Zujų k.|55.25|24.75|LT|
+Žuklių k.|55.175|24.858|LT|
+Žuklių vienk.|55.167|24.767|LT|
+Žukiškės k.|55.0|25.783|LT|
+Žukų k.|55.167|26.053|LT|
+Žukaučiznos k.|55.167|26.053|LT|
+Žuvinčių k.|55.067|24.7|LT|
+Zubelių k.|55.083|24.767|LT|
+Zubki|56.922|27.505|LV|
+Žuras|55.974|27.231|LV|
+Zubri|55.974|27.231|LV|
+Žurilova|55.967|27.59|LV|
+Zundi|56.135|27.367|LV|
+Zukulova|56.024|27.591|LV|
+Zurzi|56.452|27.897|LV|
+Zuzanpole|56.37|27.773|LV|
+Zuji|56.37|27.773|LV|
+Žubuļi|56.357|27.877|LV|
+Žurlova|56.814|27.512|LV|
+Zujova|56.644|27.721|LV|
+Zuzeiši|56.584|27.72|LV|
+Zukuli|56.088|27.011|LV|
+Zujeva|56.565|27.27|LV|
+Žurīli|56.41|27.386|LV|
+Zuiči|56.648|27.225|LV|
+Zuši|56.718|27.348|LV|
+Zuji|56.409|27.04|LV|
+Zūras|57.257|21.608|LV|
+Zundāni|56.425|26.218|LV|
+Žuravki|56.066|26.771|LV|
+Zūsāni|56.066|26.771|LV|
+Zubresti|47.239|28.526|MD|
+Zulu|-13.815|32.969|MW|
+Zuidwolde|52.671|6.427|NL|
+Zuidvelde|53.039|6.461|NL|
+Zuidlaarderveen|53.102|6.75|NL|
+Zuidveld|52.866|6.636|NL|
+Zurich|53.111|5.394|NL|
+Zuidwolde|53.262|6.593|NL|
+Zuurdijk|53.336|6.377|NL|
+Zuidschermer|52.58|4.779|NL|
+Zuidoostbeemster|52.52|4.941|NL|
+Zuiderwoude|52.432|5.038|NL|
+Zuidermeer|52.664|4.976|NL|
+Zuiddorpe|51.232|3.898|NL|
+Zuidzande|51.341|3.449|NL|
+Zuidland|51.823|4.255|NL|
+Zuna|52.332|6.498|NL|
+Zuidveen|52.777|6.112|NL|
+Zuta|-6.482|-77.862|PE|
+Zuton|-6.503|-77.784|PE|
+Zuchi|-6.475|-78.086|PE|
+Zumbiate Puquio|-6.436|-77.531|PE|
+Zura|-15.831|-71.097|PE|
+Zura Zura|-15.831|-71.097|PE|
+Zualanta|-15.015|-72.289|PE|
+Zuela Ccata|-15.147|-74.158|PE|
+Zura|-6.197|-79.092|PE|
+Zunipampa|-12.553|-75.08|PE|
+Zullujuana|-13.883|-74.883|PE|
+Zuero|-11.63|-75.236|PE|
+Zullandas|-7.91|-78.334|PE|
+Zuzupampa|-6.071|-79.356|PE|
+Zuñiga|-12.86|-76.024|PE|
+Zungaro Cocha|-3.829|-73.358|PE|
+Zungaroyali|-10.123|-74.836|PE|
+Zururan|-5.473|-79.505|PE|
+Zurichata|-16.01|-70.329|PE|
+Żukowice|51.671|15.983|PL|
+Zubrza|51.552|16.79|PL|
+Żuchlów|51.681|16.402|PL|
+Żuków|51.544|16.145|PL|
+Żurawiniec|51.176|16.815|PL|
+Żurawice|50.965|16.855|PL|
+Żuchowo|52.849|19.283|PL|
+Żurczyn|53.08|17.782|PL|
+Żurawia|52.97|17.488|PL|
+Żur|53.562|18.361|PL|
+Zuzałka|52.61|19.251|PL|
+Żurawice|52.418|18.915|PL|
+Żużoły|52.801|17.522|PL|
+Żurawieniec|52.262|19.383|PL|
+Żurawieniec|51.796|19.089|PL|
+Żuchowice|51.224|19.552|PL|
+Zuzowy|51.125|19.966|PL|
+Żurawia|51.802|20.431|PL|
+Zuski|51.702|20.418|PL|
+Żurawka|51.812|20.44|PL|
+Żuraw|51.524|18.405|PL|
+Zubki Duże|51.694|20.206|PL|
+Zubki Małe|51.701|20.211|PL|
+Żuki|51.812|23.413|PL|
+Żuki|52.022|23.655|PL|
+Żurawie|50.799|22.788|PL|
+Żułów|50.919|23.379|PL|
+Żulin|51.073|23.187|PL|
+Żurawiniec-Kolonia|51.614|22.553|PL|
+Żurawiniec|51.597|22.553|PL|
+Żuków-Kolonia|51.042|22.783|PL|
+Żuków Pierwszy|51.038|22.776|PL|
+Żuków Drugi|51.035|22.761|PL|
+Żurawiec|51.683|22.182|PL|
+Żulinki|51.839|22.944|PL|
+Żurawniki|51.227|22.84|PL|
+Żulice|50.531|23.806|PL|
+Żurawce|50.383|23.545|PL|
+Żurawce-Osada|50.379|23.608|PL|
+Żuków|51.61|23.41|PL|
+Żurawlów|50.817|23.488|PL|
+Zubowice-Kolonia|50.617|23.585|PL|
+Zubowice|50.622|23.556|PL|
+Żuków|50.786|23.462|PL|
+Żurawnica|50.652|22.965|PL|
+Żuków|51.667|15.751|PL|
+Żubrów|52.478|15.139|PL|
+Zubrzyk|49.386|20.76|PL|
+Żurada|50.251|19.547|PL|
+Zuzinów|52.487|19.373|PL|
+Żuków|52.151|20.646|PL|
+Żurawlówka|52.1|22.846|PL|
+Żuków|52.22|21.517|PL|
+Żurominek|53.0|20.329|PL|
+Zuzela|52.701|22.241|PL|
+Zuzanów|51.921|21.383|PL|
+Żukowo|52.606|19.753|PL|
+Żukowo-Strusie|52.775|20.036|PL|
+Żukowo-Wawrzonki|52.764|20.058|PL|
+Żukówek|52.496|20.271|PL|
+Żukowo Poświętne|52.509|20.229|PL|
+Żukowo|52.501|20.261|PL|
+Żuków|51.341|20.736|PL|
+Żuków|52.235|22.113|PL|
+Żurawin|52.79|19.539|PL|
+Żurawinek|52.778|19.522|PL|
+Żuki|52.781|19.594|PL|
+Żuków|52.273|20.263|PL|
+Żukówka|52.178|20.629|PL|
+Żulin|52.493|21.869|PL|
+Zuzułka|52.485|21.993|PL|
+Żuków|51.988|20.416|PL|
+Zubrzyce|50.136|17.784|PL|
+Żużela|50.426|18.01|PL|
+Zurzyce|50.553|17.174|PL|
+Żurawie|51.02|18.603|PL|
+Żurawin|49.225|22.705|PL|
+Żuków|50.277|23.139|PL|
+Żuk Stary|50.502|22.4|PL|
+Żuk Nowy|50.489|22.403|PL|
+Żuklin|49.983|22.429|PL|
+Żupawa|50.582|21.776|PL|
+Żubracze|49.207|22.279|PL|
+Zubry|53.068|23.817|PL|
+Zubki|53.089|23.815|PL|
+Żuki|53.017|23.249|PL|
+Żuki|53.248|22.729|PL|
+Zubowo|52.847|23.291|PL|
+Zubacze|52.451|23.311|PL|
+Żuki|52.572|23.248|PL|
+Zucielec|53.351|22.697|PL|
+Zubole|53.345|22.668|PL|
+Żubronajcie|54.121|23.129|PL|
+Żubrówka Nowa|54.082|23.152|PL|
+Żubrówka Stara|54.091|23.141|PL|
+Żurobice|52.523|22.933|PL|
+Żuniewo|52.529|22.995|PL|
+Żuki|53.448|23.434|PL|
+Zubrzyca Wielka|53.388|23.715|PL|
+Zubrzyca Mała|53.375|23.726|PL|
+Żubryn|54.174|22.989|PL|
+Żubrynek|54.018|22.797|PL|
+Zusno|54.142|22.668|PL|
+Zusenko|54.208|22.706|PL|
+Żukówko|54.229|17.604|PL|
+Żukowo|53.719|17.811|PL|
+Żukowo|53.855|17.049|PL|
+Żuława|54.234|18.536|PL|
+Żukczyn|54.214|18.605|PL|
+Żuławka|54.223|18.505|PL|
+Żuromino|54.235|17.955|PL|
+Żukowo G|54.351|18.354|PL|
+Żuławki|54.281|18.968|PL|
+Żurawki|53.741|18.387|PL|
+Żuławka Sztumska|54.012|19.249|PL|
+Żuraw|50.785|19.405|PL|
+Zumpy|50.691|18.895|PL|
+Żuków|50.389|20.873|PL|
+Żukowice|50.294|20.731|PL|
+Żurawniki|50.75|21.508|PL|
+Żurawniki|50.379|20.628|PL|
+Żurawica|50.697|21.668|PL|
+Żuków|50.65|21.617|PL|
+Żugienie|54.25|20.088|PL|
+Żurawiec|54.087|19.405|PL|
+Żurejny|53.697|20.084|PL|
+Żurawiniec|51.232|17.928|PL|
+Żurawieniec|52.333|18.682|PL|
+Żukowo|52.615|16.724|PL|
+Żuławka|53.102|17.276|PL|
+Żurawiec|52.122|16.907|PL|
+Żuki|51.998|18.542|PL|
+Żukówek|53.887|16.23|PL|
+Żukowo|53.999|15.313|PL|
+Żuków|53.156|15.11|PL|
+Żukowo|54.291|16.797|PL|
+Żukowo Morskie|54.404|16.374|PL|
+Żukowo|53.28|15.21|PL|
+Zurral|37.492|-7.9|PT|
+Zurrigueira|39.1|-9.226|PT|
+Zuzarte|39.173|-7.272|PT|
+Zuvelcaţi|44.47|24.763|RO|
+Zurbaua|44.49|25.914|RO|
+Zuce|44.698|20.555|RS|
+Žuč|43.201|21.157|RS|
+Zubir Said Drive|1.299|103.849|SG|
+Župkov|48.525|18.63|SK|
+Zubné|49.046|22.062|SK|
+Župčany|49.012|21.159|SK|
+Zubák|49.15|18.216|SK|
+Zubrohlava|49.445|19.512|SK|
+Zuberec|49.262|19.615|SK|
+Zümrütova|36.603|29.808|TR|
+Zümrüt|38.44|40.663|TR|
+Zümrüt|40.55|42.227|TR|
+Zümrütevler|40.948|29.151|TR|
+Zübeydehanim|41.03|29.225|TR|
+Zuhuratbaba|40.964|28.827|TR|
+Zümrüt|41.72|33.206|TR|
+Zümrüt|41.2|36.689|TR|
+Zülfübulak|39.086|44.002|TR|
+Zülfikarköy|39.994|44.146|TR|
+Zümrütköy|41.114|35.508|TR|
+Zumbro Falls|44.243|-92.426|US|
+Zurich|48.584|-109.03|US|
+Zuni|35.068|-108.834|US|
+Zullinger|39.771|-77.627|US|
+Zuni|36.844|-76.811|US|
+Zunin|-33.733|-57.4|UY|
+Zvezdara|44.775|20.532|RS|
+Zvony|56.624|28.816|RU|
+Zvarisht|40.724|20.565|AL|
+Zvartnots|40.165|44.34|AM|
+Zvonovice|49.237|16.965|CZ|
+Zvíkov|48.981|14.617|CZ|
+Zvěrkovice|49.198|14.407|CZ|
+Zvíkov|48.803|14.449|CZ|
+Zvůle|49.1|15.233|CZ|
+Zvíkovské Podhradí|49.427|14.201|CZ|
+Zvěřenice|48.984|14.051|CZ|
+Zvěřetice|49.027|14.247|CZ|
+Zvotoky|49.212|13.758|CZ|
+Zvěstonín|49.514|14.509|CZ|
+Zvěrotice|49.272|14.745|CZ|
+Zvěstovice|49.848|15.513|CZ|
+Zvolenovice|49.163|15.506|CZ|
+Zvěrkovice|49.026|15.863|CZ|
+Zvole|49.494|16.175|CZ|
+Zvíkov|50.212|15.609|CZ|
+Zvole|50.365|15.978|CZ|
+Zvole|49.84|16.914|CZ|
+Zvíkov|49.273|13.411|CZ|
+Zvíkovec|49.954|13.688|CZ|
+Zvěstov|49.633|14.792|CZ|
+Zvoleněves|50.231|14.182|CZ|
+Zvířetice|50.475|14.91|CZ|
+Zvěřínek|50.153|15.006|CZ|
+Zvánovice|49.932|14.78|CZ|
+Zvírotice|49.699|14.302|CZ|
+Zvijerci|45.898|16.853|HR|
+Zvekovica|42.577|18.239|HR|
+Zvečaj|45.367|15.417|HR|
+Zvoneće|45.401|14.262|HR|
+Zvjerinac|43.949|16.216|HR|
+Zvečanje|43.45|16.767|HR|
+Zvonimirovo|45.796|17.543|HR|
+Zvonimirovac|45.705|17.677|HR|
+Zverinac|44.164|14.917|HR|
+Zvonik|45.9|16.638|HR|
+Zvekovac|45.823|16.51|HR|
+Žvirgždėnų k.|54.367|24.333|LT|
+Žvirgždėnų k.|54.617|24.033|LT|
+Žvirgždės k.|55.092|23.625|LT|
+Žvyrynų k.|54.533|23.883|LT|
+Žvirgždės k.|55.429|22.777|LT|
+Žvirgždžių k.|55.415|23.141|LT|
+Zvėgių k.|55.415|23.141|LT|
+Žvirblių k.|55.713|21.403|LT|
+Žvelsėnų k.|55.717|21.483|LT|
+Žvaginių k.|55.583|21.817|LT|
+Žvainių k.|56.067|21.567|LT|
+Zviniškių k.|54.483|23.35|LT|
+Žvirgždaičių k.|54.55|23.15|LT|
+Žvangučių k.|54.784|23.065|LT|
+Žvikinių k.|54.95|23.117|LT|
+Žvirbliškės k.|54.938|23.162|LT|
+Žvirgždaičiai|54.8|23.017|LT|
+Žvirgždaičių k.|54.8|23.017|LT|
+Žvejotgalos k.|56.041|24.966|LT|
+Žvirblių k.|56.041|24.966|LT|
+Žvėrių k.|55.8|24.883|LT|
+Žvirblionių k.|55.733|24.783|LT|
+Žviliūnų k.|55.733|24.783|LT|
+Žvalgaičių k.|55.5|24.5|LT|
+Žvalgų k.|55.65|24.6|LT|
+Žvikų k.|55.833|24.7|LT|
+Žvirblių k.|55.733|24.35|LT|
+Žvirblinių k.|56.167|24.211|LT|
+Zvanagalos k.|56.167|24.211|LT|
+Žvirgždės k.|56.083|24.526|LT|
+Žvirbliškių k.|55.817|25.5|LT|
+Žvirblių k.|56.017|25.217|LT|
+Žvelgaičių k.|56.359|23.25|LT|
+Žvilgių k.|55.634|22.934|LT|
+Žvirblių k.|55.567|22.95|LT|
+Zvirgždelių k.|55.603|22.69|LT|
+Žvirgždžių k.|55.78|22.655|LT|
+Žvynakių k.|55.642|22.837|LT|
+Žvirblonių k.|56.07|23.877|LT|
+Žvigų k.|55.917|23.433|LT|
+Žvirgždės k.|55.407|22.584|LT|
+Žvilių k.|55.491|22.181|LT|
+Žvingiai|55.403|22.023|LT|
+Žvirblaukio k.|55.255|22.919|LT|
+Žvyrių k.|55.125|22.932|LT|
+Žvirblaičių k.|55.911|21.844|LT|
+Žvirgždalių k.|55.911|21.844|LT|
+Žvirblaičių k.|56.033|22.05|LT|
+Žvirgždžių k.|55.885|22.455|LT|
+Žvirblėnų k.|55.433|24.917|LT|
+Zvaniškių k.|55.687|26.107|LT|
+Žvyrių k.|55.317|26.6|LT|
+Žvyriniškės k.|55.25|26.433|LT|
+Žvengliškės k.|55.397|26.393|LT|
+Žvirbliškio k.|55.233|25.417|LT|
+Žvėryno k.|55.067|25.65|LT|
+Žvirbliškio k.|55.067|25.65|LT|
+Žvirinkos k.|55.077|25.26|LT|
+Žvangučių l k.|55.077|25.26|LT|
+Žvaigždakalnio k.|55.184|25.379|LT|
+Žvyrinkos vs.|55.467|25.4|LT|
+Žvėryno k.|54.6|25.733|LT|
+Žvyriškių k.|54.85|25.483|LT|
+Žvynėnų k.|54.8|25.533|LT|
+Žvejų k.|54.667|24.667|LT|
+Žvėryno k.|54.517|24.833|LT|
+Žvynėnų k.|55.217|25.1|LT|
+Žvygonių k.|55.175|24.858|LT|
+Žvyginės k.|55.175|24.858|LT|
+Žvėryno k.|54.167|25.0|LT|
+Žvirbliškės k.|55.15|26.167|LT|
+Žvirbliškės k.|55.267|26.0|LT|
+Žvirblių k.|55.075|24.967|LT|
+Žvagakalnio k.|55.075|24.733|LT|
+Zvonovka|56.84|27.124|LV|
+Zvaigznes|56.901|27.372|LV|
+Zvaigzne|56.401|24.374|LV|
+Zviergzdova|56.348|27.794|LV|
+Zvirgzdene|56.573|27.682|LV|
+Zvīdri|56.327|26.677|LV|
+Zviergža-Varaža|56.44|26.457|LV|
+Zvērgža-Varaža|56.476|26.698|LV|
+Zvejsola|56.679|26.923|LV|
+Zvieri|56.677|27.345|LV|
+Zverinci|56.426|27.498|LV|
+Zvīdriņi|56.513|27.0|LV|
+Zvirgzdi|57.241|22.627|LV|
+Zvindeļiški|55.975|26.889|LV|
+Zvejniekciems|57.308|24.415|LV|
+Zviozdocica|46.48|29.324|MD|
+Zvan|41.288|21.121|MK|
+Zvorsca|43.992|24.177|RO|
+Zvorăneşti|47.213|26.568|RO|
+Zvonce|42.933|22.58|RS|
+Zvezdan|43.901|22.214|RS|
+Zvolenská Slatina|48.563|19.26|SK|
+Zvončín|48.401|17.506|SK|
+Zwanzgerberg|46.583|14.35|AT|
+Zwischenbergen|46.752|14.366|AT|
+Zwein|46.8|14.333|AT|
+Pöckstein-Zwischenwässern|46.911|14.334|AT|
+Zweinitz|46.867|14.233|AT|
+Zwatzhof|46.985|14.159|AT|
+Zweikirchen|46.712|14.266|AT|
+Zwickenberg|46.764|12.981|AT|
+Zwenberg|46.9|13.267|AT|
+Zwischenbergen|46.843|12.906|AT|
+Zwattendorf|46.762|14.165|AT|
+Zwerndorf|48.229|15.724|AT|
+Zwerndorf|48.341|16.837|AT|
+Zweres|48.633|15.0|AT|
+Zwerbach|48.15|15.25|AT|
+Zwingendorf|48.7|16.233|AT|
+Zwentendorf|48.605|16.371|AT|
+Zweiersdorf|47.808|16.039|AT|
+Zwickelsberg|48.035|15.238|AT|
+Zwentendorf an der Donau|48.345|15.91|AT|
+Zwinzen|48.7|15.3|AT|
+Zwettl-Niederösterreich|48.607|15.167|AT|
+Zwettl Stift|48.617|15.2|AT|
+Zwisl|48.178|13.822|AT|
+Zwickledt|48.5|13.481|AT|
+Zwaring|46.909|15.416|AT|
+Zwieselstein|46.938|11.028|AT|
+Zwijnaarde|51.001|3.708|BE|
+Zwalm|50.882|3.728|BE|
+Zwevezele|51.037|3.212|BE|
+Zwieselberg|46.71|7.615|CH|
+Zwischenflüh|46.602|7.502|CH|
+Zweilütschinen|46.626|7.907|CH|
+Zwillikon|47.289|8.431|CH|
+Zweidlen|47.568|8.474|CH|
+Zweite Hand Verlagsgesellschaft mbH|52.505|13.381|DE|
+Zweygart Fachgroßhandel|48.685|8.982|DE|
+Zweigart & Sawitzki|48.71|8.983|DE|
+Zwingenberg|49.419|9.041|DE|
+Zweckverband Stadt-und Kreiskrankenhaus Ansbach|49.319|10.561|DE|
+Bad Zwesten|51.05|9.183|DE|
+Amtsgericht Hamburg Zweigstelle Altona|53.556|9.943|DE|
+Wiesmoor Zwischenbergen|53.367|7.682|DE|
+Bundeswehrkrankenhaus Bad Zwischenahn|53.2|7.998|DE|
+Kurbetriebsgesellschaft Bad Zwischenahn mbH|53.183|8.02|DE|
+Zweckverband Krankenhaus B.O. Mühlenkreisklinik|52.193|8.797|DE|
+Staatsanwaltschaft Dortmund-Zweigstelle Hamm|51.677|7.819|DE|
+Zweifelscheid|50.033|6.25|DE|
+Großtreben-Zwethau|51.604|13.019|DE|
+Agentur für Arbeit Zwickau|50.72|12.484|DE|
+Zweimen|51.362|12.139|DE|
+Zwinge|51.553|10.379|DE|
+Zwischenwasser|46.795|11.911|IT|
+Zweeloo|52.797|6.733|NL|
+Zwinderen|52.723|6.673|NL|
+Zwartemeer|52.719|7.042|NL|
+Zwiggelte|52.881|6.596|NL|
+Zweins|53.189|5.604|NL|
+Zwartebroek|52.179|5.505|NL|
+Zwanenburg|52.379|4.744|NL|
+Zwaag|52.669|5.067|NL|
+Zwaagdijk-West|52.676|5.061|NL|
+Zwammerdam|52.106|4.727|NL|
+Zwartewaal|51.863|4.185|NL|
+Zwartsluis|52.642|6.074|NL|
+Zwierzyniec|51.622|17.386|PL|
+Zwrócona|50.619|16.811|PL|
+Zwierzyniec|53.717|18.079|PL|
+Zwierzchów|51.369|19.452|PL|
+Zwierzyniec|51.508|19.375|PL|
+Zwierzyniec|51.489|18.532|PL|
+Zwierzyniec|51.037|23.386|PL|
+Zwiartów-Kolonia|50.566|23.491|PL|
+Zwiartów|50.564|23.505|PL|
+Zwiartówek-Kolonia|50.559|23.54|PL|
+Zwiartówek|50.566|23.541|PL|
+Zwódne|50.683|23.255|PL|
+Zwierzyniec|51.796|15.837|PL|
+Zwierzyniec|51.882|15.998|PL|
+Zwola|51.885|21.878|PL|
+Zwola Poduchowna|51.866|21.875|PL|
+Zwoleń|52.436|19.554|PL|
+Zwierzyniec|51.709|21.248|PL|
+Zwola|51.432|21.772|PL|
+Zwierzyniec|53.107|21.132|PL|
+Żwirówka|52.221|21.407|PL|
+Zwierzyniec|52.443|21.235|PL|
+Zwanowice|50.821|17.585|PL|
+Zwanowice|50.389|17.171|PL|
+Zwierzyniec|50.445|17.192|PL|
+Zwóz|50.744|18.505|PL|
+Zwiastowice|50.336|17.966|PL|
+Zwiernik|49.942|21.22|PL|
+Zwierzyń|49.442|22.385|PL|
+Zwierki|53.052|23.291|PL|
+Zwodzieckie|52.806|23.62|PL|
+Zwierzyniec|52.706|23.72|PL|
+Żwikiele|54.19|23.254|PL|
+Zwierżany|53.5|23.51|PL|
+Zwierzyniec Wielki|53.664|23.197|PL|
+Zwierzyniec Mały|53.664|23.221|PL|
+Zwierzynek|54.053|18.676|PL|
+Zwartowo|54.697|17.821|PL|
+Zwartówko|54.688|17.814|PL|
+Zwierzyniec Trzeci|50.911|18.756|PL|
+Zwierzyniec Pierwszy|50.939|18.766|PL|
+Zwierzyniec Drugi|50.921|18.79|PL|
+Zwonowice|50.146|18.444|PL|
+Zwardoń|49.507|18.983|PL|
+Zwierzyniec|50.514|20.713|PL|
+Zwola|50.842|21.285|PL|
+Zwlecza|50.745|19.812|PL|
+Zwierzeńskie Pole|54.049|19.352|PL|
+Zwierzno|54.037|19.336|PL|
+Zwiniarz|53.434|19.844|PL|
+Zwierzewo|53.708|20.049|PL|
+Zwierzyniec|52.938|15.98|PL|
+Zwierzchociny|52.289|18.718|PL|
+Zwierzyniec|52.652|15.918|PL|
+Zwola|52.134|17.161|PL|
+Zwartowo|53.984|15.799|PL|
+Zwierzyn|53.106|15.406|PL|
+Zwierz|53.104|16.12|PL|
+Zwierzynek|53.585|15.398|PL|
+Zwingle|42.278|-90.751|US|
+Zwide|-33.867|25.567|ZA|
+Zyrat Postare Trebisht|41.49|20.363|AL|
+Zygi|34.729|33.338|CY|
+Žydiškių k.|54.8|24.45|LT|
+Žydeikiškių k.|54.767|24.233|LT|
+Žydaviškio k.|54.533|23.883|LT|
+Žygų k.|55.876|21.251|LT|
+Žynelių k.|56.017|21.25|LT|
+Žynių k.|55.418|21.263|LT|
+Žydronių k.|54.567|23.35|LT|
+Žynių k.|54.784|23.065|LT|
+Zygmantavo k.|54.4|23.233|LT|
+Zypliškės k.|54.95|23.183|LT|
+Zyplių k.|54.95|23.183|LT|
+Zypliabūdžio k.|54.95|23.117|LT|
+Zygmantiškės k.|55.067|23.442|LT|
+Zygmantų k.|54.85|23.167|LT|
+Zyplių k.|54.879|22.982|LT|
+Žygėnų k.|55.079|22.976|LT|
+Žydelių k.|55.55|24.1|LT|
+Žydžiūnų k.|56.083|24.526|LT|
+Zybolių k.|55.933|25.8|LT|
+Zybolių k.|55.917|25.483|LT|
+Zylių k.|56.272|24.0|LT|
+Žybartų k.|55.7|23.875|LT|
+Žygaičių k.|55.933|23.317|LT|
+Žylakių k.|55.933|23.317|LT|
+Žygaičiai|55.311|22.031|LT|
+Žylaičių k.|55.885|22.455|LT|
+Žylakių k.|55.895|22.526|LT|
+Žydelių k.|55.25|26.433|LT|
+Žygeliškių k.|55.233|25.417|LT|
+Žydavainių k.|55.067|25.65|LT|
+Žybartonių k.|54.673|25.421|LT|
+Žydaukos k.|54.767|24.8|LT|
+Žydkaimio k.|54.517|24.833|LT|
+Žydabrasčio k.|54.609|24.728|LT|
+Žydiškių k.|54.67|25.165|LT|
+Žygmantiškių k.|54.313|25.293|LT|
+Żychlin|51.382|16.682|PL|
+Zybiszów|51.064|16.914|PL|
+Żygląd|53.255|18.511|PL|
+Żyrosławice|52.846|18.521|PL|
+Żydowo|52.536|18.773|PL|
+Zygmuntów|51.752|19.845|PL|
+Zygmuntów|51.786|19.099|PL|
+Żytowice|51.701|19.241|PL|
+Zygmuntów|51.251|19.896|PL|
+Żychlin|51.46|19.622|PL|
+Żywocin|51.552|19.851|PL|
+Zygry|51.767|18.939|PL|
+Żytno|50.927|19.627|PL|
+Żydomice|51.794|20.272|PL|
+Zynie|50.444|22.692|PL|
+Zyngierówka|51.147|23.294|PL|
+Zychówki|50.922|21.878|PL|
+Żyłki|51.852|22.508|PL|
+Zygmuntów|50.977|22.889|PL|
+Żyłka|50.386|23.485|PL|
+Żytowań|52.018|14.75|PL|
+Żydowo|52.396|15.746|PL|
+Żytni Młyn|51.764|14.824|PL|
+Żydów|50.127|20.274|PL|
+Zygodowice|49.943|19.52|PL|
+Żydy|51.555|20.773|PL|
+Zygmuntowo|52.898|20.705|PL|
+Zygmuntowo|52.835|20.256|PL|
+Zygmunty|51.786|21.664|PL|
+Życzyn|51.678|21.746|PL|
+Żyrówek|51.898|20.958|PL|
+Żyrów|51.884|20.968|PL|
+Żytkowice|51.484|21.558|PL|
+Żyźniewo|53.053|21.875|PL|
+Żyłowo|52.89|21.944|PL|
+Zyck Nowy|52.409|19.922|PL|
+Zyck Polski|52.416|19.932|PL|
+Żychowo|52.812|20.151|PL|
+Zychorzyn|51.431|20.535|PL|
+Zygmuntów|51.399|20.569|PL|
+Żytnia|52.199|22.236|PL|
+Żytowo|52.819|19.799|PL|
+Zygmuntowo|52.73|21.507|PL|
+Żywocice|50.46|17.969|PL|
+Żyrowa|50.45|18.127|PL|
+Żytniów|51.013|18.57|PL|
+Zyndranowa|49.427|21.721|PL|
+Żyznów|49.815|21.836|PL|
+Żywkowo|52.967|23.411|PL|
+Zyburty|53.447|22.836|PL|
+Zygmunty|53.248|22.83|PL|
+Żylicze|53.187|23.761|PL|
+Żyliny|54.075|22.797|PL|
+Żywa Woda|54.174|22.869|PL|
+Żyrwiny|54.257|23.113|PL|
+Żychckie Osady|53.846|17.379|PL|
+Żychce|53.843|17.361|PL|
+Żychlin|54.46|17.519|PL|
+Żytna|50.108|18.317|PL|
+Żyłka|50.584|18.676|PL|
+Zysławice|50.194|20.516|PL|
+Życiny|50.649|21.019|PL|
+Zychy|51.101|20.251|PL|
+Zygmuntów|51.109|20.115|PL|
+Żydówek|50.608|20.628|PL|
+Żydowo|54.31|20.84|PL|
+Żywkowo|54.371|20.592|PL|
+Żywki|54.058|21.965|PL|
+Żywy|54.058|22.03|PL|
+Żywki Małe|54.074|21.954|PL|
+Żytowo|54.185|20.621|PL|
+Zyzdrojowa Wola|53.66|21.279|PL|
+Zyzdrojowy Piecek|53.658|21.267|PL|
+Zyndaki|53.913|21.173|PL|
+Żydy|54.123|22.348|PL|
+Zybułtowo|53.497|20.172|PL|
+Żytkowizna|53.489|21.139|PL|
+Żytkiejmy|54.351|22.695|PL|
+Żydowo|52.457|17.59|PL|
+Żydówko|52.532|17.44|PL|
+Żytowiecko|51.806|16.933|PL|
+Żychlewo|51.798|16.991|PL|
+Żydów|51.7|18.126|PL|
+Żychów|51.841|18.361|PL|
+Żychlin|52.178|18.264|PL|
+Zygmuntowo|52.468|18.094|PL|
+Zygmuntowo|52.469|18.355|PL|
+Zygmuntowo|51.979|16.691|PL|
+Żydowo|52.002|16.611|PL|
+Zygmuntowo|52.41|16.295|PL|
+Żychlin|51.801|17.853|PL|
+Żydowo|52.547|16.753|PL|
+Żylice|51.636|16.827|PL|
+Żydowski Bród|51.633|17.221|PL|
+Zygmuntowo|51.655|17.228|PL|
+Zygmuntówek|51.961|18.348|PL|
+Żydowo|52.233|17.655|PL|
+Żytelkowo|53.991|16.067|PL|
+Żychlikowo|53.715|14.91|PL|
+Żydowo|54.04|16.717|PL|
+Żydowo|53.028|15.225|PL|
+Żytnik|53.758|16.369|PL|

@@ -1,0 +1,44 @@
+// Zustand + Speicherung (IndexedDB, nur auf diesem Gerät)
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let S,db=null,firstRun=false;const urls={};
+const freshState=()=>({v:3,lines:false,dots:[],social:freshSocial(),mode:'system',theme:'papier',view:'book',
+  people:SAMPLE_PEOPLE.map(([id,name,col])=>({id,name,col})),
+  albums:SAMPLE_ALBUMS.map(a=>({...a,
+    places:a.places.map(([n,lat,lon,k])=>({n,lat,lon,k})),
+    photos:a.photos.map(([src,t,pi,cap])=>samplePhoto(src,t,a.places[pi][1],a.places[pi][2],cap)),
+    stays:a.stays.map(s=>({...s,id:uid(),photos:s.photos.map(p=>samplePhoto(p))}))})),
+  ticks:structuredClone(SAMPLE_TICKS),sug:freshSug()});
+const samplePhoto=(src,t,lat,lon,cap='')=>({id:src,src,t,lat,lon,cap,land:!PORTRAIT.has(src)});
+const url=p=>!p?'':p.src?`img/${p.src}.jpg`:urls[p.id]||'';
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function loadState(){buildFR();
+  try{const o=indexedDB.open('reisealben',1);o.onupgradeneeded=()=>{o.result.createObjectStore('kv');o.result.createObjectStore('blobs')};db=await req(o);
+    S=await req(db.transaction('kv').objectStore('kv').get('state'));firstRun=!S;
+    const st=db.transaction('blobs').objectStore('blobs'),[k,b]=await Promise.all([req(st.getAllKeys()),req(st.getAll())]);k.forEach((id,i)=>urls[id]=URL.createObjectURL(b[i]));
+  }catch(e){db=null}
+  S||=freshState();S.sug||=freshSug();migrate();S.dots||=[];S.social||=freshSocial();upgrade();S.trash||=[];S.social.posts=S.social.posts.filter(p=>S.albums.some(a=>a.id===p.alb)||S.trash.some(e=>e.a.id===p.alb));
+}
+// Stand von vorher übernehmen: eigene Alben bleiben, Beispielalben werden durch die neuen ersetzt
+function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a=>a.id.startsWith('s-'));S.albums=[...(had?f.albums:[]),...S.albums.filter(a=>!a.id.startsWith('s-'))];
+  for(const a of S.albums)a.style={tagebuch:'magazin',polaroid:'buch',sommer:'ton'}[a.style]||a.style;for(const a of S.albums)for(const p of a.photos){delete p.h;delete p.mean}S.sug=had?f.sug:[];S.theme||='papier';S.v=2;save()}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Speichern hat nicht geklappt')}},150)}
+// Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)
+function keepNow(){clearTimeout(saveT);return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
+async function putBlob(id,blob){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){toast('Speicher voll: Foto bleibt nur bis zum Schließen')}}
+function dropBlobs(photos){for(const p of photos)if(!p.src)for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
+const album=id=>S.albums.find(a=>a.id===id)||forEyes(FR.find(a=>a.id===id)),person=id=>S.people.find(p=>p.id===id);
+// Datum
+const D=t=>new Date(t),dayKey=t=>{const d=D(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fmt=(t,o)=>D(t).toLocaleDateString('de-DE',o);
+const kt=p=>p.o??+D(p.t); // Sortierschlüssel: Aufnahmezeit, außer man hat das Bild verschoben
+const sortPhotos=a=>a.photos.sort((x,y)=>kt(x)-kt(y));
+const span=a=>{const p=a.photos,f=a.from||(p[0]&&dayKey(kt(p[0]))),t=a.to||(p.length&&dayKey(kt(p[p.length-1])))||f;return f?[f+'T12:00',t+'T12:00']:null};
+const year=a=>{const s=span(a);return s?D(s[0]).getFullYear():0};
+function dates(a){const s=span(a);if(!s)return a.plan?'Termin noch offen':'Ohne Datum';const[f,t]=s,long={day:'numeric',month:'long',year:'numeric'};if(a.live)return'Seit '+fmt(f,long);if(dayKey(f)===dayKey(t))return fmt(f,long);
+  const same=D(f).getFullYear()===D(t).getFullYear(),sm=same&&D(f).getMonth()===D(t).getMonth();return(sm?D(f).getDate()+'.':fmt(f,same?{day:'numeric',month:'long'}:long))+' bis '+fmt(t,long)}
+const ar=p=>p.ar||(p.land?1.5:.75);
+const cover=a=>a.own||a.photos.find(p=>p.id===a.cover)||a.photos[0]||a.stays.flatMap(s=>s.photos)[0];
+const pos=a=>a.fy!=null?`object-position:${a.fx}% ${a.fy}%`:'';
+const covImg=(a,cls='',x='')=>{const c=cover(a);return c?`<img class="${cls}" src="${url(c)}" alt="" style="${pos(a)}" ${x}>`:`<span class="${cls} nocov">${IC.photo}</span>`};
