@@ -5,7 +5,7 @@ const rgbOf=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
 function seenTint(k=0){const a=cssv('--seen');if(!k)return a;const x=rgbOf(a),y=rgbOf(cssv('--land')),t=k*.62;return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')})`}
 function styleFn(sc=seenC,k=0){const a=seenTint(k),b=cssv('--land'),c=cssv('--border');return f=>({fillColor:sc[f.properties.k]?a:b,fillOpacity:1,color:c,weight:.8})}
 const icon=(html,size=[0,0],anchor)=>L.divIcon({className:'',html,iconSize:size,iconAnchor:anchor||[size[0]/2,size[1]/2]});
-function baseMap(el,opt={}){const m=L.map(el,{zoomControl:false,attributionControl:false,minZoom:opt.minZoom??2,maxZoom:12,zoomSnap:0,zoomDelta:1,wheelPxPerZoomLevel:90,maxBounds:[[-72,-200],[86,200]],maxBoundsViscosity:.8,preferCanvas:true,renderer:L.canvas({padding:.6})});
+function baseMap(el,opt={}){const m=L.map(el,{zoomControl:false,attributionControl:false,minZoom:opt.minZoom??2,maxZoom:12,zoomSnap:0,zoomDelta:1,wheelPxPerZoomLevel:90,maxBounds:[[-72,-200],[86,200]],maxBoundsViscosity:.8,preferCanvas:true,renderer:L.canvas({padding:.6})});{const r=m.remove;/* Schließen mitten im Zoomen: nachlaufende Bewegungen dürfen ins Leere gehen */m.remove=function(){if(!m._mapPane)return m;m.stop();r.call(m);m._getMapPanePos=()=>L.point(0,0);m._onZoomTransitionEnd=()=>{};return m}};
   m.land=L.geoJSON(WORLD,{style:styleFn(),interactive:false}).addTo(m);m.lakes=L.geoJSON(LAKES,{style:()=>({fillColor:cssv('--sea'),fillOpacity:1,stroke:false}),interactive:false}).addTo(m);
   // Beim Reinzoomen genaue Grenzen für die sichtbaren Länder einsetzen, dazu die kleinen Orte laden
   m.byK={};m.land.eachLayer(l=>(m.byK[l.feature.properties.k]||=[]).push(l));m.hd={};

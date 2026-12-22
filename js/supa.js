@@ -50,13 +50,20 @@ function supaSheet(){if(!supaReady())return toast('Noch keine Server-Adresse ein
     s.draw(sbSess&&supaOn()?`<p class="small">Verbunden. Freunde, Beiträge und Chats laufen über den Globum-Server.</p>`:`
     <p class="small">${mode==='neu'?'Neues Konto auf dem Globum-Server anlegen.':'Mit deinem Konto auf dem Globum-Server anmelden.'}</p>
     <label class="f"><span>E-Mail</span><input id="sbm" class="inp" type="email" autocomplete="email" value="${esc(mail)}"></label>
-    <label class="f"><span>Passwort</span><span class="pww"><input id="sbp" class="inp" type="password" autocomplete="${mode==='neu'?'new-password':'current-password'}" value="${esc(pw)}">${PWEYE}</span>${mode==='neu'?'<small class="rhint">Mindestens 8 Zeichen, Buchstaben und eine Zahl.</small>':''}</label>
+    <label class="f"><span>Passwort</span><span class="pww"><input id="sbp" class="inp" type="password" autocomplete="${mode==='neu'?'new-password':'current-password'}" value="${esc(pw)}">${PWEYE}</span>${mode==='neu'?'<small class="rhint">Mindestens 8 Zeichen, ein Buchstabe, eine Zahl und ein Sonderzeichen.</small>':''}</label>
     ${err?`<small class="rerr" role="alert">${esc(err)}</small>`:''}
     <p><button class="btn ghost" data-do="neu">${mode==='neu'?'Ich habe schon ein Konto':'Neues Konto anlegen'}</button></p>`)};
   draw()}
 
 // Nach erfolgreicher Anmeldung am Server: Sitzung merken und das Netz starten
 function supaStart(r){sbKeep(r);if(X().net?.id!=='k'+sbSess.uid){netForget();X().net={id:'k'+sbSess.uid,seq:0,albums:[],posts:[],users:{}}}S.netOn=true;S.netMode='supa';save();netInit()}
+// Passwort am Server ändern. Das bisherige wird dabei am Server geprüft. Gibt einen Fehlertext zurück, '' = geändert
+async function supaPw(alt,neu){let mail=X().me.email;const t=await sbToken();
+  if(t)try{const r=await fetch(SUPA.url+'/auth/v1/user',{headers:{apikey:SUPA.key,authorization:'Bearer '+t}});if(r.ok)mail=(await r.json()).email||mail}catch(e){return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war'}
+  const l=await sbAuth('token?grant_type=password',{email:mail,password:alt});if(l.status===0)return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war';if(l.status===429)return'Zu viele Versuche. Bitte warte kurz';if(!l.ok)return'Das bisherige Passwort stimmt nicht';
+  try{const r=await fetch(SUPA.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPA.key,authorization:'Bearer '+l.access_token,'content-type':'application/json'},body:JSON.stringify({password:neu})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));return/different|same/i.test((j.msg||j.message||'')+(j.error_code||''))?'Das neue Passwort ist dasselbe wie das bisherige':'Der Server hat das neue Passwort nicht angenommen'}}catch(e){return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war'}
+  if(!sbSess||sbSess.uid===l.user?.id)supaOn()?sbKeep(l):supaStart(l);return''}
 // Bei der Anmeldung in der App gleich das Server-Konto: neu anlegen oder, wenn es die E-Mail schon gibt, mit demselben Passwort anmelden.
 // Gibt einen Fehlertext für das Formular zurück oder '' wenn alles geklappt hat
 async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let r=neu?await sbAuth('signup',{email:mail,password:pw}):null;

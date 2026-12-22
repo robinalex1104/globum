@@ -26,8 +26,8 @@ function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Speichern hat nicht geklappt')}},150)}
 // Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)
 function keepNow(){clearTimeout(saveT);return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
-async function putBlob(id,blob){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){toast('Speicher voll: Foto bleibt nur bis zum Schließen')}}
-function dropBlobs(photos){for(const p of photos)if(!p.src)for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
+async function putBlob(id,blob){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){toast('Speicher voll: Foto bleibt nur bis zum Schließen');return false}return true}
+function dropBlobs(photos){for(const p of photos)if(p.tmp)LADE.weg.add(p.id);for(const p of photos)if(!p.src)for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
 const album=id=>S.albums.find(a=>a.id===id)||forEyes(FR.find(a=>a.id===id)),person=id=>S.people.find(p=>p.id===id);
 // Datum
 const D=t=>new Date(t),dayKey=t=>{const d=D(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};

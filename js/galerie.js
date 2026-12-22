@@ -6,20 +6,19 @@ async function pool(list,n,fn){let i=0;await Promise.all(Array.from({length:Math
 // Ladeanzeige: im Fenster (barHTML) oder als kleine Leiste unten (prog)
 const barHTML=t=>`<div class="prgbox"><i class="spin" aria-hidden="true"></i><h2 id="rd" role="status">${t}</h2><div class="pbar"><i></i></div><p class="small">Alles bleibt auf deinem Gerät.</p></div>`;
 const barStep=(root,i,m,t)=>{const b=$('.pbar i',root),h=$('#rd',root)||$('b',root);if(b)b.style.width=Math.round(i/m*100)+'%';if(h&&t)h.textContent=t};
-function prog(t){const e=document.createElement('div');e.className='prg';e.setAttribute('role','status');e.innerHTML=`<i class="spin" aria-hidden="true"></i><div><b>${t}</b><div class="pbar"><i></i></div></div>`;document.body.append(e);return{step:(i,m)=>barStep(e,i,m,`${i} von ${m} ${m===1?'Bild':'Bildern'} eingelesen`),text:x=>$('b',e).textContent=x,end(){e.classList.add('off');setTimeout(()=>e.remove(),260)}}}
+function prog(t){const e=document.createElement('div');e.className='prg';e.setAttribute('role','status');e.innerHTML=`<i class="spin" aria-hidden="true"></i><div><b>${t}</b><div class="pbar"><i></i></div></div>`;document.body.append(e);return{el:e,step:(i,m)=>barStep(e,i,m,`${i} von ${m} ${m===1?'Bild':'Bildern'} eingelesen`),text:x=>$('b',e).textContent=x,end(){e.classList.add('off');setTimeout(()=>e.remove(),260)}}}
 // Bilder einlesen: verkleinern, Zeit und Ort lesen, speichern. Mehrere gleichzeitig, die Reihenfolge bleibt
 async function readFiles(files,step){files=[...files];const out=Array(files.length);let bad=0,done=0;
   await pool(files,files.some(f=>!f.gal)?3:5,async(f,k)=>{try{out[k]=f.gal?await readGal(f):await readOne(f)}catch(e){bad++}step?.(++done,files.length)});
   if(bad)toast(`${bad} ${bad>1?'Dateien konnten':'Datei konnte'} nicht gelesen werden`);return out.filter(Boolean)}
 async function readOne(f){if(/^video\//.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name))return readVideo(f);
-  let x={};try{x=await exifr.parse(f,{tiff:true,exif:true,gps:true})||{}}catch(e){}
-  const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=bm.width*k;c.height=bm.height*k;c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),id=uid();await putBlob(id,b);const t=x.DateTimeOriginal||x.CreateDate,ok=t instanceof Date&&!isNaN(t);
-  return{id,t:(ok?t:new Date(f.lastModified||Date.now())).getTime(),lat:isFinite(x.latitude)?x.latitude:null,lon:isFinite(x.longitude)?x.longitude:null,cap:'',land:c.width>=c.height,ar:+(c.width/c.height).toFixed(3),px:c.width*c.height}}
+  const x=await exifOf(f),{c,b}=await kleiner(f),p={id:uid(),...x,cap:'',land:c.width>=c.height,ar:+(c.width/c.height).toFixed(3),px:c.width*c.height};await putBlob(p.id,b);await hashOf(p,c);return p}
+// Auf höchstens 1600 Pixel verkleinern
+async function kleiner(f){const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!b)throw Error('bild');return{c,b}}
+async function galDaten(id){const r=await fetch('/galerie/bild/'+id);if(!r.ok)throw Error('bild');const buf=await r.arrayBuffer(),n=new DataView(buf).getUint32(0);return{x:JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),b:new Blob([new Uint8Array(buf,4+n)],{type:'image/jpeg'})}}
 // Aus der Galerie: Android hat schon verkleinert und Zeit und Ort gelesen (Galerie.java)
 async function readGal(f){if(f.video){const r=await fetch('/galerie/video/'+f.gal);if(!r.ok)throw Error('video');const b=await r.blob(),v=await readVideo(new File([b],f.gal+'.mp4',{type:'video/mp4',lastModified:f.t}));if(f.t>0)v.t=f.t;return v}
-  const r=await fetch('/galerie/bild/'+f.gal);if(!r.ok)throw Error('bild');const buf=await r.arrayBuffer(),n=new DataView(buf).getUint32(0),x=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),id=uid();
-  await putBlob(id,new Blob([new Uint8Array(buf,4+n)],{type:'image/jpeg'}));const m=x.zeit?.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/),t=m?+new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]):NaN;
+  const{x,b}=await galDaten(f.gal),id=uid();await putBlob(id,b);const m=x.zeit?.match(/^(\d{4}):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/),t=m?+new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]):NaN;
   return{id,t:f.t>0?f.t:t>0?t:Date.now(),lat:x.lat!=null?+x.lat.toFixed(6):null,lon:x.lon!=null?+x.lon.toFixed(6):null,cap:'',land:x.w>=x.h,ar:+(x.w/x.h).toFixed(3),px:x.w*x.h}}
 
 // Jede Bildauswahl in der App läuft über die eigene Galerie, sobald es sie gibt
