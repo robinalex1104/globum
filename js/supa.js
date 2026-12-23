@@ -89,3 +89,5 @@ async function supaLogin(ken,pw){let mail=ken;const weg='Keine Verbindung zum Se
 // In der Android-App über Android selbst (MainActivity), im Browser über dessen eigenen Speicher
 function pwMerken(id,pw){const h=window.GlobumHuelle;try{if(h){h.passwortMerken?.(id,pw);return}if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id,password:pw,name:X().me.name||id})).catch(()=>{})}catch(e){}}
 let pwDa=null;function pwHolen(f){const h=window.GlobumHuelle;if(!h?.passwortHolen)return;pwDa=(id,pw)=>{pwDa=null;f(id,pw)};h.passwortHolen()}
+// Neues Gerät: das kleine Passfoto vom Server übernehmen, falls hier noch keins liegt
+async function avVomServer(d){if(!BILDOK.test(d))return;try{const b=await(await fetch(d)).blob(),id=uid();await putBlob(id,b);X().me.av={id,t:Date.now(),lat:null,lon:null,cap:'',land:false,ar:.8,px:128e3};X().avNeu=id}catch(e){}}

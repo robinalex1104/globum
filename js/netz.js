@@ -28,7 +28,7 @@ async function netFlush(){const q=NETP().outbox;if(!q?.length)return;const spaet
 // Fremde Alben und Beiträge in die Listen der App einhängen
 function netAlbum(a){if(a.own?.d)urls[a.own.id]=a.own.d;const al={...a,photos:a.photos.map(p=>{const q={...p};delete q.d;if(p.d)urls[p.id]=p.d;return q}),stays:[],people:[],places:a.places||[]};const i=FR.findIndex(x=>x.id===a.id);if(i>=0)FR[i]=al;else FR.push(al);return al}
 function netPostIn(p){const i=FPOSTS.findIndex(x=>x.id===p.id);if(i>=0)FPOSTS[i]=p;else FPOSTS.push(p);return p}
-function netUser(id,k){if(!/^k[\w-]{1,60}$/.test(id)||!k)return;USERS[id]={...(USERS[id]||{}),gone:0,name:k.name||'?',handle:k.handle||'',bio:k.bio||'',open:k.offen?1:0,av:null,n:k.freunde??USERS[id]?.n??0,net:1}}
+function netUser(id,k){if(!/^k[\w-]{1,60}$/.test(id)||!k)return;USERS[id]={...(USERS[id]||{}),gone:0,name:k.name||'?',handle:k.handle||'',bio:k.bio||'',open:k.offen?1:0,av:null,avd:X().net?.av?.[id]?.d||'',n:k.freunde??USERS[id]?.n??0,net:1}}
 
 function netInit(){if(!S.netOn)return;X().net||={id:'k'+uid(),seq:0,albums:[],posts:[],users:{}};const n=NETP();n.albums||=[];n.posts||=[];n.users||={};for(const k of['albums','posts','malbums','mposts'])if(n[k])n[k]=rein(n[k]);
   for(const id in n.users)netUser(id,n.users[id]);n.albums.forEach(netAlbum);(n.malbums||[]).forEach(netAlbum);(n.mposts||[]).forEach(netPostIn);S.albums.forEach(a=>a.photos.forEach(p=>{if(p.d&&!urls[p.id]&&BILDOK.test(p.d))urls[p.id]=p.d}));n.posts.forEach(netPostIn);netMeKey='';clearInterval(netT);netT=setInterval(()=>document.hidden||netPoll(),2500);netPoll()}
@@ -36,11 +36,11 @@ function netStop(){clearInterval(netT);netT=null}
 async function netHallo(){if(X().me.out)return false;const m=X().me,key=JSON.stringify([m.name,m.handle,m.bio,!!m.open]);if(key===netMeKey||!S.intro&&!X().me.legal)return true;const r=await netCall('hallo',{id:NETP().id,name:m.name,handle:m.handle,bio:m.bio,offen:!!m.open});if(r.ok){netMeKey=key;NETP().handle=m.handle;return true}if(r.status===403){netStop();r.eltern?elternNoetig():toast(r.fehler);return false}if(r.status===429&&NETP().handle&&m.handle!==NETP().handle){m.handle=NETP().handle;save();if(tab==='profil')drawProfile();toast(r.fehler);return false}if(r.status===409&&NETP().handle){m.handle=NETP().handle;delete m.hT;save();if(tab==='profil')drawProfile();toast(`Diesen Benutzernamen gibt es schon. Du bleibst @${m.handle}`);return false}if(r.status===409){netMeKey=key;toast('Diesen Benutzernamen gibt es im Test-Netz schon')}return false}
 
 // Team = Admin-Konto. Das sagt nur der Server, und er prüft es bei jedem Zugriff selbst. In der Browser-Version gibt es den Bereich gar nicht
-let TEAM=false,TEAMN=0;
+let TEAM=false,TEAMN=0,ROLLE='',NSV=0; // ROLLE: 'admin' = Robin, 'mod' = Moderator. NSV = Fassung der Server-Regeln, ab 2 gibt es Gruppen, „gesehen“ und Passfotos
 const adminDa=()=>typeof projektHTML==='function'&&(!!HUE()&&TEAM||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&localStorage.getItem('globum.dev')==='1');
 // Konten, die dieses Gerät kennen muss: Chats, Gemerkte, wer kommentiert oder gestempelt hat. Alle anderen findet nur die Suche
-function netKennt(){const x=X(),n=NETP(),l=new Set([...x.friends,...x.req,...x.sent,...(x.merk||[]),...(x.block||[]),...Object.keys(x.chats||{}),netPeekU,...suchU,...(x.nx||[]).map(e=>e.by)]);for(const p of[...x.posts,...n.posts,...(n.mposts||[])]){l.add(p.by);for(const u in p.st||{})l.add(u);for(const c of p.cm||[])l.add(c[0])}for(const a of[...S.albums,...n.albums]){l.add(a.by);for(const w of a.with||[])l.add(w.u)}return[...l].filter(u=>/^k[0-9a-f]{8}-[0-9a-f-]{27}$/.test(u||'')).slice(0,1000)}
-async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{if(!await netHallo())return;if(await netFlush()===false)return;meldNach();await netShared();await netMerk();const n=NETP(),r=await netCall(`post?id=${encodeURIComponent(n.id)}&nach=${n.seq}`);if(!r.ok)return;let ch=false;TEAM=r.team===true;TEAMN=+r.meldungen||0;netHinweis(r.hinweis);
+function netKennt(){const x=X(),n=NETP(),l=new Set([...x.friends,...x.req,...x.sent,...(x.merk||[]),...(x.block||[]),...Object.keys(x.chats||{}),...Object.values(x.gr||{}).flatMap(g=>[...g.mit,...g.c.slice(-200).map(m=>m.by)]),netPeekU,...suchU,...(x.nx||[]).map(e=>e.by)]);for(const p of[...x.posts,...n.posts,...(n.mposts||[])]){l.add(p.by);for(const u in p.st||{})l.add(u);for(const c of p.cm||[])l.add(c[0])}for(const a of[...S.albums,...n.albums]){l.add(a.by);for(const w of a.with||[])l.add(w.u)}return[...l].filter(u=>/^k[0-9a-f]{8}-[0-9a-f-]{27}$/.test(u||'')).slice(0,1000)}
+async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{if(!await netHallo())return;if(await netFlush()===false)return;meldNach();await netShared();await netMerk();const n=NETP(),r=await netCall(`post?id=${encodeURIComponent(n.id)}&nach=${n.seq}`);if(!r.ok)return;let ch=false;TEAM=r.team===true;ROLLE=TEAM?r.rolle||'admin':'';NSV=+r.v||0;TEAMN=+r.meldungen||0;netHinweis(r.hinweis);
   for(const[id,k]of Object.entries(r.konten||{}))if(id!==n.id&&JSON.stringify(n.users[id])!==JSON.stringify(k)){n.users[id]=k;netUser(id,k);ch=true}
   // Konten, die der Server nicht mehr zeigt (gelöscht oder haben mich blockiert), sind nicht mehr auffindbar
   for(const id in n.users)if(!(r.konten||{})[id]){delete n.users[id];if(USERS[id])USERS[id].gone=1;X().req=X().req.filter(u=>u!==id);X().sent=X().sent.filter(u=>u!==id);ch=true}
@@ -49,17 +49,19 @@ async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{i
   // Freundschaften bestimmt der Server
   const fr=new Set(r.freunde||[]),local=X().friends.filter(u=>!isNet(u)),now=[...local,...[...fr].filter(u=>USERS[u])];if(now.join()!==X().friends.join()){X().friends=now;ch=true}
   for(const e of r.events||[]){netEvent(e);n.seq=Math.max(n.seq,e.n);ch=true}
+  if(netGruppen(r.gruppen))ch=true;netProfil();
   if(ch){save();netRedraw()}}finally{netBusy=false}}
 
-function netRedraw(){if(tab==='feed')drawFeed();if(tab==='freunde')drawFriends();if(tab==='profil')drawProfile();redrawScreens?.();$$('.scr.chat').forEach(e=>e.netDraw?.());$$('.sheet').forEach(e=>e.netDraw?.())}
+function netRedraw(){if(tab==='feed')drawFeed();if(tab==='freunde')drawFriends();if(tab==='profil')drawProfile();redrawScreens?.();$$('.scr.chat').forEach(e=>e.netDraw?.());drawNavAv();$$('.sheet').forEach(e=>e.netDraw?.())}
 
 function netEvent(e){const n=NETP(),d=e.daten||{},von=e.von,nm=()=>first(von);
   if(e.typ==='anfrage'){if(!X().req.includes(von)&&!X().friends.includes(von)){X().req.push(von);(X().reqT||={})[von]=e.t;if(!d.still)toast(`${nm()} möchte mit dir befreundet sein`)}return}
   if(e.typ==='zurueck'){X().req=X().req.filter(u=>u!==von);return}
   if(e.typ==='antwort'){X().sent=X().sent.filter(u=>u!==von);if(d.ja){if(!X().friends.includes(von))X().friends.push(von);toast(`Du und ${nm()} seid jetzt befreundet`)}return}
   if(e.typ==='entfreunden'){X().friends=X().friends.filter(u=>u!==von);X().sent=X().sent.filter(u=>u!==von);X().req=X().req.filter(u=>u!==von);return}
-  if(e.typ==='chat'){(X().chats[von]||=[]).push({t:d.t||e.t,x:d.x||''});if(!$('.scr.chat'))toast(`${nm()}: ${(d.x||'').slice(0,40)}`);return}
-  if(e.typ==='beitrag'){const a={...d.album,by:von},p={...d.post,by:von,st:{},cm:[]};const ai=n.albums.findIndex(x=>x.id===a.id);ai>=0?n.albums[ai]=a:n.albums.push(a);const old=n.posts.find(x=>x.id===p.id);if(old){p.st=old.st;p.cm=old.cm;n.posts[n.posts.indexOf(old)]=p}else n.posts.push(p);if(d.alt)p.old=1;netAlbum(a);netPostIn(p);if(!d.alt){if(!old)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:a.id,k:'shared'});toast(`${nm()} hat ${a.title} geteilt`)}return}
+  if(gruppeEvent(e))return;
+  if(e.typ==='rolle'){sheet('Du bist jetzt Moderator',`<p>Du hilfst mit, dass es bei ${APPN} freundlich bleibt. Du kannst Meldungen prüfen, Beiträge löschen und Konten sperren.</p><p class="small">Das geht in der Android-App: unter Einstellungen → Moderation, im Profil einer Person und an jedem Beitrag über die drei Punkte.</p>`,{},'<button class="btn" data-do="close">Verstanden</button>');return}
+  if(e.typ==='beitrag'){const a={...d.album,by:von},p={...d.post,by:von,st:{},cm:[]};const ai=n.albums.findIndex(x=>x.id===a.id);ai>=0?n.albums[ai]=a:n.albums.push(a);const old=n.posts.find(x=>x.id===p.id);if(old){p.st=old.st;p.cm=old.cm;n.posts[n.posts.indexOf(old)]=p}else n.posts.push(p);const dir=!!d.gr||(n.dir||[]).includes(p.id);if(d.alt||dir)p.old=1;netAlbum(a);netPostIn(p);if(!d.alt&&!dir){if(!old)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:a.id,k:'shared'});toast(`${nm()} hat ${a.title} geteilt`)}return}
   const p=netFind(d.post);if(!p)return;
   const mine=X().posts.includes(p),note=x=>{if(mine)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:p.alb,...x})};
   if(e.typ==='kommentar'){const cid=d.cid||von+':'+e.t,re=d.re?(d.re.startsWith(n.id+':')?p.id+'me'+d.re.slice(n.id.length+1):d.re):undefined;if(!p.cm.some(c=>c[3]===cid)){p.cm.push([von,d.x,d.t||e.t,cid,re]);note({k:'comment',x:d.x,ck:cid})}return}
@@ -73,7 +75,6 @@ function netFind(gid){const n=NETP();if(!gid)return null;if(gid.startsWith(n.id+
 const netPid=id=>{const p=postBy(id);if(!p)return null;return isMe(p.by)?netGid(p.id):isNet(p.by)?p.id:null};
 
 // Eigene Aktionen ins Netz schicken
-async function netSay(u,m){if(!S.netOn||!NETP())return;if(isNet(u)&&m.x)await netTun('chat',u,{x:m.x,t:Date.now()})}
 // Kommentar-Kennungen gelten im ganzen Netz: "KontoId:Zeit". Lokal heißen eigene Kommentare anders, deshalb hier übersetzen
 const netCid=(p,k)=>{if(!k)return null;if(k.startsWith(p.id+'me'))return NETP().id+':'+k.slice(p.id.length+2);return p.cm.find(c=>c[3]===k)?.[3]||null};
 async function netCm(id,c){if(!S.netOn||!NETP())return;const g=netPid(id),p=postBy(id);if(g)await netTun('kommentar',null,{post:g,x:c.x,t:c.t,cid:NETP().id+':'+c.t,re:netCid(p,c.re)})}
@@ -83,7 +84,7 @@ async function netPost(p){if(!S.netOn||!NETP())return;const a=album(p.alb);if(!a
   for(const x of ph){const d=await netThumb(x);if(!x.src&&!d)continue;out.push({id:netGid(x.id),...(d?{}:{src:x.src}),t:x.t,lat:x.lat,lon:x.lon,cap:x.cap||'',land:x.land,...(d?{d}:{})})}
   const cv=cover(a),album_={id:netGid(a.id),title:a.title,style:a.style,cover:cv?netGid(cv.id):'',places:a.places,from:a.from,to:a.to,...(a.words?.length?{words:a.words}:{})},post={id:netGid(p.id),alb:album_.id,type:p.type,t:p.t,x:p.x||''};
   if(a.own){const d=await netThumb(a.own);if(d)album_.own={id:netGid(a.own.id),d,cap:'',land:!!a.own.land,ar:a.own.ar};if(a.fy!=null)Object.assign(album_,{fx:a.fx,fy:a.fy})}
-  const r=await netTun('beitrag',null,{id:post.id,album:{...album_,photos:out},post,...(p.only?{nur:X().friends.filter(isNet)}:{})});if(r?.ok)toast(r.an?`An ${r.an} ${r.an===1?'Freund':'Freunde'} verschickt`:'Du hast hier noch keine Freunde')}
+  const r=await netTun('beitrag',null,{id:post.id,album:{...album_,photos:out},post,...(p.gr?{gr:p.gr}:{}),...(p.nurAn?{nur:p.nurAn}:p.only?{nur:X().friends.filter(isNet)}:{})});if(r?.ok&&!p.gr&&!p.nurAn)toast(r.an?`An ${r.an} ${r.an===1?'Freund':'Freunde'} verschickt`:'Du hast hier noch keine Freunde')}
 async function netGone(){if(S.netOn&&NETP())await netCall('weg',{id:NETP().id})}
 
 // Bestehende Knöpfe umleiten, wenn es um ein Konto im Netz geht
@@ -139,7 +140,7 @@ function netSharedEvent(e){const n=NETP(),d=e.daten||{},von=e.von;n.gs||={};
 // Der Server schickt nur Beiträge offener Konten, ohne genaue Orte. Was privat wird oder gelöscht ist, fällt hier wieder weg
 // netPeekU: gerade angesehenes offenes Profil. Seine Reisen sind auch ohne Merken zu sehen
 let netMerkN=0,netPeekU=null;
-async function netMerk(force){const n=NETP();if(!n)return;n.mposts||=[];n.malbums||=[];const ids=[...new Set([...(X().merk||[]),netPeekU].filter(u=>u&&isNet(u)&&!X().friends.includes(u)))];
+async function netMerk(force){const n=NETP();if(!n)return;n.mposts||=[];n.malbums||=[];const ids=EINF()?[]:[...new Set([...(X().merk||[]),netPeekU].filter(u=>u&&isNet(u)&&!X().friends.includes(u)))];
   const weg=p=>{n.mposts=n.mposts.filter(x=>x!==p);if(!n.posts.some(x=>x.id===p.id)){const i=FPOSTS.findIndex(x=>x.id===p.id);if(i>=0)FPOSTS.splice(i,1)}
     if(!n.mposts.some(x=>x.alb===p.alb)&&!n.albums.some(x=>x.id===p.alb)){n.malbums=n.malbums.filter(x=>x.id!==p.alb);const i=FR.findIndex(x=>x.id===p.alb);if(i>=0)FR.splice(i,1)}};
   let ch=false;for(const p of [...n.mposts])if(!ids.includes(p.by)){weg(p);ch=true}

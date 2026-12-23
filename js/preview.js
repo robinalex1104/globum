@@ -19,7 +19,7 @@ const coarse=new Map;function forEyes(a){if(!a?.by||!X()||a.owner||isFr(a.by)||(
   const to=p=>{let b=null,bd=90;for(const c of CITIES){if(Math.abs(c.lat-p.lat)>1.200)continue;const d=km(c,p);if(d<bd&&c.k===p.k){bd=d;b=c}}return b&&{n:b.n,lat:b.lat,lon:b.lon,k:b.k}},p0=a.places.map(to),has=p0.filter(Boolean),land=p=>({n:CBY[p.k]?.n||'Unterwegs',lat:CBY[p.k]?.y??Math.round(p.lat),lon:CBY[p.k]?.x??Math.round(p.lon),k:p.k}),pl=p0.map((q,i)=>{if(q)return q;const p=a.places[i],s=has.filter(h=>h.k===p.k).sort((x,y)=>km(x,p)-km(y,p))[0];return s||land(p)}),places=pl.filter((p,i)=>pl.findIndex(q=>q.n===p.n)===i);
   const c={...a,places,trail:null,stays:[],photos:a.photos.map(f=>{const i=a.places.indexOf(nearest(a,f));return f.lat==null||i<0?{...f,lat:null,lon:null}:{...f,lat:pl[i].lat,lon:pl[i].lon}})};coarse.set(a.id,c);return c}
 // Wer darf den Pass sehen? Voreingestellt sind nur Freunde. Folgen gibt es nicht
-const isOpen=u=>isMe(u)?!!X().me.open:!!USERS[u]?.open;
+const isOpen=u=>!EINF()&&(isMe(u)?!!X().me.open:!!USERS[u]?.open);
 const isFr=u=>isMe(u)||X().friends.includes(u);
 const IC2={globe:I('<circle cx="12" cy="12" r="8.5"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>')};
 // Was Leute sehen, mit denen man nicht befreundet ist: nur abgeschlossene, geteilte Reisen, bei denen alle Mitreisenden offen sind
