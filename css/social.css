@@ -495,3 +495,6 @@ button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
 .mithg .msg:not(.me) .bl{box-shadow:0 1px 3px var(--shade)}.einf .msg:not(.me) .bl{box-shadow:inset 0 0 0 2px var(--line)}.einf .awz{font-size:17px}.einf .awz b{font-size:15.5px}
 .awl{position:relative;z-index:1;display:flex;align-items:center;gap:6px;padding:8px max(8px,calc(50vw - 310px)) 0;background:var(--paper);border-top:1px solid var(--line)}.awl .awz{flex:1}.awl+.cin{border-top:0}
 .msg.awda .mz{animation:awhin 1s .25s ease-in-out}@keyframes awhin{30%,60%{transform:scale(1.05)}}
+
+/* Ungelesene Nachricht in der Freundesliste */
+.fr small.ung{font-weight:700;color:var(--ink)}
