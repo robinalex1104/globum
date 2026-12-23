@@ -60,8 +60,12 @@ const reLok=(p,re)=>re?re.startsWith(NETP().id+':')?p.id+'me'+re.slice(NETP().id
 const cmRein=(p,l)=>(Array.isArray(l)?l:[]).filter(c=>c?.cid&&c.u!==NETP().id&&c.x).map(c=>[c.u,c.x,+c.t||0,c.cid,reLok(p,c.re)]);
 async function netCmWeg(id,k){const g=S.netOn&&NETP()&&netPid(id),p=postBy(id),cid=g&&(k.startsWith(id+'me')?NETP().id+':'+k.slice(id.length+2):netCid(p,k));if(cid)await netTun('kommentar_weg',null,{post:g,cid})}
 
+// Wird eine Blockierung aufgehoben, stellt der Server die Freundschaft wieder her ("wieder"). Was vorher im Feed stand oder inzwischen dazukam, steht dann wieder dort
+const warImFeed=(u,p)=>{const w=NETP().warda?.[u];return!!w?.ok&&(w.ids.includes(p.id)||p.t>w.t)};
+function entblock(u){const x=X();x.block=(x.block||[]).filter(v=>v!==u);if(isNet(u))netTun('entblocken',u).then(()=>netPoll());else if((x.blfr||[]).includes(u)&&!x.friends.includes(u))x.friends.push(u);x.blfr=(x.blfr||[]).filter(v=>v!==u);save()}
 // Freundschaft vorbei: Der Chat ist für beide unwiderruflich weg, dazu Fensterplätze und alles, was die Person geteilt hatte
-function chatWeg(u){const x=X(),n=NETP(),da=!!x.chats?.[u];delete x.chats[u];for(const k of['ges','gel','hg'])if(x[k]?.[u]){if(k==='hg')dropBlobs([{id:x.hg[u].id}]);delete x[k][u]}if(x.gesS)delete x.gesS[u+'|'+u];$$('.scr.chat').forEach(e=>e.dataset.k===u&&e.closeMe());
+function chatWeg(u){const x=X(),n=NETP(),da=!!x.chats?.[u];if(n&&isNet(u)){const ids=n.posts.filter(p=>p.by===u&&!p.old).map(p=>p.id);if(ids.length||!n.warda?.[u])(n.warda||={})[u]={t:Date.now(),ids}}
+  delete x.chats[u];for(const k of['ges','gel','hg'])if(x[k]?.[u]){if(k==='hg')dropBlobs([{id:x.hg[u].id}]);delete x[k][u]}if(x.gesS)delete x.gesS[u+'|'+u];$$('.scr.chat').forEach(e=>e.dataset.k===u&&e.closeMe());
   if(n?.fen?.[u])fenWeg(u,[...n.fen[u]]);const inGr=p=>Object.values(x.gr||{}).some(g=>g.c.some(m=>m.alb===p.alb));for(const p of(n?.posts||[]).filter(p=>p.by===u&&!inGr(p)))netPostWeg(p);return da}
 // Beitrag eines Freundes vom Gerät nehmen, samt Bildern, sofern sie kein anderer Beitrag zeigt
 function netPostWeg(p){const n=NETP();n.posts=n.posts.filter(x=>x.id!==p.id);if(!(n.mposts||[]).some(x=>x.id===p.id)){const i=FPOSTS.findIndex(x=>x.id===p.id);if(i>=0)FPOSTS.splice(i,1)}
@@ -76,6 +80,7 @@ function albAuf(){let ch=false;for(const a of NETP()?.albums||[])if(a.zuvorT&&Da
 function ankEvent(e){const n=NETP(),d=e.daten||{},von=e.von,nm=()=>first(von);
   if(e.typ==='fenster'){if(!d.id||!d.id.startsWith(von+'/')||!BILDOK.test(d.d||'')||!X().friends.includes(von))return true;const l=((n.fen||={})[von]||=[]);if(!l.some(s=>s.src===d.id)){netBlob({id:d.id,d:d.d});l.push({net:1,src:d.id,t:+d.t||e.t,x:d.x||'',r:rolloRein(d.r),...(d.video?{video:1,dur:+d.dur||5}:{})});l.sort((a,b)=>a.t-b.t);if(!d.alt&&!isMute(von))toast(`${nm()} hat ein neues Bild am Fensterplatz`)}return true}
   if(e.typ==='fenster_weg'){if(von===n.id){const id=(d.id||'').slice(n.id.length+1),s=X().stories.find(q=>q.id===id);if(s){dropBlobs(s.up?[s.p]:[]);X().stories=X().stories.filter(q=>q!==s);toast('Ein Bild an deinem Fensterplatz wurde nach einer Meldung entfernt')}}else fenWeg(von,(n.fen?.[von]||[]).filter(s=>s.src===d.id));return true}
+  if(e.typ==='wieder'){((n.warda||={})[von]||={t:Date.now(),ids:[]}).ok=1;if(!X().friends.includes(von))X().friends.push(von);toast(`Du und ${nm()} seid wieder befreundet`);return true}
   if(e.typ==='bfoto'){const a=n.albums.find(x=>x.id===d.alb),f=d.foto;if(a&&a.by===von&&f?.id){const da=a.photos.find(p=>p.id===f.id);if(da){delete da.zuvor;if(a.zuvorT)a.zuvorT=Date.now()}else a.photos.push(f);netAlbum(a)}return true}
   if(e.typ==='gmeta'){const m=d.meta||{},l=[n.albums.find(x=>x.id===d.alb),S.albums.find(x=>x.id===d.alb)].filter(a=>a&&owner(a)===von);for(const a of l){for(const k of['title','places','from','to'])if(m[k])a[k]=m[k];const c=albIn(m.cover);if(c&&a.photos.some(p=>p.id===c))a.cover=c}if(l[0]&&n.albums.includes(l[0]))netAlbum(l[0]);return true}
   if(e.typ==='kommentar_weg'){const p=netFind(d.post);if(!p||!d.cid)return true;const k=reLok(p,d.cid);p.cm=p.cm.filter(c=>c[3]!==d.cid&&c[4]!==k);if(X().comm[p.id])X().comm[p.id]=X().comm[p.id].filter(c=>p.id+'me'+c.t!==k&&c.re!==k);X().nx=(X().nx||[]).filter(x=>x.ck!==d.cid);return true}
