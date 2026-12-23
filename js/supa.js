@@ -67,9 +67,10 @@ async function supaPw(alt,neu){let mail=X().me.email;const t=await sbToken();
 // Bei der Anmeldung in der App gleich das Server-Konto: neu anlegen oder, wenn es die E-Mail schon gibt, mit demselben Passwort anmelden.
 // Gibt einen Fehlertext für das Formular zurück oder '' wenn alles geklappt hat
 async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let r=neu?await sbAuth('signup',{email:mail,password:pw}):null;
-  if(!r||!r.ok&&/already|registered|exists/i.test(r.msg||r.error_description||r.message||''))r=await sbAuth('token?grant_type=password',{email:mail,password:pw});
-  if(r.status===0)return'Keine Verbindung zum Server. Bitte gleich nochmal versuchen';if(!r.ok)return neu?'Diese E-Mail hat schon ein Konto mit einem anderen Passwort':'E-Mail oder Passwort stimmt nicht';
-  if(!r.access_token)return'Bestätige zuerst den Link in der E-Mail von Globum';supaStart(r);return''}
+  if(neu&&r.status===429)return mailFehler(r);if(!r||!r.ok&&/already|registered|exists/i.test(r.msg||r.error_description||r.message||''))r=await sbAuth('token?grant_type=password',{email:mail,password:pw});
+  if(r.status===0)return'Keine Verbindung zum Server. Bitte gleich nochmal versuchen';if(!r.ok&&/not.*authorized|invalid.*mail|address_invalid|sending/i.test((r.error_code||'')+(r.msg||'')))return mailFehler(r);if(!r.ok)return neu?'Diese E-Mail hat schon ein Konto mit einem anderen Passwort':'E-Mail oder Passwort stimmt nicht';
+  if(!r.access_token&&r.identities?.length===0){r=await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return MAILWEG;if(!r.ok&&!/confirm/i.test((r.error_code||'')+(r.msg||'')))return'Diese E-Mail hat schon ein Konto mit einem anderen Passwort'}
+  if(!r.access_token){r=await mailBestaetigen(mail,pw);if(!r)return'Deine E-Mail-Adresse ist noch nicht bestätigt'}supaStart(r);return''}
 // Anmelden mit E-Mail oder Benutzername. Lädt das Profil vom Server, bevor das Netz startet: sonst würde ein neues Gerät es mit leeren Angaben überschreiben.
 // Ergebnis: {err} oder {r, mail, konto}, konto null = am Server gibt es noch kein Profil, undefined = Server kann es noch nicht sagen
 async function supaLogin(ken,pw){let mail=ken;const weg='Keine Verbindung zum Server. Bitte gleich nochmal versuchen',me=X().me;
@@ -77,8 +78,9 @@ async function supaLogin(ken,pw){let mail=ken;const weg='Keine Verbindung zum Se
     if(a.status===429)return{err:'Zu viele Versuche. Bitte warte eine Viertelstunde oder nimm deine E-Mail-Adresse'};
     if(a.status===404){if(me.email&&(me.handle||'').toLowerCase()===ken)mail=me.email;else return{err:'Mit dem Benutzernamen geht es hier noch nicht. Bitte nimm deine E-Mail-Adresse'}}
     else if(a.mail)mail=a.mail;else return{err:'Benutzername oder Passwort stimmt nicht'}}
-  const r=await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return{err:weg,netz:1};if(r.status===429)return{err:'Zu viele Versuche. Bitte warte kurz'};
-  if(!r.ok)return{err:/confirm/i.test((r.error_code||'')+(r.msg||''))?'Bestätige zuerst den Link in der E-Mail von Globum':ken.includes('@')?'E-Mail oder Passwort stimmt nicht':'Benutzername oder Passwort stimmt nicht'};
+  let r=await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return{err:weg,netz:1};if(r.status===429)return{err:'Zu viele Versuche. Bitte warte kurz'};
+  if(!r.ok&&/confirm/i.test((r.error_code||'')+(r.msg||''))){r=await mailBestaetigen(mail,pw,true);if(!r)return{err:'Deine E-Mail-Adresse ist noch nicht bestätigt'}}
+  if(!r.ok)return{err:ken.includes('@')?'E-Mail oder Passwort stimmt nicht':'Benutzername oder Passwort stimmt nicht'};
   sbKeep(r);const p=await sbRpc('mein_konto');if(p.status===0){sbKeep(null);return{err:weg,netz:1}}return{r,mail,konto:p.ok?p.konto||null:undefined}}
 // Passwortmanager: nach dem Anmelden zum Speichern anbieten, beim Anmelden gespeicherte Zugänge vorschlagen.
 // In der Android-App über Android selbst (MainActivity), im Browser über dessen eigenen Speicher
