@@ -514,3 +514,6 @@ button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
 
 /* Videos, die auf Platz warten */
 .fwb{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none}.fwk{width:100%;margin:0 0 14px;border-radius:16px;background:var(--card)}
+
+/* Herunterladen mit Fortschritt */
+.przahl{font-family:var(--title);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.prgbox .prwas{margin:0;font-variant-numeric:tabular-nums}
