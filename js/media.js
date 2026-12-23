@@ -11,6 +11,7 @@ function watchVideos(root){vidObs.disconnect();$$('video',root).forEach(v=>{v.mu
 // Aufnahmezeit und Ort aus MP4/MOV lesen
 async function videoMeta(f){const out={};try{const n=2<<20,parts=f.size>2*n?[f.slice(0,n),f.slice(-n)]:[f];for(const part of parts){const u=new Uint8Array(await part.arrayBuffer()),s=new TextDecoder('latin1').decode(u),i=s.indexOf('mvhd');
   if(i>0){const d=new DataView(u.buffer),sec=u[i+4]===1?Number(d.getBigUint64(i+8)):d.getUint32(i+8),t=(sec-2082844800)*1000;if(t>9e11&&t<Date.now()+864e5)out.t=t}
+  const oz=s.match(/(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)[+-]\d\d:?\d\d/);if(oz&&!isNaN(D(oz[1])))out.t=+D(oz[1]);
   const m=s.match(/([+-]\d{2}\.\d+)([+-]\d{3}\.\d+)(?:[+-][\d.]+)?\//);if(m){out.lat=+m[1];out.lon=+m[2]}}}catch(e){}return out}
 async function readVideo(f,id=uid()){const m=await videoMeta(f),v=document.createElement('video'),src=URL.createObjectURL(f);v.muted=true;v.playsInline=true;v.preload='auto';v.src=src;
   const wait=(ev,ms)=>new Promise((ok,no)=>{v.addEventListener(ev,ok,{once:true});v.addEventListener('error',()=>no(Error('video')),{once:true});setTimeout(()=>no(Error('zeit')),ms)});
