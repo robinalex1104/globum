@@ -507,3 +507,4 @@ button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
 
 /* Stern für Lieblingsmenschen */
 .lsb svg{fill:transparent;transition:fill .18s,stroke .18s,scale .18s}.lsb[aria-pressed=true] svg{fill:var(--fav);stroke:var(--fav)}.lsb:active svg{scale:.8}.lsh{display:flex;align-items:center;gap:4px}.lsh>span{flex:1;min-width:0;overflow-wrap:anywhere}.lsh .lsb{margin:-10px -8px -10px 0;flex:none}.lsh .lsb svg{width:27px;height:27px}
+.lrow{position:relative}.lrow.vorn{z-index:2;background:var(--card);border-radius:14px}.lrow .lsb{flex:none}.lrow .lsb svg{color:var(--soft);width:25px;height:25px}
