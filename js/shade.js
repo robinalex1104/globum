@@ -30,7 +30,7 @@ const FSHADE={
  p3:{c:'rose',s:[{k:'s:herz',x:50,y:27,w:46,r:-6},{k:'l:DEU:2026',x:27,y:51,w:31,r:-10},{k:'s:palme',x:68,y:51,w:36,r:7},{k:'s:eis',x:33,y:68,w:26,r:-8},{k:'t:Grüße, Mama',x:54,y:83,w:46,r:4}]},
  p4:{c:'mint',s:[{k:'s:bulli',x:50,y:27,w:50,r:-5},{k:'s:kaktus',x:27,y:50,w:32,r:-9},{k:'l:USA:2026',x:62,y:49,w:31,r:9},{k:'s:zelt',x:69,y:67,w:32,r:5},{k:'t:1.100 km',x:42,y:81,w:50,r:-5}]},
  p5:{c:'koralle',s:[{k:'s:welle',x:38,y:26,w:42,r:-5},{k:'s:segel',x:72,y:42,w:32,r:7},{k:'l:IDN:2026',x:31,y:52,w:34,r:-9},{k:'s:ballon',x:66,y:64,w:31,r:6},{k:'t:Immer ans Meer',x:46,y:80,w:46,r:-3}]}};
-const shadeOf=u=>(isMe(u)?X().me.shade:FSHADE[u])||{c:'creme',s:[]};
+const shadeOf=u=>(isMe(u)?X().me.shade:FSHADE[u]||fenVon(u).at(-1)?.r)||{c:'creme',s:[]};
 const stickHTML=(s,i)=>`<span class="sti ${s.k[0]==='t'?'tx':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--w:${s.w};--r:${s.r}deg">${stickSVG(s)}</span>`;
 const shadeIn=d=>`<span class="sgrp">${d.s.map(stickHTML).join('')}</span><b></b>`,tintOf=d=>`--t:${(SHCOL[d.c]||SHCOL.creme)[1]}`;
 const SHADE=(c,u)=>{const d=shadeOf(u);return`<i class="shade ${c}" style="${tintOf(d)}">${shadeIn(d)}</i>`};

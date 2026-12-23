@@ -34,7 +34,7 @@ async function supaCall(path,body){
 (()=>{const roh=netCall;netCall=async(path,body)=>{const r=await roh(path,body);return path==='gemerkt'||path.startsWith('post?')?rein(r):r}})();
 // Beim Wechsel zwischen Test-Netz und Server: Konten, Freunde und Beiträge des alten Netzes vergessen
 function netForget(){const n=X().net;for(const u in USERS)if(USERS[u].net)USERS[u].gone=1;const keep=u=>!isNet(u);X().friends=X().friends.filter(keep);X().req=X().req.filter(keep);X().sent=X().sent.filter(keep);
-  if(n){n.posts?.forEach(p=>{const i=FPOSTS.indexOf(FPOSTS.find(x=>x.id===p.id));if(i>=0)FPOSTS.splice(i,1)});n.albums?.forEach(a=>{const i=FR.findIndex(x=>x.id===a.id);if(i>=0)FR.splice(i,1)})}}
+  if(n){n.posts?.forEach(p=>{const i=FPOSTS.indexOf(FPOSTS.find(x=>x.id===p.id));if(i>=0)FPOSTS.splice(i,1)});n.albums?.forEach(a=>{const i=FR.findIndex(x=>x.id===a.id);if(i>=0)FR.splice(i,1)});for(const u in n.fen||{})fenWeg(u,[...n.fen[u]])}}
 function supaLost(){TEAM=false;netStop();toast('Die Anmeldung am Server ist abgelaufen. Bitte neu verbinden')}
 
 // Verbinden: anmelden oder neues Konto anlegen. Danach läuft alles wie im Test-Netz, nur echt

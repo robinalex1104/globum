@@ -2,12 +2,13 @@
 const VIDS=new Set(['ice1','sgp1','tex4']);
 const isVid=p=>!!p&&(p.video||VIDS.has(p.src)),vurl=p=>p.src?`img/${p.src}.mp4`:urls[p.id+'-v'];
 const cnt=l=>{if(!l.length)return'Noch keine Bilder';const v=l.filter(isVid).length,f=l.length-v;return[f||!v?`${f} ${f===1?'Foto':'Fotos'}`:'',v?`${v} ${v===1?'Video':'Videos'}`:''].filter(Boolean).join(', ')};
-const media=p=>isVid(p)?`<video src="${vurl(p)}" poster="${url(p)}" muted loop playsinline preload="metadata" aria-label="${esc(p.cap||'Urlaubsvideo')}"></video><i class="vb">${IC.play}</i>`:`<img src="${url(p)}" alt="${esc(p.cap||'Urlaubsfoto')}" draggable="false">`;
+const filmTeil=(p,x='')=>`<img data-film="${p.id}" ${x} src="${url(p)}" alt="${esc(p.cap||'Urlaubsvideo')}" draggable="false">`;
+const media=p=>isVid(p)&&!vurl(p)?filmTeil(p)+`<i class="vb">${IC.play}</i>`:isVid(p)?`<video src="${vurl(p)}" poster="${url(p)}" muted loop playsinline preload="metadata" aria-label="${esc(p.cap||'Urlaubsvideo')}"></video><i class="vb">${IC.play}</i>`:`<img src="${url(p)}" alt="${esc(p.cap||'Urlaubsfoto')}" draggable="false">`;
 const thumb=p=>`<span class="th"><img src="${url(p)}" alt="${esc(p.cap||'')}" draggable="false">${isVid(p)?`<i class="vb">${IC.play}</i>`:''}</span>`;
 // Videos laufen stumm, sobald sie sichtbar sind
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-const vidObs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.intersectionRatio>=.55&&!calm.matches){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:[0,.55,.9]});
-function watchVideos(root){vidObs.disconnect();$$('video',root).forEach(v=>{v.muted=true;v.onplaying=()=>v.parentNode.classList.add('runs');v.onpause=()=>v.parentNode.classList.remove('runs');vidObs.observe(v)})}
+const vidObs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.dataset.film){if(e.intersectionRatio>=.3)filmSetz(v);return}if(e.intersectionRatio>=.55&&!calm.matches){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:[0,.3,.55,.9]});
+function watchVideos(root){vidObs.disconnect();$$('[data-film]',root).forEach(i=>vidObs.observe(i));$$('video',root).forEach(v=>{v.muted=true;v.onplaying=()=>v.parentNode.classList.add('runs');v.onpause=()=>v.parentNode.classList.remove('runs');vidObs.observe(v)})}
 // Aufnahmezeit und Ort aus MP4/MOV lesen
 async function videoMeta(f){const out={};try{const n=2<<20,parts=f.size>2*n?[f.slice(0,n),f.slice(-n)]:[f];for(const part of parts){const u=new Uint8Array(await part.arrayBuffer()),s=new TextDecoder('latin1').decode(u),i=s.indexOf('mvhd');
   if(i>0){const d=new DataView(u.buffer),sec=u[i+4]===1?Number(d.getBigUint64(i+8)):d.getUint32(i+8),t=(sec-2082844800)*1000;if(t>9e11&&t<Date.now()+864e5)out.t=t}
@@ -17,7 +18,7 @@ async function readVideo(f,id=uid()){const m=await videoMeta(f),v=document.creat
   const wait=(ev,ms)=>new Promise((ok,no)=>{v.addEventListener(ev,ok,{once:true});v.addEventListener('error',()=>no(Error('video')),{once:true});setTimeout(()=>no(Error('zeit')),ms)});
   await wait('loadeddata',15000);v.currentTime=Math.min(.4,(v.duration||1)/3);await wait('seeked',8000);const k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),land=c.width>=c.height,dur=isFinite(v.duration)?v.duration:f.dauer||5;v.removeAttribute('src');v.load();URL.revokeObjectURL(src);await putBlob(id,b);await putBlob(id+'-v',f);
-  return{id,video:1,dur,t:m.t||f.lastModified||Date.now(),lat:m.lat??null,lon:m.lon??null,cap:'',land,ar:+(c.width/c.height).toFixed(3)}}
+  return{id,video:1,dur,...(f.dauer?{cam:1}:{}),t:m.t||f.lastModified||Date.now(),lat:m.lat??null,lon:m.lon??null,cap:'',land,ar:+(c.width/c.height).toFixed(3)}}
 // Doppelte erkennen: Bild auf 17 x 16 Graustufen verkleinern und Helligkeitskanten vergleichen
 const bitmapOf=async p=>createImageBitmap(await(await fetch(url(p))).blob(),p.px?{resizeWidth:136,resizeHeight:128,resizeQuality:'medium'}:{});
 async function hashOf(p,src){if(p.h||isVid(p))return p.h;try{const b=src?await createImageBitmap(src,{resizeWidth:136,resizeHeight:128,resizeQuality:'medium'}):await bitmapOf(p),c=document.createElement('canvas');c.width=17;c.height=16;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';
