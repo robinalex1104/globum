@@ -1,0 +1,21 @@
+Fotos in dieser App, die alle sehen (Aussichten im Rollo, Bilder beim ersten Start)
+Alle unter CC0 1.0 (gemeinfrei, keine Namensnennung nötig), geholt am 23.12.2026 über openverse.org von stocksnap.io.
+
+v01.jpg  https://stocksnap.io/photo/nature-landscape-16UVXU0SUJ  Foto: Rubén Bagüés
+v02.jpg  https://stocksnap.io/photo/snow-mountain-KWMYJNGPAH  Foto: Bernard Spragg
+v03.jpg  https://stocksnap.io/photo/city-landscape-T3106QPAFW  Foto: Zukiman Mohamad
+v04.jpg  https://stocksnap.io/photo/cityscape-skyline-KDOIQSH4ZW  Foto: Verne Ho
+v05.jpg  https://stocksnap.io/photo/sea-ocean-J218I4AZ05  Foto: Lance Asper
+v06.jpg  https://stocksnap.io/photo/camping-night-L29FUNSW0T  Foto: Ken Cheung
+v07.jpg  https://stocksnap.io/photo/nature-landscape-4LOMM04D9O  Foto: Johannes Groll
+v08.jpg  https://stocksnap.io/photo/hotair-adventure-TBNDUDMYR3  Foto: Snapwire
+v09.jpg  https://stocksnap.io/photo/hot-air-TRES6MRSNO  Foto: Sven Scheuermeier
+v10.jpg  https://stocksnap.io/photo/canyon-park-TB2R3H1H7O  Foto: Paul IJsendoorn
+v11.jpg  https://stocksnap.io/photo/landscape-canyon-N59BYOWHER  Foto: Jesse Bowser
+v12.jpg  https://stocksnap.io/photo/lake-mountains-VZBJUVPO25  Foto: Elliott Chau
+v13.jpg  https://stocksnap.io/photo/lake-mountains-ZJCT5H4VXR  Foto: Sam Jotham Sutharson
+v14.jpg  https://stocksnap.io/photo/sea-ocean-T6W4P0LDDK  Foto: John O'Nolan
+v15.jpg  https://stocksnap.io/photo/lake-mountains-XX0FZY0UPY  Foto: eberhard grossgasteiger
+
+Die übrigen Bilder (Beispielreisen und erfundene Freunde) sind nur in der Testversion für Android. Ihre Herkunft ist nicht einzeln belegt,
+deshalb kommen sie nicht in die Web-Version und müssen vor einer Veröffentlichung ersetzt werden.

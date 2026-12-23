@@ -2,10 +2,10 @@
 // Alles wird live auf eine Zeichenfläche gemalt. Beim Sichern nimmt der Browser genau das auf, Bild und Ton zusammen
 // Vorlagen und Schnittplan: edplan.js, Zeichnen: edmalen.js
 // Die Stücke liegen fertig gerechnet bei (ton/), nur im Notfall rechnet das Gerät selbst
-// Über 45 s: Takte des 45-s-Stücks noch einmal spielen (plan.musik), mit kurzer Überblendung an den Nahtstellen
-async function edTon(ac,k,s,plan){if(plan.musik){const q=await edTon(ac,k,45,edPlan(k,45)),sr=q.sampleRate,tb=60/KLANG[k].bpm*sr,ue=sr*.012|0,rest=q.length-Math.round(plan.musik.at(-1)[1]*tb),z=ac.createBuffer(q.numberOfChannels,Math.round(plan.ende*tb)+Math.max(0,rest),sr);
-    for(let c=0;c<q.numberOfChannels;c++){const x=q.getChannelData(c),y=z.getChannelData(c);let b=0;plan.musik.forEach(([v,n],i)=>{const a=Math.round(v*tb),d=Math.round(b*tb),letzt=i===plan.musik.length-1,len=Math.min(Math.round((n-v)*tb)+(letzt?rest:0),x.length-a,y.length-d),naht=i&&plan.musik[i-1][1]!==v;y.set(x.subarray(a,a+len),d);
-        if(naht){const w=Math.round(plan.musik[i-1][1]*tb);for(let j=0;j<ue;j++)y[d+j]=y[d+j]*(j/ue)+(x[w+j]||0)*(1-j/ue)}b+=n-v})}return z}
+// Über 45 s: Takte des 45-s-Stücks noch einmal spielen (plan.musik). An den Nahtstellen blendet es kurz vor dem Schlag über, der Schlag selbst bleibt unberührt
+async function edTon(ac,k,s,plan){if(plan.musik){const q=await edTon(ac,k,45,edPlan(k,45)),sr=q.sampleRate,tb=60/KLANG[k].bpm*sr,ue=sr*.045|0,rest=q.length-Math.round(plan.musik.at(-1)[1]*tb),z=ac.createBuffer(q.numberOfChannels,Math.round(plan.ende*tb)+Math.max(0,rest),sr);
+    for(let c=0;c<q.numberOfChannels;c++){const x=q.getChannelData(c),y=z.getChannelData(c);let b=0;plan.musik.forEach(([v,n],i)=>{const a=Math.round(v*tb),d=Math.round(b*tb),letzt=i===plan.musik.length-1,naht=i&&plan.musik[i-1][1]!==v,len=Math.min(Math.round((n-v)*tb)+(letzt?rest:0),x.length-a,y.length-d);y.set(x.subarray(a,a+len),d);
+        if(naht)for(let j=1;j<=ue;j++){const w=Math.sin(j/ue*Math.PI/2)**2;y[d-j]=y[d-j]*w+x[a-j]*(1-w)}b+=n-v})}return z}
   try{const r=await fetch(`ton/${k}-${s}.aac`);if(r.ok){const d=await r.arrayBuffer();return await new Promise((ok,no)=>{const p=ac.decodeAudioData(d,ok,no);p?.catch?.(()=>{})})}}catch(e){}return klang(k,plan)}
 const ICTON=I('<path d="M4 10v4h3.500L12 18V6L7.500 10zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/>'),ICSTUMM=I('<path d="M4 10v4h3.500L12 18V6L7.500 10zM16 9.500l5 5M21 9.500l-5 5"/>');
 // Videos beginnen oft verwackelt. Deshalb an drei Stellen nachsehen und an der schärfsten anfangen, gemerkt für das nächste Mal

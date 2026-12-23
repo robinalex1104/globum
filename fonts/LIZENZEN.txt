@@ -1,0 +1,8 @@
+Schriften in diesem Ordner. Alle stehen unter der SIL Open Font License 1.1 (https://openfontlicense.org).
+Sie dürfen kostenlos in Apps und Webseiten mitgeliefert werden, aber nicht einzeln verkauft.
+
+Figtree           Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+Schibsted Grotesk Copyright 2022 The Schibsted Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+Caveat            Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+Newsreader        Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+B612 Mono         Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)

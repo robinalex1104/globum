@@ -25,10 +25,14 @@ const edLaengen=(a,tp=2)=>{const l=edZeit(a),n=l.length/[.4,.7,1][tp],st=new Set
 // Vorschlag: so lang, dass möglichst alle Bilder und bei der Reiseroute alle Stationen hineinpassen
 function edVorschlag(a,k,tour,tp=2){const l=edZeit(a),e=edLaengen(a,tp),st=tour?new Set(edStopps(a,l).map(s=>s.o)).size:0;return e.find(s=>s*[.4,.75,1.1][tp]>=l.length&&(st<2||edPlatz(edPlan(k,s))>=st))||e.at(-1)}
 const edPlatz=(p,e=8)=>p.teile.filter(t=>t.n.startsWith('hoch')).reduce((n,t,i)=>n+Math.max(1,Math.floor((t.b-t.a+(i||p.teile[0].b<8?0:p.teile[1].b-p.teile[1].a)+e/2)/e)),0);
-// Über 45 s wachsen die beiden Höhepunkte. musik sagt, welche Takte des 45-s-Stücks dafür noch einmal gespielt werden (edTon)
-function edPlan(k,sek){if(sek>45){const v=edPlan(k,45),T=n=>v.teile.find(t=>t.n===n),mehr=Math.round(sek/(60/KLANG[k].bpm)/4)*4-v.ende,e1=Math.round(mehr/8)*4,au=T('auf'),
-    fuell=(r,h)=>{const o=[];while(r>0){if(r>12){o.push([au.a,au.b]);r-=au.b-au.a}const d=Math.min(r,h.b-h.a);o.push([h.a,h.a+d]);r-=d}return o},plus={hoch:e1,hoch2:mehr-e1},t=[],musik=[];let b=0;
-    for(const x of v.teile){const l=x.b-x.a+(plus[x.n]||0);t.push({n:x.n,a:b,b:b+l});b+=l;musik.push([x.a,x.b],...(plus[x.n]?fuell(plus[x.n],x):[]))}return{teile:t,ende:b,musik}}
+// Über 45 s wachsen die beiden Höhepunkte. musik sagt, welche Takte des 45-s-Stücks dafür gespielt werden (edTon).
+// Zurückgesprungen wird nur von Höhepunkt zu Höhepunkt und nur um ganze 8 Schläge (möglichst 16): dann sind Akkord, Melodie und Rhythmus auf beiden Seiten gleich und man hört keine Naht.
+// Ein einzelner 8er zuerst, danach große Sprünge, so kommt die ruhige Stelle mit ihrem echten Übergang öfter vor
+function edPlan(k,sek){if(sek>45){const v=edPlan(k,45),T=n=>v.teile.find(t=>t.n===n),mehr=Math.max(8,Math.round((sek/(60/KLANG[k].bpm)-v.ende)/8)*8),e1=Math.round(mehr/16)*8,h=T('hoch'),h2=T('hoch2'),
+    drin=x=>x>=h.a+4&&x<=h.b-4||x>=h2.a+4&&x<=h2.b-4,
+    weg=(b,bis,e)=>{if(!e)return bis>b?[[b,bis]]:null;for(const d of[e%16,...[4,3,2,1].map(n=>n*16),8])if(d>0&&d<=e)for(let z=h2.b-4;z>b;z-=4)if(drin(z)&&drin(z-d)){const r=weg(z-d,bis,e-d);if(r)return[[b,z],...r]}return null},
+    m1=weg(h.a,h.b,e1)||[[h.a,h.b]],m2=weg(h2.a,h2.b,mehr-e1)||[[h2.a,h2.b]],lang=m=>m.reduce((n,[x,y])=>n+y-x,0),t=[],musik=[];let b=0;
+    for(const x of v.teile){const m=x.n==='hoch'?m1:x.n==='hoch2'?m2:[[x.a,x.b]],l=lang(m);t.push({n:x.n,a:b,b:b+l});b+=l;musik.push(...m)}return{teile:t,ende:b,musik}}
   const N=Math.max(24,Math.round(sek/(60/KLANG[k].bpm)/4)*4),lang=N>=44,karte=N>=28?8:4,auf=N>=28?8:4,pause=lang?8:0,s=4;const rest=N-karte-auf-pause-s,h1=lang?Math.round(rest*.55/4)*4:rest,t=[];let b=0;for(const[n,l]of[['karte',karte],['auf',auf],['hoch',h1],['pause',pause],['hoch2',rest-h1],['schluss',s]])if(l){t.push({n,a:b,b:b+l});b+=l}return{teile:t,ende:b}}
 // Bilder aussuchen: gleichmäßig über die Reise verteilt, aus jeder Gruppe das schärfste. mix sorgt für Abwechslung bei „Neu mischen“
 function edWahl(l,n,mix){if(l.length<=n)return[...l];const o=[];for(let i=0;i<n;i++){const g=l.slice(Math.floor(i*l.length/n),Math.max(Math.floor(i*l.length/n)+1,Math.floor((i+1)*l.length/n))),s=g.map(p=>[(p.sharp||5)/10+(p.cap?.4:0)+(isVid(p)?.7:0)+((passHash(p.id+mix)%100)/100)*(mix?1.4:.2),p]).sort((x,y)=>y[0]-x[0]);o.push(s[0][1])}return o}

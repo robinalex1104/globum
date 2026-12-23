@@ -6,25 +6,41 @@
 const NETBASE=location.host==='appassets.androidplatform.net'?'http://127.0.0.1:8080':'';
 let netT=null,netBusy=false,netMeKey='';
 const NETP=()=>X().net;
+// Zum Ausprobieren (Admin): '' = alles normal, 'netz' = Gerät ohne Netz, 'server' = Server antwortet nicht
+let AUSFALL='';
 const isNet=u=>!!USERS[u]?.net;
 const netGid=id=>NETP().id+'/'+id;
-async function netCall(path,body){try{const r=await fetch(NETBASE+'/api/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});const j=await r.json().catch(()=>({}));netOffline(false);return{ok:r.ok,status:r.status,...j}}catch(e){netOffline(true);return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+async function netCall(path,body){if(AUSFALL){netOffline(true);return{ok:false,status:0,fehler:'Keine Verbindung'}}try{const r=await fetch(NETBASE+'/api/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});const j=await r.json().catch(()=>({}));netOffline(false);return{ok:r.ok,status:r.status,...j}}catch(e){netOffline(true);return{ok:false,status:0,fehler:'Keine Verbindung'}}}
 // Ohne Verbindung: Hinweis oben mit drehendem Symbol. Aktionen werden gemerkt und nachgeholt, sobald es wieder geht
-function netOffline(off){let b=$('#netoff');if(!off){b?.classList.remove('on');return}if(!b){b=document.createElement('div');b.id='netoff';b.setAttribute('role','status');b.innerHTML='<i class="spin" aria-hidden="true"></i><span>Keine Verbindung. Wird nachgeholt</span>';document.body.append(b)}b.classList.add('on')}
-async function netTun(typ,an,daten={}){if(!S.netOn||!NETP())return null;const r=await netCall('tun',{von:NETP().id,typ,an,daten});if(r.status===0){(NETP().outbox||=[]).push({typ,an,daten});save();return{ok:true,later:true}}if(!r.ok)toast(r.fehler||'Hat nicht geklappt');return r}
-async function netFlush(){const q=NETP().outbox;if(!q?.length)return;while(q.length){const x=q[0],r=await netCall('tun',{von:NETP().id,...x});if(r.status===0)return;q.shift();save();if(!r.ok)toast(r.fehler||'Eine Aktion ließ sich nicht nachholen')}toast('Alles nachgeholt')}
+// Hat das Gerät Netz, aber der Server antwortet nicht, ist es eine Störung. Dann fragt die App bei der Webseite nach, ob dort ein Hinweis steht (status.json)
+let stoerT=0,stoerX='';
+function netOffline(off){let b=$('#netoff');if(!off){b?.classList.remove('on');return}if(!b){b=document.createElement('div');b.id='netoff';b.setAttribute('role','status');b.innerHTML='<i class="spin" aria-hidden="true"></i><span></span>';document.body.append(b)}
+  const server=navigator.onLine!==false&&AUSFALL!=='netz',tx=server?stoerX||`${APPN} hat gerade eine Störung. Deine Alben sind da, der Rest wird nachgeholt`:'Keine Verbindung. Wird nachgeholt',sp=$('span',b);if(sp.textContent!==tx)sp.textContent=tx;b.classList.add('on');
+  if(server&&Date.now()-stoerT>3e5){stoerT=Date.now();fetch(GLOBUM_LINK+'status.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{stoerX=typeof j.hinweis==='string'?j.hinweis.trim().slice(0,200):'';if($('#netoff.on'))netOffline(true)}).catch(()=>{})}}
+// Hinweis für alle (vom Team über den Server), lässt sich wegtippen
+function netHinweis(x){x=typeof x==='string'?x.slice(0,200):'';let b=$('#hinw');if(!x||X().hinwWeg===x){b?.remove();return}if(!b){b=document.createElement('div');b.id='hinw';b.setAttribute('role','status');b.innerHTML=`<span></span><button class="x" aria-label="Hinweis schließen">${IC.x}</button>`;document.body.append(b);b.lastElementChild.onclick=()=>{X().hinwWeg=$('span',b).textContent;save();b.remove()}}if($('span',b).textContent!==x)$('span',b).textContent=x}
+// NETSELBST holt netShared() beim nächsten Abgleich von allein nach, das muss nicht in die Warteliste. „warte“ = der Server bremst, weil es zu viel auf einmal war
+const NETSELBST=new Set(['gfoto','gfoto_weg','einladen','rauswerfen','galbum_weg','verlassen']);let bremsT=0;
+async function netTun(typ,an,daten={}){if(!S.netOn||!NETP())return null;const r=await netCall('tun',{von:NETP().id,typ,an,daten});if(r.warte&&Date.now()-bremsT>6e4){bremsT=Date.now();toast(r.fehler)}
+  if(r.status===0||r.warte&&typ!=='anfrage'){if(NETSELBST.has(typ))return{ok:false,later:true};(NETP().outbox||=[]).push({typ,an,daten});save();return{ok:true,later:true}}if(!r.ok&&!r.warte)toast(r.fehler||'Hat nicht geklappt');return r}
+async function netFlush(){const q=NETP().outbox;if(!q?.length)return;const spaeter=new Set;for(const x of [...q]){if(spaeter.has(x.typ))continue;const{typ,an,daten}=x,r=await netCall('tun',{von:NETP().id,typ,an,daten});if(r.status===0&&(x.n=(x.n||0)+(r.kaputt?1:0))<20)return false;if(r.warte){spaeter.add(x.typ);continue}q.splice(q.indexOf(x),1);save();if(!r.ok)toast(r.fehler||'Eine Aktion ließ sich nicht nachholen')}if(!q.length)toast('Alles nachgeholt')}
 
 // Fremde Alben und Beiträge in die Listen der App einhängen
 function netAlbum(a){if(a.own?.d)urls[a.own.id]=a.own.d;const al={...a,photos:a.photos.map(p=>{const q={...p};delete q.d;if(p.d)urls[p.id]=p.d;return q}),stays:[],people:[],places:a.places||[]};const i=FR.findIndex(x=>x.id===a.id);if(i>=0)FR[i]=al;else FR.push(al);return al}
 function netPostIn(p){const i=FPOSTS.findIndex(x=>x.id===p.id);if(i>=0)FPOSTS[i]=p;else FPOSTS.push(p);return p}
-function netUser(id,k){USERS[id]={...(USERS[id]||{}),gone:0,name:k.name||'?',handle:k.handle||'',bio:k.bio||'',open:k.offen?1:0,av:null,n:k.freunde??USERS[id]?.n??0,net:1}}
+function netUser(id,k){if(!/^k[\w-]{1,60}$/.test(id)||!k)return;USERS[id]={...(USERS[id]||{}),gone:0,name:k.name||'?',handle:k.handle||'',bio:k.bio||'',open:k.offen?1:0,av:null,n:k.freunde??USERS[id]?.n??0,net:1}}
 
-function netInit(){if(!S.netOn)return;X().net||={id:'k'+uid(),seq:0,albums:[],posts:[],users:{}};const n=NETP();n.albums||=[];n.posts||=[];n.users||={};
-  for(const id in n.users)netUser(id,n.users[id]);n.albums.forEach(netAlbum);(n.malbums||[]).forEach(netAlbum);(n.mposts||[]).forEach(netPostIn);S.albums.forEach(a=>a.photos.forEach(p=>{if(p.d&&!urls[p.id])urls[p.id]=p.d}));n.posts.forEach(netPostIn);netMeKey='';clearInterval(netT);netT=setInterval(netPoll,2500);netPoll()}
+function netInit(){if(!S.netOn)return;X().net||={id:'k'+uid(),seq:0,albums:[],posts:[],users:{}};const n=NETP();n.albums||=[];n.posts||=[];n.users||={};for(const k of['albums','posts','malbums','mposts'])if(n[k])n[k]=rein(n[k]);
+  for(const id in n.users)netUser(id,n.users[id]);n.albums.forEach(netAlbum);(n.malbums||[]).forEach(netAlbum);(n.mposts||[]).forEach(netPostIn);S.albums.forEach(a=>a.photos.forEach(p=>{if(p.d&&!urls[p.id]&&BILDOK.test(p.d))urls[p.id]=p.d}));n.posts.forEach(netPostIn);netMeKey='';clearInterval(netT);netT=setInterval(()=>document.hidden||netPoll(),2500);netPoll()}
 function netStop(){clearInterval(netT);netT=null}
 async function netHallo(){if(X().me.out)return false;const m=X().me,key=JSON.stringify([m.name,m.handle,m.bio,!!m.open]);if(key===netMeKey||!S.intro&&!X().me.legal)return true;const r=await netCall('hallo',{id:NETP().id,name:m.name,handle:m.handle,bio:m.bio,offen:!!m.open});if(r.ok){netMeKey=key;NETP().handle=m.handle;return true}if(r.status===403){netStop();r.eltern?elternNoetig():toast(r.fehler);return false}if(r.status===429&&NETP().handle&&m.handle!==NETP().handle){m.handle=NETP().handle;save();if(tab==='profil')drawProfile();toast(r.fehler);return false}if(r.status===409&&NETP().handle){m.handle=NETP().handle;delete m.hT;save();if(tab==='profil')drawProfile();toast(`Diesen Benutzernamen gibt es schon. Du bleibst @${m.handle}`);return false}if(r.status===409){netMeKey=key;toast('Diesen Benutzernamen gibt es im Test-Netz schon')}return false}
 
-async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{if(!await netHallo())return;await netFlush();await netShared();await netMerk();const n=NETP(),r=await netCall(`post?id=${encodeURIComponent(n.id)}&nach=${n.seq}`);if(!r.ok)return;let ch=false;
+// Team = Admin-Konto. Das sagt nur der Server, und er prüft es bei jedem Zugriff selbst. In der Browser-Version gibt es den Bereich gar nicht
+let TEAM=false,TEAMN=0;
+const adminDa=()=>typeof projektHTML==='function'&&(!!HUE()&&TEAM||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&localStorage.getItem('globum.dev')==='1');
+// Konten, die dieses Gerät kennen muss: Chats, Gemerkte, wer kommentiert oder gestempelt hat. Alle anderen findet nur die Suche
+function netKennt(){const x=X(),n=NETP(),l=new Set([...x.friends,...x.req,...x.sent,...(x.merk||[]),...(x.block||[]),...Object.keys(x.chats||{}),netPeekU,...suchU,...(x.nx||[]).map(e=>e.by)]);for(const p of[...x.posts,...n.posts,...(n.mposts||[])]){l.add(p.by);for(const u in p.st||{})l.add(u);for(const c of p.cm||[])l.add(c[0])}for(const a of[...S.albums,...n.albums]){l.add(a.by);for(const w of a.with||[])l.add(w.u)}return[...l].filter(u=>/^k[0-9a-f]{8}-[0-9a-f-]{27}$/.test(u||'')).slice(0,1000)}
+async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{if(!await netHallo())return;if(await netFlush()===false)return;meldNach();await netShared();await netMerk();const n=NETP(),r=await netCall(`post?id=${encodeURIComponent(n.id)}&nach=${n.seq}`);if(!r.ok)return;let ch=false;TEAM=r.team===true;TEAMN=+r.meldungen||0;netHinweis(r.hinweis);
   for(const[id,k]of Object.entries(r.konten||{}))if(id!==n.id&&JSON.stringify(n.users[id])!==JSON.stringify(k)){n.users[id]=k;netUser(id,k);ch=true}
   // Konten, die der Server nicht mehr zeigt (gelöscht oder haben mich blockiert), sind nicht mehr auffindbar
   for(const id in n.users)if(!(r.konten||{})[id]){delete n.users[id];if(USERS[id])USERS[id].gone=1;X().req=X().req.filter(u=>u!==id);X().sent=X().sent.filter(u=>u!==id);ch=true}
@@ -48,6 +64,7 @@ function netEvent(e){const n=NETP(),d=e.daten||{},von=e.von,nm=()=>first(von);
   const mine=X().posts.includes(p),note=x=>{if(mine)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:p.alb,...x})};
   if(e.typ==='kommentar'){const cid=d.cid||von+':'+e.t,re=d.re?(d.re.startsWith(n.id+':')?p.id+'me'+d.re.slice(n.id.length+1):d.re):undefined;if(!p.cm.some(c=>c[3]===cid)){p.cm.push([von,d.x,d.t||e.t,cid,re]);note({k:'comment',x:d.x,ck:cid})}return}
   if(e.typ==='stempel'){p.st||={};if(d.k){p.st[von]=d.k;note({k:'stamp',s:d.k})}else delete p.st[von];return}
+  if(e.typ==='loeschen'&&e.von===n.id){const id=String(d?.post||'').slice(n.id.length+1),l=X().posts.length;X().posts=X().posts.filter(x=>x.id!==id);if(X().posts.length<l){toast('Ein Beitrag von dir wurde nach einer Meldung entfernt');return true}return false}
   if(e.typ==='loeschen'){n.posts=n.posts.filter(x=>x.id!==p.id);const i=FPOSTS.indexOf(p);if(i>=0)FPOSTS.splice(i,1);
     // Auch die Fotos des Albums vom Gerät nehmen, sofern kein anderer Beitrag es zeigt
     if(!n.posts.some(x=>x.alb===p.alb)){const a=n.albums.find(x=>x.id===p.alb);a?.photos.forEach(x=>delete urls[x.id]);n.albums=n.albums.filter(x=>x.id!==p.alb);const fi=FR.findIndex(x=>x.id===p.alb);if(fi>=0)FR.splice(fi,1)}}}
@@ -61,9 +78,9 @@ async function netSay(u,m){if(!S.netOn||!NETP())return;if(isNet(u)&&m.x)await ne
 const netCid=(p,k)=>{if(!k)return null;if(k.startsWith(p.id+'me'))return NETP().id+':'+k.slice(p.id.length+2);return p.cm.find(c=>c[3]===k)?.[3]||null};
 async function netCm(id,c){if(!S.netOn||!NETP())return;const g=netPid(id),p=postBy(id);if(g)await netTun('kommentar',null,{post:g,x:c.x,t:c.t,cid:NETP().id+':'+c.t,re:netCid(p,c.re)})}
 async function netSt(id,k){if(!S.netOn||!NETP())return;const g=netPid(id);if(g)await netTun('stempel',null,{post:g,k:k||null})}
-async function netThumb(p){if(p.src||isVid(p))return null;const u=url(p);if(!u)return null;try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,640/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
+async function netThumb(p){if(isVid(p))return null;const u=url(p);if(!u)return null;try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,640/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}catch(e){return null}}
 async function netPost(p){if(!S.netOn||!NETP())return;const a=album(p.alb);if(!a)return;const ph=sortPhotos(a).filter(x=>!isVid(x)).slice(0,12),out=[];
-  for(const x of ph){const d=await netThumb(x);if(!x.src&&!d)continue;out.push({id:netGid(x.id),src:x.src,t:x.t,lat:x.lat,lon:x.lon,cap:x.cap||'',land:x.land,...(d?{d}:{})})}
+  for(const x of ph){const d=await netThumb(x);if(!x.src&&!d)continue;out.push({id:netGid(x.id),...(d?{}:{src:x.src}),t:x.t,lat:x.lat,lon:x.lon,cap:x.cap||'',land:x.land,...(d?{d}:{})})}
   const cv=cover(a),album_={id:netGid(a.id),title:a.title,style:a.style,cover:cv?netGid(cv.id):'',places:a.places,from:a.from,to:a.to,...(a.words?.length?{words:a.words}:{})},post={id:netGid(p.id),alb:album_.id,type:p.type,t:p.t,x:p.x||''};
   if(a.own){const d=await netThumb(a.own);if(d)album_.own={id:netGid(a.own.id),d,cap:'',land:!!a.own.land,ar:a.own.ar};if(a.fy!=null)Object.assign(album_,{fx:a.fx,fy:a.fy})}
   const r=await netTun('beitrag',null,{id:post.id,album:{...album_,photos:out},post,...(p.only?{nur:X().friends.filter(isNet)}:{})});if(r?.ok)toast(r.an?`An ${r.an} ${r.an===1?'Freund':'Freunde'} verschickt`:'Du hast hier noch keine Freunde')}
@@ -89,7 +106,7 @@ async function netShared(){const n=NETP();n.gs||={};
     const cv=cover(a),meta=mine?{title:a.title,places:a.places,from:a.from,to:a.to,style:a.style,cover:cv?netFid(cv):''}:undefined;
     const own=a.photos.filter(p=>mineP(p)&&!isVid(p));
     for(const p of own){const fid=netFid(p);if(st.f.includes(fid))continue;const d=await netThumb(p);if(!p.src&&!d){st.f.push(fid);continue}
-      const r=await netTun('gfoto',null,{alb:gid,meta,foto:{id:fid,src:p.src,t:p.t,lat:p.lat,lon:p.lon,cap:p.cap||'',land:p.land,...(d?{d}:{})}});if(!r?.ok||r.later)return;st.f.push(fid);save()}
+      const r=await netTun('gfoto',null,{alb:gid,meta,foto:{id:fid,...(d?{}:{src:p.src}),t:p.t,lat:p.lat,lon:p.lon,cap:p.cap||'',land:p.land,...(d?{d}:{})}});if(!r?.ok||r.later)return;st.f.push(fid);save()}
     for(const fid of [...st.f])if(!own.some(p=>netFid(p)===fid)){const r=await netTun('gfoto_weg',null,{alb:gid,id:fid});if(r?.later||(r&&!r.ok&&r.status!==403))return;st.f=st.f.filter(x=>x!==fid);save()}
     // Erst die Bilder, dann die Einladungen: So sehen Eingeladene schon vor dem Zusagen, worum es geht
     if(mine){for(const w of netMem)if(!st.m.includes(w.u)){const r=await netTun('einladen',w.u,{alb:gid,meta});if(!r?.ok||r.later)return;st.m.push(w.u);save()}

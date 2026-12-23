@@ -10,29 +10,32 @@ const supaOn=()=>supaReady()&&S.netOn&&S.netMode==='supa';
 let sbSess=(()=>{try{return JSON.parse(localStorage.getItem(SBKEY)||'null')}catch(e){return null}})();
 function sbKeep(s){sbSess=s?{at:s.access_token,rt:s.refresh_token,exp:Date.now()+(s.expires_in||3600)*1000,uid:s.user?.id||sbSess?.uid}:null;s?localStorage.setItem(SBKEY,JSON.stringify(sbSess)):localStorage.removeItem(SBKEY)}
 
-async function sbAuth(path,body){
+async function sbAuth(path,body){if(AUSFALL)return{ok:false,status:0};
   try{const r=await fetch(SUPA.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json',...(sbSess&&path==='logout'?{authorization:'Bearer '+sbSess.at}:{})},body:JSON.stringify(body||{})});
     const j=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,...j}}catch(e){return{ok:false,status:0}}}
 // Gültiger Zugangsschlüssel, bei Bedarf erneuert (er läuft nach einer Stunde ab)
 async function sbToken(){if(!sbSess)return null;if(Date.now()<sbSess.exp-60000)return sbSess.at;
   const r=await sbAuth('token?grant_type=refresh_token',{refresh_token:sbSess.rt});if(r.ok){sbKeep(r);return sbSess.at}if(r.status===0)return sbSess.at;sbKeep(null);return null}
 async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,status:401,fehler:'Bitte neu anmelden'};
+  if(AUSFALL)return{ok:false,status:0,fehler:'Keine Verbindung'};
   try{const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(args||{})});
-    const j=await r.json().catch(()=>({}));if(!r.ok)return{ok:false,status:r.status,fehler:j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+    // Fehler auf der Seite des Servers zählen wie keine Verbindung: Die App merkt sich alles und versucht es später noch einmal
+    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(!r.ok)return{ok:false,status:r.status,fehler:j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
 
 // Übersetzung der Test-Netz-Aufrufe
 async function supaCall(path,body){
   if(path==='hallo')return sbRpc('hallo',{name:body.name,handle:body.handle,bio:body.bio||'',offen:!!body.offen,geburt:/^\d{4}-\d\d-\d\d$/.test(X().me.born||'')?X().me.born:null});
-  if(path.startsWith('post?'))return sbRpc('abholen',{nach:+new URLSearchParams(path.slice(5)).get('nach')||0});
+  if(path.startsWith('post?')){const a={nach:+new URLSearchParams(path.slice(5)).get('nach')||0},r=await sbRpc('abholen',{...a,dazu:netKennt()});return r.status===404?sbRpc('abholen',a):r}
   if(path==='tun')return sbRpc('tun',{typ:body.typ,an:body.an||null,daten:body.daten||{}});
   if(path==='gemerkt')return sbRpc('gemerkt',{ids:body.ids,ohne:body.ohne||[]});
   if(path==='weg'){const r=await sbRpc('weg');if(r.ok)sbKeep(null);return r}
   return{ok:false,status:404,fehler:'Gibt es nicht'}}
 (()=>{const old=netCall;netCall=async(path,body)=>{if(!supaOn())return old(path,body);const r=await supaCall(path,body);netOffline(r.status===0);if(r.status===401&&!sbSess)supaLost();return r}})();
+(()=>{const roh=netCall;netCall=async(path,body)=>{const r=await roh(path,body);return path==='gemerkt'||path.startsWith('post?')?rein(r):r}})();
 // Beim Wechsel zwischen Test-Netz und Server: Konten, Freunde und Beiträge des alten Netzes vergessen
 function netForget(){const n=X().net;for(const u in USERS)if(USERS[u].net)USERS[u].gone=1;const keep=u=>!isNet(u);X().friends=X().friends.filter(keep);X().req=X().req.filter(keep);X().sent=X().sent.filter(keep);
   if(n){n.posts?.forEach(p=>{const i=FPOSTS.indexOf(FPOSTS.find(x=>x.id===p.id));if(i>=0)FPOSTS.splice(i,1)});n.albums?.forEach(a=>{const i=FR.findIndex(x=>x.id===a.id);if(i>=0)FR.splice(i,1)})}}
-function supaLost(){netStop();toast('Die Anmeldung am Server ist abgelaufen. Bitte neu verbinden')}
+function supaLost(){TEAM=false;netStop();toast('Die Anmeldung am Server ist abgelaufen. Bitte neu verbinden')}
 
 // Verbinden: anmelden oder neues Konto anlegen. Danach läuft alles wie im Test-Netz, nur echt
 function supaSheet(){if(!supaReady())return toast('Noch keine Server-Adresse eingetragen (supa.js)');
