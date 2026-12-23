@@ -20,7 +20,7 @@ async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,stat
   if(AUSFALL)return{ok:false,status:0,fehler:'Keine Verbindung'};
   try{const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(args||{})});
     // Fehler auf der Seite des Servers zählen wie keine Verbindung: Die App merkt sich alles und versucht es später noch einmal
-    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(!r.ok)return{ok:false,status:r.status,fehler:j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(!r.ok)return{ok:false,status:r.status,fehler:r.status===404?'Das kann der Server noch nicht':j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
 
 // Übersetzung der Test-Netz-Aufrufe
 async function supaCall(path,body){

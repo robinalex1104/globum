@@ -51,7 +51,7 @@ async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{i
   const local=X().friends.filter(u=>!isNet(u)),now=[...local,...[...fr].filter(u=>USERS[u])];if(now.join()!==X().friends.join()){X().friends=now;ch=true}
   for(const e of r.events||[]){netEvent(e);n.seq=Math.max(n.seq,e.n);ch=true}
   if(netGruppen(r.gruppen))ch=true;netProfil();if(fenAuf())ch=true;if(albAuf())ch=true;
-  if(ch){save();netRedraw()}netAuf()}finally{netBusy=false}}
+  if(ch){save();netRedraw()}warnZeig();netAuf()}finally{netBusy=false}}
 
 function netRedraw(){if(tab==='feed')drawFeed();if(tab==='freunde')drawFriends();if(tab==='profil')drawProfile();redrawScreens?.();$$('.scr.chat').forEach(e=>e.netDraw?.());drawNavAv();$$('.sheet').forEach(e=>e.netDraw?.())}
 
