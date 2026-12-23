@@ -2,6 +2,9 @@
 // Bilder reisen als kleines JPEG, Videos werden auf dem eigenen Handy verkleinert (ohne Standort) und in Häppchen hochgeladen.
 // Was noch hochzuladen ist, steht in NETP().auf und wird im Hintergrund abgearbeitet, auch nach einem Neustart
 const AUFMAX=72,FILMMAX=4,FILMSEK=60;
+// SPARSAM, solange der Server so wenig Platz hat (80 MB Videos je Konto, 220 MB für alle). Bei besserem Server wieder anheben, siehe CLAUDE.md „Wenn der Server größer wird“.
+// px = lange Seite, bit/ton = Datenmenge je Sekunde, roh = bis zu so vielen Bytes je Sekunde geht ein Video aus der eigenen Kamera unverändert raus
+const FILMSPAR={px:720,bit:65e4,ton:64e3,roh:1e5};
 // Bilder aus dem Netz liegen als Datei auf dem Gerät, nicht im gespeicherten Zustand. Sonst würde jedes Speichern langsamer
 function netBlob(p){if(!p?.d)return p;if(BILDOK.test(p.d)&&!(urls[p.id]||'').startsWith('blob:'))try{const[k,b]=p.d.split(','),s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);putBlob(p.id,new Blob([u],{type:k.slice(5,-7)}))}catch(e){return p}delete p.d;return p}
 
@@ -13,12 +16,12 @@ async function netBild(p){const d=await netThumb(p);if(!p.src&&!d)return null;re
 
 const FILMTYP=()=>['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});
 // Ein Video kleiner machen: läuft einmal unhörbar durch und wird dabei neu aufgenommen. So fallen auch Standort und andere Angaben aus der Datei weg
-async function filmKlein(p,max){const roh=await blobOf(vurl(p)),rt=roh.type.split(';')[0];if(p.cam&&roh.size<9e6&&/^video\/(mp4|webm)$/.test(rt))return new Blob([roh],{type:rt});
+async function filmKlein(p,max){const roh=await blobOf(vurl(p)),rt=roh.type.split(';')[0];if(p.cam&&(p.dur||0)<=max&&roh.size<Math.max(5,p.dur||5)*FILMSPAR.roh&&/^video\/(mp4|webm)$/.test(rt))return new Blob([roh],{type:rt});
   const mt=window.MediaRecorder&&FILMTYP();if(!mt||!HTMLCanvasElement.prototype.captureStream)throw Error('geht nicht');
   const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src=vurl(p);await new Promise((ok,no)=>{v.onloadeddata=ok;v.onerror=()=>no(Error('kaputt'));setTimeout(()=>no(Error('zeit')),15000)});
-  const lang=Math.min(max,isFinite(v.duration)?v.duration:p.dur||max),k=Math.min(1,960/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas'),g=(c.width=Math.round(v.videoWidth*k/2)*2,c.height=Math.round(v.videoHeight*k/2)*2,c.getContext('2d',{alpha:false,willReadFrequently:true})),st=c.captureStream(30);
+  const lang=Math.min(max,isFinite(v.duration)?v.duration:p.dur||max),k=Math.min(1,FILMSPAR.px/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas'),g=(c.width=Math.round(v.videoWidth*k/2)*2,c.height=Math.round(v.videoHeight*k/2)*2,c.getContext('2d',{alpha:false,willReadFrequently:true})),st=c.captureStream(30);
   let ac=null;try{ac=new AudioContext();await Promise.race([ac.resume(),new Promise(r=>setTimeout(r,800))]);if(ac.state==='running'){const z=ac.createMediaStreamDestination();ac.createMediaElementSource(v).connect(z);z.stream.getAudioTracks().forEach(t=>st.addTrack(t))}else v.muted=true}catch(e){v.muted=true}
-  const teile=[],mr=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:lang>30?105e4:14e5,audioBitsPerSecond:96e3});mr.ondataavailable=e=>e.data.size&&teile.push(e.data);
+  const teile=[],mr=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:FILMSPAR.bit,audioBitsPerSecond:FILMSPAR.ton});mr.ondataavailable=e=>e.data.size&&teile.push(e.data);
   let uhr,weg=false;const zu=()=>{if(document.hidden){weg=true;mr.state!=='inactive'&&mr.stop()}};document.addEventListener('visibilitychange',zu);
   try{g.drawImage(v,0,0,c.width,c.height);try{await v.play()}catch(e){v.muted=true;await v.play()}mr.start(1000);
     await new Promise((ok,no)=>{mr.onstop=ok;mr.onerror=()=>no(Error('aufnahme'));const t0=performance.now();uhr=setInterval(()=>{g.drawImage(v,0,0,c.width,c.height);if((v.ended||v.currentTime>=lang||performance.now()-t0>lang*3e3+5e3)&&mr.state!=='inactive')mr.stop()},33)})}
@@ -28,14 +31,26 @@ async function filmKlein(p,max){const roh=await blobOf(vurl(p)),rt=roh.type.spli
 // Hochladen, eins nach dem anderen. Ohne Netz oder wenn der Server bremst, geht es später weiter
 const aufDazu=x=>{const n=NETP();n.auf||=[];if(!n.auf.some(y=>y.a===x.a&&y.id===x.id&&y.ort===x.ort))n.auf.push(x)};
 let aufAn=false,aufT=0;
-async function netAuf(){const n=NETP();if(aufAn||!n?.auf?.length||NSV<3||!supaOn()||document.hidden||n.outbox?.length||Date.now()<aufT||$('.edits')||$('.kamf'))return;aufAn=true;
+// Kein Platz auf dem Server: Das Video wartet in NETP().voll und wird alle 6 Stunden noch einmal versucht, sofort, wenn man selbst etwas Geteiltes löscht (netTun)
+const filmWart=()=>{const n=NETP();return n?[...(n.voll||[]),...(n.auf||[]).filter(x=>x.sag)]:[]},
+  filmBei=x=>{const s=x.story&&X().stories.find(q=>q.id===x.story),a=x.alb&&[...S.albums,...(S.trash||[]).map(e=>e.a)].find(a=>a.id===x.alb),p=s?s.p:a?.photos.find(q=>q.id===x.p);return p?{p,wo:s?'Fensterplatz':a.title}:null};
+function filmNach(n){if(n.voll?.length&&Date.now()>(n.vollT||0)){n.auf=[...(n.auf||[]),...n.voll];n.voll=[]}
+  // Einmalig: Videos aus eigenen Beiträgen, die früher ohne Platz einfach weggefallen sind
+  if(!n.filmNach){n.filmNach=1;for(const q of X().posts){const a=q.alb&&S.albums.find(a=>a.id===q.alb);if(!a||a.by||!isMe(owner(a)))continue;for(const p of netWahl(a))if(isVid(p)&&!p.src&&!n.filme?.[netGid(p.id)])aufDazu({a:'film',alb:a.id,p:p.id,id:netGid(p.id),ort:netGid(q.id)})}save()}}
+function filmWartSheet(){const s=sheet('Videos warten auf Platz','',{weg(id){const n=NETP(),f=x=>!(x.a==='film'&&x.id===id);n.voll=(n.voll||[]).filter(f);n.auf=(n.auf||[]).filter(f);save();$$('.scr').forEach(e=>e.redraw?.());filmWart().length?draw():s.close()}}),
+  draw=()=>s.draw(`<p>Der Platz für Videos auf dem Server ist gerade voll. Diese Videos sehen deine Freunde bisher nur als Bild. Auf deinem Gerät sind sie sicher.</p><div class="list">${filmWart().map(x=>{const b=filmBei(x);return b?`<div class="li lrow"><img class="fwb" src="${url(b.p)}" alt=""><span>${esc(b.wo)}<small class="small">Video vom ${new Date(b.p.t).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})}</small></span><button class="x" data-do="weg|${esc(x.id)}" aria-label="Dieses Video nicht mehr verschicken">${IC.x}</button></div>`:''}).join('')}</div><p class="small">Sobald Platz frei wird, schickt ${APPN} sie von selbst nach. Schneller geht es, wenn du ältere geteilte Beiträge mit Videos löschst. Das Album selbst bleibt dabei erhalten.</p>`);draw()}
+async function netAuf(){const n=NETP();if(n&&NSV>=3&&supaOn()&&!document.hidden&&!aufAn)filmNach(n);if(aufAn||!n?.auf?.length||NSV<3||!supaOn()||document.hidden||n.outbox?.length||Date.now()<aufT||$('.edits')||$('.kamf'))return;aufAn=true;let neu=0,wo='';
   try{while(n===NETP()&&n.auf.length&&!document.hidden){const x=n.auf[0],s=x.story&&X().stories.find(q=>q.id===x.story),al=x.alb&&[...S.albums,...(S.trash||[]).map(e=>e.a)].find(a=>a.id===x.alb),p=s?s.p:al?.photos.find(q=>q.id===x.p);let r={ok:true};
       if(p&&x.a==='bild'){const foto=await netBild(p);if(foto)r=await sbRpc('tun',{typ:'bfoto',an:null,daten:{post:x.ort,foto}})}
       if(p&&x.a==='film')try{r=await filmHoch(x,p,s?30:FILMSEK)}catch(e){x.n=(x.n||0)+(e.message==='spaeter'?0:1);if(x.n<3){aufT=Date.now()+2e4;break}}
       if(r.status===0||r.status===401||r.warte){aufT=Date.now()+(r.warte?3e5:15e3);break}
-      if(!r.ok&&r.status===409)toast(r.fehler);n.auf=n.auf.filter(y=>y!==x);save()}}finally{aufAn=false}}
-async function filmHoch(x,p,max){const n=NETP(),da=(n.filme||={}),H=999999;if(da[x.id]){const r=await sbRpc('film_neu',{id:x.id,ort:x.ort,mime:'video/mp4',teile:1});if(!r.ok||r.da)return r;delete da[x.id]}
-  const b=await filmKlein(p,max),teile=Math.ceil(b.size/H);let r=await sbRpc('film_neu',{id:x.id,ort:x.ort,mime:b.type.split(';')[0],teile});if(!r.ok||r.da)return r;
+      if(x.a==='film'&&p&&!r.ok&&r.status===409){n.auf=n.auf.filter(y=>y!==x);if(!x.sag){x.sag=1;neu++;wo=filmBei(x)?.wo||''}(n.voll||=[]).push(x);n.vollT=Date.now()+216e5;save();continue}
+      if(!r.ok&&r.status===409)toast(r.fehler);if(x.sag&&p&&r.ok)toast(`Das Video aus „${filmBei(x)?.wo||''}“ hatte jetzt Platz und ist verschickt`);n.auf=n.auf.filter(y=>y!==x);save()}
+    if(neu)toast(`${neu===1?`Ein Video aus „${wo}“ passt`:neu+' Videos passen'} gerade nicht mehr auf den Server und ${neu===1?'wartet':'warten'} auf Platz. Mehr dazu in deiner Post`)}finally{aufAn=false;if(neu)$$('.scr').forEach(e=>e.redraw?.())}}
+async function filmHoch(x,p,max){const n=NETP(),da=(n.filme||={}),H=999999;
+  // Erst fragen, ob es schon da ist und ob Platz ist. Das Verkleinern dauert so lange wie das Video
+  let r=await sbRpc('film_neu',{id:x.id,ort:x.ort,mime:'video/mp4',teile:1});if(r.da){da[x.id]=1;return r}if(!r.ok)return r;delete da[x.id];
+  const b=await filmKlein(p,max),teile=Math.ceil(b.size/H);r=await sbRpc('film_neu',{id:x.id,ort:x.ort,mime:b.type.split(';')[0],teile});if(!r.ok||r.da)return r;
   for(let i=0;i<teile;i++){const d=await new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(b.slice(i*H,(i+1)*H))});r=await sbRpc('film_teil',{id:x.id,nr:i+1,d});if(!r.ok)return r}
   da[x.id]=1;save();return r}
 
