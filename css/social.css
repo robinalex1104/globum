@@ -501,3 +501,6 @@ button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
 
 /* Knopf zum Album in jedem Beitrag */
 .palb{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin-top:10px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-weight:600;font-size:16px}.palb svg{width:21px;height:21px}
+
+/* Geteiltes Album mit Text: der Text steht unter der Karte */
+.mst{display:grid;gap:5px;justify-items:start;min-width:0}.msg.me .mst{justify-items:end}.mz .alb{max-width:100%}.mithg .msg:not(.me) .mst>p{box-shadow:0 1px 3px var(--shade)}
