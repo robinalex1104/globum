@@ -464,3 +464,9 @@ body.kb #nav,body.kb #fab{display:none}
 /* Post-Reiter fürs Team, Benachrichtigungen */
 .ptabs{width:100%;max-width:640px!important;margin:0 auto!important;padding:0 20px 8px!important;gap:20px;flex:none}.ptabs button,.sheet .stabs button{font-size:19px}.ptabs b{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--pin);color:#fff;font:700 13px/22px Figtree,sans-serif;letter-spacing:0;text-align:center;vertical-align:2px}.tpost{padding-top:8px}.fbtx{white-space:pre-wrap}.tpost .fsh{margin:26px 0 10px}@media(max-width:400px){.ptabs{gap:14px;padding:0 14px 8px!important}.ptabs button{font-size:16.5px}.ptabs b{margin-left:4px;padding:0 5px;min-width:20px;font-size:12px;line-height:20px}}
 .hwf{background:var(--card);border-radius:18px;padding:14px 16px;display:grid;gap:12px}.hwf p{margin:0}.hwaus{opacity:.55}
+
+/* Einstellungen: alle Reiter gleich hoch, Längeres scrollt darin */
+.einst .sheet{height:min(76%,680px)}.einst .in>.stabs{position:sticky;top:-6px;z-index:3;background:var(--paper);gap:clamp(12px,4vw,22px);width:100%}.einst .stabs button{font-size:min(19px,4vw)!important}
+.av.face{width:30px;height:30px;border-radius:50%}.who .av.face{width:38px;height:38px}
+button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
+.avgross{width:min(46%,170px);aspect-ratio:.8;margin:auto;border-radius:22px;overflow:hidden;box-shadow:0 0 0 5px var(--card)}.avgross img{width:100%;height:100%;object-fit:cover;display:block}

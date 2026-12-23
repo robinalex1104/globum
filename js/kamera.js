@@ -1,4 +1,4 @@
-// Kamera: Passfoto und Fensterplatz direkt aufnehmen. Eingabefelder mit data-kam="user" (Selfie) oder "environment" fragen erst: aufnehmen oder aussuchen?
+// Kamera: Passfoto und Fensterplatz direkt aufnehmen. Beim Passfoto fragt passBild erst: aufnehmen, aussuchen oder aus einem Album?
 // Eigener Kamerabildschirm statt der Kamera-App des Handys: Viele Kamera-Apps spiegeln Selfies beim Speichern, das lässt sich von außen nicht abstellen.
 // Hier wird nie gespiegelt, auch nicht in der Vorschau: Man sieht genau das, was gespeichert wird
 const KAMDA=()=>!!navigator.mediaDevices?.getUserMedia||matchMedia('(pointer:coarse)').matches,KAMMAX=30;
@@ -24,7 +24,25 @@ function kamera(art='bild',seite='environment'){if(!navigator.mediaDevices?.getU
   // App verlassen: laufendes Video behalten, Kamera freigeben. Beim Zurückkommen geht es weiter
   const sicht2=()=>{if(document.hidden){if(mr)return mr.state!=='inactive'&&mr.stop();if(st){n++;aus(st);st=null;weg=true;steu()}}else if(weg||!st){weg=false;start()}};document.addEventListener('visibilitychange',sicht2);
   el.closeMe=()=>fertig(null);el.onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;if(k==='x')return fertig(null);if(mr&&k!=='los')return;if(k==='los')modus==='foto'?foto():film();if(k==='seite'){seite=seite==='user'?'environment':'user';start()}if((k==='foto'||k==='video')&&k!==modus){modus=k;start()}if(k==='neu')start();if(k==='ein')GlobumHuelle.appEinstellungen()};start()})}
-document.addEventListener('click',e=>{const inp=e.target.matches?.('input[type=file]')?e.target:e.target.closest?.('label')?.querySelector('input[type=file]');if(!inp?.dataset.kam||!KAMDA())return;if(inp._kam){inp._kam=0;return}
-  e.preventDefault();e.stopImmediatePropagation();const s=sheet('Dein Passfoto',`<div class="list"><button class="li" data-do="auf">${IC.kam}<span>Foto aufnehmen</span>${IC.next}</button><button class="li" data-do="gal">${IC.photo}<span>Aus der Galerie wählen</span>${IC.next}</button></div>`,{
-    async auf(){const w=kamera('bild',inp.dataset.kam);s.close();const f=await w;if(!f)return;const z=inp.isConnected?inp:document.querySelector('input[data-kam]');if(!z)return;Object.defineProperty(z,'files',{value:[f],configurable:true});z.dispatchEvent(new Event('change',{bubbles:true}))},
-    gal(){delete inp.files;inp._kam=1;inp.click();s.close()}},'')},true);
+// Passfoto: neu aufnehmen, aussuchen oder den Ausschnitt des jetzigen ändern. Ergebnis: neues Bild oder null.
+// Das alte räumt weg, wer das neue übernimmt (avWeg), das ungeschnittene Original (org) bleibt dabei erhalten
+function avWeg(alt,...bleibt){if(!alt)return;const da=new Set(bleibt.filter(Boolean).flatMap(b=>[b.id,b.org?.id]));dropBlobs([alt,alt.org].filter(b=>b&&!da.has(b.id)))}
+async function bildKopie(p){const b=await(await fetch(url(p))).blob(),id=uid();await putBlob(id,b);return{id,t:p.t||Date.now()}}
+// Alben zum Aussuchen eines Bildes: nach Reisezeit, die neueste oben, darin zuerst die Favoriten
+const wahlAlben=vid=>{const ende=a=>+D(span(a)?.[1]||0);return S.albums.filter(a=>!a.arch&&a.photos.some(p=>vid||!isVid(p))).sort((a,b)=>ende(b)-ende(a))};
+function albWahl(wo,vid){const zur=t=>`<button class="stzur" data-do="zu">${IC.back}${t}</button>`,a=wo!=='alben'&&album(wo);
+  if(!a)return`${zur('Zurück')}<div class="list">${wahlAlben(vid).map(a=>`<button class="li" data-do="al|${a.id}">${covImg(a,'sq')}<span><b>${esc(a.title)}</b><small class="small">${esc(dates(a))}, ${cnt(vid?a.photos:a.photos.filter(p=>!isVid(p)))}</small></span>${IC.next}</button>`).join('')}</div>`;
+  const l=sortPhotos(a).filter(p=>vid||!isVid(p)),f=l.filter(q=>q.fav),r=l.filter(q=>!q.fav),k=q=>`<button data-do="p|${q.id}">${thumb(q)}${isVid(q)?`<i class="vdz">${IC.play}</i>`:''}${q.fav?`<i class="phs">${IC.star}</i>`:''}</button>`;
+  return`${zur('Alle Alben')}<h3 class="fsh">${esc(a.title)}</h3>${f.length?`<p class="stfav">${IC.star}Favoriten</p><div class="cgrid">${f.map(k).join('')}</div>${r.length?'<p class="stfav">Alle anderen</p>':''}`:''}<div class="cgrid">${r.map(k).join('')}</div>`}
+const wegeHTML=(kam,gal,acc,alb)=>`${KAMDA()?`<button class="li" data-do="kam">${IC.kam}<span><b>Kamera</b><small class="small">${kam}</small></span>${IC.next}</button>`:''}<label class="li">${IC.photo}<span><b>Aus der Galerie</b><small class="small">${gal}</small></span>${IC.next}<input class="vh" type="file" accept="${acc}"></label>${alb?`<button class="li" data-do="alben">${IC.book||IC.cover}<span><b>Aus einem Album</b><small class="small">Bild aus deinen Reisen</small></span>${IC.next}</button>`:''}`;
+function passBild(av){return new Promise(res=>{let wo='',neu=null,zu=false;
+  const draw=()=>{s.draw(wo?albWahl(wo):`${av?`<div class="avgross"><img src="${url(av)}" alt="Dein jetziges Passfoto"></div><div class="list stwahl"><button class="li" data-do="schnitt">${IC.crop}<span><b>Zuschnitt ändern</b><small class="small">Größer, kleiner oder verschieben</small></span>${IC.next}</button></div><h3 class="fsh">Neues Bild</h3>`:''}<div class="list stwahl">${wegeHTML('Jetzt ein Foto aufnehmen','Bild vom Gerät','image/*',wahlAlben().length)}</div>`);s.in.scrollTop=0},
+  // o = ungeschnittenes Bild. Wird abgebrochen, bleibt das Fenster offen und das unbenutzte Bild verschwindet
+  schneide=async(o,aus)=>{const n=await cropSheet(o,aus);if(!n||zu){if(o.id!==av?.org?.id)dropBlobs([o]);if(n)dropBlobs([n]);return}neu=n;s.close()},
+  nimm=async f=>{const[n]=await readFiles([f]);if(!n)return;if(isVid(n)){dropBlobs([n]);return toast('Dein Passfoto ist ein Bild, kein Video')}if(zu)return dropBlobs([n]);await schneide(n)},
+  kopie=async(p,aus)=>{let o;try{o=await bildKopie(p)}catch(e){return toast('Das Bild lässt sich gerade nicht öffnen')}await schneide(o,aus)},
+  s=sheet('Dein Passfoto','',{alben(){wo='alben';draw()},al(i){wo=i;draw()},zu(){wo=wo==='alben'?'':'alben';draw()},async p(i){const q=album(wo)?.photos.find(x=>x.id===i);if(q)await kopie(q)},async kam(){const f=await kamera('bild','user');if(f)await nimm(f)},change(t){if(t.files?.length)return nimm(t.files[0])},
+    async schnitt(){if(av.org&&url(av.org))return schneide(av.org,av.aus);await kopie(av)}});s.onclose=()=>{zu=true;res(neu)};draw()})}
+IC.crop=I('<path d="M7 3v12.500a1.500 1.500 0 0 0 1.500 1.500H21M3 7h12.500A1.500 1.500 0 0 1 17 8.500V21"/>');
+// Im eigenen Pass auf das Bild tippen: gleich ändern und übernehmen
+async function meinPassfoto(){const alt=X().me.av,n=await passBild(alt);if(!n)return;X().me.av=n;avWeg(alt,n);await save();drawProfile();drawFeed();drawNavAv();redrawScreens();toast('Dein Passfoto ist geändert')}

@@ -18,7 +18,9 @@ function sheet(title,body,acts={},foot=''){const el=document.createElement('div'
   el.addEventListener('input',e=>{dirty=true;acts.input?.call(s,e.target)});el.addEventListener('change',e=>{dirty=true;acts.change?.call(s,e.target)});
   $('#sheets').append(el);$('.x',el).focus({preventScroll:true});return s}
 const confirmSheet=(t,p,yes,no='Abbrechen')=>new Promise(r=>{let v=false;const s=sheet(t,`<p>${esc(p)}</p>`,{yes(){v=true;s.close()}},`<button class="btn ghost" data-do="close">${esc(no)}</button><button class="btn warn" data-do="yes">${esc(yes)}</button>`);s.onclose=()=>r(v)});
-const face=p=>`<i class="face" style="background:${p.col};font-style:normal">${esc(p.name[0]||'?')}</i>`;
+// Hat die Person ein Konto, zeigt sie ihr Passfoto und ihren jetzigen Namen
+const pName=p=>USERS[p.id]&&!USERS[p.id].gone?first(p.id):p.name;
+const face=p=>{const x=USERS[p.id],b=x&&!x.gone?ava(p.id,'face'):'';return b.startsWith('<img')?b:`<i class="face" style="background:${p.col};font-style:normal">${esc(p.name[0]||'?')}</i>`};
 const faces=a=>{const p=a.people.map(person).filter(Boolean);return p.length?`<div class="faces" aria-label="Mit ${esc(p.map(x=>x.name).join(', '))}">${p.map(face).join('')}</div>`:''};
 // Filter
 const F={q:'',people:[],years:[]};
