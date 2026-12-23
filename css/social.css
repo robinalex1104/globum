@@ -498,3 +498,6 @@ button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
 
 /* Ungelesene Nachricht in der Freundesliste */
 .fr small.ung{font-weight:700;color:var(--ink)}
+
+/* Knopf zum Album in jedem Beitrag */
+.palb{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;margin-top:10px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-weight:600;font-size:16px}.palb svg{width:21px;height:21px}
