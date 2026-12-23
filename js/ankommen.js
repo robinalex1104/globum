@@ -67,11 +67,16 @@ function chatWeg(u){const x=X(),n=NETP(),da=!!x.chats?.[u];delete x.chats[u];for
 function netPostWeg(p){const n=NETP();n.posts=n.posts.filter(x=>x.id!==p.id);if(!(n.mposts||[]).some(x=>x.id===p.id)){const i=FPOSTS.findIndex(x=>x.id===p.id);if(i>=0)FPOSTS.splice(i,1)}
   if(n.posts.some(x=>x.alb===p.alb)||(n.mposts||[]).some(x=>x.alb===p.alb)||S.albums.some(a=>a.id===p.alb))return;const a=n.albums.find(x=>x.id===p.alb);if(a)dropBlobs([...a.photos,...(a.own?[a.own]:[])]);n.albums=n.albums.filter(x=>x.id!==p.alb);const fi=FR.findIndex(x=>x.id===p.alb);if(fi>=0)FR.splice(fi,1)}
 
+// Ein Beitrag bringt nur die ersten 12 Bilder mit, der Rest kommt einzeln nach. Wird ein Album noch einmal geteilt, bleiben die Bilder da, die schon hier sind.
+// Was einen Tag nach dem letzten Nachzügler nicht noch einmal kam, hat der Absender inzwischen aus dem Album genommen
+function albHalten(alt,neu){const da=new Set(neu.photos.map(p=>p.id)),l=alt.photos.filter(p=>!da.has(p.id));if(!l.length)return;l.forEach(p=>p.zuvor=1);neu.photos.push(...l);neu.zuvorT=Date.now()}
+function albAuf(){let ch=false;for(const a of NETP()?.albums||[])if(a.zuvorT&&Date.now()-a.zuvorT>864e5){delete a.zuvorT;const weg=a.photos.filter(p=>p.zuvor&&p.id!==a.cover);if(weg.length){a.photos=a.photos.filter(p=>!weg.includes(p));dropBlobs(weg)}netAlbum(a);ch=true}return ch}
+
 // Ereignisse vom Server. true = erledigt
 function ankEvent(e){const n=NETP(),d=e.daten||{},von=e.von,nm=()=>first(von);
   if(e.typ==='fenster'){if(!d.id||!d.id.startsWith(von+'/')||!BILDOK.test(d.d||'')||!X().friends.includes(von))return true;const l=((n.fen||={})[von]||=[]);if(!l.some(s=>s.src===d.id)){netBlob({id:d.id,d:d.d});l.push({net:1,src:d.id,t:+d.t||e.t,x:d.x||'',r:rolloRein(d.r),...(d.video?{video:1,dur:+d.dur||5}:{})});l.sort((a,b)=>a.t-b.t);if(!d.alt&&!isMute(von))toast(`${nm()} hat ein neues Bild am Fensterplatz`)}return true}
   if(e.typ==='fenster_weg'){if(von===n.id){const id=(d.id||'').slice(n.id.length+1),s=X().stories.find(q=>q.id===id);if(s){dropBlobs(s.up?[s.p]:[]);X().stories=X().stories.filter(q=>q!==s);toast('Ein Bild an deinem Fensterplatz wurde nach einer Meldung entfernt')}}else fenWeg(von,(n.fen?.[von]||[]).filter(s=>s.src===d.id));return true}
-  if(e.typ==='bfoto'){const a=n.albums.find(x=>x.id===d.alb),f=d.foto;if(a&&a.by===von&&f?.id){if(!a.photos.some(p=>p.id===f.id))a.photos.push(f);netAlbum(a)}return true}
+  if(e.typ==='bfoto'){const a=n.albums.find(x=>x.id===d.alb),f=d.foto;if(a&&a.by===von&&f?.id){const da=a.photos.find(p=>p.id===f.id);if(da){delete da.zuvor;if(a.zuvorT)a.zuvorT=Date.now()}else a.photos.push(f);netAlbum(a)}return true}
   if(e.typ==='gmeta'){const m=d.meta||{},l=[n.albums.find(x=>x.id===d.alb),S.albums.find(x=>x.id===d.alb)].filter(a=>a&&owner(a)===von);for(const a of l){for(const k of['title','places','from','to'])if(m[k])a[k]=m[k];const c=albIn(m.cover);if(c&&a.photos.some(p=>p.id===c))a.cover=c}if(l[0]&&n.albums.includes(l[0]))netAlbum(l[0]);return true}
   if(e.typ==='kommentar_weg'){const p=netFind(d.post);if(!p||!d.cid)return true;const k=reLok(p,d.cid);p.cm=p.cm.filter(c=>c[3]!==d.cid&&c[4]!==k);if(X().comm[p.id])X().comm[p.id]=X().comm[p.id].filter(c=>p.id+'me'+c.t!==k&&c.re!==k);X().nx=(X().nx||[]).filter(x=>x.ck!==d.cid);return true}
   if(e.typ==='stempel'&&von===n.id){const p=netFind(d.post);if(p)delete X().react[p.id];return true}

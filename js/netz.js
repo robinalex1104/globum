@@ -50,7 +50,7 @@ async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{i
   const fr=new Set(r.freunde||[]);for(const u of new Set([...X().friends,...Object.keys(X().chats),...Object.keys(n.fen||{})]))if(/^k[0-9a-f-]{36}$/.test(u)&&!fr.has(u)){chatWeg(u);ch=true}
   const local=X().friends.filter(u=>!isNet(u)),now=[...local,...[...fr].filter(u=>USERS[u])];if(now.join()!==X().friends.join()){X().friends=now;ch=true}
   for(const e of r.events||[]){netEvent(e);n.seq=Math.max(n.seq,e.n);ch=true}
-  if(netGruppen(r.gruppen))ch=true;netProfil();if(fenAuf())ch=true;
+  if(netGruppen(r.gruppen))ch=true;netProfil();if(fenAuf())ch=true;if(albAuf())ch=true;
   if(ch){save();netRedraw()}netAuf()}finally{netBusy=false}}
 
 function netRedraw(){if(tab==='feed')drawFeed();if(tab==='freunde')drawFriends();if(tab==='profil')drawProfile();redrawScreens?.();$$('.scr.chat').forEach(e=>e.netDraw?.());drawNavAv();$$('.sheet').forEach(e=>e.netDraw?.())}
@@ -62,7 +62,7 @@ function netEvent(e){const n=NETP(),d=e.daten||{},von=e.von,nm=()=>first(von);
   if(e.typ==='entfreunden'){X().friends=X().friends.filter(u=>u!==von);X().sent=X().sent.filter(u=>u!==von);X().req=X().req.filter(u=>u!==von);if(chatWeg(von))toast(`Du und ${nm()} seid nicht mehr befreundet. Der Chat ist gelöscht`);return}
   if(gruppeEvent(e)||ankEvent(e))return;
   if(e.typ==='rolle'){sheet('Du bist jetzt Moderator',`<p>Du hilfst mit, dass es bei ${APPN} freundlich bleibt. Du kannst Meldungen prüfen, Beiträge löschen und Konten sperren.</p><p class="small">Das geht in der Android-App: in der Post unter „Meldungen“ und „Feedback“, im Profil einer Person und an jedem Beitrag über die drei Punkte.</p>`,{},'<button class="btn" data-do="close">Verstanden</button>');return}
-  if(e.typ==='beitrag'){const a={...d.album,by:von},p={...d.post,by:von,st:{},cm:[]};if(d.gr)p.gr=d.gr;p.cm=cmRein(p,d.cm);for(const s of Array.isArray(d.st)?d.st:[])if(STAMPS[s?.k]&&s.u)p.st[s.u]=s.k;const ai=n.albums.findIndex(x=>x.id===a.id);ai>=0?n.albums[ai]=a:n.albums.push(a);const old=n.posts.find(x=>x.id===p.id);if(old){if(!d.st)p.st=old.st;if(!d.cm)p.cm=old.cm;n.posts[n.posts.indexOf(old)]=p}else n.posts.push(p);const dir=!!d.gr||/\/c[^/]*$/.test(p.id)||(n.dir||[]).includes(p.id);if(d.alt||dir)p.old=1;netAlbum(a);netPostIn(p);if(!d.alt&&!dir){if(!old)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:a.id,k:'shared'});toast(`${nm()} hat ${a.title} geteilt`)}return}
+  if(e.typ==='beitrag'){const a={...d.album,by:von},p={...d.post,by:von,st:{},cm:[]};if(d.gr)p.gr=d.gr;p.cm=cmRein(p,d.cm);for(const s of Array.isArray(d.st)?d.st:[])if(STAMPS[s?.k]&&s.u)p.st[s.u]=s.k;const ai=n.albums.findIndex(x=>x.id===a.id);if(ai>=0){albHalten(n.albums[ai],a);n.albums[ai]=a}else n.albums.push(a);const old=n.posts.find(x=>x.id===p.id);if(old){if(!d.st)p.st=old.st;if(!d.cm)p.cm=old.cm;n.posts[n.posts.indexOf(old)]=p}else n.posts.push(p);const dir=!!d.gr||/\/c[^/]*$/.test(p.id)||(n.dir||[]).includes(p.id);if(d.alt||dir)p.old=1;netAlbum(a);netPostIn(p);if(!d.alt&&!dir){if(!old)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:a.id,k:'shared'});toast(`${nm()} hat ${a.title} geteilt`)}return}
   const p=netFind(d.post);if(!p)return;
   const mine=X().posts.includes(p),note=x=>{if(mine)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:p.alb,...x})};
   if(e.typ==='kommentar'){const cid=d.cid||von+':'+e.t,re=reLok(p,d.re);if(!p.cm.some(c=>c[3]===cid)){p.cm.push([von,d.x,d.t||e.t,cid,re]);note({k:'comment',x:d.x,ck:cid});if(!mine&&d.re?.startsWith(n.id+':'))(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:p.alb,k:'reply',x:d.x,ck:cid,po:p.id})}return}
@@ -84,7 +84,7 @@ async function netPost(p){if(!S.netOn||!NETP())return;const a=album(p.alb);if(!a
   const cv=cover(a),album_={id:netGid(a.id),title:a.title,style:a.style,cover:cv?netGid(cv.id):'',places:a.places,from:a.from,to:a.to,...(a.words?.length?{words:a.words}:{})},post={id:netGid(p.id),alb:album_.id,type:p.type,t:p.t,x:p.x||''};
   if(a.own){const d=await netThumb(a.own);if(d)album_.own={id:netGid(a.own.id),d,cap:'',land:!!a.own.land,ar:a.own.ar};if(a.fy!=null)Object.assign(album_,{fx:a.fx,fy:a.fy})}
   const r=await netTun('beitrag',null,{id:post.id,album:{...album_,photos:out},post,...(p.gr?{gr:p.gr}:{}),...(p.nurAn?{nur:p.nurAn}:p.only?{nur:X().friends.filter(isNet)}:{})});if(r?.ok&&NSV>=3){for(const x of rest)aufDazu({a:'bild',alb:a.id,p:x.id,id:netGid(x.id),ort:post.id});for(const x of wahl)if(isVid(x)&&!x.src)aufDazu({a:'film',alb:a.id,p:x.id,id:netGid(x.id),ort:post.id});save()}
-  if(r?.ok&&!p.gr&&!p.nurAn)toast(r.an?`An ${r.an} ${r.an===1?'Freund':'Freunde'} verschickt`:'Du hast hier noch keine Freunde')}
+  if(r?.ok&&NSV>=3&&rest.length)toast(`Verschickt. ${rest.length===1?'Ein weiteres Bild folgt':rest.length+' weitere Bilder folgen'}, lass ${APPN} so lange offen`);else if(r?.ok&&!p.gr&&!p.nurAn)toast(r.an?`An ${r.an} ${r.an===1?'Freund':'Freunde'} verschickt`:'Du hast hier noch keine Freunde')}
 async function netGone(){if(S.netOn&&NETP())await netCall('weg',{id:NETP().id})}
 
 // Bestehende Knöpfe umleiten, wenn es um ein Konto im Netz geht
