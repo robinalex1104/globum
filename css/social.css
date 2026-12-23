@@ -397,3 +397,4 @@ body.kb #nav,body.kb #fab{display:none}
 .pwlost:disabled{opacity:.6;text-decoration:none}
 .rcheck.elm{align-items:center;margin-top:10px}.rcheck.elm svg{width:22px;height:22px;flex:none}.rcheck.elm span{flex:1}.rcheck.elm small{display:block;margin-top:2px}
 .edr .seg button{padding-inline:0;font-size:13.5px;white-space:nowrap}.edt{display:flex;align-items:center;justify-content:center;gap:8px}.edt svg{width:20px;height:20px;flex:none}.edt:not(.on){opacity:.75}
+.edz{display:grid;gap:10px}@media(max-height:760px){.edc{gap:8px;padding:10px 16px 12px}.edz{display:flex;gap:8px}.edz>.edr:first-child{flex:1;min-width:0}.edk .btn{width:48px;padding:0}.edk .btn span{display:none}.edv button{min-height:0;padding-block:8px}}
