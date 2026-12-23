@@ -45,8 +45,31 @@ function edFuellen(sl,l,frei){const n=l.length,m=sl.length;if(!n||!m)return;if(n
   let i=0;const rest=sl.map(s=>s.want||1),quer=p=>ar(p)>1.05;for(let j=m-2;j>=0;j--)rest[j]+=rest[j+1];
   sl.forEach((s,j)=>{i=Math.max(i,n-rest[j]);const max=1+Math.min((s.want||1)-1,Math.max(0,n-i-1-(m-j-1))),q=l.slice(i,i+max);for(let x=1;x<q.length;x++)if(!edNeu(q[x],q.slice(0,x))){q.length=x;break}let z=1;if(max>1){if(frei)z=q.length;else{while(z<q.length&&quer(q[z])===quer(q[0]))z++;z=quer(q[0])?Math.min(3,z):z>=4?4:1}}s.p=q.slice(0,z);i+=z})}
 // Videos brauchen Zeit: steht eins in einem kurzen Schnitt, tauscht es die Länge mit einem Nachbarn oder bekommt den nächsten Schnitt dazu (die Reihenfolge bleibt)
-function edVideoZeit(sz,tb){for(let i=0;i<sz.length;i++){const s=sz[i],l=s.b-s.a;if(s.typ!=='bild'||l>=2||!s.p.some(isVid))continue;for(const j of[i+1,i-1]){const n=sz[j];if(!n||n.typ!=='bild'||n.p.some(isVid)||n.b-n.a<=l||n.b-n.a<1||n.p.length>1||n.typ!==s.typ||n.erst||s.erst)continue;const[x,y]=j>i?[s,n]:[n,s],d=y.b-y.a;x.b=x.a+d;y.a=x.b;break}}
-  for(let i=0;i<sz.length;i++){const s=sz[i];if(s.typ!=='bild'||s.p?.length!==1||!isVid(s.p[0]))continue;while((s.b-s.a)*tb<1.4){const n=sz[i+1];if(!n||n.typ!=='bild'||n.p?.length!==1||isVid(n.p[0])&&n.p[0]!==s.p[0]||n.ort||n.erst||n.p[0].fav&&n.p[0]!==s.p[0])break;s.b=n.b;sz.splice(i+1,1)}}}
+function edVideoZeit(sz,tb,tp=2){for(let i=0;i<sz.length;i++){const s=sz[i],l=s.b-s.a;if(s.typ!=='bild'||l>=2||!s.p.some(isVid))continue;for(const j of[i+1,i-1]){const n=sz[j];if(!n||n.typ!=='bild'||n.p.some(isVid)||n.b-n.a<=l||n.b-n.a<1||n.p.length>1||n.typ!==s.typ||n.erst||s.erst)continue;const[x,y]=j>i?[s,n]:[n,s],d=y.b-y.a;x.b=x.a+d;y.a=x.b;break}}
+  // Danach bekommt jedes Video so viel Zeit, dass man wirklich etwas davon sieht (edZiel), lange Videos mehr. Dafür entfallen nachfolgende Bilder, aber höchstens ein Drittel
+  let weg=Math.floor(sz.filter(s=>s.typ==='bild').length*.34);
+  for(let i=0;i<sz.length;i++){const s=sz[i];if(s.typ!=='bild'||!s.p?.some(isVid))continue;const eins=s.p.length===1,z=eins?edZiel(s.p[0],tp):[3.4,2.8,2][tp],mind=eins?Math.min(z,[2.8,2.2,1.7][tp]):Math.min(z,2);
+    while((s.b-s.a)*tb<z-.15){const n=sz[i+1];if(!n||n.typ!=='bild'||n.ort||n.erst||n.p?.some(p=>p.fav&&!s.p.includes(p)))break;const neu=n.p.filter(p=>!s.p.includes(p));if(neu.length){if(weg<=0||neu.length>1||(s.b-s.a)*tb>=mind&&(neu.some(isVid)||(n.b-s.a)*tb>z+.6))break;weg--}s.b=n.b;sz.splice(i+1,1)}}
+  // Kommt ein Video trotzdem zu kurz, gibt der längere Nachbar Schläge ab
+  const lg=s=>s.b-s.a,brauch=s=>Math.ceil(Math.max(1,(s.p.length>1?[2.8,2.2,1.7][tp]:s.p.some(isVid)?Math.min(edZiel(s.p[0],tp),[2.8,2.2,1.7][tp]):[1.6,1,.5][tp])/tb-.2));
+  for(let i=0;i<sz.length;i++){const s=sz[i];if(s.typ!=='bild'||!s.p?.some(isVid))continue;for(let z=0;z<4&&lg(s)<brauch(s);z++){const g=[i-1,i+1].map(j=>[j,sz[j]]).filter(([,n])=>n?.typ==='bild'&&n.p?.length&&lg(n)-1>=brauch(n)).sort((x,y)=>lg(y[1])-lg(x[1]))[0];if(!g)break;if(g[0]<i){g[1].b--;s.a--}else{g[1].a++;s.b++}}}}
+// Wie lange ein Video zu sehen sein soll: kurze ganz, lange länger
+const edZiel=(p,tp)=>{const d=p.dur||5,g=[4.6,3.4,2.4][tp];return Math.min(d,g+Math.min(3,d*.1))};
+// Wo in einem Bild etwas los ist: Kanten, Farben, die sich vom Rand abheben, und Hauttöne. x, y = Mitte des Motivs (0 bis 1), eng = wie viel davon in einen Hochkant-Ausschnitt passt.
+// Die Fläche ist absichtlich 200 x 200 (siehe edstile.js: winzige Flächen machen Android langsam)
+let edBC=null;function edBlick(q){try{const N=64;if(!edBC){const c=document.createElement('canvas');c.width=c.height=200;edBC=c.getContext('2d',{willReadFrequently:true})}const x=edBC;x.imageSmoothingQuality='high';x.drawImage(q,0,0,N,N);const d=x.getImageData(0,0,N,N).data,m=[0,0,0];let nr=0;
+    for(let y=0;y<N;y++)for(let i=0;i<N;i++)if(y<5||i<4||i>N-5){const k=(y*N+i)*4;m[0]+=d[k];m[1]+=d[k+1];m[2]+=d[k+2];nr++}for(let i=0;i<3;i++)m[i]/=nr;
+    const L=k=>d[k]*.3+d[k+1]*.59+d[k+2]*.11,ka=new Float32Array(N*N),fa=new Float32Array(N*N);let sk=0,sf=0;for(let y=1;y<N-1;y++)for(let i=1;i<N-1;i++){const k=(y*N+i)*4,o=y*N+i;ka[o]=Math.abs(L(k+4)-L(k-4))+Math.abs(L(k+4*N)-L(k-4*N));fa[o]=Math.abs(d[k]-m[0])+Math.abs(d[k+1]-m[1])+Math.abs(d[k+2]-m[2]);sk+=ka[o];sf+=fa[o]}
+    if(sk/(N*N)<1.2)return null;sk/=N*N;sf=sf/(N*N)||1;const w=new Float32Array(N*N);let mi=0;for(let y=1;y<N-1;y++)for(let i=1;i<N-1;i++){const o=y*N+i,k=o*4,r=d[k],gr=d[k+1],b=d[k+2],haut=r>95&&gr>45&&b>25&&r>gr&&gr>b&&r-gr>14&&r-gr<85&&r-b>30&&r-b<140,rot=r>130&&r>gr*1.7&&r>b*1.6;
+      w[o]=(.6*Math.min(3,ka[o]/sk)+.7*Math.min(3,fa[o]/sf)+(haut?1.3:0)+(rot?.8:0))*Math.exp(-(((i/N-.5)**2)*2.6+((y/N-.5)**2)*1.8));mi+=w[o]}mi/=N*N;
+    let ges=0;for(let o=0;o<w.length;o++){w[o]=Math.max(0,w[o]-mi*1.15);ges+=w[o]}if(!ges)return null;
+    // Bestes Fenster erst waagerecht, dann senkrecht innerhalb davon
+    const best=(p,n)=>{let s=0,b=-1,bi=0;for(let i=0;i<p.length;i++){s+=p[i]-(i>=n?p[i-n]:0);if(i>=n-1){const v=s*(1-.12*Math.abs((i-n/2+.5)/p.length-.5));if(v>b){b=v;bi=i-n+1}}}let z=0,g=0;for(let i=bi;i<bi+n;i++){z+=p[i]*(i+.5);g+=p[i]}return[(z/(g||1))/p.length,g,bi]},
+      sp=new Float32Array(N);for(let y=0;y<N;y++)for(let i=0;i<N;i++)sp[i]+=w[y*N+i];const[fx,g,ab]=best(sp,26),ze=new Float32Array(N);for(let y=0;y<N;y++)for(let i=ab;i<ab+26;i++)ze[y]+=w[y*N+i];const[fy]=best(ze,34);return{x:fx,y:fy,eng:g/ges}}catch(e){return null}}
+// Was von einem Video zu sehen ist. T = Sekunden im Edit, D = Länge des Videos: passt es (notfalls bis 1,3-mal schneller), läuft es ganz.
+// Sonst springt es im Takt durch die ganze Länge: n Stücke zu je L Sekunden, st = Anfänge, gleichmäßig verteilt. Das Ende bleibt weg, dort senkt man meist schon das Handy
+function edFilm(D,T,tb,tp,spr=true){if(D<=T*1.3+.2)return{D,n:1,L:1e9,st:[0],r:D>T?D/T:1,ganz:1};const mi=[1.5,1.05,.75][tp]*(D>12?.85:1),L=[1,2,4,8].map(x=>x*tb).find(x=>x>=mi)||T,n=spr?Math.max(1,Math.min(Math.floor(T/L+.05),Math.floor(D/L))):1;
+  if(n<2)return{D,n:1,L:1e9,st:[Math.min(D*.3,D-T-.1)],r:1};const letzt=T-(n-1)*L,a=Math.min(.4,D*.04),e=Math.max(a,D-letzt-Math.max(.25,Math.min(1.6,D*.09)));return{D,n,L,st:Array.from({length:n},(_,i)=>a+(e-a)*i/(n-1)),r:1}}
 // Favoriten müssen vorkommen: Fehlt einer noch, weicht das nächstgelegene andere Bild. Dazwischen rückt alles um einen Platz, die zeitliche Reihenfolge bleibt
 function edFavSicher(sz,l){const f=l.filter(p=>p.fav);if(!f.length)return;const E=[];let g=0;for(const s of sz){if(s.erst||s.typ==='fahrt')g++;if(s.p&&s.typ!=='zahl'||s.typ==='zahl'&&s.want)s.p?.forEach((p,i)=>E.push({s,i,p,g}))}if(!E.length)return;const quer=p=>ar(p)>1.05;let neu=false;
   for(const x of f){if(E.some(e=>e.p===x))continue;const z=new Map;E.forEach(e=>z.set(e.p,(z.get(e.p)||0)+1));let pos=E.findIndex(e=>kt(e.p)>kt(x)),b=-1,bk=1e9;if(pos<0)pos=E.length;const gr=[E[pos-1]?.g,E[pos]?.g];
@@ -101,7 +124,7 @@ function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2){sortPhotos(a);const V=EDV[
       else for(let b=t.a;b<t.b-.01;b+=16){const e=Math.min(t.b,b+16);if(V.kapitel&&e-b>=8){sz.push({typ:'kapitel',a:b,b:b+2,tr:'cut'});sz.push(...reihe(b+2,e,'cut'))}else sz.push(...reihe(b,e,b===t.a?'blitz':V.tr[nr%V.tr.length]))}}
     const s=sz.filter(x=>x.want),w=s.reduce((x,y)=>x+y.want,0);edFuellen(s,edWahl(l,w,mix),V.frei||V.art==='tisch'||V.art==='comic');
     edFavSicher(sz,l);let letzter='';for(let i=0;i<sz.length;i++){const x=sz[i],p=x.p?.[0];if(x.typ==='bild'&&p){const o=ort(p);x.dat=p.t;if(o&&o!==letzter&&x.b-x.a>=1){x.ort=o;letzter=o}}if(x.typ==='kapitel'){const q=sz[i+1]?.p?.[0];x.ort=ort(q)||a.title;x.dat=q?.t;x.nr=sz.slice(0,i).filter(y=>y.typ==='kapitel').length+1;letzter=x.ort}}}
-  edVideoZeit(sz,tb);if(V.art!=='tisch')edStapel(sz,tb,tp,V.art==='warm');return{sz,st}}
+  edVideoZeit(sz,tb,tp);if(V.art!=='tisch')edStapel(sz,tb,tp,V.art==='warm');return{sz,st}}
 // ---- Landschaft: Umrisse einmal ausdünnen (nah an der Route fein, weit weg grob), dann in jedem Bild neu durch die Kamera rechnen ----
 const edVek=(lon,lat)=>{const l=lon*Math.PI/180,b=lat*Math.PI/180,c=Math.cos(b);return[c*Math.sin(l),Math.sin(b),c*Math.cos(l)]};
 async function edWelt(a,stopps,kugel){const pl=a.places,ks=new Set(pl.map(p=>p.k));await Promise.race([Promise.all([loadRegions().catch(()=>{}),...[...ks].filter(Boolean).slice(0,6).map(loadLand)]),new Promise(r=>setTimeout(r,5000))]);
