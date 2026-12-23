@@ -504,3 +504,6 @@ button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
 
 /* Geteiltes Album mit Text: der Text steht unter der Karte */
 .mst{display:grid;gap:5px;justify-items:start;min-width:0}.msg.me .mst{justify-items:end}.mz .alb{max-width:100%}.mithg .msg:not(.me) .mst>p{box-shadow:0 1px 3px var(--shade)}
+
+/* Stern für Lieblingsmenschen */
+.lsb svg{fill:transparent;transition:fill .18s,stroke .18s,scale .18s}.lsb[aria-pressed=true] svg{fill:var(--fav);stroke:var(--fav)}.lsb:active svg{scale:.8}.lsh{display:flex;align-items:center;gap:4px}.lsh>span{flex:1;min-width:0;overflow-wrap:anywhere}.lsh .lsb{margin:-10px -8px -10px 0;flex:none}.lsh .lsb svg{width:27px;height:27px}
