@@ -26,7 +26,7 @@ function rkSetz(k,m,s){if(s===m.rk?.me)s='';rkTrag(m,'me',s);save();rkNeu=s?{t:m
   const g=grp(k);if(!S.netOn||!NETP()||NSV<3||(g?!grNetz(k)||g.weg:!isNet(k)))return;const wer=m.me?NETP().id:m.by||k;netTun(g?'gchat':'chat',g?null:k,{x:'',t:Date.now(),st:s||'weg',re:`rk:${wer}:${m.t}`,...(g?{gr:k}:{})})}
 // Kommt eine Reaktion an? true = war eine, dann ist sie keine Nachricht
 function rkIn(e){const d=e.daten||{},r=/^rk:([\w.\/-]+):(\d+)$/.exec(d.re||'');if(!r)return false;const g=e.typ==='gchat',k=g?d.gr:e.von;if(isBlock(e.von))return true;const m=rkSuch(k,ichIn(r[1]),+r[2]);if(!m)return true;
-  const s=STAMPS[d.st]?d.st:'';rkTrag(m,e.von,s);if(m.me&&s&&!chatOffen(k)&&!(g?grp(k)?.stumm:isMute(e.von)))toast(`${first(e.von)} reagiert mit „${STAMPS[s][0]}“`);return true}
+  const s=STAMPS[d.st]?d.st:'';rkTrag(m,e.von,s);if(m.me&&s&&!chatOffen(k)&&!(g?grp(k)?.stumm:isMute(e.von)))toast(`${first(e.von)} hat mit „${STAMPS[s][0]}“ reagiert`);return true}
 const rkTx=m=>m.x||(m.alb||m.at?'Album „'+(m.alb&&album(m.alb)?.title||m.at||'')+'“':m.st&&STAMPS[m.st]?'Stempel „'+STAMPS[m.st][0]+'“':'Nachricht'),rkKurz=(x,n)=>x.length>n?x.slice(0,n-2)+' …':x;
 IC.antw=I('<path d="M9.500 6 4 11.500 9.500 17M4.500 11.500H14a6 6 0 0 1 6 6v1"/>');IC.kopi=I('<rect x="8.500" y="8.500" width="11.500" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6.500A2.500 2.500 0 0 0 4 6v7a2.500 2.500 0 0 0 2.500 2.500h2"/>');
 // Das Menü zu einer Nachricht. alle = alle Sticker statt der Schnellauswahl
@@ -39,9 +39,9 @@ function rkSheet(k,m){const g=grp(k),mein=m.rk?.me,l=rkListe(m),geht=!g?.weg,wer
 // Antworten: re="aw:<wer die Nachricht schrieb>:<ihre Zeit>". Der Text der alten Nachricht reist nicht mit, jedes Gerät hat ihn schon
 const awRe=(k,m)=>`aw:${m.me?'me':m.by||k}:${m.t}`,awNetz=re=>String(re).replace(/^aw:me:/,()=>`aw:${NETP().id}:`),
   awZu=(k,re)=>{const r=/^aw:([\w.\/-]+):(\d+)$/.exec(re||'');if(!r)return null;const wer=r[1]===NETP()?.id?'me':r[1],m=rkSuch(k,wer,+r[2]);return m&&!isBlock(m.by||'')?m:null},awVon=(k,m)=>m.me?'Du':first(m.by||k);
-const awHTML=(k,re)=>{const m=awZu(k,re);return m?`<button class="awz" data-aw="${m.me?'me':m.by||''}|${m.t}"><b>${esc(awVon(k,m))}</b><span>${esc(rkKurz(rkTx(m),120))}</span></button>`:'<small class="ret">Antwort auf eine ältere Nachricht</small>'};
+const awHTML=(k,re)=>{const m=awZu(k,re);return m?`<button class="awz" data-aw="${m.me?'me':m.by||''}|${m.t}"><b>${IC.antw}${esc(awVon(k,m))}</b><span>${esc(rkKurz(rkTx(m),120))}</span></button>`:'<div class="awz"><span>Ältere Nachricht</span></div>'};
 // Leiste über dem Eingabefeld, solange man auf etwas antwortet
-function awLeiste(el,k){let ziel=null;const z=()=>{$('.awl',el)?.remove();if(ziel)$('.cin',el).insertAdjacentHTML('beforebegin',`<div class="awl"><div class="awz"><b>${ziel.me?'Antwort an dich selbst':'Antwort an '+esc(awVon(k,ziel))}</b><span>${esc(rkKurz(rkTx(ziel),120))}</span></div><button class="x" data-awx aria-label="Doch nicht antworten">${IC.x}</button></div>`)};
+function awLeiste(el,k){let ziel=null;const z=()=>{const l=$('.sin',el),unten=l.scrollHeight-l.scrollTop-l.clientHeight<60;$('.awl',el)?.remove();if(ziel)$('.cin',el).insertAdjacentHTML('beforebegin',`<div class="awl"><div class="awz"><b>${IC.antw}${ziel.me?'Antwort an dich selbst':'Antwort an '+esc(awVon(k,ziel))}</b><span>${esc(rkKurz(rkTx(ziel),120))}</span></div><button class="x" data-awx aria-label="Doch nicht antworten">${IC.x}</button></div>`);if(unten)l.scrollTop=l.scrollHeight};
   el.antworte=m=>{ziel=m;z();$('#chi',el).focus()};el.addEventListener('click',e=>{if(e.target.closest('[data-awx]')){ziel=null;z();return}
     const b=e.target.closest('button[data-aw]');if(!b)return;const n=$$('.msg[data-m]',el).find(x=>x.dataset.m===b.dataset.aw);if(!n)return;n.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});n.classList.remove('awda');void n.offsetWidth;n.classList.add('awda')});
   // Beim Senden abholen: danach ist die Leiste wieder weg
