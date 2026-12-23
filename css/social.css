@@ -517,3 +517,5 @@ button.avedit{width:100%;background:none}button.iwin{border:0;cursor:pointer}
 
 /* Herunterladen mit Fortschritt */
 .przahl{font-family:var(--title);font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.prgbox .prwas{margin:0;font-variant-numeric:tabular-nums}
+/* Sehr lange Wörter in Titeln umbrechen */
+h1,h2,h3{overflow-wrap:anywhere}
