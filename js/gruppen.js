@@ -8,9 +8,9 @@ const undNamen=l=>l.length<2?l[0]||'':l.slice(0,-1).join(', ')+' und '+l[l.lengt
 const grAva=g=>{const l=grAndere(g).slice(0,2);return`<span class="grav">${l.length?l.map(u=>ava(u)).join(''):ava('me')}</span>`};
 const vorschau=(k,m)=>{const a=m.alb&&album(m.alb);return(grp(k)&&!m.sys?(m.me?'Du: ':esc(first(m.by))+': '):m.me?'Du: ':'')+esc(m.sys||m.x||(m.alb||m.at?'Album „'+(a?.title||m.at||'')+'“':m.st?'Stempel „'+STAMPS[m.st][0]+'“':''))};
 
-// Kleiner Kreis hinter der Uhrzeit, nur an der untersten eigenen Nachricht (Robins Wunsch): mit Häkchen = gesendet, ausgefüllt = gelesen. In Gruppen ausgefüllt, sobald alle gelesen haben, Antippen zeigt, wer
+// Kleiner Kreis hinter der Uhrzeit, nur an der untersten eigenen Nachricht (Robins Wunsch): leer = gesendet, mit Häkchen = gelesen. In Gruppen mit Häkchen, sobald alle gelesen haben, Antippen zeigt, wer
 const gesehenVon=(k,m)=>{const g=grp(k),spaeter=u=>chatL(k).some(x=>!x.me&&!x.sys&&(x.by||k)===u&&x.t>m.t),da=(u,t)=>(t||0)>=m.t||spaeter(u);return g?grAndere(g).filter(u=>da(u,g.s?.[u])):da(k,X().ges?.[k])?[k]:[]};
-const lesBild=(da,neu)=>`<svg class="lesb ${da?'voll':''} ${neu?'neu':''}" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/>${da&&!neu?'':'<path d="M5.200 8.200l2 2 3.700-4.200"/>'}</svg>`;
+const lesBild=(da,neu)=>`<svg class="lesb ${neu?'neu':''}" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/>${!da?'':'<path d="M5.200 8.200l2 2 3.700-4.200"/>'}</svg>`;
 function lesHTML(k,m,neu){const g=grp(k),l=gesehenVon(k,m),an=g?grAndere(g).length:1,da=an>0&&l.length>=an,tx=da?'Gelesen':g&&l.length?`Gesendet, ${l.length} von ${an} haben es gelesen`:'Gesendet, noch nicht gelesen',b=lesBild(da,da&&neu);
   return g?`<button class="les" data-g="${m.t}" aria-label="${tx}">${b}</button>`:`<span class="les" role="img" aria-label="${tx}">${b}</span>`}
 // Dem Absender Bescheid geben, sobald die Nachrichten wirklich auf dem Bildschirm sind
