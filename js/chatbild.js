@@ -2,13 +2,13 @@
 // X().hg[Chat] = {a:'f',w:Farbe}, {a:'m',w:Muster oder Muster-Farbe} oder {a:'b',id} (das Bild liegt unter urls[id]). Er gilt für alle im Chat, der Server hält ihn fest (chathg)
 const HGF={sand:['Sand','#d9a864'],himmel:['Himmel','#4f9fd4'],meer:['Meer','#2f8f8b'],wiese:['Wiese','#6aa04a'],abend:['Abendrot','#e0714f'],flieder:['Flieder','#9a78c8'],beere:['Beere','#c4517f'],stein:['Stein','#7d8894']};
 // Muster als Linien, die Farbe kommt aus der Farbwelt. So passen sie hell und dunkel
-const HGM={route:['Route',120,'<path d="M0 30C20 10 40 10 60 30S100 50 120 30" pathLength="120" stroke-dasharray="5 7"/><path d="M0 90C20 110 40 110 60 90S100 70 120 90" pathLength="120" stroke-dasharray="5 7"/><circle cx="30" cy="15" r="3.500"/><circle cx="90" cy="75" r="3.500"/>'],
+const HGM={...HGNEU,route:['Route',120,'<path d="M0 30C20 10 40 10 60 30S100 50 120 30" pathLength="120" stroke-dasharray="5 7"/><path d="M0 90C20 110 40 110 60 90S100 70 120 90" pathLength="120" stroke-dasharray="5 7"/><circle cx="30" cy="15" r="3.500"/><circle cx="90" cy="75" r="3.500"/>'],
   berge:['Berge',110,'<path d="M2 48 24 16l12 16 10-12 22 28M50 100l20-30 10 13 8-10 18 27M18 24.500l6-1 5 2"/>'],
   wellen:['Wellen',100,'<path d="M0 17q12.500-12 25 0t25 0 25 0 25 0M0 50q12.500-12 25 0t25 0 25 0 25 0M0 83q12.500-12 25 0t25 0 25 0 25 0"/>'],
   stempel:['Stempel',130,'<circle cx="34" cy="34" r="21"/><circle cx="34" cy="34" r="13" stroke-dasharray="3 4"/><rect x="76" y="78" width="40" height="28" rx="5" transform="rotate(-12 96 92)"/><path d="m84 90 24-5M86 98l16-3"/>'],
   hoehe:['Höhenlinien',140,'<path d="M20 60c0-26 30-40 54-34s48 20 42 48-40 44-66 38-30-26-30-52zM36 62c0-16 20-26 36-22s30 14 26 32-26 28-42 24-20-18-20-34zM52 64c0-8 10-12 18-10s14 8 12 16-12 12-20 10-10-8-10-16z"/>'],
   punkte:['Sterne',100,'<path d="M20 14v12M14 20h12M72 34v8M68 38h8M44 66v12M38 72h12M86 80v8M82 84h8"/><circle cx="50" cy="26" r="1.200"/><circle cx="14" cy="54" r="1.200"/><circle cx="70" cy="60" r="1.200"/><circle cx="20" cy="90" r="1.200"/>']};
-const hgMaske=k=>{const[,g,p]=HGM[k];return`--mu:url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${g}' height='${g}' viewBox='0 0 ${g} ${g}'><g fill='none' stroke='#000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'>${p}</g></svg>`).replace(/'/g,'%27')}')`};
+const hgMaske=k=>{const[,g,p,h=g]=HGM[k];return`--mg:${h===g?60:124}px auto;--mu:url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${g}' height='${h}' viewBox='0 0 ${g} ${h}'><g fill='none' stroke='#000' stroke-width='${h===g?2.2:1.8}' stroke-linecap='round' stroke-linejoin='round'>${p}</g></svg>`).replace(/'/g,'%27')}')`};
 // Farbe und Muster stecken zusammen in einer Angabe: teilen und wieder zusammensetzen
 const hgTeile=h=>{const[m,f]=h?.a==='m'?String(h.w).split('-'):[];return{m:HGM[m]?m:'',f:h?.a==='f'?HGF[h.w]?h.w:'':HGF[f]?f:''}},hgAus=(f,m)=>m?{a:'m',w:f?m+'-'+f:m}:f?{a:'f',w:f}:null;
 // Klasse und Stil für die Fläche hinter den Nachrichten
