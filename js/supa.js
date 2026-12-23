@@ -70,3 +70,17 @@ async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let r=
   if(!r||!r.ok&&/already|registered|exists/i.test(r.msg||r.error_description||r.message||''))r=await sbAuth('token?grant_type=password',{email:mail,password:pw});
   if(r.status===0)return'Keine Verbindung zum Server. Bitte gleich nochmal versuchen';if(!r.ok)return neu?'Diese E-Mail hat schon ein Konto mit einem anderen Passwort':'E-Mail oder Passwort stimmt nicht';
   if(!r.access_token)return'Bestätige zuerst den Link in der E-Mail von Globum';supaStart(r);return''}
+// Anmelden mit E-Mail oder Benutzername. Lädt das Profil vom Server, bevor das Netz startet: sonst würde ein neues Gerät es mit leeren Angaben überschreiben.
+// Ergebnis: {err} oder {r, mail, konto}, konto null = am Server gibt es noch kein Profil, undefined = Server kann es noch nicht sagen
+async function supaLogin(ken,pw){let mail=ken;const weg='Keine Verbindung zum Server. Bitte gleich nochmal versuchen',me=X().me;
+  if(!ken.includes('@')){let a;try{const r=await fetch(SUPA.url+'/rest/v1/rpc/anmelde_mail',{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json'},body:JSON.stringify({kennung:ken,passwort:pw})});a=r.ok?await r.json():{status:r.status}}catch(e){return{err:weg,netz:1}}
+    if(a.status===429)return{err:'Zu viele Versuche. Bitte warte eine Viertelstunde oder nimm deine E-Mail-Adresse'};
+    if(a.status===404){if(me.email&&(me.handle||'').toLowerCase()===ken)mail=me.email;else return{err:'Mit dem Benutzernamen geht es hier noch nicht. Bitte nimm deine E-Mail-Adresse'}}
+    else if(a.mail)mail=a.mail;else return{err:'Benutzername oder Passwort stimmt nicht'}}
+  const r=await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return{err:weg,netz:1};if(r.status===429)return{err:'Zu viele Versuche. Bitte warte kurz'};
+  if(!r.ok)return{err:/confirm/i.test((r.error_code||'')+(r.msg||''))?'Bestätige zuerst den Link in der E-Mail von Globum':ken.includes('@')?'E-Mail oder Passwort stimmt nicht':'Benutzername oder Passwort stimmt nicht'};
+  sbKeep(r);const p=await sbRpc('mein_konto');if(p.status===0){sbKeep(null);return{err:weg,netz:1}}return{r,mail,konto:p.ok?p.konto||null:undefined}}
+// Passwortmanager: nach dem Anmelden zum Speichern anbieten, beim Anmelden gespeicherte Zugänge vorschlagen.
+// In der Android-App über Android selbst (MainActivity), im Browser über dessen eigenen Speicher
+function pwMerken(id,pw){const h=window.GlobumHuelle;try{if(h){h.passwortMerken?.(id,pw);return}if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id,password:pw,name:X().me.name||id})).catch(()=>{})}catch(e){}}
+let pwDa=null;function pwHolen(f){const h=window.GlobumHuelle;if(!h?.passwortHolen)return;pwDa=(id,pw)=>{pwDa=null;f(id,pw)};h.passwortHolen()}

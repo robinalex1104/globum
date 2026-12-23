@@ -62,6 +62,7 @@ function edMaler(o){const{g,cv,a,bm}=o,W=EDW,H=EDH,PI=Math.PI,klemm=(x,u=0,v=1)=
   const kamera=(s,b)=>{const w=o.karte,k=K(),S=w.st,f=klemm((b-s.a)/(s.b-s.a)),ku=V().kugel;
     if(ku){const R0=W*.43,R1=W/(w.ws*1.5),lr=(p,q,u)=>Math.exp(mix(Math.log(p),Math.log(q),u)),letzt=S.at(-1).v;
       if(s.typ==='ueber')return{C:kamKugel({v:w.mv,R:R0*(.78+.22*raus(f)),dreh:-(1-raus(f))*5.4,stern:f*4}),bis:0};
+      if(s.typ==='strecke'){const wi=Math.max(...S.map(q=>winkel(w.mv,q.v))),e=raus(f);return{C:kamKugel({v:w.mv,R:lr(R0*.8,Math.min(R1*.6,Math.max(R0,W*.36/Math.max(.01,wi))),e),dreh:-(1-e)*2.4,stern:f*2}),bis:(S.length-1)*sanft(f*1.15)}}
       if(s.typ==='anflug'){const u=sanft((f-.42)/.58);return{C:kamKugel({v:slerp(w.mv,S[0].v,sanft((f-.25)/.5)),R:lr(R0,R1,u),stern:4+f}),bis:0}}
       if(s.typ==='ende'){const u=sanft((b-s.a)/2.6);return{C:kamKugel({v:slerp(letzt,w.mv,u),R:lr(R1,R0,u),dreh:Math.max(0,b-s.a-2)*.05,ay:mix(H*.52,H*.6,u)}),bis:S.length-1}}
       const p=S[s.von].v,q=S[s.nach].v,wi=winkel(p,q),e=sanft((f-.1)/.74),Rm=Math.min(R1*.8,Math.max(R0*.9,W*.62/Math.max(.02,wi))),bu=Math.sin(PI*klemm(f*1.02))**.75,h=Math.min(.16,wi*.22);return{C:kamKugel({v:slerp(p,q,e),R:lr(R1,Rm,bu),stern:s.von+f}),bis:s.von+e,kopf:e,h,vk:slerp(p,q,e),vn:slerp(p,q,Math.min(1,e+.02)),flug:1}}
@@ -74,13 +75,17 @@ function edMaler(o){const{g,cv,a,bm}=o,W=EDW,H=EDH,PI=Math.PI,klemm=(x,u=0,v=1)=
     const ri=Math.atan2(q.x-p.x,-(q.y-p.y)),rot=-klemm(ri,-1,1)*.5*bu;return{C:kamFlach({x,y,w:Math.exp(mix(Math.log(w.ws*.6),Math.log(wm),bu)),neig:k.neig*bu,rot,ay:H*(.52+.16*bu*Math.max(0,k.neig-.5)/.5)}),bis:mix(F0,F1,e),kopf:e,flug:km(p,q)>420}};
   // Bilder, die während der Fahrt neben der Strecke auftauchen
   const PL=[[.27,.215,-.07],[.73,.80,.06],[.72,.225,.05],[.28,.79,-.05]];
+  // Rahmen je Vorlage: Rundung, Dicke, Farbe, Versatz und Farbe des Schattens
+  const RAHM={hart:[0,7,'#fff',14,'#ff4f6d'],warm:[14,5,'#ffe9c9'],kino:[0,3,'#e8d9b5'],comic:[0,11,'#141414',18,'#ff3b5c'],form:[150,12,'#fff',16,'#ffd166']};
   const begleiter=(s,b)=>{const n=s.p?.length||0;if(!n)return;const l=s.b-s.a-.9,t=l/n;s.p.forEach((p,i)=>{const m=bild(p);if(!m)return;const q=b-s.a-.35-i*t,da=t*1.55;if(q<0||q>da)return;const e=ueber(q/.45),w=raus((q-da+.4)/.4),[px,py,ro]=PL[(i+s.von)%4],x=px*W,y=py*H,vor=x<W/2?-1:1,ar2=m.w/m.h,br=ar2>1.05?330:255,xx=x+vor*(1-klemm(e,0,1.1))*420+vor*w*420,z=1+.03*Math.sin(b*2+i);
-      const art=V().art;if(art==='polaroid')abzug(m,xx,y,br*.95,ro*1.4,z,{tx:datum(p.t),band:'rgba(255,214,120,.85)'});
+      const art=V().art;if(art==='polaroid'||art==='tisch')abzug(m,xx,y,br*.95,ro*1.4,z,{tx:datum(p.t),band:art==='tisch'?'rgba(217,83,79,.75)':'rgba(255,214,120,.85)'});
       else{const h=br/klemm(ar2,.72,1.5);g.save();g.translate(xx,y);g.rotate(ro*(art==='vhs'?0:.6));g.scale(z,z);if(art==='vhs'){g.fillStyle='#ff3fb4';g.fillRect(-br/2+12,-h/2+12,br,h);g.strokeStyle='#28f0ff';g.lineWidth=6;fuell(m,-br/2,-h/2,br,h);g.strokeRect(-br/2,-h/2,br,h)}
+        else if(RAHM[art]){const[r,d,c,sx,sc]=RAHM[art],R=Math.min(r,br/2,h/2);if(sc){rund(-br/2-d+sx,-h/2-d+sx,br+2*d,h+2*d,R+d);g.fillStyle=sc;g.fill()}else{g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30}rund(-br/2-d,-h/2-d,br+2*d,h+2*d,R+d);g.fillStyle=c;g.fill();g.shadowColor='transparent';rund(-br/2,-h/2,br,h,R);g.clip();fuell(m,-br/2,-h/2,br,h)}
         else{g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=30;rund(-br/2-7,-h/2-7,br+14,h+14,art==='fenster'?90:30);g.fillStyle='#fff';g.fill();g.shadowColor='transparent';rund(-br/2,-h/2,br,h,art==='fenster'?84:24);g.clip();fuell(m,-br/2,-h/2,br,h)}g.restore()}})};
   const karteSzene=(s,b)=>{const w=o.karte,k=K(),A=kamera(s,b),C=A.C,f=klemm((b-s.a)/(s.b-s.a)),S=w.st;malLand(C);const nah2=C.kugel?klemm((C.R*w.ws/W-.25)*2):klemm(1.6-C.c.w/w.ws*.45);malStaedte(C,nah2);
     const uebersicht=s.typ!=='fahrt'&&nah2<.5;strecke(C,A.bis);const t=b-s.a;
     if(s.typ==='ueber')pins(C,w.pt.length,false,t-1);else if(s.typ==='strecke')pins(C,1+Math.floor(klemm(f*1.2)*(w.pt.length-.001)),w.pt.length<9,99);else if(s.typ==='anflug')pins(C,w.pt.length,uebersicht&&w.pt.length<9&&f<.55,99);else if(s.typ==='ende')pins(C,w.pt.length,w.pt.length<8&&t>1.6&&!C.kugel,99);else pins(C,w.pt.length,false,99);
+    if(V().s.kino&&s.typ!=='strecke'){flaeche(0,0,W,235,'#000');flaeche(0,H-235,W,235,'#000')}
     if(s.typ==='ueber'){const e=raus((t-.3)/1.2);if(!k.hell)flaeche(0,0,W,H,'rgba(4,6,15,.3)');g.globalAlpha=e;const h=block(a.title,H*.3-(1-e)*40,108,'',titelFarbe());g.globalAlpha=raus((t-1.5)/1);text(dates(a),W/2,H*.3+h/2+34,34,{f:FIG7,c:k.tx,...hof()});g.globalAlpha=1}
     const halt=s.typ==='anflug'?S[0]:s.typ==='fahrt'?S[s.nach]:null;
     if(s.typ==='fahrt'){const p=S[s.von],q=S[s.nach];begleiter(s,b);if(A.kopf>.01&&A.kopf<.985){let x,y,rot;if(C.kugel){const h0=A.h*Math.sin(PI*A.kopf),p1=C.PV(A.vk,h0),p2=C.PV(A.vn,A.h*Math.sin(PI*Math.min(1,A.kopf+.02)));[x,y]=p1;rot=Math.atan2(p2[0]-p1[0],-(p2[1]-p1[1]))}else{const d=(q.f-p.f)*.04||1e-6,t1=stelle(A.bis-d),t2=stelle(A.bis+d),m=C.P(...stelle(A.bis)),p1=C.P(...t1),p2=C.P(...t2);[x,y]=m;rot=Math.atan2(p2[0]-p1[0],-(p2[1]-p1[1]))}const z=raus(Math.min(A.kopf,1-A.kopf)*9);g.save();g.globalAlpha=z;fahrzeug(x,y,rot,A.flug);g.restore()}

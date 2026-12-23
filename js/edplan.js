@@ -1,13 +1,13 @@
 // Reise-Edit, Teil 1: Vorlagen, Schnittplan und die Landschaft für die Kamerafahrt.
 // Oberste Regel: Bilder und Videos laufen streng in zeitlicher Reihenfolge, nie zurück (edFuellen)
 const EDW=720,EDH=1280,EDLEN=[15,30,45];
-// tour:1 = die Kamera fährt die Route ab und taucht an jedem Ort in die Bilder ein. art = wie Bilder aussehen, viel = Bilder je Schnitt (kurz, 1 Schlag, ab 2 Schlägen)
-// mitte:1 = die Karte kommt erst in der Musikpause
+// Jede Vorlage gibt es in zwei Fassungen: „Reiseroute“ (Kamera fährt die Route ab und taucht an jedem Ort in die Bilder ein) und „Momente“ (Bild auf Bild, Karte nur kurz). tour:1 = beginnt als Reiseroute. art = wie Bilder aussehen, viel = Bilder je Schnitt (kurz, 1 Schlag, ab 2 Schlägen)
+// mitte:1 = bei „Momente“ kommt die Karte erst in der Musikpause
 // K = Farben der Karte, neig = wie flach die Kamera über die Karte schaut
 const EDV={
   vollgas:{n:'Vollgas',i:'Schnelle Schnitte, viel Bass',f:'#ff4f6d',art:'hart',mitte:1,viel:[1,2,4],cut:[1,1,.5,.5,1,2,1,1,2,.5,.5,1],tr:['zoom','whip','glitch','cut','blitz','whip2','spin','cut'],titel:[2,2,1,1,.5,.5,.5,.5],s:{up:1},K:{see:'#10141d',land:'#262d3d',da:'#4a5268',rand:'#5b6379',weg:'#ff4f6d',tx:'#fff',neig:.5}},
-  tour:{n:'Auf Tour',i:'Nachtflug über deine Route',f:'#ff8a3d',tour:1,art:'nacht',viel:[1,1,3],cut:[1,1,2,1,1,2],tr:['zoom','hoch','cut','whip','zoom','whip2'],s:{},K:{see:'#060a17',land:'#121a30',da:'#1d2949',rand:'#3a4b78',weg:'#ff8a3d',tx:'#fff',licht:'#ffdca3',neig:.92,himmel:'#1b2550'}},
-  globus:{n:'Weltflug',i:'Der Globus dreht sich von Ort zu Ort',f:'#ffd34d',tour:1,kugel:1,art:'fenster',viel:[1,1,2],cut:[2,1,1,2,2],tr:['fade','zoom','whip','zoomw'],s:{},K:{see:'#0d3f6e',land:'#4c8a58',da:'#9ccf74',rand:'rgba(255,255,255,.4)',weg:'#ffd34d',tx:'#fff',neig:0}},
+  tour:{n:'Nachtflug',i:'Dunkle Karte, leuchtende Lichter',f:'#ff8a3d',tour:1,art:'nacht',viel:[1,1,3],cut:[1,1,2,1,1,2],tr:['zoom','hoch','cut','whip','zoom','whip2'],s:{},K:{see:'#060a17',land:'#121a30',da:'#1d2949',rand:'#3a4b78',weg:'#ff8a3d',tx:'#fff',licht:'#ffdca3',neig:.92,himmel:'#1b2550'}},
+  globus:{n:'Weltflug',i:'Globus und Flugzeugfenster',f:'#ffd34d',tour:1,kugel:1,art:'fenster',viel:[1,1,2],cut:[2,1,1,2,2],tr:['fade','zoom','whip','zoomw'],s:{},K:{see:'#0d3f6e',land:'#4c8a58',da:'#9ccf74',rand:'rgba(255,255,255,.4)',weg:'#ffd34d',tx:'#fff',neig:0}},
   roadtrip:{n:'Roadtrip',i:'Landkarte, Polaroids und Gitarre',f:'#ffb93c',tour:1,art:'polaroid',viel:[1,1,3],cut:[2,1,1,2,2,1,1,2],tr:['whip','cut','hoch','zoom','whip2','cut'],s:{hand:1},K:{see:'#a9d3d8',land:'#eadfc4',da:'#fff6dd',rand:'#bfa97c',weg:'#dc4a26',tx:'#3a2a18',hell:1,neig:.6,himmel:'#fbe9c8'}},
   gold:{n:'Goldene Stunde',i:'Ruhig, warm und weich',f:'#ffcf8a',art:'warm',viel:[1,1,1],cut:[2,4,2,4,2,2],tr:['fade','fade','zoomw'],titel:[4,4],s:{serif:1},K:{see:'#2b1a14',land:'#4a3024',da:'#7c5236',rand:'#a87a50',weg:'#ffcf8a',tx:'#fff3df',neig:.35}},
   kino:{n:'Kinotrailer',i:'Breitbild, Kapitel, große Trommeln',f:'#e8d9b5',art:'kino',viel:[1,1,2],cut:[2,2,1,1,2,4,2,1,1],tr:['schwarz','cut','fade','cut','schwarz'],titel:[4,4],kapitel:1,s:{kino:1},K:{see:'#050607',land:'#14181b',da:'#2b3135',rand:'#4c5459',weg:'#e8d9b5',tx:'#f3ead6',neig:.75,himmel:'#22282c'}},
@@ -34,22 +34,24 @@ function edHalte(st,n){if(st.length>n){const r=st.map((s,i)=>[i===0||i===st.leng
   const o=[];for(const s of st){const v=o.at(-1);if(v&&v.o===s.o)v.ph=v.ph.concat(s.vor,s.ph);else o.push({...s})}return o}
 function edZahlen(a){const s=span(a),tage=s?Math.round((D(s[1])-D(s[0]))/DAY)+1:0,ld=[...new Set(a.places.map(p=>p.k).filter(Boolean))].length;let w=0;a.places.forEach((p,i)=>i&&(w+=km(a.places[i-1],p)));const z=[];if(tage)z.push([tage,tage===1?'Tag':'Tage']);if(ld>1)z.push([ld,'Länder']);else if(a.places.length>1)z.push([a.places.length,'Orte']);if(w>=50)z.push([Math.round(w/10)*10,'Kilometer']);if(a.photos.length)z.push([a.photos.length,'Momente']);const x=a.words?.find(x=>x.m);if(x)z.splice(Math.min(3,z.length),0,[x.w,x.m]);return z.slice(0,4)}
 // Baut alle Szenen. Ergebnis: {sz, st}, st sind die Halte für die Kamerafahrt
-function edSzenen(a,k,plan,mix){sortPhotos(a);const V=EDV[k],l=edZeit(a),alle=edStopps(a,l);let nr=mix;const sz=[],teil=n=>plan.teile.find(t=>t.n===n),will=d=>V.viel[d>=2?2:d>=1?1:0];
+function edSzenen(a,k,plan,mix,tour=EDV[k].tour){sortPhotos(a);const V=EDV[k],l=edZeit(a),alle=edStopps(a,l);let nr=mix;const sz=[],teil=n=>plan.teile.find(t=>t.n===n),will=d=>V.viel[d>=2?2:d>=1?1:0];
   const ort=p=>p&&p.lat!=null&&a.places.length?nearest(a,p).n:'';
   const reihe=(a0,b0,tr0)=>{const o=[];let b=a0;while(b<b0-.01){const d=Math.min(V.cut[nr%V.cut.length],b0-b);o.push({typ:'bild',a:b,b:b+d,want:will(d),tr:b===a0?tr0:V.tr[nr%V.tr.length],nr});b+=d;nr++}return o};
   const worte=(i,n)=>{const w=a.title.split(' ');return w.slice(0,Math.max(1,Math.ceil((i+1)/n*w.length*1.6))).join(' ').replace(/\s*[–-]$/,'')};
   const zahlen=t=>{const z=edZahlen(a),d=(t.b-t.a)/z.length;return z.map((x,i)=>({typ:'zahl',a:t.a+i*d,b:t.a+(i+1)*d,z:x,nr:nr+i,tr:i?(V.art==='hart'?'zoom':'fade'):'blitz'}))};
   let st=[];
-  if(V.tour&&alle.length){
-    const h=[teil('hoch'),teil('hoch2')].filter(Boolean),ps=teil('pause'),mx=h.map(t=>Math.max(1,Math.floor((t.b-t.a+4)/8)));let w=edHalte(alle,mx.reduce((x,y)=>x+y,0)),n;const einer=w.length===1;
+  if(tour&&alle.length){
+    const h=[teil('hoch'),teil('hoch2')].filter(Boolean),ps=teil('pause'),platz=t=>Math.max(1,Math.floor((t.b-t.a+4)/8)),ka=teil('karte'),au=teil('auf');
+    // Kurze Edits: Vorspann halbieren, damit mindestens zwei Orte und eine Fahrt hineinpassen
+    const knapp=h.length===1&&platz(h[0])<2&&alle.length>1&&ka.b>=8;if(knapp)h[0]={...h[0],a:au.a};const mx=h.map(platz);let w=edHalte(alle,mx.reduce((x,y)=>x+y,0)),n;const einer=w.length===1;
     if(einer&&h.length>1&&w[0].ph.length>1){const p=w[0].ph,m=Math.ceil(p.length*.55);w=[{...w[0],ph:p.slice(0,m)},{...w[0],ph:p.slice(m),vor:[]}]}
     if(h.length<2)n=[Math.min(w.length,mx[0])];else if(w.length<2)n=[1,0];else{const g=h[0].b-h[0].a,q=h[1].b-h[1].a,x=Math.max(1,w.length-mx[1],Math.min(mx[0],w.length-1,Math.round(w.length*g/(g+q))));n=[x,w.length-x]}
-    st=w;const ka=teil('karte'),au=teil('auf');sz.push({typ:'ueber',a:0,b:ka.b},{typ:'anflug',a:au.a,b:au.b});
+    st=w;sz.push({typ:'ueber',a:0,b:knapp?ka.b/2:ka.b},{typ:'anflug',a:knapp?ka.b/2:au.a,b:knapp?ka.b:au.b});
     // Bilder für die Fahrt zum nächsten Halt: ausgelassene Orte, sonst die letzten Bilder vom vorigen
     const unterwegs=(i,anz)=>{const s=w[i+1];if(s.vor.length)return edWahl(s.vor,anz,mix);const c=Math.min(anz,Math.floor(w[i].ph.length/4));return c?w[i].ph.splice(-c):[]};
     let i=0;h.forEach((t,hi)=>{const nb=Math.max(1,n[hi]),laenge=Array(nb).fill(4);let rest=(t.b-t.a-4*(nb-1))/4-nb;while(rest-->0){let q=0;for(let j=1;j<nb;j++)if((w[i+j]?.ph.length||0)/laenge[j]>(w[i+q]?.ph.length||0)/laenge[q])q=j;laenge[q]+=4}
       let b=t.a;for(let j=0;j<nb;j++){const s=w[Math.min(i,w.length-1)],letzt=j===nb-1,fahrt=!einer&&i<w.length-1&&(!letzt||hi===0&&ps),fp=fahrt?unterwegs(i,letzt?4:2):[];
-        const r=reihe(b,b+laenge[j],einer&&hi?'blitz':'iris'),wants=r.reduce((x,y)=>x+y.want,0);if(!s.ph.length)s.ph=[...s.vor];edFuellen(r,edWahl(s.ph,Math.min(wants,Math.ceil(48*laenge[j]/(plan.ende-20))+2),mix),V.art==='polaroid');if(!s.vag){r[0].ort=s.o.n}r[0].dat=r[0].p?.[0]?.t;r[0].erst=1;sz.push(...r);b+=laenge[j];
+        const r=reihe(b,b+laenge[j],einer&&hi?'blitz':'iris'),wants=r.reduce((x,y)=>x+y.want,0);if(!s.ph.length)s.ph=[...s.vor];edFuellen(r,edWahl(s.ph,Math.min(wants,Math.ceil(48*laenge[j]/(plan.ende-20))+2),mix),['polaroid','tisch','comic'].includes(V.art));if(!s.vag){r[0].ort=s.o.n}r[0].dat=r[0].p?.[0]?.t;r[0].erst=1;sz.push(...r);b+=laenge[j];
         if(fahrt){const l=letzt?ps.b-ps.a:4;sz.push({typ:'fahrt',von:i,nach:i+1,a:b,b:b+l,p:fp,tr:'irisZu'});b+=l}else if(letzt&&hi===0&&ps)sz.push(...zahlen(ps).map(z=>({...z,p:[s.ph.at(-1)]})));
         i++}});
     const e=teil('schluss');sz.push({typ:'ende',a:e.a,b:e.b+4,tr:'irisZu'});
