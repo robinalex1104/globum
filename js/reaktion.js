@@ -24,8 +24,26 @@ function rkHTML(m,neu){const l=rkListe(m);if(!l.length)return'';const z={};for(c
   return`<button class="rks" data-rk aria-label="Reaktionen: ${esc(l.map(([u,s])=>`${isMe(u)?'du':first(u)} „${STAMPS[s][0]}“`).join(', '))}">${Object.entries(z).map(([s,u])=>`<i class="${neu===s?'neu':''}">${stampSVG(s,'tiny')}${u.length>1?`<b>${u.length}</b>`:''}</i>`).join('')}</button>`}
 function rkSetz(k,m,s){if(s===m.rk?.me)s='';rkTrag(m,'me',s);save();rkNeu=s?{t:m.t,s}:null;chatNeu(k);rkNeu=null;
   const g=grp(k);if(!S.netOn||!NETP()||NSV<3||(g?!grNetz(k)||g.weg:!isNet(k)))return;const wer=m.me?NETP().id:m.by||k;netTun(g?'gchat':'chat',g?null:k,{x:'',t:Date.now(),st:s||'weg',re:`rk:${wer}:${m.t}`,...(g?{gr:k}:{})})}
+// Eigene Nachricht löschen: höchstens 15 Minuten lang und nur, solange sie niemand gelesen hat.
+// Unterwegs eine Reaktion mit st="weg" und x="-weg". War sie beim Empfänger doch schon gelesen, schickt sein Gerät x="-da" zurück und sie erscheint wieder
+const WEGZEIT=15*6e4,wegGeht=(k,m)=>m.me&&!m.sys&&!grp(k)?.weg&&Date.now()-m.t<WEGZEIT&&!gesehenVon(k,m).length;
+let wegGleich=new Set; // mit derselben Abholung schon wieder gelöscht, erscheint gar nicht erst
+const wegSammel=l=>{wegGleich=new Set((l||[]).filter(e=>e.daten?.x==='-weg'&&wegGilt(e)).map(e=>e.von+'|'+e.daten.re.split(':')[2]))},wegGilt=e=>{const r=/^rk:([\w.\/-]+):(\d+)$/.exec(e.daten.re||'');return!!r&&r[1]===e.von&&(+e.daten.t||e.t)-r[2]<WEGZEIT+5e3};
+async function msgWeg(k,m){const g=grp(k),netz=S.netOn&&NETP()&&(g?grNetz(k):isNet(k));
+  // Erst nachsehen, ob sie gerade gelesen wurde
+  if(netz)await netPoll();if(!rkRoh(k).includes(m))return;
+  if(!wegGeht(k,m)){chatNeu(k);return toast(gesehenVon(k,m).length?'Die Nachricht wurde schon gelesen und bleibt stehen':'Löschen geht nur in den ersten 15 Minuten')}
+  const l=rkRoh(k);l.splice(l.indexOf(m),1);X().cweg=[...(X().cweg||[]).filter(w=>Date.now()-w.z<6048e5),{k,m,z:Date.now()}].slice(-30);
+  if(netz){const n=NETP(),box=n.outbox||[],i=box.findIndex(x=>/^g?chat$/.test(x.typ)&&x.daten.t===m.t&&!/^rk:/.test(x.daten.re||''));
+    // Noch gar nicht verschickt: einfach aus der Warteschlange nehmen
+    if(i>=0)box.splice(i,1);else netTun(g?'gchat':'chat',g?null:k,{x:'-weg',t:Date.now(),st:'weg',re:`rk:${n.id}:${m.t}`,...(g?{gr:k}:{})});
+    if(m.p){n.auf=(n.auf||[]).filter(x=>x.ort!==m.p);n.outbox=(n.outbox||[]).filter(x=>!(x.typ==='beitrag'&&x.daten.id===m.p));if(i<0)netTun('loeschen',null,{post:m.p})}}
+  save();chatNeu(k);toast('Nachricht gelöscht')}
 // Kommt eine Reaktion an? true = war eine, dann ist sie keine Nachricht
-function rkIn(e){const d=e.daten||{},r=/^rk:([\w.\/-]+):(\d+)$/.exec(d.re||'');if(!r)return false;const g=e.typ==='gchat',k=g?d.gr:e.von;if(isBlock(e.von))return true;const m=rkSuch(k,ichIn(r[1]),+r[2]);if(!m)return true;
+function rkIn(e){const d=e.daten||{},r=/^rk:([\w.\/-]+):(\d+)$/.exec(d.re||'');if(!r)return false;const g=e.typ==='gchat',k=g?d.gr:e.von;if(isBlock(e.von))return true;const m=rkSuch(k,ichIn(r[1]),+r[2]);
+  if(d.x==='-da'){const w=ichIn(r[1])==='me'&&(X().cweg||[]).find(w=>w.k===k&&w.m.t===+r[2]);if(w){X().cweg=X().cweg.filter(x=>x!==w);const l=rkRoh(k);l.push(w.m);l.sort((a,b)=>a.t-b.t);toast(`${first(e.von)} hatte die Nachricht schon gelesen, sie bleibt stehen`)}return true}
+  if(!m)return true;
+  if(d.x==='-weg'){if(!wegGilt(e))return true;if((X().gel?.[k]||0)>=m.t)netTun(g?'gchat':'chat',g?null:k,{x:'-da',t:Date.now(),st:'weg',re:d.re,...(g?{gr:k}:{})});else{const l=rkRoh(k);l.splice(l.indexOf(m),1)}return true}
   const s=STAMPS[d.st]?d.st:'';rkTrag(m,e.von,s);if(m.me&&s&&!chatOffen(k)&&!(g?grp(k)?.stumm:isMute(e.von)))toast(`${first(e.von)} hat mit „${STAMPS[s][0]}“ reagiert`);return true}
 const rkTx=m=>m.x||(m.alb||m.at?'Album „'+(m.alb&&album(m.alb)?.title||m.at||'')+'“':m.st&&STAMPS[m.st]?'Stempel „'+STAMPS[m.st][0]+'“':'Nachricht'),rkKurz=(x,n)=>x.length>n?x.slice(0,n-2)+' …':x;
 IC.antw=I('<path d="M9.500 6 4 11.500 9.500 17M4.500 11.500H14a6 6 0 0 1 6 6v1"/>');IC.kopi=I('<rect x="8.500" y="8.500" width="11.500" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6.500A2.500 2.500 0 0 0 4 6v7a2.500 2.500 0 0 0 2.500 2.500h2"/>');
@@ -34,13 +52,13 @@ function rkSheet(k,m){const g=grp(k),geht=!g?.weg,wer=m.by||k,x=rkTx(m),id=(m.me
   w.className='rkw '+(m.me?'me':'');w.innerHTML='<div class="rkp" role="dialog" aria-modal="true" aria-label="Nachricht" tabindex="-1"></div>';const pop=$('.rkp',w);
   const li=(d,i,n)=>`<button class="li" data-do="${d}">${i}<span>${n}</span></button>`,
     inhalt=()=>{const mein=m.rk?.me,l=rkListe(m),knopf=st=>`<button data-do="st|${st}" class="${mein===st?'on':''}" aria-pressed="${mein===st}" aria-label="${STAMPS[st][0]}">${stampSVG(st,alle?'':'mid')}${alle?`<span>${STAMPS[st][0]}</span>`:''}</button>`;
-      return alle?`<div class="rkg">${REAK.map(knopf).join('')}</div>`:`${geht?li('aw',IC.antw,'Antworten')+li('alle',IC.stamp,'Sticker hinzufügen'):''}${m.x?li('kop',IC.kopi,'Kopieren'):''}${m.me?'':li('meld',IC.flagr,'Melden')}${mein&&geht?li('st|'+mein,IC.x,'Reaktion entfernen'):''}${geht?`<div class="rkz">${[...new Set([...(mein?[mein]:[]),...REAK])].slice(0,5).map(knopf).join('')}</div>`:''}${l.length&&g?`<div class="rkl">${l.map(([u,st])=>`<div>${ava(u)}<span>${isMe(u)?'Du':esc(first(u))}</span>${stampSVG(st,'tiny')}<small>${STAMPS[st][0]}</small></div>`).join('')}</div>`:''}`};
+      return alle?`<div class="rkg">${REAK.map(knopf).join('')}</div>`:`${geht?li('aw',IC.antw,'Antworten')+li('alle',IC.stamp,'Sticker hinzufügen'):''}${m.x?li('kop',IC.kopi,'Kopieren'):''}${m.me?wegGeht(k,m)?li('weg',IC.bin,'Löschen'):'':li('meld',IC.flagr,'Melden')}${mein&&geht?li('st|'+mein,IC.x,'Reaktion entfernen'):''}${geht?`<div class="rkz">${[...new Set([...(mein?[mein]:[]),...REAK])].slice(0,5).map(knopf).join('')}</div>`:''}${l.length&&g?`<div class="rkl">${l.map(([u,st])=>`<div>${ava(u)}<span>${isMe(u)?'Du':esc(first(u))}</span>${stampSVG(st,'tiny')}<small>${STAMPS[st][0]}</small></div>`).join('')}</div>`:''}`};
   // Unter die Nachricht, wenn dort Platz ist, sonst darüber, sonst so weit unten wie möglich
   const lege=()=>{const c=$$('.scr.chat').find(e=>e.dataset.k===k),n=c&&$$('.msg[data-m]',c).find(e=>e.dataset.m===id),b=n&&($('.mz>.mst,.mz>.bl,.mz>p,.mz>.alb,.mz>.stp',n)||n).getBoundingClientRect(),h=pop.offsetHeight,W=pop.offsetWidth,H=innerHeight,r=b||{left:innerWidth/2-W/2,right:innerWidth/2+W/2,top:H/2,bottom:H/2-h/2},u=n&&$('.rks',n)?22:7;
     const ob=r.bottom+u+h<=H-12?r.bottom+u:r.top-7-h>=12?r.top-7-h:Math.max(12,H-h-12);pop.style.left=Math.max(12,Math.min(innerWidth-W-12,m.me?r.right-W:r.left))+'px';pop.style.top=ob+'px';pop.style.transformOrigin=(m.me?'right ':'left ')+(ob>=r.bottom?'top':'bottom')};
   const zeig=()=>{const a=da&&pop.getBoundingClientRect();pop.innerHTML=inhalt();lege();if(a&&!calm.matches){const b=pop.getBoundingClientRect();pop.animate([{top:a.top+'px',height:a.height+'px',overflow:'hidden'},{top:b.top+'px',height:b.height+'px',overflow:'hidden'}],{duration:200,easing:'ease-out'})}da=true};
   const zu=()=>{if(w.dataset.zu)return;w.dataset.zu=1;removeEventListener('resize',lege);w.remove();if(!calm.matches){const c=w.cloneNode(true);c.inert=true;c.setAttribute('aria-hidden','true');c.classList.add('weg');document.body.append(c);setTimeout(()=>c.remove(),150)}vor?.isConnected&&vor.id!=='chi'&&vor.focus?.({preventScroll:true})};
-  const tu={st(y){zu();rkSetz(k,m,y)},alle(){alle=true;zeig()},aw(){zu();$$('.scr.chat').find(e=>e.dataset.k===k)?.antworte(m)},meld(){zu();reportSheet('user','chat:'+m.t,wer,null,x)},
+  const tu={weg(){zu();msgWeg(k,m)},st(y){zu();rkSetz(k,m,y)},alle(){alle=true;zeig()},aw(){zu();$$('.scr.chat').find(e=>e.dataset.k===k)?.antworte(m)},meld(){zu();reportSheet('user','chat:'+m.t,wer,null,x)},
     async kop(){let ok=true;try{await navigator.clipboard.writeText(m.x)}catch(e){const f=document.createElement('textarea');f.value=m.x;f.className='vh';pop.append(f);f.select();ok=document.execCommand('copy')}toast(ok?'Kopiert':'Kopieren hat nicht geklappt');zu()}};
   // Zurück-Taste: von allen Stickern erst zum Menü
   w.closeMe=()=>{if(alle){alle=false;zeig()}else zu()};w.addEventListener('click',e=>{if(e.target===w)return zu();const b=e.target.closest('[data-do]');if(!b)return;e.stopPropagation();const[f,a]=b.dataset.do.split('|');tu[f]?.(a)});

@@ -49,7 +49,7 @@ async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{i
   // Freundschaften bestimmt der Server
   const fr=new Set(r.freunde||[]);for(const u of new Set([...X().friends,...Object.keys(X().chats),...Object.keys(n.fen||{})]))if(/^k[0-9a-f-]{36}$/.test(u)&&!fr.has(u)){chatWeg(u);ch=true}
   const local=X().friends.filter(u=>!isNet(u)),now=[...local,...[...fr].filter(u=>USERS[u])];if(now.join()!==X().friends.join()){X().friends=now;ch=true}
-  for(const e of r.events||[]){netEvent(e);n.seq=Math.max(n.seq,e.n);ch=true}
+  wegSammel(r.events);for(const e of r.events||[]){netEvent(e);n.seq=Math.max(n.seq,e.n);ch=true}
   if(netGruppen(r.gruppen))ch=true;netProfil();if(fenAuf())ch=true;if(albAuf())ch=true;
   if(ch){save();netRedraw()}warnZeig();netAuf()}finally{netBusy=false}}
 

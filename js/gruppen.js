@@ -20,7 +20,7 @@ function schauAn(k){if(document.hidden)return;const l=chatL(k).filter(m=>!m.me&&
     netTun('gesehen',u,{t:m[u],...(g?{gr:k}:{})}).then(r=>{if(!r?.ok&&X().gesS[s]===m[u]){X().gesS[s]=alt;save()}})}}
 document.addEventListener('visibilitychange',()=>document.hidden||$$('.scr.chat').forEach(e=>e.dataset.k&&schauAn(e.dataset.k)));
 
-const say=(k,m)=>{m={me:1,t:Date.now(),...m};const g=grp(k);(g?g.c:X().chats[k]||=[]).push(m);save();netSay(k,m);
+const say=(k,m)=>{m={me:1,t:Date.now(),...m};while(rkRoh(k).some(x=>x.t===m.t))m.t++;const g=grp(k);(g?g.c:X().chats[k]||=[]).push(m);save();netSay(k,m);
   // Beispiel-Freunde sehen die Nachricht nach ein paar Sekunden, damit man das Zeichen ausprobieren kann
   const w=g?grNetz(k)?[]:grAndere(g):isNet(k)?[]:[k];w.forEach((u,i)=>setTimeout(()=>{if(g){(g.s||={})[u]=Math.max(g.s[u]||0,m.t)}else(X().ges||={})[u]=Math.max(X().ges[u]||0,m.t);save();chatNeu(k)},3500+i*2500))};
 const chatNeu=k=>$$('.scr.chat').forEach(e=>e.dataset.k===k&&e.netDraw?.());
@@ -75,8 +75,9 @@ function sendTo(alb){const on=new Set,gr=Object.entries(X().gr||{}).filter(([,g]
 async function netSay(k,m){if(!S.netOn||!NETP())return;const g=grp(k);if(g?!grNetz(k):!isNet(k))return;if(NSV<2&&(g||!m.x))return;const typ=g?'gchat':'chat',an=g?null:k,z=g?{gr:k}:{};
   if(!m.alb)return(m.x||m.st&&NSV>=3)&&netTun(typ,an,{x:m.x||'',t:m.t,...(m.st?{st:m.st}:{}),...(m.re?{re:/^aw:/.test(m.re)?awNetz(m.re):X().stories.some(s=>s.id===m.re)?netGid(m.re):m.re}:{}),...z});
   // Eigene Alben gehen mit Bildern mit. Bei Alben von anderen nur der Titel: Ob man die Bilder sehen darf, entscheidet, wem sie gehören
-  const a=album(m.alb);if(!a)return;const mein=!a.by&&isMe(owner(a)),pid=netGid('c'+uid());await netTun(typ,an,{alb:mein?netGid(a.id):a.id,at:a.title.slice(0,120),t:m.t,...(mein?{p:pid}:{}),...z});
-  if(mein)await netPost({id:pid.split('/')[1],alb:a.id,type:'album',t:m.t,x:'',...(g?{gr:k}:{nurAn:[k]})})}
+  const a=album(m.alb);if(!a)return;const mein=!a.by&&isMe(owner(a)),pid=netGid('c'+uid());if(mein){m.p=pid;save()}await netTun(typ,an,{alb:mein?netGid(a.id):a.id,at:a.title.slice(0,120),t:m.t,...(mein?{p:pid}:{}),...z});
+  // Inzwischen wieder gelöscht: Bilder gar nicht erst schicken
+  if(mein&&rkRoh(k).includes(m))await netPost({id:pid.split('/')[1],alb:a.id,type:'album',t:m.t,x:'',...(g?{gr:k}:{nurAn:[k]})})}
 // Netz: empfangen. Kennungen aus der eigenen Sicht: die eigene Id wird zu "me", eigene Alben verlieren den Vorsatz
 const ichIn=u=>u===NETP().id?'me':u,albIn=i=>i?.startsWith(NETP().id+'/')?i.slice(NETP().id.length+1):i;
 const chatIn=(d,e)=>{const m={t:+d.t||e.t,x:d.x||''};if(d.alb)m.alb=albIn(d.alb);if(d.at)m.at=d.at;if(d.st&&STAMPS[d.st])m.st=d.st;if(d.re)m.re=d.re;if(d.p)(NETP().dir||=[]).push(d.p);return m};
@@ -86,6 +87,7 @@ function gruppeEvent(e){const d=e.daten||{},von=e.von,nm=first(von);
   if(e.typ==='gesehen'){const t=+d.t||0;if(d.gr){const g=grp(d.gr);if(g)(g.s||={})[von]=Math.max(g.s[von]||0,t)}else(X().ges||={})[von]=Math.max(X().ges?.[von]||0,t);return true}
   if(e.typ==='chathg'){hgEvent(d,e);return true}
   if((e.typ==='chat'||e.typ==='gchat')&&rkIn(e))return true;
+  if((e.typ==='chat'||e.typ==='gchat')&&wegGleich.has(von+'|'+d.t))return true;
   if(e.typ==='chat'){if(isBlock(von))return true;const m=chatIn(d,e);const cl=X().chats[von]||=[];cl.push(m);cl.sort((a,b)=>a.t-b.t);if(!chatOffen(von)&&!isMute(von))toast(`${nm}: ${chatTx(m)}`);return true}
   if(e.typ==='gchat'){const g=GR()[d.gr]||={n:'Gruppe',ch:'',mit:['me',von],c:[],s:{},t:e.t},m={...chatIn(d,e),by:von};g.c.push(m);g.c.sort((a,b)=>a.t-b.t);if(!chatOffen(d.gr)&&!g.stumm&&!isBlock(von))toast(`${g.n}, ${nm}: ${chatTx(m)}`);return true}
   if(e.typ==='gruppe'){const g=GR()[d.gr]||={c:[],s:{},t:e.t},mit=[...(d.mit||[]).map(ichIn),...grBsp(g)],wen=(d.wen||[]).map(ichIn),wn=undNamen(wen.map(u=>isMe(u)?'dich':first(u)));Object.assign(g,{n:d.name||'Gruppe',ch:ichIn(d.chefin),mit,weg:0});
