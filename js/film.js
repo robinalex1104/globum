@@ -15,7 +15,7 @@ const filmTx=a=>/^jahr-/.test(a.id)?`${a.title}, zusammengestellt mit ${APPN}: $
 const filmStill=()=>$$('.filmb video').forEach(v=>v.pause());
 Object.assign(SACT,{filmneu(id){filmStill();if(/^jahr-/.test(id))return jahrSheet(id.slice(5),'film');const a=filmAlb(id);if(a)editScreen(a)},
   async filmsich(id){const a=filmAlb(id),f=a&&await filmDatei(a);f?saveFile(f.name,f):toast('Das Video ließ sich nicht laden')},
-  async filmteil(id){filmStill();const a=filmAlb(id),f=a&&await filmDatei(a);if(!f)return toast('Das Video ließ sich nicht laden');sheet('Video teilen',`<div class="edf"><video src="${urls[a.film.id+'-v']}" poster="${url(a.film)}" controls playsinline loop></video></div>${zielHTML(true).replace('Das Bild kannst','Das Video kannst')}`,{an(k){zielTun(k,filmTx(a),[f],a.title)},nat(){zielTun('nat',filmTx(a),[f],a.title)}})},
+  async filmteil(id){filmStill();const a=filmAlb(id),f=a&&await filmDatei(a);if(!f)return toast('Das Video ließ sich nicht laden');sheet('Video teilen',`<div class="edf"><video src="${urls[a.film.id+'-v']}" poster="${url(a.film)}" controls playsinline loop></video></div>${zielHTML(true).replace('Das Bild kannst','Das Video kannst').replace('unten sichern','vorher sichern')}`,{an(k){zielTun(k,filmTx(a),[f],a.title)},nat(){zielTun('nat',filmTx(a),[f],a.title)}})},
   async filmweg(id){const a=filmAlb(id);if(!a?.film||!await confirmSheet('Video löschen?','Das Video verschwindet von diesem Gerät. Deine Bilder bleiben, und du kannst jederzeit ein neues machen.','Löschen'))return;dropBlobs([a.film]);a.film=undefined;save();filmZeig(a)}});
 
 // Albumnamen gibt es bei eigenen Alben nur einmal. Groß und klein oder doppelte Leerzeichen machen keinen Unterschied

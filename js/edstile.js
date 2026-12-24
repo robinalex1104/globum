@@ -44,11 +44,13 @@ function KLANG2(k,q){const{G,env,osc,pan,F,rausch,mus,send,drum,comp,hall,hz,T,r
       taiko=(t,v,tief=1)=>{const g=G(0,comp);g.connect(G(.5,send));env(g,t,.003,v,tief?1.15:.42);const o=osc('sine',tief?104:165,t,tief?1.25:.5,g);o.frequency.exponentialRampToValueAtTime(tief?42:82,t+(tief?.26:.14));const n=G(0,comp);n.connect(G(.8,hall));env(n,t,.002,v*.36,tief?.18:.07);rausch(t,.22,F('lowpass',tief?700:1500,.5,n))},
       stac=(t,m,v,cut)=>{const g=G(0,mus);g.connect(G(.4,send));env(g,t,.006,v,.17);const f=F('lowpass',cut,.8,g);for(const x of[-9,8])osc('sawtooth',hz(m),t,.24,f,x);osc('sawtooth',hz(m-12),t,.24,f)};
       // Schlagzeug: große Trommel, Snare im weiten Raum, Toms von hoch nach tief, Becken. kit geht am Zusammenzieher vorbei, sonst verschwindet es hinter dem Orchester
-      kit=G(2,clip),
+      kit=G(2.3,clip),
       bd=(t,v)=>{const g=G(0,kit);env(g,t,.002,v,.38);const o=osc('sine',135,t,.44,g);o.frequency.exponentialRampToValueAtTime(43,t+.09);const x=G(0,kit);env(x,t,.001,v*.4,.022);rausch(t,.04,F('bandpass',3200,.7,x))},
       sn=(t,v)=>{const g=G(0,kit);g.connect(G(.75,hall));env(g,t,.0015,v,.24);rausch(t,.3,F('highpass',950,.5,g));const h=G(0,kit);h.connect(G(.4,hall));env(h,t,.0015,v*.95,.14);const o=osc('triangle',235,t,.2,h);o.frequency.exponentialRampToValueAtTime(172,t+.06)},
-      tom=(t,v,f,p)=>{const g=G(0,pan(p,kit));g.connect(G(.45,hall));env(g,t,.002,v,.34);const o=osc('sine',f*1.45,t,.42,g);o.frequency.exponentialRampToValueAtTime(f,t+.07);const x=G(0,g);env(x,t,.001,.5,.02);rausch(t,.03,F('bandpass',2400,.8,x))},
+      tom=(t,v,f,p,d=.34)=>{const g=G(0,pan(p,kit));g.connect(G(.45,hall));env(g,t,.002,v,d);const o=osc('sine',f*1.45,t,.42,g);o.frequency.exponentialRampToValueAtTime(f,t+.07);const x=G(0,g);env(x,t,.001,d<.3?1.1:.5,.02);rausch(t,.03,F('bandpass',2400,.8,x))},
       bk=(t,v,d=2)=>{const g=G(0,pan(d>1?-.3:.35,kit));g.connect(G(.4,hall));env(g,t,.002,v,d);rausch(t,d+.05,F('highpass',d>1?4200:7600,.5,g))},
+      // Durchlaufender Trommel-Galopp über vier Toms (Robin wollte mehr Schlagzeug): jeder Schlag ein Paar Sechzehntel, betont auf 1 und 3
+      galopp=(b,z,v,voll)=>{const F4=[[92,.35],[125,.15],[92,-.1],[165,-.35],[92,.35],[125,.15],[165,-.35],[210,-.5]][z];for(const[x,w]of voll?[[0,1],[.25,.45],[.5,.8],[.75,.6]]:[[0,1],[.5,.55],[.75,.75]])tom(T(b+x),v*w*(z%4===0&&!x?1.25:1),x===.5&&z%2?F4[0]*1.32:F4[0],F4[1],.15)},
       wirbel=(b,v)=>{for(let j=0;j<4;j++){const f=[210,165,125,92];tom(T(b+j/4),v*(.75+.1*j),f[(b%2?2:0)+(j>>1)],[-.45,-.15,.2,.45][(b%2?2:0)+(j>>1)])}};
       return{takt({b,n,pr,letzte,drop}){if(n!==alt){alt=n;a0=b}const r=b-a0,z=r%8,t=T(b),h2=n==='hoch2',hoch=h2&&pr>=.5&&r>=8?2:0,A=KLANG.jahr.ak[Math.floor(r/8)%4].map(m=>m+hoch),tief=A[0]-12,
             // Spannung 0 bis 1 über das ganze Stück
@@ -60,15 +62,15 @@ function KLANG2(k,q){const{G,env,osc,pan,F,rausch,mus,send,drum,comp,hall,hz,T,r
             if(drop||n==='pause'){bass(t,T(7.9),tief-(tief>38?12:0),.1+.1*k);horn(t,tief,T(7.6),.018+.022*k);horn(t,A[2],T(7.6),.012+.014*k)}if(h2)chor(t,[A[2]+12,A[3]+12,A[0]+24],T(8.05),.016)}
           if(z===4&&k>.4)glocke(t,A[1]+24,.06);
           // Trommeln: erst einzelne Schläge, dann der Galopp, am Ende beides
-          if(n==='karte'){if(z===0)taiko(t,.4);if(z===7&&r>4)taiko(T(b+.5),.2,0)}
-          else if(n==='auf'){if(pr<.5?z%4===0:z%2===0)taiko(t,.4+.4*pr);if(pr>=.5){taiko(T(b+.5),.16+.25*pr,0);if(pr>.7)taiko(T(b+.75),.14+.25*pr,0)}if(letzte)wirbel(b,.75);bk(t,.03+.03*pr,.16);if(z%4===0)bd(t,.5+.25*pr);if(pr>=.5&&!letzte)for(let j=0;j<2;j++)sn(T(b+j/2),.07+.2*(pr-.5)+.03*j)}
+          if(n==='karte'){if(z===0)taiko(t,.4);if(z===7&&r>4)taiko(T(b+.5),.2,0);if(z%4===0)bd(t,.32);if(z%4===1)bd(T(b+.5),.2);if(z%2)tom(T(b+.5),.13+.1*pr,125,.2);bk(t,.022,.12);if(letzte)wirbel(b,.5)}
+          else if(n==='auf'){if(pr<.5?z%4===0:z%2===0)taiko(t,.4+.4*pr);if(pr>=.5){taiko(T(b+.5),.16+.25*pr,0);if(pr>.7)taiko(T(b+.75),.14+.25*pr,0)}if(letzte)wirbel(b,.75);bk(t,.04+.03*pr,.16);bk(T(b+.5),.025+.025*pr,.1);if(z%4===0)bd(t,.65+.2*pr);if(z%4===1)bd(T(b+.5),.45+.15*pr);if(!letzte){galopp(b,z,.36+.24*pr,false);if(z%4===2)sn(t,.24+.16*pr);if(pr>=.6)for(let j=0;j<4;j++)sn(T(b+j/4),.05+.3*(pr-.6)+.02*j)}}
           else if(n==='pause'){if(z%2===0)taiko(t,.7);bk(t,.05,.2);if(z===0){bk(t,.2);bd(t,.8)}if(z<4){tom(t,.5,[210,165,125,92][z],[-.4,-.1,.2,.4][z]);tom(T(b+.5),.36,[165,210,92,125][z],[-.1,-.4,.4,.2][z]);if(z%2)tom(T(b+.75),.3,125,.2)}else if(z<6){bd(t,.7);for(let j=0;j<4;j++)sn(T(b+j/4),.1+.05*(z-4)+.02*j)}else wirbel(b,.6+.1*(z-6))}
-          else{const v=.56+.44*k,fill=(b-a0)%16>=14||letzte;
+          else{const v=.56+.44*k,fill=(b-a0)%16>=14||letzte,halb=!fill&&z===7;
             // Schlagzeug über den Trommeln: Bass auf 1 und 2+, Snare schwer auf 3, Becken in Vierteln, alle 16 Schläge ein Wirbel über die Toms
-            if(r%16===0)bk(t,h2?.26:.2);else if(h2&&z===0)bk(t,.13,1.4);
-            if(z%4===0)bd(t,.85);if(z%4===1)bd(T(b+.5),.62);if(h2&&z===7)bd(T(b+.5),.55);
-            if(fill)wirbel(b,.62+.2*k);else{if(z%4===2)sn(t,h2?.5:.4);if(h2)for(const[q,w]of z%4===3?[[.5,.12],[.75,.18]]:z%4===0?[[.75,.09]]:[])sn(T(b+q),w)}
-            bk(t,h2?.075:.05,.22);if(h2)bk(T(b+.5),.04,.12);if(z===0||z===4)taiko(t,v);if(z===3||z===6)taiko(T(b+.5),v*.62);if(h2&&(z===2||z===7))taiko(t,v*.6);
+            if(r%16===0)bk(t,h2?.28:.23);else if(z===0)bk(t,h2?.17:.12,1.4);else if(h2&&z===4)bk(t,.08,.9);
+            if(z%4===0)bd(t,.85);if(z%4===1)bd(T(b+.5),.62);if(z===7)bd(T(b+.5),.55);if(h2&&z%4===3)bd(t,.5);
+            if(fill)wirbel(b,.62+.2*k);else{if(z%4===2)sn(t,h2?.58:.5);if(halb)for(let j=0;j<4;j++)sn(T(b+j/4),.16+.08*j);else for(const[q,w]of z%4===3?[[.5,.14],[.75,.2]]:z%4===0?[[.75,.12]]:z%4===1?[[.25,.08],[.75,.12]]:[])sn(T(b+q),w*(h2?1.15:1));galopp(b,z,h2?.8:.62,true)}
+            bk(t,h2?.085:.07,.22);bk(T(b+.5),h2?.055:.045,.12);if(h2)for(const x of[.25,.75])bk(T(b+x),.03,.07);if(z===0||z===4)taiko(t,v);if(z===3||z===6)taiko(T(b+.5),v*.62);if(h2&&(z===2||z===7))taiko(t,v*.6);
             if(k>.5)for(const[x,w]of[[0,.3],[.5,.2],[.75,.26]])taiko(T(b+x),w*v,0);
             // Thema: im ersten Höhepunkt erst nach dem ersten Drittel und nur die Hörner, im zweiten sofort und mit allen
             if(h2||pr>=.3||r>=16)for(const[q,l,m]of THEMA)if(r%32===q){const e=T(l*.97),y=m+hoch;horn(t,y-12,e,h2?.06:.075);if(h2||pr>.55){horn(t,y,e,h2?.085:.055)}if(h2)streich(t,e,[y,y+12],.017,3600,.1)}

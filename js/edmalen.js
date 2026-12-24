@@ -75,7 +75,7 @@ function edMaler(o){const{g,cv,a,bm}=o,W=EDW,H=EDH,PI=Math.PI,klemm=(x,u=0,v=1)=
       if(s.typ==='ueber')return{C:kamKugel({v:w.mv,R:R0*(.78+.22*raus(f)),dreh:-(1-raus(f))*5.4,stern:f*4}),bis:0};
       if(s.typ==='strecke'){const wi=Math.max(...S.map(q=>winkel(w.mv,q.v))),e=raus(f);return{C:kamKugel({v:w.mv,R:lr(R0*.8,Math.min(R1*.6,Math.max(R0,W*.36/Math.max(.01,wi))),e),dreh:-(1-e)*2.4,stern:f*2}),bis:(S.length-1)*sanft(f*1.15)}}
       if(s.typ==='anflug'){const u=sanft((f-.42)/.58);return{C:kamKugel({v:slerp(w.mv,S[0].v,sanft((f-.25)/.5)),R:lr(R0,R1,u),stern:4+f}),bis:0}}
-      if(s.typ==='ende'){const u=sanft((b-s.a)/2.6);return{C:kamKugel({v:slerp(letzt,w.mv,u),R:lr(R1,R0,u),dreh:Math.max(0,b-s.a-2)*.05,ay:mix(H*.52,H*.6,u)}),bis:S.length-1}}
+      if(s.typ==='ende'){const u=sanft((b-s.a)/2.6);return{C:kamKugel({v:slerp(letzt,w.mv,u),R:lr(R1,R0,u),dreh:Math.max(0,b-s.a-2)*.05+(o.schwung||0),ay:mix(H*.52,H*.6,u)}),bis:S.length-1}}
       const p=S[s.von].v,q=S[s.nach].v,wi=winkel(p,q),e=sanft((f-.1)/.74),Rm=Math.min(R1*.8,Math.max(R0*.9,W*.62/Math.max(.02,wi))),bu=Math.sin(PI*klemm(f*1.02))**.75,h=Math.min(.16,wi*.22);return{C:kamKugel({v:slerp(p,q,e),R:lr(R1,Rm,bu),stern:s.von+f}),bis:s.von+e,kopf:e,h,vk:slerp(p,q,e)}}
     const zu=(x0,y0,w0,x1,y1,w1,u)=>{const ww=Math.exp(mix(Math.log(w0),Math.log(w1),u)),q=Math.abs(w0-w1)<1e-9?u:(ww-w1)/(w0-w1);return{x:x1+(x0-x1)*q,y:y1+(y0-y1)*q,w:ww}};
     if(s.typ==='ueber'||s.typ==='strecke'){const e=raus(f);return{C:kamFlach({x:w.cx,y:w.cy,w:w.ow*(1.32-.3*e),neig:k.neig*(s.typ==='ueber'?.5:.75)*(1-.45*e),rot:(1-e)*.16}),bis:s.typ==='ueber'?0:w.ges*sanft(f*1.15)}}

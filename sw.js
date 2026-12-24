@@ -1,7 +1,7 @@
 // Nur für die Web-Version: Die App startet auch ohne Netz und sofort.
 // index.html kommt frisch aus dem Netz, wenn es schnell genug antwortet, sonst aus dem Vorrat. Skripte und Aussehen tragen dort eine Kennung ihres Inhalts (?v=…, web-aktualisieren.sh): Was im Vorrat liegt, passt also immer und muss nicht nachgefragt werden.
 // Bilder, Schriften, Kartendaten kommen zuerst aus dem Vorrat. V setzt web-aktualisieren.sh neu, sobald sich an diesen Dateien etwas ändert
-const V='886e123690',N='globum-'+V,WARTE=1200;
+const V='2b12cc6e2f',N='globum-'+V,WARTE=1200;
 const KERN=['data/countries.json','data/world.json','data/lakes.json','data/cities.json','data/regions.json'];
 const liste=h=>[...h.matchAll(/(?:src|href)="((?:js|css|lib|fonts|img)\/[^"]+|manifest[^"]+)"/g)].map(m=>m[1]);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(N),h=await(await fetch('./',{cache:'no-store'})).text(),f=await(await fetch('fonts/fonts.css')).text();
