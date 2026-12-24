@@ -181,8 +181,9 @@ function edMaler(o){const{g,cv,a,bm}=o,W=EDW,H=EDH,PI=Math.PI,klemm=(x,u=0,v=1)=
     else if(A==='vhs'){text(s.ort.toUpperCase(),44,H-170,66,{al:'left',sch:'#ff3fb4',bl:26})}
     else{const y=H-190,px=text(V().s.up?s.ort.toUpperCase():s.ort,48-(1-e)*60,y,84,{al:'left'});flaeche(50,y+px*.62,90*e,8,V().f);text(datum(s.dat),48,y+px*.62+44,32,{al:'left',f:FIG})}g.restore()};
   const KART={ueber:1,anflug:1,fahrt:1,ende:1,strecke:1};
+  const GR=edGross({g,o,W,H,PI,klemm,raus,sanft,mix,wuerf,flaeche,kreis,fuell,schwenk,quer,text,zeilen,datum,K,V});
   const szene=(s,b)=>{const f=klemm((b-s.a)/(s.b-s.a)),d=s.b-s.a;for(const p of s.p||[]){const x=bild(p);if(x?.v?.play){o.film?.(p.id,x);x.dran=o.nr;if(x.v.paused&&o.laeuft)x.v.play().catch(()=>{x.v.muted=true;x.v.play().catch(()=>{})})}}
-    g.globalAlpha=1;if(KART[s.typ])return karteSzene(s,b);const zp=punch(b),m=Object.assign((s.p||[]).map(bild),{nr:s.nr||0});
+    g.globalAlpha=1;if(KART[s.typ])return karteSzene(s,b);if(s.typ==='gross')return GR.mal(s,b,f,bild(s.p[0]));const zp=punch(b),m=Object.assign((s.p||[]).map(bild),{nr:s.nr||0});
     if(s.typ==='kapitel'){flaeche(0,0,W,H,'#000');g.globalAlpha=raus(f*3)*klemm((1-f)*5);text(['I','II','III','IV','V','VI','VII','VIII'][s.nr-1]||s.nr,W/2,H*.42,44,{c:'#a8a08c',glatt:1});text(s.ort,W/2,H*.5,104,{sp:1+6*f,c:K().tx,glatt:1});text(datum(s.dat),W/2,H*.57,32,{f:FIG,sp:3,c:'#a8a08c',glatt:1});g.globalAlpha=1;return}
     if(s.typ==='titel')return titelSzene(s,b,f,d,m,zp);if(s.typ==='zahl')return zahlSzene(s,b,f,m);if(s.typ==='schluss')return schlussSzene(s,b,f,m);
     if(V().art==='tisch')tischSzene(s,b);else{flaeche(0,0,W,H,'#0b0d13');ART[V().art](s,b,f,d,m,zp)}ortSchild(s,b)};
@@ -203,7 +204,7 @@ function edMaler(o){const{g,cv,a,bm}=o,W=EDW,H=EDH,PI=Math.PI,klemm=(x,u=0,v=1)=
     // Weißes Aufleuchten nur an den großen Stellen, sanft und selten
     if(tr==='blitz'){const q=(b-s.a)*o.tb;if(q<.4){g.globalAlpha=.5*(1-q/.4);flaeche(0,0,W,H,'#fff');g.globalAlpha=1}}
     look(t,s);for(const x of bm.values())if(x?.v?.pause&&x.dran!==o.nr&&!x.v.paused)x.v.pause();
-    const r=o.dauer()-t;if(r<.9){g.globalAlpha=klemm(1-r/.9);flaeche(0,0,W,H,'#000');g.globalAlpha=1}};
+    GR.dunkel(b);const r=o.dauer()-t;if(r<.9){g.globalAlpha=klemm(1-r/.9);flaeche(0,0,W,H,'#000');g.globalAlpha=1}};
   let vig=null;const look=(t,s)=>{const A=V().art;if(EX.look[A]){EX.look[A](t,s,!!KART[s.typ]);return}if(!K().hell){if(!vig){vig=g.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,H*.78);vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,.42)')}flaeche(0,0,W,H,vig)}
     if(A==='warm'){g.globalCompositeOperation='soft-light';flaeche(0,0,W,H,'rgba(255,150,60,.34)');g.globalCompositeOperation='screen';const x=W*(.5+.6*Math.sin(t*.45)),y=H*(.2+.15*Math.cos(t*.3)),l=g.createRadialGradient(x,y,0,x,y,620);l.addColorStop(0,'rgba(255,140,50,.32)');l.addColorStop(1,'rgba(255,100,30,0)');flaeche(0,0,W,H,l);g.fillStyle='#ffd9a0';for(let i=0;i<26;i++){const px=(wuerf(i)*W+Math.sin(t*.5+i)*40+W)%W,py=H-((wuerf(i,2)*H+t*(14+wuerf(i,3)*26))%H);g.globalAlpha=.1+.28*(.5+.5*Math.sin(t*1.3+i*2));kreis(px,py,2+wuerf(i,4)*9);g.fill()}g.globalAlpha=1;g.globalCompositeOperation='source-over'}
     if(A==='polaroid'){g.strokeStyle='rgba(255,253,247,.92)';g.lineWidth=16;g.strokeRect(20,20,W-40,H-40)}

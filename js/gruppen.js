@@ -12,7 +12,7 @@ const vorschau=(k,m)=>{const a=m.alb&&album(m.alb);return(grp(k)&&!m.sys?(m.me?'
 const gesehenVon=(k,m)=>{const g=grp(k),spaeter=u=>chatL(k).some(x=>!x.me&&!x.sys&&(x.by||k)===u&&x.t>m.t),da=(u,t)=>(t||0)>=m.t||spaeter(u);return g?grAndere(g).filter(u=>da(u,g.s?.[u])):da(k,X().ges?.[k])?[k]:[]};
 const lesBild=(da,neu)=>`<svg class="lesb ${neu?'neu':''}" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6"/>${!da?'':'<path d="M5.200 8.200l2 2 3.700-4.200"/>'}</svg>`;
 function lesHTML(k,m,neu){const g=grp(k),l=gesehenVon(k,m),an=g?grAndere(g).length:1,da=an>0&&l.length>=an,tx=da?'Gelesen':g&&l.length?`Gesendet, ${l.length} von ${an} haben es gelesen`:'Gesendet, noch nicht gelesen',b=lesBild(da,da&&neu);
-  return g?`<button class="les" data-g="${m.t}" aria-label="${tx}">${b}</button>`:`<span class="les" role="img" aria-label="${tx}">${b}</span>`}
+  return g?`<button class="les tipp" data-g="${m.t}" aria-label="${tx}">${b}</button>`:`<span class="les" role="img" aria-label="${tx}">${b}</span>`}
 // Dem Absender Bescheid geben, sobald die Nachrichten wirklich auf dem Bildschirm sind
 function schauAn(k){if(document.hidden)return;const l=chatL(k).filter(m=>!m.me&&!m.sys),g=grp(k),t=l.at(-1)?.t||0;if(t>(X().gel?.[k]||0)){(X().gel||={})[k]=t;save()}
   if(NSV<2||g&&(!grNetz(k)||g.weg))return;const m={};for(const x of l)m[x.by||k]=x.t;for(const u in m){const s=k+'|'+u;if(!isNet(u)||(X().gesS?.[s]||0)>=m[u])continue;const alt=X().gesS?.[s]||0;(X().gesS||={})[s]=m[u];save();
