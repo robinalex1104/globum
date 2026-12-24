@@ -19,3 +19,6 @@ function evSetz(v){evAn=!!v;evSchalter();drawChips();drawGrid();$('#v-alben').sc
 // Aus einer Reise ein Event machen und zurück. Die Orte der Reise bleiben in a.plx aufgehoben
 function evWechsel(a,ev,wo){if(ev){if(!a.ev){a.plx=a.places;a.places=[];delete a.live;delete a.plan}a.ev=ev;a.wo=(wo||'').trim();return}
   if(!a.ev)return;delete a.ev;delete a.wo;a.places=a.plx||[];delete a.plx;for(const p of a.photos)if(p.lat!=null&&!a.places.some(q=>km(p,q)<=40))a.places.push(nameAt(p.lat,p.lon))}
+
+// Kleines Schild an geteilten Alben, damit man gleich sieht, was es ist
+const evArt=a=>`<i class="artk">${a.ev?'Event':'Reise'}</i> `;
