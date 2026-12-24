@@ -90,9 +90,9 @@ function edHalte(st,n){if(st.length>n){const da=new Set([st[0].o,st.at(-1).o]),r
   const o=[];for(const s of st){const v=o.at(-1);if(v&&v.o===s.o)v.ph=v.ph.concat(s.vor,s.ph);else o.push({...s})}return o}
 function edZahlen(a){const s=span(a),tage=s?Math.round((D(s[1])-D(s[0]))/DAY)+1:0,ld=[...new Set(a.places.map(p=>p.k).filter(Boolean))].length;let w=0;a.places.forEach((p,i)=>i&&(w+=km(a.places[i-1],p)));const z=[];if(tage)z.push([tage,tage===1?'Tag':'Tage']);if(ld>1)z.push([ld,'Länder']);else if(a.places.length>1)z.push([a.places.length,'Orte']);if(w>=50)z.push([Math.round(w/10)*10,'Kilometer']);if(a.photos.length)z.push([a.photos.length,'Momente']);const x=a.words?.find(x=>x.m);if(x)z.splice(Math.min(3,z.length),0,[x.w,x.m]);return z.slice(0,4)}
 // Baut alle Szenen. Ergebnis: {sz, st}, st sind die Halte für die Kamerafahrt
-function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2,gm=null,gw=''){sortPhotos(a);const V=EDV[k],l=edZeit(a),alle=edStopps(a,l),gx=gm&&l.length>2?l.find(p=>p.id===gm):null;let nr=mix;const tb=60/KLANG[k].bpm,sek=plan.ende*tb,
+function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2){sortPhotos(a);const V=EDV[k],l=edZeit(a),alle=edStopps(a,l);let nr=mix;const tb=60/KLANG[k].bpm,sek=plan.ende*tb,
     // Mehr Bilder als Platz: weniger Karte, längere Halte, dichtere Bilder
-    voll=l.length>sek*.4;let sz=[];const teil=n=>plan.teile.find(t=>t.n===n),will=d=>{const v=V.viel[d>=2?2:d>=1?1:0];return voll&&v===3&&['nacht','vhs'].includes(V.art)?4:v},kurz=d=>voll&&d>=2&&will(d)<3?d/2:d;
+    voll=l.length>sek*.4;const sz=[],teil=n=>plan.teile.find(t=>t.n===n),will=d=>{const v=V.viel[d>=2?2:d>=1?1:0];return voll&&v===3&&['nacht','vhs'].includes(V.art)?4:v},kurz=d=>voll&&d>=2&&will(d)<3?d/2:d;
   const ort=p=>p&&p.lat!=null&&a.places.length?nearest(a,p).n:'';
   const reihe=(a0,b0,tr0)=>{const o=[];let b=a0;while(b<b0-.01){const c=V.cut[nr%V.cut.length],w=tp>1?kurz(c):edSchnitt(c,tp,tb);let d=Math.min(w,b0-b);if(tp<2&&b0-b-d<=d/2)d=b0-b;o.push({typ:'bild',a:b,b:b+d,want:tp>1?will(d):Math.min(will(d),Math.max(1,Math.floor(d*tb/(tp?.5:.8)))),tr:b===a0?tr0:V.tr[nr%V.tr.length],nr});b+=d;nr++}return o};
   const worte=(i,n)=>{const w=a.title.split(' ');return w.slice(0,Math.max(1,Math.ceil((i+1)/n*w.length*1.6))).join(' ').replace(/\s*[–-]$/,'')};
@@ -113,7 +113,7 @@ function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2,gm=null,gw=''){sortPhotos(a
         const r=reihe(b,b+laenge[j],einer&&hi?'blitz':'iris'),wants=r.reduce((x,y)=>x+y.want,0);if(!s.ph.length)s.ph=[...s.vor];edFuellen(r,edWahl(s.ph,wants,mix),V.frei||['polaroid','tisch','comic'].includes(V.art));if(!s.vag){r[0].ort=s.o.n}r[0].dat=r[0].p?.[0]?.t;r[0].erst=1;sz.push(...r);b+=laenge[j];
         if(fahrt){const l=letzt?ps.b-ps.a:hb;sz.push({typ:'fahrt',von:i,nach:i+1,a:b,b:b+l,p:fp,tr:'irisZu'});b+=l}else if(letzt&&hi===0&&ps)sz.push(...zahlen(ps).map(z=>({...z,p:[s.ph.at(-1)]})));
         i++}});
-    const e=teil('schluss');sz.push({typ:'ende',a:e.a,b:e.b+4,tr:'irisZu'});edFavSicher(sz,l);if(gx)sz=edMomentTour(sz,plan,l,gx,mix,V.frei||['polaroid','tisch','comic'].includes(V.art),tb)||sz;
+    const e=teil('schluss');sz.push({typ:'ende',a:e.a,b:e.b+4,tr:'irisZu'});edFavSicher(sz,l);
   }else{
     for(const t of plan.teile){
       if(t.n==='karte'){if(alle.length&&!(V.mitte&&teil('pause'))){st=alle;const m=voll&&t.b-t.a>=8?t.a+4:t.b;sz.push({typ:'strecke',a:t.a,b:m});if(m<t.b)sz.push(...reihe(m,t.b,'zoom').map(s=>({...s,want:1})))}else sz.push(...reihe(t.a,t.b,'cut').map(s=>({...s,want:1})))}
@@ -122,8 +122,9 @@ function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2,gm=null,gw=''){sortPhotos(a
       else if(t.n==='pause')sz.push(...zahlen(t).map(z=>({...z,want:1})));
       else if(t.n==='schluss')sz.push({typ:'schluss',a:t.a,b:t.b+4,want:1,tr:V.art==='kino'?'schwarz':'blitz'});
       else for(let b=t.a;b<t.b-.01;b+=16){const e=Math.min(t.b,b+16);if(V.kapitel&&e-b>=8){sz.push({typ:'kapitel',a:b,b:b+2,tr:'cut'});sz.push(...reihe(b+2,e,'cut'))}else sz.push(...reihe(b,e,b===t.a?'blitz':V.tr[nr%V.tr.length]))}}
-    const s=sz.filter(x=>x.want),w=s.reduce((x,y)=>x+y.want,0),frei=V.frei||V.art==='tisch'||V.art==='comic',mo=gx&&edMomentFrei(sz,plan,l,gx,mix,frei,tb);if(mo)sz=mo;else{edFuellen(s,edWahl(l,w,mix),frei);edFavSicher(sz,l)}let letzter='';for(let i=0;i<sz.length;i++){const x=sz[i],p=x.p?.[0];if(x.typ==='bild'&&p){const o=ort(p);x.dat=p.t;if(o&&o!==letzter&&x.b-x.a>=1){x.ort=o;letzter=o}}if(x.typ==='kapitel'){const q=sz[i+1]?.p?.[0];x.ort=ort(q)||a.title;x.dat=q?.t;x.nr=sz.slice(0,i).filter(y=>y.typ==='kapitel').length+1;letzter=x.ort}}}
-  {const g=sz.find(x=>x.typ==='gross');if(g){g.wort=gw;g.wo=g.p[0].lat!=null?ort(g.p[0]):g.ort||''}}edVideoZeit(sz,tb,tp);if(V.art!=='tisch')edStapel(sz,tb,tp,V.art==='warm');return{sz,st}}
+    const s=sz.filter(x=>x.want),w=s.reduce((x,y)=>x+y.want,0);edFuellen(s,edWahl(l,w,mix),V.frei||V.art==='tisch'||V.art==='comic');
+    edFavSicher(sz,l);let letzter='';for(let i=0;i<sz.length;i++){const x=sz[i],p=x.p?.[0];if(x.typ==='bild'&&p){const o=ort(p);x.dat=p.t;if(o&&o!==letzter&&x.b-x.a>=1){x.ort=o;letzter=o}}if(x.typ==='kapitel'){const q=sz[i+1]?.p?.[0];x.ort=ort(q)||a.title;x.dat=q?.t;x.nr=sz.slice(0,i).filter(y=>y.typ==='kapitel').length+1;letzter=x.ort}}}
+  edVideoZeit(sz,tb,tp);if(V.art!=='tisch')edStapel(sz,tb,tp,V.art==='warm');return{sz,st}}
 // ---- Landschaft: Umrisse einmal ausdünnen (nah an der Route fein, weit weg grob), dann in jedem Bild neu durch die Kamera rechnen ----
 const edVek=(lon,lat)=>{const l=lon*Math.PI/180,b=lat*Math.PI/180,c=Math.cos(b);return[c*Math.sin(l),Math.sin(b),c*Math.cos(l)]};
 async function edWelt(a,stopps,kugel){const pl=a.places,ks=new Set(pl.map(p=>p.k));await Promise.race([Promise.all([loadRegions().catch(()=>{}),...[...ks].filter(Boolean).slice(0,6).map(loadLand)]),new Promise(r=>setTimeout(r,5000))]);

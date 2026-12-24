@@ -259,7 +259,7 @@ svg.mrz{display:block;width:calc(100% - 36px);height:auto;margin:16px 18px 4px;p
 .intro.reg>*{flex:none}
 .intro.reg .ibt{margin-top:auto}
 /* Hinweis bei fehlender Verbindung */
-#netoff{position:fixed;left:50%;top:10px;z-index:98;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;box-shadow:0 6px 20px var(--shade);transform:translate(-50%,-80px);transition:transform .3s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+#netoff{position:fixed;left:50%;top:10px;z-index:98;display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;box-shadow:0 6px 20px var(--shade);transform:translate(-50%,calc(-100% - 24px));transition:transform .3s cubic-bezier(.2,.8,.3,1);pointer-events:none}
 #netoff.on{transform:translate(-50%,0)}
 .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -397,7 +397,7 @@ body.kb #nav,body.kb #fab{display:none}
 #hinw{position:fixed;left:12px;right:12px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:97;max-width:560px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 8px 10px 16px;border-radius:16px;background:var(--ink);color:var(--paper);font-size:15px;line-height:1.35;box-shadow:0 6px 20px var(--shade)}
 #hinw span{flex:1;min-width:0;overflow-wrap:anywhere}
 #hinw .x{flex:none;background:none;color:inherit}
-#netoff{max-width:calc(100vw - 24px)}#netoff span{white-space:normal;line-height:1.3}
+#netoff{width:max-content;max-width:calc(100vw - 24px)}#netoff span{white-space:normal;line-height:1.3}
 .tmeld{padding:14px 16px;margin-bottom:12px;border-radius:16px;background:var(--card,var(--panel));text-align:left}.tmeld p{margin:0 0 8px;overflow-wrap:anywhere}.tmeld .thumbs{margin:0 0 10px}.tmeld .two{flex-wrap:wrap}
 
 /* Sehr große Schrift am Handy (ab etwa 1,3-fach, erkannt in main.js): Überschriften wachsen weniger mit, Knöpfe brechen um statt abzuschneiden */
@@ -519,9 +519,6 @@ h1,h2,h3{overflow-wrap:anywhere}
 .heiml{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:16px}.heiml li{display:flex;gap:13px;line-height:1.4}.heiml i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pin);color:var(--onpin);display:grid;place-items:center;font:700 14.5px/1 Figtree,sans-serif}
 .acts .lblbtn.hot{background:var(--aacc);color:var(--onacc);box-shadow:none}.acts .erst{order:-1;grid-column:1/-1}
 
-/* Edit: große Vorschau und Feinschliff */
+/* Edit: große Vorschau */
 .edgr{position:absolute;right:calc(50% - min(50% - 16px,(100cqh)*.28125) + 6px);bottom:6px;width:46px;height:46px;border-radius:50%;background:rgba(11,13,19,.6);color:#fff;display:grid;place-items:center}.edgr svg{width:20px;height:20px}.edst{container-type:size}
 .edit.edbig{grid-template-rows:auto minmax(0,1fr) auto}.edbig .edc{display:none}.edbig .edst{padding:0 4px}.edbig .edst canvas{width:auto;height:auto}.edbig .edbar{margin:8px 22px 14px}.edbig .tb b{visibility:hidden}
-.edsi{display:flex;gap:8px}.edsi .btn{min-width:0;white-space:nowrap;padding:0 12px}.edsi .btn:last-child{flex:1}.edsi .edfe{flex:none;font-size:15px}.edsi .edfe.an{color:#ffd34d;box-shadow:inset 0 0 0 1.5px #ffd34d}.edsi .edfe.an svg{fill:currentColor}@media(max-width:350px){.edsi .btn{font-size:14px;padding:0 9px}.edsi .btn:last-child svg{display:none}}
-.fstr{display:flex;gap:8px;overflow-x:auto;margin:8px -4px 4px;padding:4px;scrollbar-width:none}.fstr::-webkit-scrollbar{display:none}.fstr button{position:relative;flex:none;width:76px;height:100px;border-radius:14px;overflow:hidden;background:var(--line)}.fstr img{width:100%;height:100%;object-fit:cover;display:block}.fstr button[aria-pressed=true]{outline:3.5px solid var(--pin);outline-offset:-1px}.fstr button[aria-pressed=true]::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2.5px var(--card);border-radius:13px}.fstr small{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;font-size:12.5px;font-weight:600;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.78))}
-.fh2{margin-top:22px}.fvbox{display:grid;gap:10px;margin-top:10px}.fvbox video{max-height:34vh;max-width:100%;margin:auto;border-radius:14px;background:#000;display:block}.fvbox input{width:100%;height:44px;accent-color:var(--pin);margin:0}.fvz{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
