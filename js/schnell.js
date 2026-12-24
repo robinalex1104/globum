@@ -2,9 +2,16 @@
 // Kann ein Gerät das nicht (zum Beispiel ältere iPhones ohne AudioEncoder), nimmt edit.js wie früher in Echtzeit auf.
 
 // ---- Bildschirm bleibt an, solange ein Film läuft oder gespeichert wird. Jeder, der das braucht, hat einen eigenen Namen ----
-const wachK=new Set;let wachL=null;async function wachBleib(k,an){an?wachK.add(k):wachK.delete(k);const h=window.GlobumHuelle;if(h?.wachBleiben)return h.wachBleiben(wachK.size>0);
+const wachK=new Set;let wachL=null;async function wachBleib(k,an){an?wachK.add(k):wachK.delete(k);const h=window.GlobumHuelle;if(h?.wachBleiben)return h.wachBleiben(wachK.size>0);wachFilm();
   if(!wachK.size){wachL?.release?.().catch(()=>{});wachL=null;return}if(wachL&&!wachL.released||document.hidden)return;try{const l=await navigator.wakeLock?.request('screen');if(!l)return;if(wachK.size&&(!wachL||wachL.released))wachL=l;else l.release().catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wachK.size)wachBleib([...wachK][0],true)});
+// iPhones erlauben das Wachhalten nur nach einem Tippen (Wischen zählt nicht), und auf dem Home-Bildschirm wirkt es vor iOS 18.4 gar nicht.
+// Deshalb bei jedem Tippen neu bitten und zusätzlich ein stummes, winziges Video mit Tonspur laufen lassen (ton/wach.mp4). Es darf nicht stumm geschaltet sein und keine Schleife haben, sonst zählt es für das iPhone nicht
+const APFEL=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let wachV=null;
+function wachFilm(){if(!APFEL)return;const an=wachK.size>0&&!wachK.has('jfilm')&&!document.hidden,art=x=>{try{if(navigator.audioSession)navigator.audioSession.type=x}catch(e){}};if(!an){if(wachV&&!wachV.paused){wachV.pause();art('auto')}return}
+  if(!wachV){const v=wachV=document.createElement('video');v.id='wachv';v.src='ton/wach.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.disableRemotePlayback=true;v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:9999';v.ontimeupdate=()=>{if(v.currentTime>v.duration-8)v.currentTime=0};v.onended=()=>{v.currentTime=0;if(wachK.size)v.play().catch(()=>{})};document.body.append(v)}
+  if(wachV.paused){art('ambient');wachV.play().catch(()=>{})}}
+for(const k of['click','touchend'])document.addEventListener(k,()=>{if(wachK.size)wachBleib([...wachK][0],true)},{capture:true,passive:true});
 
 // Womit dieses Gerät rechnen kann, oder null
 let videoR;async function videoRechner(){if(videoR!==undefined)return videoR;videoR=null;try{if(!window.VideoEncoder||!window.AudioEncoder||!window.OfflineAudioContext)return null;
