@@ -20,7 +20,7 @@ async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,stat
   if(AUSFALL)return{ok:false,status:0,fehler:'Keine Verbindung'};
   try{const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(args||{})});
     // Fehler auf der Seite des Servers zählen wie keine Verbindung: Die App merkt sich alles und versucht es später noch einmal
-    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(!r.ok)return{ok:false,status:r.status,fehler:r.status===404?'Das kann der Server noch nicht':j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(j.code==='PT401')sbKeep(null);if(!r.ok)return{ok:false,status:r.status,fehler:r.status===404?'Das kann der Server noch nicht':j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
 
 // Übersetzung der Test-Netz-Aufrufe
 async function supaCall(path,body){
@@ -88,7 +88,7 @@ async function supaLogin(ken,pw,sitz){let mail=ken;const weg='Keine Verbindung z
   if(!r.ok&&/confirm/i.test((r.error_code||'')+(r.msg||''))){r=await mailBestaetigen(mail,pw,true);if(!r)return{err:'Deine E-Mail-Adresse ist noch nicht bestätigt'};schon=true}
   if(!r.ok)return{err:ken.includes('@')?'E-Mail oder Passwort stimmt nicht':'Benutzername oder Passwort stimmt nicht'};
   if(!schon){const z=await anmeldeCode(r,mail);if(z.err)return z;r=z.r}
-  sbKeep(r);const p=await sbRpc('mein_konto');if(p.status===0){sbKeep(null);return{err:weg,netz:1}}return{r,mail,konto:p.ok?p.konto||null:undefined}}
+  sbKeep(r);const p=await sbRpc('mein_konto');if(!sbSess)return{err:p.fehler};if(p.status===0){sbKeep(null);return{err:weg,netz:1}}return{r,mail,konto:p.ok?p.konto||null:undefined}}
 // Passwortmanager: nach dem Anmelden zum Speichern anbieten, beim Anmelden gespeicherte Zugänge vorschlagen.
 // In der Android-App über Android selbst (MainActivity), im Browser über dessen eigenen Speicher
 function pwMerken(id,pw){const h=window.GlobumHuelle;try{if(h){h.passwortMerken?.(id,pw);return}if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id,password:pw,name:X().me.name||id})).catch(()=>{})}catch(e){}}
