@@ -2,16 +2,31 @@
 // Kann ein Gerät das nicht (zum Beispiel ältere iPhones ohne AudioEncoder), nimmt edit.js wie früher in Echtzeit auf.
 
 // ---- Bildschirm bleibt an, solange ein Film läuft oder gespeichert wird. Jeder, der das braucht, hat einen eigenen Namen ----
-const wachK=new Set;let wachL=null;async function wachBleib(k,an){an?wachK.add(k):wachK.delete(k);const h=window.GlobumHuelle;if(h?.wachBleiben)return h.wachBleiben(wachK.size>0);wachFilm();
-  if(!wachK.size){wachL?.release?.().catch(()=>{});wachL=null;return}if(wachL&&!wachL.released||document.hidden)return;try{const l=await navigator.wakeLock?.request('screen');if(!l)return;if(wachK.size&&(!wachL||wachL.released))wachL=l;else l.release().catch(()=>{})}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wachK.size)wachBleib([...wachK][0],true)});
-// iPhones erlauben das Wachhalten nur nach einem Tippen (Wischen zählt nicht), und auf dem Home-Bildschirm wirkt es vor iOS 18.4 gar nicht.
-// Deshalb bei jedem Tippen neu bitten und zusätzlich ein stummes, winziges Video mit Tonspur laufen lassen (ton/wach.mp4). Es darf nicht stumm geschaltet sein und keine Schleife haben, sonst zählt es für das iPhone nicht
+const wachK=new Set;let wachL=null,wachT=0,wachTipp=0;
+// Im Browser gibt es zwei Wege, und beide laufen gleichzeitig: die Bildschirmsperre (wakeLock) und ein echtes Video mit stiller Tonspur, so wie es YouTube wach hält (wachFilm).
+// Chrome auf Android meldet die Sperre auch dann als aktiv, wenn das Handy sie nie bekommen hat (es fehlte gerade das Fenster dazu). Deshalb wird sie alle 15 Sekunden neu geholt, aber nur, solange das Video die Lücke überbrückt:
+// Fällt die letzte Sperre weg, schaltet Android sofort ab
+const wachSp=()=>!!wachL&&!wachL.released,wachVd=()=>!!wachV&&!wachV.paused&&wachV.readyState>1;
+async function wachHol(neu){if(!navigator.wakeLock||document.hidden||wachSp()&&!neu)return;const alt=wachL;if(neu&&alt){wachL=null;await alt.release().catch(()=>{})}
+  try{const l=await navigator.wakeLock.request('screen');if(wachK.size&&!wachSp())wachL=l;else l.release().catch(()=>{})}catch(e){}}
+async function wachBleib(k,an){const neu=an&&!wachK.has(k);an?wachK.add(k):wachK.delete(k);const h=window.GlobumHuelle;if(h?.wachBleiben)return h.wachBleiben(wachK.size>0);wachFilm();
+  if(!wachK.size){clearInterval(wachT);wachT=0;wachL?.release?.().catch(()=>{});wachL=null;return}
+  wachT||=setInterval(()=>{if(document.hidden)return;wachFilm();wachHol(wachVd())},15000);return wachHol(neu&&wachVd())}
+// Geht das Handy trotzdem aus, sagt ein Hinweis beim Zurückkommen, was gerade aktiv war. Das hilft beim Suchen
+let wachWeg=null;document.addEventListener('visibilitychange',()=>{if(window.GlobumHuelle?.wachBleiben)return;if(document.hidden){wachWeg=wachK.has('film')||wachK.has('jfilm')?{ruhe:Math.round((performance.now()-wachTipp)/1000),sp:wachStand[0],vd:wachStand[1]}:null;return}
+  if(wachK.size)wachBleib([...wachK][0],true);const w=wachWeg;wachWeg=null;if(w&&w.ruhe>=15)toast('Ist das Handy von selbst ausgegangen? Hier tippen',()=>sheet('Bildschirm ging aus',`<p>Mach bitte ein Bildschirmfoto davon und schick es an das Team von ${APPN}.</p><p class="small">Sperre: ${w.sp?'aktiv':'fehlt'}<br>Video: ${w.vd?'läuft':'steht'}<br>Letztes Tippen: vor ${w.ruhe} Sekunden<br>Als App geöffnet: ${matchMedia('(display-mode:standalone)').matches?'ja':'nein'}<br>${esc(navigator.userAgent)}</p>`,{},'<button class="btn" data-do="close">Schließen</button>'))});
+// Stand merken, denn beim Ausgehen gibt der Browser die Sperre schon vorher frei
+let wachStand=[false,false];setInterval(()=>{if(wachK.size&&!document.hidden)wachStand=[wachSp(),wachVd()]},1000);
+// Das Video darf nicht stumm geschaltet sein und keine Schleife haben, sonst zählt es auf iPhones nicht. Abspielen geht erst nach einem Tippen, deshalb bei jedem Tippen neu versuchen
 const APFEL=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;let wachV=null;
-function wachFilm(){if(!APFEL)return;const an=wachK.size>0&&!wachK.has('jfilm')&&!document.hidden,art=x=>{try{if(navigator.audioSession)navigator.audioSession.type=x}catch(e){}};if(!an){if(wachV&&!wachV.paused){wachV.pause();art('auto')}return}
-  if(!wachV){const v=wachV=document.createElement('video');v.id='wachv';v.src='ton/wach.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.disableRemotePlayback=true;v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:9999';v.ontimeupdate=()=>{if(v.currentTime>v.duration-8)v.currentTime=0};v.onended=()=>{v.currentTime=0;if(wachK.size)v.play().catch(()=>{})};document.body.append(v)}
-  if(wachV.paused){art('ambient');wachV.play().catch(()=>{})}}
-for(const k of['click','touchend'])document.addEventListener(k,()=>{if(wachK.size)wachBleib([...wachK][0],true)},{capture:true,passive:true});
+function wachFilm(){const an=wachK.size>0&&!(APFEL&&wachK.has('jfilm'))&&!document.hidden,art=x=>{try{if(navigator.audioSession)navigator.audioSession.type=x}catch(e){}};
+  if(!an){if(!wachV)return;if(!wachV.paused){wachV.pause();if(APFEL)art('auto')}
+    // Android zeigt sonst weiter ein angehaltenes Video in den Benachrichtigungen. Das iPhone merkt sich am Element, dass es spielen darf, dort bleibt es
+    if(!APFEL&&!wachK.size){wachV.onpause=null;wachV.removeAttribute('src');wachV.load();wachV.remove();wachV=null}return}
+  if(!wachV){const v=wachV=document.createElement('video');v.id='wachv';v.src='ton/wach.mp4';v.playsInline=true;v.setAttribute('playsinline','');v.disableRemotePlayback=true;v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:9999';v.ontimeupdate=()=>{if(v.currentTime>v.duration-8)v.currentTime=0};v.onended=()=>{v.currentTime=0;if(wachK.size)v.play().catch(()=>{})};
+    v.onpause=()=>setTimeout(()=>{if(wachV===v&&wachK.size&&!document.hidden&&v.paused)wachFilm()},400);document.body.append(v)}
+  if(wachV.paused){if(APFEL)art('ambient');else try{navigator.mediaSession.metadata=new MediaMetadata({title:APPN})}catch(e){}wachV.play().catch(()=>{})}}
+for(const k of['click','touchend'])document.addEventListener(k,()=>{wachTipp=performance.now();if(wachK.size)wachBleib([...wachK][0],true)},{capture:true,passive:true});
 
 // Womit dieses Gerät rechnen kann, oder null
 let videoR;async function videoRechner(){if(videoR!==undefined)return videoR;videoR=null;try{if(!window.VideoEncoder||!window.AudioEncoder||!window.OfflineAudioContext)return null;
