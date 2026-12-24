@@ -607,3 +607,4 @@ html{touch-action:pan-x pan-y}
 .js-film .jsfb{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 62px;background:linear-gradient(#0000,rgba(4,6,16,.88) 45%);transform:none!important;z-index:3}.js-film .jsfb[hidden]{display:none}.jsrec .js-film .jsfb{padding-bottom:34px;background:none}.jsp.js-film.an>div>.jsfb{animation:fade .5s}
 .jsch[data-s=film][data-film=an] :is(.jstb,.jshin){opacity:0;pointer-events:none;transition:opacity .4s}.jsch[data-s=film] .jsr{background:#000}
 .jsfilm>*{grid-area:1/1}.jsfilm>video{position:relative;z-index:1;transition:opacity .5s}.jsfilm>video.aus{opacity:0;pointer-events:none}.js-film .jsfb .btn{flex:1 1 40%;max-width:220px}.jsrec .jsfb .btn{flex:0 1 auto}
+.jsdunkel{position:absolute;inset:0;z-index:4;background:#000;transition:opacity .8s}.jsdunkel.weg{opacity:0;pointer-events:none}.jsch:has(.jsdunkel) .jstb{z-index:5}
