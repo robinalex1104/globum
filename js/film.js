@@ -13,7 +13,7 @@ async function filmLegen(a,f,bild,dur){const id=uid(),alt=a.film;let b=null;try{
 const filmDatei=async a=>{const b=await dateiVon(a.film,true);if(!b)return null;const mp4=/mp4/.test(b.type);return new File([b],`${fileName(a.title)} Edit.${mp4?'mp4':'webm'}`,{type:mp4?'video/mp4':'video/webm'})};
 const filmTx=a=>/^jahr-/.test(a.id)?`${a.title}, zusammengestellt mit ${APPN}: ${GLOBUM_LINK}`:`${a.ev?'':'Meine Reise '}„${a.title}“ als Edit. Gemacht mit ${APPN}: ${GLOBUM_LINK}`;
 const filmStill=()=>$$('.filmb video').forEach(v=>v.pause());
-Object.assign(SACT,{filmneu(id){filmStill();const a=filmAlb(id);if(a)editScreen(a)},
+Object.assign(SACT,{filmneu(id){filmStill();if(/^jahr-/.test(id))return jahrSheet(id.slice(5),'film');const a=filmAlb(id);if(a)editScreen(a)},
   async filmsich(id){const a=filmAlb(id),f=a&&await filmDatei(a);f?saveFile(f.name,f):toast('Das Video ließ sich nicht laden')},
   async filmteil(id){filmStill();const a=filmAlb(id),f=a&&await filmDatei(a);if(!f)return toast('Das Video ließ sich nicht laden');sheet('Video teilen',`<div class="edf"><video src="${urls[a.film.id+'-v']}" poster="${url(a.film)}" controls playsinline loop></video></div>${zielHTML(true).replace('Das Bild kannst','Das Video kannst')}`,{an(k){zielTun(k,filmTx(a),[f],a.title)},nat(){zielTun('nat',filmTx(a),[f],a.title)}})},
   async filmweg(id){const a=filmAlb(id);if(!a?.film||!await confirmSheet('Video löschen?','Das Video verschwindet von diesem Gerät. Deine Bilder bleiben, und du kannst jederzeit ein neues machen.','Löschen'))return;dropBlobs([a.film]);a.film=undefined;save();filmZeig(a)}});
