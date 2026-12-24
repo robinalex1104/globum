@@ -624,6 +624,7 @@ html{touch-action:pan-x pan-y}
 @media(prefers-reduced-motion:reduce){.rueck.funkel,.rueck.funkel i{animation:none}.rueck.funkel i{opacity:.8}}
 .jsp .jsfarb{display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;margin-top:8px}.jsfarb i{width:12px;height:12px;border-radius:50%;background:#ffcf5a}.jsfarb i.alt{background:#6f86ad;margin-left:12px}
 /* Sprung aus der Post in den Rückblick */
-.sprung{position:fixed;inset:0;width:100%;height:100%;z-index:99990;transition:opacity .4s}
+.sprung{position:fixed;inset:0;overflow:hidden;z-index:99990;transition:opacity .4s}.sprung canvas{position:absolute;inset:0;width:100%;height:100%}.sprung>i{position:absolute;inset:0;background:#000;opacity:0}
+.sprung .sprk{position:absolute;margin:0;padding:0;border:0;background:none;box-shadow:none;display:block;overflow:visible;will-change:transform}.sprk .rueck{width:100%;height:100%;margin:0}
 /* Weg zum Jahresfilm: dunkel werden beim Wischen, Ladebalken erst im Schwarzen */
 .jsnacht{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}.jsch:not(.jsfilmda) .jsp.js-film{background:none}.jsp.js-film>div{opacity:0}.jsfilmda .jsp.js-film>div{opacity:1;transition:opacity .7s .45s}
