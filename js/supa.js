@@ -24,7 +24,7 @@ async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,stat
   if(AUSFALL)return{ok:false,status:0,fehler:'Keine Verbindung'};
   try{const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(args||{})});
     // Fehler auf der Seite des Servers zählen wie keine Verbindung: Die App merkt sich alles und versucht es später noch einmal
-    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(j.code==='PT401')sbKeep(null);if(r.status===401&&sbSess&&Date.now()>sbSess.exp-60000)return{ok:false,status:0,fehler:'Keine Verbindung'};if(!r.ok)return{ok:false,status:r.status,fehler:r.status===404?'Das kann der Server noch nicht':j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(j.code==='PT403'||j.zu===true&&j.status===403){sperrAn();return{ok:false,status:0,zu:1,fehler:'Dein Konto ist gesperrt'}}if(j.code==='PT401')sbKeep(null);if(r.status===401&&sbSess&&Date.now()>sbSess.exp-60000)return{ok:false,status:0,fehler:'Keine Verbindung'};if(!r.ok)return{ok:false,status:r.status,fehler:r.status===404?'Das kann der Server noch nicht':j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
 
 // Übersetzung der Test-Netz-Aufrufe
 async function supaCall(path,body){
@@ -34,7 +34,7 @@ async function supaCall(path,body){
   if(path==='gemerkt')return sbRpc('gemerkt',{ids:body.ids,ohne:body.ohne||[]});
   if(path==='weg'){const r=await sbRpc('weg');if(r.ok)sbKeep(null);return r}
   return{ok:false,status:404,fehler:'Gibt es nicht'}}
-(()=>{const old=netCall;netCall=async(path,body)=>{if(!supaOn())return old(path,body);const r=await supaCall(path,body);netOffline(r.status===0);if(r.status===401&&!sbSess)supaLost();return r}})();
+(()=>{const old=netCall;netCall=async(path,body)=>{if(!supaOn())return old(path,body);const r=await supaCall(path,body);netOffline(r.status===0&&!r.zu);if(r.status===401&&!sbSess)supaLost();return r}})();
 (()=>{const roh=netCall;netCall=async(path,body)=>{const r=await roh(path,body);return path==='gemerkt'||path.startsWith('post?')?rein(r):r}})();
 // Beim Wechsel zwischen Test-Netz und Server: Konten, Freunde und Beiträge des alten Netzes vergessen
 function netForget(){const n=X().net;for(const u in USERS)if(USERS[u].net)USERS[u].gone=1;const keep=u=>!isNet(u);X().friends=X().friends.filter(keep);X().req=X().req.filter(keep);X().sent=X().sent.filter(keep);
