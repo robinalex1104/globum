@@ -121,3 +121,7 @@ input[type=color]{width:54px;height:40px;padding:0;border:0;border-radius:12px;b
 
 /* Kein Dehnen oder Leuchten beim Scrollen über den Rand (Android). Gilt für die Seite und alle Fenster */
 html,body,.sheet .in,.scr{overscroll-behavior:none}
+
+input[type=search]::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.suchx{flex:none;width:44px;height:44px;margin-right:-12px;display:grid;place-items:center;color:var(--soft)}.search input{min-width:0}.search .suchx svg,.suchf .suchx svg{width:20px;height:20px}
+input:placeholder-shown~.suchx{display:none}.suchf{position:relative}.suchf .inp{padding-right:48px}.suchf .suchx{position:absolute;right:2px;margin:0;top:0;height:100%}
