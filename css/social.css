@@ -608,3 +608,4 @@ html{touch-action:pan-x pan-y}
 .jsch[data-s=film][data-film=an] :is(.jstb,.jshin){opacity:0;pointer-events:none;transition:opacity .4s}.jsch[data-s=film] .jsr{background:#000}
 .jsfilm>*{grid-area:1/1}.jsfilm>video{position:relative;z-index:1;transition:opacity .5s}.jsfilm>video.aus{opacity:0;pointer-events:none}.js-film .jsfb .btn{flex:1 1 40%;max-width:220px}.jsrec .jsfb .btn{flex:0 1 auto}
 .jsdunkel{position:absolute;inset:0;z-index:4;background:#000;transition:opacity .8s}.jsdunkel.weg{opacity:0;pointer-events:none}.jsch:has(.jsdunkel) .jstb{z-index:5}
+.jsleg{display:flex;align-items:center;justify-content:center;gap:7px}.jsleg i{width:20px;height:4px;border-radius:2px;background:#ff7a6b}.jsleg i+i{background:#5fe6ff;margin-left:12px}
