@@ -30,12 +30,12 @@ const edPlatz=(p,e=8)=>p.teile.filter(t=>t.n.startsWith('hoch')).reduce((n,t,i)=
 // Über 45 s wachsen die beiden Höhepunkte. musik sagt, welche Takte des 45-s-Stücks dafür gespielt werden (edTon).
 // Zurückgesprungen wird nur von Höhepunkt zu Höhepunkt und nur um ganze 8 Schläge (möglichst 16): dann sind Akkord, Melodie und Rhythmus auf beiden Seiten gleich und man hört keine Naht.
 // Ein einzelner 8er zuerst, danach große Sprünge, so kommt die ruhige Stelle mit ihrem echten Übergang öfter vor
-function edPlan(k,sek){if(sek>45){const v=edPlan(k,45),T=n=>v.teile.find(t=>t.n===n),mehr=Math.max(8,Math.round((sek/(60/KLANG[k].bpm)-v.ende)/8)*8),e1=Math.round(mehr/16)*8,h=T('hoch'),h2=T('hoch2'),
+function edPlan(k,sek){if(sek>45&&k!=='jahr'){const v=edPlan(k,45),T=n=>v.teile.find(t=>t.n===n),mehr=Math.max(8,Math.round((sek/(60/KLANG[k].bpm)-v.ende)/8)*8),e1=Math.round(mehr/16)*8,h=T('hoch'),h2=T('hoch2'),
     drin=x=>x>=h.a+4&&x<=h.b-4||x>=h2.a+4&&x<=h2.b-4,
     weg=(b,bis,e)=>{if(!e)return bis>b?[[b,bis]]:null;for(const d of[e%16,...[4,3,2,1].map(n=>n*16),8])if(d>0&&d<=e)for(let z=h2.b-4;z>b;z-=4)if(drin(z)&&drin(z-d)){const r=weg(z-d,bis,e-d);if(r)return[[b,z],...r]}return null},
     m1=weg(h.a,h.b,e1)||[[h.a,h.b]],m2=weg(h2.a,h2.b,mehr-e1)||[[h2.a,h2.b]],lang=m=>m.reduce((n,[x,y])=>n+y-x,0),t=[],musik=[];let b=0;
     for(const x of v.teile){const m=x.n==='hoch'?m1:x.n==='hoch2'?m2:[[x.a,x.b]],l=lang(m);t.push({n:x.n,a:b,b:b+l});b+=l;musik.push(...m)}return{teile:t,ende:b,musik}}
-  const N=Math.max(24,Math.round(sek/(60/KLANG[k].bpm)/4)*4),lang=N>=44,karte=N>=28?8:4,auf=N>=28?8:4,pause=lang?8:0,s=4;const rest=N-karte-auf-pause-s,h1=lang?Math.round(rest*.55/4)*4:rest,t=[];let b=0;for(const[n,l]of[['karte',karte],['auf',auf],['hoch',h1],['pause',pause],['hoch2',rest-h1],['schluss',s]])if(l){t.push({n,a:b,b:b+l});b+=l}return{teile:t,ende:b}}
+  const N=Math.max(24,Math.round(sek/(60/KLANG[k].bpm)/4)*4),lang=N>=44,karte=N>=28?8:4,auf=N>=28?8:4,pause=lang?8:0,s=4;const rest=N-karte-auf-pause-s,h1=lang?k==='jahr'?Math.round(rest*.45/8)*8:Math.round(rest*.55/4)*4:rest,t=[];let b=0;for(const[n,l]of[['karte',karte],['auf',auf],['hoch',h1],['pause',pause],['hoch2',rest-h1],['schluss',s]])if(l){t.push({n,a:b,b:b+l});b+=l}return{teile:t,ende:b}}
 // Bilder aussuchen: gleichmäßig über die Reise verteilt, aus jeder Gruppe das schärfste. mix sorgt für Abwechslung bei „Neu mischen“
 // Favoriten sind immer dabei, die übrigen Plätze füllen die anderen
 // Bilder mit eigenen Worten (a.edit.w = {Bild: Text}) müssen wie Favoriten vorkommen, stehen allein und so lange, dass man sie lesen kann

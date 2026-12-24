@@ -13,7 +13,7 @@ Object.assign(EDV,{
   wuerfel:{n:'Fiesta',i:'Drehende Würfel, Reggaeton',f:'#ff5fa8',art:'wuerfel',mitte:1,frei:1,viel:[1,1,3],cut:[2,1,1,2,2,1,1],tr:['dreh','cut','dreh','farb','cut'],titel:[2,2,1,1,1,1],s:{up:1},K:{see:'#5a1fb8',land:'#b32f93',da:'#f0572f',rand:'#fff',weg:'#ffd23d',tx:'#fff',dick:4,neig:.5,himmel:'#8a2fd0'}}});
 Object.assign(KLANG,{
   // Nur für den Jahresrückblick: jahr = Film (große Trommeln, Bläser, Glocken), fernweh = leise Musik unter den Seiten. Beide selbst komponiert, keine Nachbildung eines bekannten Stücks
-  jahr:{bpm:132,ak:[[50,57,62,65],[46,53,58,62],[53,57,60,65],[48,55,60,64]],mel:[]},
+  jahr:{bpm:144,ak:[[50,57,62,65],[46,53,58,62],[53,57,60,65],[48,55,60,64]],mel:[]},
   fernweh:{bpm:92,ak:[[55,59,62,67],[52,55,59,64],[48,55,60,64],[50,57,62,66]],mel:[[.5,74],[1.5,79],[2.5,78],[3,74],[4.5,71],[5.5,74],[6.5,76]]},
   zeitung:{bpm:132,ak:[[50,57,60,65],[55,59,62,65],[48,55,59,64],[57,61,64,67]],mel:[[0,77],[.67,76],[1,74],[2.67,72],[3,74],[4.67,76],[5,79],[6,76],[6.67,72]]},
   film:{bpm:116,ak:[[48,55,60,64],[45,52,57,61],[50,57,60,65],[43,50,59,65]],mel:[[0,76],[.5,79],[.75,84],[1.5,81],[2,79],[3,76],[4,77],[4.5,81],[4.75,86],[5.5,83],[6,79],[7,77]]},
@@ -38,19 +38,30 @@ function KLANG2(k,q){const{G,env,osc,pan,F,rausch,mus,send,drum,comp,hall,hz,T,r
     horn=(t,m,d,v=.1)=>{const g=G(0,mus);g.connect(G(.7,send));g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+d*.7);g.gain.exponentialRampToValueAtTime(.0001,t+d+.12);const f=F('lowpass',500,1.1,g);f.frequency.setValueAtTime(420,t);f.frequency.exponentialRampToValueAtTime(2300,t+.1);f.frequency.exponentialRampToValueAtTime(900,t+d);for(const[x,c]of[[0,-6],[0,7],[-12,3]])osc('sawtooth',hz(m+x),t,d+.15,f,c)},
     chor=(t,ns,d,v=.03)=>{const g=G(0,mus);g.connect(G(.9,send));g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.setValueAtTime(v,t+d*.75);g.gain.linearRampToValueAtTime(.0001,t+d+.2);for(const[f,q,a]of[[620,5,1],[1080,7,.6],[2500,9,.2]]){const b=F('bandpass',f,q,G(a*2.4,g));for(const n of ns)for(const x of[-10,9])osc('sawtooth',hz(n),t,d+.25,b,x)}};
   const M={
-    // Episch und getragen, keine Action (Robins Wunsch): halbes Tempo, ein Akkord über acht Schläge, große Trommeln mit Luft dazwischen, lange Bläser, Chor, Glocken. Kein Klatschen, keine Snare
-    jahr:(()=>{let alt='',a0=0;const THEMA=[[0,3,74],[3,1,72],[4,3,69],[7,1,72],[8,3,74],[11,1,77],[12,4,74],[16,3,77],[19,1,76],[20,3,72],[23,1,74],[24,3,76],[27,1,79],[28,4,76]],
-      taiko=(t,v)=>{const g=G(0,comp);g.connect(G(.55,send));env(g,t,.004,v,1.25);const o=osc('sine',98,t,1.35,g);o.frequency.exponentialRampToValueAtTime(41,t+.28);const n=G(0,comp);n.connect(G(.9,hall));env(n,t,.002,v*.34,.2);rausch(t,.25,F('lowpass',620,.5,n))};
-      return{takt({b,n,pr,letzte,drop}){if(n!==alt){alt=n;a0=b}const r=b-a0,z=r%8,t=T(b),A=KLANG.jahr.ak[Math.floor(r/8)%4],voll=n==='hoch2',v=drop?1:n==='auf'?.45+.45*pr:.4,tief=A[0]-12;
-          // Tiefe Streicher als ruhiger Puls
-          for(let j=0;j<2;j++)streich(T(b+j/2),T(.34),[(j+z*2)%4===3?A[1]-12:tief],(drop?.05:.032)*v*(j?.7:1),drop?1100:650,.02);
-          if(z===0){const d=T(drop||n==='auf'?8.05:7.4);streich(t,d,A.map(m=>m+12),drop?.017:.014+.016*v,drop?2400:900+1300*v,drop?.5:2.2);chor(t,A.map(m=>m+12),d,drop?(voll?.036:.026):.026+.02*v);if(voll)chor(t,[A[2]+12,A[3]+12],d,.016);glocke(t,A[0]+24,drop?.17:.2);if(drop){bass(t,d,tief-(tief>38?12:0),.17);horn(t,tief,d,.036);horn(t,A[1],d,.024);horn(t,A[2],d,.02)}}
-          if(z===4)glocke(t,A[1]+24,drop?.09:.08);
-          if(drop){for(const[q,x,w]of[[0,0,1.25],[2,.5,.5],[4,0,1.05],[6,0,.5],[6,.5,.6],[7,0,.75]])if(z===q)taiko(T(b+x),w);if(voll)for(const[q,x]of[[1,.5],[3,0],[5,0]])if(z===q)pauke(T(b+x),.34,58);
-            for(const[q,l,m]of THEMA)if(r%32===q&&!letzte){horn(t,m,T(l*.96),.085);horn(t,m-12,T(l*.96),.045);streich(t,T(l*.96),voll?[m,m+12]:[m],.016,3200,.12)}}
-          else if(n==='auf'){if(pr<.5?z%4===0:pr<.8?z%2===0:1)taiko(t,.35+.5*pr);if(pr>.8)taiko(T(b+.5),.3+.3*pr);if(letzte)for(let j=0;j<4;j++)pauke(T(b+j/4),.3+.13*j,56)}
-          else if(z===0)taiko(t,.55)},
-        mel(){},schluss(t,ak){taiko(t,1);braam(t,T(5),ak[0]-12,.16);for(const m of[ak[0]-12,...ak,ak[0]+12])horn(t,m,2.4,.055);streich(t,2.6,[...ak,ak[0]+12].map(m=>m+12),.03,2600,.1);glocke(t,ak[0]+24,.22);chor(t,[...ak,ak[0]+12].map(m=>m+12),2.8,.07)}}})(),
+    // Episch mit Spannungsbogen (Robins Wunsch): leiser Puls, erste Trommeln, Bläser, volles Orchester, Atempause, dann alles zusammen und zum Schluss einen Ton höher.
+    // Kein Klatschen, keine Snare. Jede Filmlänge hat ein eigenes, ganz durchlaufendes Stück (ton/jahr-*.aac), sonst gäbe es den Bogen nicht
+    jahr:(()=>{let alt='',a0=0;const THEMA=[[0,3,74],[3,1,72],[4,3,69],[7,1,72],[8,3,74],[11,1,77],[12,4,74],[16,3,77],[19,1,76],[20,3,72],[23,1,74],[24,3,76],[27,1,79],[28,4,81]],GEGEN=[[0,8,81],[8,8,82],[16,8,81],[24,4,79],[28,4,84]],
+      taiko=(t,v,tief=1)=>{const g=G(0,comp);g.connect(G(.5,send));env(g,t,.003,v,tief?1.15:.42);const o=osc('sine',tief?104:165,t,tief?1.25:.5,g);o.frequency.exponentialRampToValueAtTime(tief?42:82,t+(tief?.26:.14));const n=G(0,comp);n.connect(G(.8,hall));env(n,t,.002,v*.36,tief?.18:.07);rausch(t,.22,F('lowpass',tief?700:1500,.5,n))},
+      stac=(t,m,v,cut)=>{const g=G(0,mus);g.connect(G(.4,send));env(g,t,.006,v,.17);const f=F('lowpass',cut,.8,g);for(const x of[-9,8])osc('sawtooth',hz(m),t,.24,f,x);osc('sawtooth',hz(m-12),t,.24,f)};
+      return{takt({b,n,pr,letzte,drop}){if(n!==alt){alt=n;a0=b}const r=b-a0,z=r%8,t=T(b),h2=n==='hoch2',hoch=h2&&pr>=.5&&r>=8?2:0,A=KLANG.jahr.ak[Math.floor(r/8)%4].map(m=>m+hoch),tief=A[0]-12,
+            // Spannung 0 bis 1 über das ganze Stück
+            k=n==='karte'?.08+.12*pr:n==='auf'?.2+.2*pr:n==='hoch'?.42+.3*pr:n==='pause'?.12+.3*pr:.82+.18*pr,still2=n==='pause'&&letzte;
+          // Treibende Streicher: Achtel, betont auf 3 + 3 + 2, werden heller und lauter
+          if(!still2)for(let j=0;j<2;j++){const u=(z*2+j)%8,be=u===0||u===3||u===6;stac(T(b+j/2),A[be?0:[2,1,2,3][u%4]]+(k>.6?12:0),(.022+.05*k)*(be?1.5:.8),700+3000*k)}
+          if(k>.75)for(const x of[.25,.75])stac(T(b+x),A[1]+12,.022,2600);
+          if(z===0){glocke(t,A[0]+24,.05+.1*k);if(n!=='karte'||r===0){streich(t,T(8.05),A.map(m=>m+12),.006+.012*k,700+1900*k,n==='karte'?2.4:.7);chor(t,A.map(m=>m+12),T(8.05),.008+.028*k)}
+            if(drop){bass(t,T(7.9),tief-(tief>38?12:0),.1+.1*k);horn(t,tief,T(7.6),.018+.022*k);horn(t,A[2],T(7.6),.012+.014*k)}if(h2)chor(t,[A[2]+12,A[3]+12,A[0]+24],T(8.05),.016)}
+          if(z===4&&k>.4)glocke(t,A[1]+24,.06);
+          // Trommeln: erst einzelne Schläge, dann der Galopp, am Ende beides
+          if(n==='karte'){if(z===0)taiko(t,.4);if(z===7&&r>4)taiko(T(b+.5),.2,0)}
+          else if(n==='auf'){if(pr<.5?z%4===0:z%2===0)taiko(t,.4+.4*pr);if(pr>=.5){taiko(T(b+.5),.16+.25*pr,0);if(pr>.7)taiko(T(b+.75),.14+.25*pr,0)}if(letzte)for(let j=0;j<4;j++)taiko(T(b+j/4),.4+.12*j,j%2)}
+          else if(n==='pause'){if(z===0&&!still2)taiko(t,.6);if(pr>=.4&&!still2){const m=pr>.7?4:2;for(let j=0;j<m;j++)taiko(T(b+j/m),.12+.42*pr*(j?.7:1),0)}}
+          else{const v=.62+.5*k;if(z===0||z===4)taiko(t,v);if(z===3||z===6)taiko(T(b+.5),v*.62);if(h2&&(z===2||z===7))taiko(t,v*.6);
+            if(k>.5)for(const[x,w]of[[0,.3],[.5,.2],[.75,.26]])taiko(T(b+x),w*v,0);if(letzte&&!h2)for(let j=0;j<4;j++)taiko(T(b+j/4),.4+.12*j,0);
+            // Thema: im ersten Höhepunkt erst nach dem ersten Drittel und nur die Hörner, im zweiten sofort und mit allen
+            if(h2||pr>=.3||r>=16)for(const[q,l,m]of THEMA)if(r%32===q){const e=T(l*.97),y=m+hoch;horn(t,y-12,e,h2?.06:.075);if(h2||pr>.55){horn(t,y,e,h2?.085:.055)}if(h2)streich(t,e,[y,y+12],.017,3600,.1)}
+            if(h2&&pr>=.4)for(const[q,l,m]of GEGEN)if(r%32===q)chor(t,[m+hoch,m-12+hoch],T(l),.03)}},
+        mel(){},schluss(t,ak){const a=ak.map(m=>m+2);taiko(t,1.2);taiko(t+T(1.5),.7);taiko(t+T(2),1.1);braam(t,T(5),a[0]-12,.16);for(const m of[a[0]-12,...a,a[0]+12])horn(t,m,2.5,.055);streich(t,2.7,[...a,a[0]+12].map(m=>m+12),.03,2800,.1);glocke(t,a[0]+24,.22);chor(t,[...a,a[0]+12].map(m=>m+12),2.8,.07)}}})(),
     fernweh:{takt({b,i,ak,t,acht,drop,n}){const o=[[0,2],[1,3],[2,1],[3,2]][i];git(t,ak[o[0]]+(i===0?0:12),.3,-.25);git(acht,ak[o[1]]+12,.22,.25);if(i===3)git(T(b+.75),ak[2]+12,.15,.1);if(i===0){ak.forEach((m,j)=>git(t+j*.016,m,.2,j*.16-.24));streich(t,T(4),ak.map(m=>m+12),.015,1300,.9);bass(t,T(1.6),ak[0]-12,.2)}if(i===2)bass(acht,T(1),ak[1]-12,.14);
         for(let j=0;j<4;j++)shaker(T(b+j/4),j===2?.07:.035);if(drop||n==='pause'){marimba(T(b+.25),ak[(b+1)%4]+12,.09,.35);marimba(T(b+.75),ak[(b+2)%4]+12,.07,-.35)}if(drop){if(i%2===0)trommel(t,.3,130);trommel(T(b+.75),.14,210);if(i%2)holz(t,.1,1300);if(i===3)trommel(acht,.2,170)}},
       mel(t,m){floete(t,m,T(1.05),.085)},schluss(t,ak){ak.forEach((m,j)=>git(t+j*.05,m,.32,j*.2-.3))}},
