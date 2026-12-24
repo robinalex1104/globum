@@ -522,3 +522,23 @@ h1,h2,h3{overflow-wrap:anywhere}
 /* Edit: große Vorschau */
 .edgr{position:absolute;right:calc(50% - min(50% - 16px,(100cqh)*.28125) + 6px);bottom:6px;width:46px;height:46px;border-radius:50%;background:rgba(11,13,19,.6);color:#fff;display:grid;place-items:center}.edgr svg{width:20px;height:20px}.edst{container-type:size}
 .edit.edbig{grid-template-rows:auto minmax(0,1fr) auto}.edbig .edc{display:none}.edbig .edst{padding:0 4px}.edbig .edst canvas{width:auto;height:auto}.edbig .edbar{margin:8px 22px 14px}.edbig .tb b{visibility:hidden}
+
+/* Reiter „Edit“ im Album (film.js) */
+.ahead .seg:has(>:nth-child(3)){width:min(300px,64vw)}.ahead .seg:has(>:nth-child(3)) button{padding-inline:2px;min-width:0}
+@media(max-width:380px){.ahead .seg:has(>:nth-child(3)) button{font-size:14px}}
+.filmt{display:grid}.filmw{display:grid;gap:14px;align-content:center;justify-items:center;width:100%;max-width:460px;margin:auto;padding:10px 18px 26px;box-sizing:border-box;text-align:center}
+.filmb{position:relative;width:min(100%,calc((100dvh - 330px)*.5625));min-width:210px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0b0d13;color:#fff;display:grid}.filmb>*{grid-area:1/1}.filmb :is(video,img){width:100%;height:100%;object-fit:cover;display:block}
+.filmb.leer{width:min(100%,calc((100dvh - 210px)*.62));aspect-ratio:auto;min-height:min(440px,58dvh)}.filmb.leer img{position:absolute;inset:0;filter:brightness(.8)}.filmb.leer::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 15%,rgba(8,9,13,.86) 68%)}.filmb.leer>div{position:relative;z-index:1;align-self:end;display:grid;gap:12px;padding:24px 20px}.filmb.leer h2{font:700 29px/1.08 var(--title);letter-spacing:-.02em}.filmb.leer p{line-height:1.4}
+.filmb .btn{color:#14161a;background:#fff}
+.filmi{font-weight:600;font-size:15px}.filmk{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.filmk .btn{min-height:50px;padding-inline:8px;font-size:15.5px;white-space:nowrap}.filmw .small{color:var(--asoft,var(--soft))}
+#album .filmk .btn:not(.ghost){background:var(--aacc);color:var(--onacc)}#album .filmk .btn.ghost{color:inherit;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--aink) 32%,transparent)}
+.wrow{gap:12px}.wrow .cim{width:58px;height:74px}.wrow .inp{flex:1;min-width:0}.edk .btn{padding-inline:6px;font-size:14.5px}
+/* Meldungen zum Antippen */
+#toast.tipp{pointer-events:none;cursor:pointer;padding-right:14px}#toast.tipp.on{pointer-events:auto}#toast.tipp svg{width:19px;height:19px;vertical-align:-4px;margin-left:8px;flex:none}
+@keyframes zeigt{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pin) 70%,transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--pin) 18%,transparent)}}.zeigt{animation:zeigt 1s ease-in-out 4;outline:3px solid var(--pin);outline-offset:3px}@media(prefers-reduced-motion:reduce){.zeigt{animation:none}}
+.sheet>header .zur{margin-left:-8px}.namf{display:block;margin-top:6px}.namf[hidden]{display:none}
+/* Jahresrückblick */
+.rueck{float:right;display:inline-flex;align-items:center;gap:6px;font:600 15px/1 Figtree,sans-serif;letter-spacing:0;padding:11px 15px 11px 11px;border-radius:99px;background:var(--pen);color:var(--onpen);margin-top:-3px}.rueck svg{width:18px;height:18px}
+.jahrz{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px;text-align:center;margin:2px 0 14px}.jahrz b{display:block;font:700 34px/1.05 var(--title);letter-spacing:-.02em}.jahrz small{color:var(--soft);font-size:14.5px}.jahrt{text-align:center;line-height:1.4;margin:0 0 4px}
+.sheet .filmw{padding:12px 0 22px}.sheet .filmb.leer{min-height:330px}.jahrk{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px 12px;margin-top:12px}.jahrk button{text-align:left;min-width:0}.jahrk img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;margin-bottom:7px}.jahrk b,.jahrk small{display:block;overflow-wrap:anywhere}
+.hilfu{margin-top:18px}.warng .wwas{margin:0 0 8px}

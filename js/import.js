@@ -29,7 +29,7 @@ async function ladeLauf(){const bad=[];await Promise.all(Array.from({length:GAL?
   await keepNow();refresh();if(cur&&!$('#sheets>.full,#sheets>.org'))drawAlbum();if(!voll)ladeEnde()}
 function ohneBilder(l){for(const a of S.albums)if(a.photos.some(p=>l.includes(p)))removePhotos(a,l.filter(p=>a.photos.includes(p)));for(const t of S.draft?.trips||[])t.photos=t.photos.filter(p=>!l.includes(p));save()}
 // Wenn alles gesichert ist: doppelte Bilder in den neuen Alben zeigen, aber nur wenn gerade kein Fenster offen ist
-async function ladeEnde(){const l=LADE.dup.splice(0).filter(a=>S.albums.includes(a));for(const a of l){while($('#sheets>*'))await new Promise(r=>setTimeout(r,600));if(LADE.aktiv){LADE.dup.push(a);continue}if(await checkDups(a))while($('#sheets>.back'))await new Promise(r=>setTimeout(r,400))}}
+async function ladeEnde(){const l=LADE.dup.splice(0).map(x=>Array.isArray(x)?x:[x]).filter(([a])=>S.albums.includes(a));for(const[a,neu]of l){while($('#sheets>*'))await new Promise(r=>setTimeout(r,600));if(LADE.aktiv){LADE.dup.push([a,neu]);continue}if(await checkDups(a,neu))while($('#sheets>.back'))await new Promise(r=>setTimeout(r,400))}}
 addEventListener('beforeunload',e=>{if(LADE.aktiv&&!GAL)e.preventDefault()});
 // Beim Start: was beim letzten Mal nicht fertig wurde
 function ladeRest(){const all=[...S.albums.flatMap(a=>a.photos),...(S.draft?.trips||[]).flatMap(t=>t.photos)].filter(p=>p.tmp);if(!all.length)return;const l=[],bad=[];for(const p of all){if(urls[p.id]&&(!p.video||urls[p.id+'-v']))delete p.tmp;else if(p.gid&&GAL){urls[p.id]='/galerie/klein/'+p.gid;if(p.video)urls[p.id+'-v']='/galerie/video/'+p.gid;l.push(p)}else bad.push(p)}

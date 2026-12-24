@@ -48,7 +48,7 @@ const grBsp=g=>(g?.mit||[]).filter(u=>!isMe(u)&&!isNet(u));
 const wahlHTML=(l,on,drin=[])=>`<div class="ivs grw">${l.map(u=>drin.includes(u)?`<button class="da" disabled>${ava(u)}<i class="ck on">${IC.ok}</i><small>${esc(first(u))}<br>ist dabei</small></button>`:`<button data-do="iv|${u}" class="${on.has(u)?'on':''}" aria-pressed="${on.has(u)}">${ava(u)}<i class="ck ${on.has(u)?'on':''}">${IC.ok}</i><small>${esc(first(u))}</small></button>`).join('')}</div>`;
 const waehl=(on,u,b)=>{if(!on.has(u)&&on.size>=29)return toast('In eine Gruppe passen höchstens 30 Personen');on.has(u)?on.delete(u):on.add(u);const j=on.has(u);b.classList.toggle('on',j);b.setAttribute('aria-pressed',j);$('.ck',b).classList.toggle('on',j)};
 const grBereit=l=>!l.some(isNet)||NSV>=2||(toast(S.netOn?'Gruppen sind auf dem Server noch nicht freigeschaltet':'Dafür musst du mit dem Server verbunden sein'),false);
-function grNeu(alb){const on=new Set,fr=[...X().friends].sort((a,b)=>isFav(b)-isFav(a));if(!fr.length)return toast('Füge zuerst Freunde hinzu');let busy=false;
+function grNeu(alb){const on=new Set,fr=[...X().friends].sort((a,b)=>isFav(b)-isFav(a));if(!fr.length)return toast('Du brauchst zuerst Freunde. Lade jemanden ein',freundeHin);let busy=false;
   const s=sheet('Neue Gruppe',`<label class="f"><span>Name der Gruppe</span><input id="grn" class="inp" maxlength="40" placeholder="z. B. Familie" autocomplete="off"></label><div class="f"><span>Wer soll dabei sein?</span>${wahlHTML(fr,on)}</div><p class="small">Alle in der Gruppe sehen, wer dabei ist, und können eigene Freunde dazuholen.</p>`,{iv(u,b){waehl(on,u,b)},
     async go(){if(busy)return;const n=$('#grn').value.trim(),l=[...on];if(!n){toast('Gib der Gruppe einen Namen');return $('#grn').focus()}if(!l.length)return toast('Wähle mindestens eine Person');if(!grBereit(l))return;const netz=l.some(isNet),k=netz?netGid('g'+uid()):'g'+uid();
       if(netz){busy=true;const r=await netTun('gr_neu',null,{gr:k,name:n,mit:l.filter(isNet)});busy=false;if(!r?.ok)return}
@@ -88,10 +88,10 @@ function gruppeEvent(e){const d=e.daten||{},von=e.von,nm=first(von);
   if(e.typ==='chathg'){hgEvent(d,e);return true}
   if((e.typ==='chat'||e.typ==='gchat')&&rkIn(e))return true;
   if((e.typ==='chat'||e.typ==='gchat')&&wegGleich.has(von+'|'+d.t))return true;
-  if(e.typ==='chat'){if(isBlock(von))return true;const m=chatIn(d,e);const cl=X().chats[von]||=[];cl.push(m);cl.sort((a,b)=>a.t-b.t);if(!chatOffen(von)&&!isMute(von))toast(`${nm}: ${chatTx(m)}`);return true}
-  if(e.typ==='gchat'){const g=GR()[d.gr]||={n:'Gruppe',ch:'',mit:['me',von],c:[],s:{},t:e.t},m={...chatIn(d,e),by:von};g.c.push(m);g.c.sort((a,b)=>a.t-b.t);if(!chatOffen(d.gr)&&!g.stumm&&!isBlock(von))toast(`${g.n}, ${nm}: ${chatTx(m)}`);return true}
+  if(e.typ==='chat'){if(isBlock(von))return true;const m=chatIn(d,e);const cl=X().chats[von]||=[];cl.push(m);cl.sort((a,b)=>a.t-b.t);if(!chatOffen(von)&&!isMute(von))toast(`${nm}: ${chatTx(m)}`,()=>chatScreen(von));return true}
+  if(e.typ==='gchat'){const g=GR()[d.gr]||={n:'Gruppe',ch:'',mit:['me',von],c:[],s:{},t:e.t},m={...chatIn(d,e),by:von};g.c.push(m);g.c.sort((a,b)=>a.t-b.t);if(!chatOffen(d.gr)&&!g.stumm&&!isBlock(von))toast(`${g.n}, ${nm}: ${chatTx(m)}`,()=>chatScreen(d.gr));return true}
   if(e.typ==='gruppe'){const g=GR()[d.gr]||={c:[],s:{},t:e.t},mit=[...(d.mit||[]).map(ichIn),...grBsp(g)],wen=(d.wen||[]).map(ichIn),wn=undNamen(wen.map(u=>isMe(u)?'dich':first(u)));Object.assign(g,{n:d.name||'Gruppe',ch:ichIn(d.chefin),mit,weg:0});
-    const tx={neu:`${nm} hat die Gruppe „${g.n}“ gegründet`,dazu:`${nm} hat ${wn} dazugeholt`,name:`${nm} nennt die Gruppe jetzt „${g.n}“`,raus:`${wn} ist nicht mehr dabei`,weg:`${nm} hat die Gruppe verlassen`}[d.was];if(tx)g.c.push({sys:tx,t:e.t});if(wen.includes('me'))toast(`${nm} hat dich in die Gruppe „${g.n}“ geholt`);return true}
+    const tx={neu:`${nm} hat die Gruppe „${g.n}“ gegründet`,dazu:`${nm} hat ${wn} dazugeholt`,name:`${nm} nennt die Gruppe jetzt „${g.n}“`,raus:`${wn} ist nicht mehr dabei`,weg:`${nm} hat die Gruppe verlassen`}[d.was];if(tx)g.c.push({sys:tx,t:e.t});if(wen.includes('me'))toast(`${nm} hat dich in die Gruppe „${g.n}“ geholt`,()=>chatScreen(d.gr));return true}
   if(e.typ==='grweg'){const g=grp(d.gr);if(g&&!g.weg){g.weg=1;g.mit=g.mit.filter(u=>!isMe(u));g.c.push({sys:'Du bist nicht mehr dabei',t:e.t})}return true}
   return false}
 // Was der Server über die Gruppen sagt, gilt. So stimmen sie auch auf einem neuen Gerät

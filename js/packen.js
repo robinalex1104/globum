@@ -23,12 +23,13 @@ async function mitBalken(text,groesse,tun){const b=groesse>15e5?prog(text+' 0 %'
 
 // quellen: [{n:Name in der ZIP, hole:()=>Blob}], n darf auch eine Funktion des Blobs sein. ende({teil,letzter,drin}) liefert weitere Dateien je ZIP. max = Größe, ab der eine neue Datei beginnt.
 // Gibt true zurück, wenn alles da ist
-async function packen({titel,quellen,name,ende,max}){const h=HDAT(),N=quellen.length||1,ios=!h&&amIPhone();max||=ios?3e8:2e9;let ab=false,gut=false,teil=0,z=null,drin=[],von=0,pack=0,sich=0,fehlt=0,teilen=false;const fertig=[],da=new Set;
+async function packen({titel,quellen,name,ende,max,alleDa}){const h=HDAT(),N=quellen.length||1,ios=!h&&amIPhone();max||=ios?3e8:2e9;let ab=false,gut=false,teil=0,z=null,drin=[],von=0,pack=0,sich=0,fehlt=0,teilen=false;const fertig=[],da=new Set;
   const s=sheet(titel,`<div class="prgbox"><b class="przahl">0 %</b><div class="pbar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="prwas" role="status">Wird gepackt …</p><p class="small">Lass ${APPN} so lange offen.</p></div>`,{
-      datei(i){const f=fertig[+i];da.add(+i);
-        if(teilen)return navigator.share({files:[f]}).then(()=>liste(),e=>{if(e.name!=='AbortError')toast('Das hat nicht geklappt. Versuch es mit „Direkt laden“')});
-        lade(f);liste()},
+      datei(i){const f=fertig[+i];
+        if(teilen)return navigator.share({files:[f]}).then(()=>{da.add(+i);liste();pruef()},e=>{if(e.name!=='AbortError')toast('Das hat nicht geklappt. Versuch es mit „Direkt laden“')});
+        da.add(+i);lade(f);liste();pruef()},
       art(){teilen=!teilen;liste()}},'<button class="btn ghost" data-do="close">Abbrechen</button>');
+  let gemeldet=false;const pruef=()=>{if(!gemeldet&&gut&&(h||fertig.length&&da.size===fertig.length)){gemeldet=true;alleDa?.()}};
   const zeig=was=>{const x=Math.min(100,Math.floor(100*(h?.3*pack+.7*sich:pack))),e=$('.przahl',s.el);if(!e)return;e.textContent=x+' %';$('.pbar i',s.el).style.width=x+'%';$('.pbar',s.el).setAttribute('aria-valuenow',x);const w=$('.prwas',s.el);if(was&&w.textContent!==was)w.textContent=was},
     lade=f=>{const l=document.createElement('a'),u=URL.createObjectURL(f);l.href=u;l.download=f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),18e5)},
     fehltTx=()=>fehlt?`<p class="small">${fehlt===1?'Eine Datei ließ':fehlt+' Dateien ließen'} sich nicht laden und ${fehlt===1?'fehlt':'fehlen'} darin.</p>`:'',
@@ -42,5 +43,5 @@ async function packen({titel,quellen,name,ende,max}){const h=HDAT(),N=quellen.le
     if(ab)return false;if(!drin.length&&!teil&&fehlt)throw Error('leer');z||=zipNeu();pack=1;await zu(true,N);if(ab)return false;gut=true}
   catch(e){if(ab||e.message==='ab')return false;console.error(e);s.draw(`<p>${e.message==='voll'?'Der Speicher auf dem Gerät reicht dafür nicht. Mach etwas Platz und versuch es noch einmal.':'Das Herunterladen hat nicht geklappt. Versuch es bitte noch einmal.'}</p>`);s.foot('<button class="btn" data-do="close">Schließen</button>');return false}
   finally{wach?.release?.().catch(()=>{})}
-  if(h){s.draw(`<p><b>Fertig.</b> ${teil>1?`Die ${teil} Dateien liegen`:'Die Datei liegt'} jetzt in deinen Downloads im Ordner „Globum“.</p>${fehltTx()}`);s.foot('<button class="btn" data-do="close">Fertig</button>');return gut}
-  teilen=ios&&!!navigator.canShare?.({files:[fertig[0]]});if(!ios&&fertig.length===1){da.add(0);lade(fertig[0])}liste();return gut}
+  if(h){s.draw(`<p><b>Fertig.</b> ${teil>1?`Die ${teil} Dateien liegen`:'Die Datei liegt'} jetzt in deinen Downloads im Ordner „Globum“.</p>${fehltTx()}`);s.foot('<button class="btn" data-do="close">Fertig</button>');pruef();return gut}
+  teilen=ios&&!!navigator.canShare?.({files:[fertig[0]]});if(!ios&&fertig.length===1){da.add(0);lade(fertig[0])}liste();pruef();return gut}

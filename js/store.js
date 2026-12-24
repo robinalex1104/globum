@@ -32,7 +32,7 @@ function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Speichern hat nicht geklappt')}},150)}
 // Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)
 function keepNow(){clearTimeout(saveT);return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
-async function putBlob(id,blob){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){toast('Speicher voll: Foto bleibt nur bis zum Schließen');return false}return true}
+async function putBlob(id,blob,still){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){if(!still)toast('Speicher voll: Foto bleibt nur bis zum Schließen. Platz schaffen',speicherSheet);return false}return true}
 function dropBlobs(photos){for(const p of photos)if(p.tmp)LADE.weg.add(p.id);for(const p of photos)if(!p.src)for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
 const album=id=>S.albums.find(a=>a.id===id)||forEyes(FR.find(a=>a.id===id)),person=id=>S.people.find(p=>p.id===id);
 // Datum
@@ -52,6 +52,6 @@ const covImg=(a,cls='',x='')=>{const c=cover(a);return c?`<img class="${cls}" sr
 // Web-Version für Freunde (github.io): ohne erfundene Freunde, Beispielreisen, Fensterplätze und Mitteilungen. Zum Testen am PC: localStorage globum.leer = 1
 const OHNE_BEISPIELE=location.hostname.endsWith('github.io')||localStorage.getItem('globum.leer')==='1';
 function leerStart(){if(firstRun){S.albums=[];S.ticks={c:{},r:{}};S.sug=[];S.dots=[]}const x=S.social,netz=u=>/^k/.test(u);
-  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>S.albums.some(a=>a.id===id));x.nx=(x.nx||[]).filter(n=>netz(n.by));
+  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>S.albums.some(a=>a.id===id));x.nx=(x.nx||[]).filter(n=>n.k==='jahr'||netz(n.by));
   if(firstRun)x.posts=[];S.albums=S.albums.filter(a=>!a.id.startsWith('s-'));
   for(const u in USERS)if(!USERS[u].net)delete USERS[u];FR=[];FPOSTS.length=0;FNOTES.length=0;for(const u in FSTORIES)delete FSTORIES[u]}

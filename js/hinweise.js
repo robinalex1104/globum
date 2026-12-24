@@ -2,7 +2,7 @@
 // Was man bekommen möchte, steht in S.hinw = {aus,b,n,a} (Beiträge, Nachrichten, Anfragen; 0 = aus). Voreingestellt ist alles an.
 // Zeigen kann sie bisher nur die Android-App: Ist sie zu, schaut Klingel.java ab und zu mit einem eigenen Schlüssel nach (klingeln in schema.sql).
 // Der Schlüssel verrät nur, wer etwas geschickt hat und welcher Art es ist, nie den Inhalt
-const HW=()=>({aus:0,b:1,n:1,a:1,...(S.hinw||{})}),klH=()=>window.GlobumHuelle?.klingelAn?window.GlobumHuelle:null,klDarf=()=>klH()?klH().klingelErlaubt():'';
+const HW=()=>({aus:0,b:1,n:1,a:1,j:1,...(S.hinw||{})}),klH=()=>window.GlobumHuelle?.klingelAn?window.GlobumHuelle:null,klDarf=()=>klH()?klH().klingelErlaubt():'';
 let klAlt='',klBusy=false;
 async function klSync(){const h=klH();if(!h||klBusy)return;const w=HW(),n=NETP(),an=supaOn()&&n&&sbSess&&!w.aus&&(w.b||w.n||w.a)&&klDarf()==='ja';
   if(!an){if(klAlt!=='aus'&&(S.netOn===false||w.aus||!(w.b||w.n||w.a)||klDarf()!=='ja')){klAlt='aus';h.klingelAus();if(n?.kl){delete n.kl;save();if(supaOn()&&NSV>=3)sbRpc('klingel_aus')}}return}
@@ -13,12 +13,12 @@ function klFrage(){if(!klH()||S.hinwF||!supaOn()||NSV<3||klDarf()!=='nein'||$('.
 window.klFrei=()=>{klSync();$$('.sheet').forEach(e=>e.hwDraw?.());if(klDarf()==='ja')toast('Dein Handy gibt dir jetzt Bescheid')};
 const hinwHTML=()=>{const w=HW(),d=klDarf(),sw=(k,n,x,on,zu)=>`<label class="li sw"><span>${n}<small class="small">${x}</small></span><input type="checkbox" data-hw="${k}" ${on?'checked':''} ${zu?'disabled':''}></label>`;
   return`${klH()?d==='ja'?'':`<div class="hwf"><p>${w.aus?'Die Benachrichtigungen sind aus.':'Dein Handy darf dir noch keine Benachrichtigungen von '+APPN+' zeigen.'}</p>${w.aus?'':`<button class="btn" data-do="hwf">${d==='nie'?'In den Android-Einstellungen erlauben':'Erlauben'}</button>`}</div>`:`<div class="hwf"><p>Benachrichtigungen aufs Handy gibt es bisher nur in der Android-App. Im Browser und auf dem iPhone siehst du Neues, sobald du ${APPN} öffnest.</p></div>`}
-  <div class="f"><span>Aufs Handy</span>${sw('aus','Benachrichtigungen','Alle auf einmal an oder aus',!w.aus,!klH())}</div><div class="f ${w.aus||!klH()?'hwaus':''}"><span>Worüber möchtest du Bescheid wissen?</span>${sw('b','Beiträge','Geteilte Reisen, Fensterplätze und Einladungen in Alben',w.b,w.aus||!klH())}${sw('n','Nachrichten','Von Freunden und aus Gruppen',w.n,w.aus||!klH())}${sw('a','Anfragen','Freundschaftsanfragen und Zusagen',w.a,w.aus||!klH())}</div>
+  <div class="f"><span>Aufs Handy</span>${sw('aus','Benachrichtigungen','Alle auf einmal an oder aus',!w.aus,!klH())}</div><div class="f ${w.aus||!klH()?'hwaus':''}"><span>Worüber möchtest du Bescheid wissen?</span>${sw('b','Beiträge','Geteilte Reisen, Fensterplätze und Einladungen in Alben',w.b,w.aus||!klH())}${sw('n','Nachrichten','Von Freunden und aus Gruppen',w.n,w.aus||!klH())}${sw('a','Anfragen','Freundschaftsanfragen und Zusagen',w.a,w.aus||!klH())}${sw('j','Jahresrückblick','Einmal im Jahr, Ende Dezember',w.j,w.aus||!klH())}</div>
   <p class="small">Du siehst nur, von wem etwas kommt, nie den Inhalt. Stumm geschaltete Freunde und Gruppen melden sich nicht.${klH()?' Ist die App zu, kann es ein paar Minuten dauern. Schläft das Handy länger, verschiebt Android manche Hinweise.':''}</p>`};
-function hinwSetz(k,on){const w=HW();if(k==='aus')w.aus=on?0:1;else w[k]=on?1:0;S.hinw=w;save();if(on&&klDarf()==='nein')klH().klingelFragen();klSync()}
+function hinwSetz(k,on){const w=HW();if(k==='aus')w.aus=on?0:1;else w[k]=on?1:0;S.hinw=w;save();if(on&&klDarf()==='nein')klH().klingelFragen();klSync();jahrPlan()}
 const hinwRecht=()=>klDarf()==='nie'?klH().appEinstellungen():klH().klingelFragen();
 // Von einem Hinweis gekommen: gleich an die passende Stelle, sobald die Nachricht abgeholt ist
-window.klSpring=async()=>{if(!klH()?.klingelZiel||!supaOn()||$('.intro'))return;const z=klH().klingelZiel();if(!z)return;await netPoll();const k=z.split('|')[0];if($('#sheets>*'))return;if(GR()[k]||X().friends.includes(k)){if(!$('.scr.chat'))chatScreen(k)}else if(/^(anfrage|ja|einladung)$/.test(k)&&!$('.scr'))notesScreen()};
+window.klSpring=async()=>{if(!klH()?.klingelZiel||$('.intro')||$('#splash'))return;const z=klH().klingelZiel();if(!z)return;if(/^jahr\|/.test(z))return jahrSheet(z.slice(5));if(!supaOn())return;await netPoll();const k=z.split('|')[0];if($('#sheets>*'))return;if(GR()[k]||X().friends.includes(k)){if(!$('.scr.chat'))chatScreen(k)}else if(/^(anfrage|ja|einladung)$/.test(k)&&!$('.scr'))notesScreen()};
 (()=>{const alt=netPoll;netPoll=async()=>{await alt();klSync();klFrage();klSpring()};setTimeout(()=>{if(X()&&!supaOn())klSync()},4000)})();
 
 // Feedback: Jeder kann eine Idee, einen Fehler oder ein Lob schicken. Ohne Netz geht es später raus
