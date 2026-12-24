@@ -103,7 +103,8 @@ function jahrFilmAlbum(o){const b=jahrAlbum(o.y),h=o.halt.map(x=>({o:{n:x.a.titl
 // Je mehr Bilder, desto länger: 15 Sekunden bis 3 Minuten. Jede Reise braucht außerdem Platz für ihren Anflug
 // Für jede Länge liegt ein eigenes Stück in ton/ (jahr-<Sekunden>.aac)
 const JFL=[[15,0],[30,24],[45,44],[60,64],[90,94],[120,134],[150,174],[180,214]];
-function jahrLang(o){const n=o.ph.length;let i=JFL.findLastIndex(x=>n>=x[1]);const passt=s=>{const h=edPlan('jahr',s).teile.filter(t=>/^hoch/.test(t.n)).map(t=>t.b-t.a);return h.reduce((m,x)=>m+Math.max(1,Math.floor((x+4)/8)),0)>=o.halt.length&&h.reduce((m,x)=>m+x/4,0)>=o.r.length+o.halt.length};while(i<JFL.length-1&&!passt(JFL[i][0]))i++;
+// Ein Video braucht mehr Platz als ein Foto, sonst fehlt bei fast nur Videos die Hälfte
+function jahrLang(o){const n=o.foto+o.video.length*2.5;let i=JFL.findLastIndex(x=>n>=x[1]);const passt=s=>{const h=edPlan('jahr',s).teile.filter(t=>/^hoch/.test(t.n)).map(t=>t.b-t.a);return h.reduce((m,x)=>m+Math.max(1,Math.floor((x+4)/8)),0)>=o.halt.length&&h.reduce((m,x)=>m+x/4,0)>=o.r.length+o.halt.length};while(i<JFL.length-1&&!passt(JFL[i][0]))i++;
   // Alle Favoriten müssen groß zu sehen sein: sonst die nächste Länge
   if(o.ph.some(p=>p.fav)){const a=jahrFilmAlbum(o),fehlt=s=>{const da=new Set(edSzenen(a,'jahr',edPlan('jahr',s),0,EDV.jahr.tour,1).sz.flatMap(x=>x.typ==='bild'?x.p:[]));return o.ph.some(p=>p.fav&&!da.has(p))};while(i<JFL.length-1&&fehlt(JFL[i][0]))i++}return JFL[i][0]}
 

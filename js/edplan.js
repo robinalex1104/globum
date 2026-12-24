@@ -77,7 +77,8 @@ let edBC=null;function edBlick(q){try{const N=64;if(!edBC){const c=document.crea
 function edFilm(D,T,tb,tp,spr=true){if(D<=T*1.3+.2)return{D,n:1,L:1e9,st:[0],r:D>T?D/T:1,ganz:1};const mi=[1.5,1.05,.75][tp]*(D>12?.85:1),L=[1,2,4,8].map(x=>x*tb).find(x=>x>=mi)||T,n=spr?Math.max(1,Math.min(Math.floor(T/L+.05),Math.floor(D/L))):1;
   if(n<2)return{D,n:1,L:1e9,st:[Math.min(D*.3,D-T-.1)],r:1};const letzt=T-(n-1)*L,a=Math.min(.4,D*.04),e=Math.max(a,D-letzt-Math.max(.25,Math.min(1.6,D*.09)));return{D,n,L,st:Array.from({length:n},(_,i)=>a+(e-a)*i/(n-1)),r:1}}
 // Favoriten müssen vorkommen: Fehlt einer noch, weicht das nächstgelegene andere Bild. Dazwischen rückt alles um einen Platz, die zeitliche Reihenfolge bleibt
-function edFavSicher(sz,l){const f=l.filter(edMuss);if(!f.length)return;const E=[];let g=0;for(const s of sz){if(s.erst||s.typ==='fahrt')g++;if(s.p&&s.typ!=='zahl'||s.typ==='zahl'&&s.want)s.p?.forEach((p,i)=>E.push({s,i,p,g}))}if(!E.length)return;const quer=p=>ar(p)>1.05;let neu=false;
+// gross (Jahresfilm): Am Rand der Fahrt zu stehen zählt nicht, jeder Favorit braucht einen eigenen Schnitt
+function edFavSicher(sz,l,gross){const f=l.filter(edMuss);if(!f.length)return;const E=[];let g=0;for(const s of sz){if(s.erst||s.typ==='fahrt')g++;if(gross&&s.typ!=='bild')continue;if(s.p&&s.typ!=='zahl'||s.typ==='zahl'&&s.want)s.p?.forEach((p,i)=>E.push({s,i,p,g}))}if(!E.length)return;const quer=p=>ar(p)>1.05;let neu=false;
   for(const x of f){if(E.some(e=>e.p===x))continue;const z=new Map;E.forEach(e=>z.set(e.p,(z.get(e.p)||0)+1));let pos=E.findIndex(e=>kt(e.p)>kt(x)),b=-1,bk=1e9;if(pos<0)pos=E.length;const gr=[E[pos-1]?.g,E[pos]?.g];
     E.forEach((e,j)=>{if(edMuss(e.p)&&z.get(e.p)<2)return;const k=(j<pos?pos-1-j:j-pos)+(gr.includes(e.g)?0:6)+(quer(e.p)===quer(x)?0:1.5);if(k<bk){bk=k;b=j}});if(b<0)break;neu=true;
     if(b<pos){for(let j=b;j<pos-1;j++)E[j].p=E[j+1].p;E[pos-1].p=x}else{for(let j=b;j>pos;j--)E[j].p=E[j-1].p;E[pos].p=x}}
@@ -121,7 +122,7 @@ function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2){edW=a.edit?.w||{};sortPhot
         if(!s.ph.length)s.ph=[...s.vor];const r=a.jahr&&a.evo&&s.ph.length?jfReihe(a,b,b+laenge[j],s.ph,sz.length,mix):reihe(b,b+laenge[j],einer&&hi?'blitz':'iris'),wants=r.reduce((x,y)=>x+y.want,0);if(!r[0].mu)edFuellen(r,edWahl(s.ph,wants,mix),V.frei||['polaroid','tisch','comic'].includes(V.art));if(!s.vag){r[0].ort=s.o.n}r[0].dat=r[0].p?.[0]?.t;r[0].erst=1;sz.push(...r);b+=laenge[j];
         if(fahrt){const l=letzt?ps.b-ps.a:hb;sz.push({typ:'fahrt',von:i,nach:i+1,a:b,b:b+l,p:fp,tr:'irisZu'});b+=l}else if(letzt&&hi===0&&ps)sz.push(...zahlen(ps).map(z=>({...z,p:[s.ph.at(-1)]})));
         i++}});
-    const e=teil('schluss');sz.push({typ:'ende',a:e.a,b:e.b+4,tr:'irisZu'});edFavSicher(sz,l);
+    const e=teil('schluss');sz.push({typ:'ende',a:e.a,b:e.b+4,tr:'irisZu'});edFavSicher(sz,l,!!a.jahr);
   }else{
     for(const t of plan.teile){
       if(t.n==='karte'){if(alle.length&&!(V.mitte&&teil('pause'))){st=alle;const m=voll&&t.b-t.a>=8?t.a+4:t.b;sz.push({typ:'strecke',a:t.a,b:m});if(m<t.b)sz.push(...reihe(m,t.b,'zoom').map(s=>({...s,want:1})))}else sz.push(...reihe(t.a,t.b,'cut').map(s=>({...s,want:1})))}

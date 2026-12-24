@@ -66,7 +66,7 @@ function netEvent(e){const n=NETP(),d=e.daten||{},von=e.von,nm=()=>first(von);
   const p=netFind(d.post);if(!p)return;
   const mine=X().posts.includes(p),note=x=>{if(mine)(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:p.alb,...x})};
   if(e.typ==='kommentar'){const cid=d.cid||von+':'+e.t,re=reLok(p,d.re);if(!p.cm.some(c=>c[3]===cid)){p.cm.push([von,d.x,d.t||e.t,cid,re]);note({k:'comment',x:d.x,ck:cid});if(!mine&&d.re?.startsWith(n.id+':'))(X().nx||=[]).push({id:'nx'+e.n,by:von,t:e.t,alb:p.alb,k:'reply',x:d.x,ck:cid,po:p.id})}return}
-  if(e.typ==='stempel'){p.st||={};if(d.k){X().srm=(X().srm||[]).filter(x=>x!==p.id+von);p.st[von]=d.k;note({k:'stamp',s:d.k})}else delete p.st[von];return}
+  if(e.typ==='stempel'){if(d.k&&!STAMPS[d.k])return;p.st||={};if(d.k){X().srm=(X().srm||[]).filter(x=>x!==p.id+von);p.st[von]=d.k;note({k:'stamp',s:d.k})}else delete p.st[von];return}
   if(e.typ==='loeschen'&&e.von===n.id){const id=String(d?.post||'').slice(n.id.length+1),l=X().posts.length;X().posts=X().posts.filter(x=>x.id!==id);if(X().posts.length<l){toast('Ein Beitrag von dir wurde nach einer Meldung entfernt');return true}return false}
   if(e.typ==='loeschen')netPostWeg(p)}
 // Beitrag zu einer Kennung im Netz: eigene haben die Form "meineId/m123", fremde stehen in FPOSTS

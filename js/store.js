@@ -13,7 +13,7 @@ const freshState=()=>({v:3,lines:false,dots:[],social:freshSocial(),mode:'system
 const samplePhoto=(src,t,lat,lon,cap='')=>({id:src,src,t,lat,lon,cap,land:!PORTRAIT.has(src)});
 // Alles, was von anderen Konten kommt, geht hier durch: Bilder müssen echte Bilder sein, Kennungen haben nur harmlose Zeichen, Zahlen sind Zahlen.
 // So kann niemand über ein Album oder einen Kommentar eigenen Code in die App bringen. Der Server prüft dasselbe noch einmal
-const BILDOK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/,REINK=new Set('id,alb,cover,post,cid,re,u,von,by,src,style,type,k,s,mit,freunde'.split(',')),REINZ=new Set(['lat','lon','fx','fy','ar']),REINT=new Set(['t','from','to']);
+const BILDOK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/,REINK=new Set('id,alb,cover,post,cid,re,u,von,by,src,style,type,k,s,mit,freunde,gr,chefin,wen,ref'.split(',')),REINZ=new Set(['lat','lon','fx','fy','ar']),REINT=new Set(['t','from','to']);
 function rein(x,k='',tief=0){if(tief>9)return null;if(typeof x==='string')return k==='d'?BILDOK.test(x)?x:'':REINK.has(k)?x.replace(/[^\w.:/-]/g,'').slice(0,140):REINT.has(k)?/^[0-9T:. +Z-]{4,40}$/.test(x)?x:'':x.slice(0,3000);
   if(typeof x==='number')return Number.isFinite(x)?x:0;if(typeof x==='boolean'||x==null)return x??null;if(Array.isArray(x))return x.slice(0,5000).map(y=>rein(y,k,tief+1));if(typeof x!=='object')return null;
   const o={};for(const n of Object.keys(x)){if(!/^[\w-]{1,60}$/.test(n)||/^(__proto__|constructor|prototype)$/.test(n))continue;const v=x[n];if(REINZ.has(n)&&typeof v!=='number'||REINT.has(n)&&v!=null&&typeof v!=='number'&&typeof v!=='string')continue;o[n]=rein(v,n,tief+1)}return o}
