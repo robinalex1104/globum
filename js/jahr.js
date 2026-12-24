@@ -22,10 +22,11 @@ function jahrSheet(y){y=+y;const r=jahrReisen(y);if(!r.length)return toast(`Für
   s.el.filmDraw=draw;draw()}
 const jahrWeg=()=>{for(const y in S.jahre||{})if(S.jahre[y].film)dropBlobs([S.jahre[y].film])};
 // Einmal im Jahr: Eintrag in der Post und Hinweis. Wer erst im Januar wieder hereinschaut, bekommt ihn dann
-function jahrMelde(jetzt=new Date){if(!S.intro||$('.intro,.splash'))return;const y=jetzt.getMonth()===0?jetzt.getFullYear()-1:jetzt.getFullYear();
+function jahrMelde(jetzt=new Date){if(!S.intro||$('.intro,#splash'))return;const y=jetzt.getMonth()===0?jetzt.getFullYear()-1:jetzt.getFullYear();
   if(jahrReif(y,jetzt)&&!S.jahre?.[y]?.post){jahrMerk(y).post=Date.now();(X().nx||=[]).push({id:'jahr-'+y,by:'me',k:'jahr',y,t:Date.now()});save();if(tab==='feed')drawFeed();toast(`Dein Jahr ${y} ist da. Zum Rückblick`,()=>jahrSheet(y))}
   jahrPlan(jetzt)}
 // Android meldet sich am 27. Dezember um 10 Uhr auch dann, wenn die App zu ist. Dafür braucht es keinen Server
 let jahrAlt='';function jahrPlan(jetzt=new Date){const h=klH();if(!h?.jahrMelden)return;const y=jetzt.getFullYear(),wann=+new Date(y,11,JAHRAB,10),an=!HW().aus&&HW().j&&jahrZahl(y)>=JAHRMIN&&!S.jahre?.[y]?.post&&+jetzt<wann,k=an?String(wann):'aus';if(k===jahrAlt)return;jahrAlt=k;an?h.jahrMelden(wann,`Dein Jahr ${y} ist da`,'Schau dir deine Reisen noch einmal an',`jahr|${y}`):h.jahrAus()}
 Object.assign(SACT,{jahr:y=>jahrSheet(y)});
-setTimeout(()=>{jahrMelde();klSpring?.()},7000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(jahrMelde,1500)});
+// Sobald Ladebildschirm und erster Start vorbei sind, egal wie lange das dauert
+const jahrWart=setInterval(()=>{if(typeof S!=='object'||!S?.intro||$('#splash,.intro'))return;clearInterval(jahrWart);jahrMelde();klSpring()},1200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(jahrMelde,1500)});
