@@ -37,24 +37,24 @@ const JFF=[['#ffcf5a','#0b1830'],['#d9583d','#1a0d26'],['#2f9c8c','#07191d'],['#
   JFC=[[[.5,.2,560,400,-.05],[.27,.52,400,500,.07],[.75,.5,400,460,-.06],[.33,.84,480,380,-.04],[.74,.82,400,480,.06]],[[.3,.22,430,520,-.06],[.76,.2,420,440,.07],[.5,.5,600,420,.03],[.26,.82,420,480,.06],[.74,.8,440,460,-.05]]];
 function jfMaler({g,W,H,klemm,raus,sanft,ueber,fuell,flaeche,rund,text,voll,quer,GRO}){const GR='#050b18',
   grund=(m,t)=>{fuell(m,0,0,W,H,1.12+.02*t);flaeche(0,0,W,H,'rgba(4,8,20,.74)')},
-  // Einschlag: kommt groß herein und sitzt nach einem Drittelschlag
-  zelle=(m,x,y,w,h,t,p={})=>{if(t<0)return;const e=raus(t/.36),z=1+(1-e)*.16;g.save();g.translate(x+w/2+(p.vx||0)*(1-e),y+h/2+(p.vy||0)*(1-e));if(p.r)g.rotate(p.r*(1+(1-e)*2));g.scale(z,z);if(p.rand){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=34;flaeche(-w/2-p.rand,-h/2-p.rand,w+2*p.rand,h+2*p.rand,'#f6f1e6');g.shadowColor='transparent'}g.beginPath();g.rect(-w/2,-h/2,w,h);g.clip();fuell(m,-w/2,-h/2,w,h,1.04+.18*(1-e)+.012*t);if(t<.2)flaeche(-w/2,-h/2,w,h,`rgba(255,255,255,${.2*(1-t/.2)})`);g.restore()},
+  // Bilder pulsieren nicht: kein Aufblitzen, kein Einschlagen mit Größensprung, nur harter Schnitt auf den Takt und eine ruhige, gleichmäßige Fahrt (Robin, 24.12.2026: Pulsieren sieht billig aus)
+  zelle=(m,x,y,w,h,t,p={})=>{if(t<0)return;const e=raus(t/.36);g.save();g.translate(x+w/2+(p.vx||0)*(1-e),y+h/2+(p.vy||0)*(1-e));if(p.r)g.rotate(p.r);if(p.rand){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=34;flaeche(-w/2-p.rand,-h/2-p.rand,w+2*p.rand,h+2*p.rand,'#f6f1e6');g.shadowColor='transparent'}g.beginPath();g.rect(-w/2,-h/2,w,h);g.clip();fuell(m,-w/2,-h/2,w,h,1.04+.012*t);g.restore()},
   AUS=[[1,.5,.44],[1.5,.2,.3],[1.5,.8,.62],[1.22,.5,.5]];
   return(s,b,f,d,m,zp)=>{const t=b-s.a,n=m.length,k=s.mu,zt=s.zt||[0];if(!n||!m[0])return;flaeche(0,0,W,H,GR);const M=i=>m[Math.min(n-1,i)];
-    if(k==='farbe'){const i=t<d/2?0:1,u=t-i*d/2,[c1,c2]=JFF[s.nr%5];flaeche(0,0,W,H,i?c2:c1);const z=1+.28*(1-raus(u/.3))+.03*u;g.save();g.translate(W/2,H*.47);g.scale(z,z);text(s.wo[i],0,0,150,{f:GRO,c:i?c1:'#0b1220',glatt:1,max:W-110});g.restore();return}
+    if(k==='farbe'){const i=t<d/2?0:1,u=t-i*d/2,[c1,c2]=JFF[s.nr%5];flaeche(0,0,W,H,i?c2:c1);const z=1+.03*u;g.save();g.translate(W/2,H*.47);g.scale(z,z);text(s.wo[i],0,0,150,{f:GRO,c:i?c1:'#0b1220',glatt:1,max:W-110});g.restore();return}
     if(!k||k==='solo'||k==='solo2')return voll(s,m[0],f,b,zp*(1+.07*f));
     if(k.startsWith('feld')){const vier=k.startsWith('feld4'),za=vier?4:6,ze=za/2,l=8,w=(W-l)/2,h=(H-(ze-1)*l)/ze,zu=d<4?0:sanft((t-3.05)/.75);grund(m[0],t);
       for(let i=0;i<Math.min(za,n);i++){const x=(i%2)*(w+l),y=Math.floor(i/2)*(h+l),u=t-zt[i];if(u>=0)zelle(M(i),x,y,w,h,u)}
       // Zum Schluss wächst das letzte Bild aus dem Feld heraus
       if(zu){const i=n-1,x=(i%2)*(w+l)*(1-zu),y=Math.floor(i/2)*(h+l)*(1-zu),ww=w+(W-w)*zu,hh=h+(H-h)*zu;fuell(M(i),x,y,ww,hh,1.04)}return}
-    if(k==='reihen'||k==='reihen2'){const l=8,h=(H-2*l)/3,q=k==='reihen2'?1.5:3,p=t>q?1+.05*Math.exp(-(t-q)*5):1;grund(m[0],t);g.save();g.translate(W/2,H/2);g.scale(p,p);g.translate(-W/2,-H/2);
+    if(k==='reihen'||k==='reihen2'){const l=8,h=(H-2*l)/3;grund(m[0],t);g.save();
       for(let i=0;i<3;i++){const u=t-zt[i];if(u<0)continue;const y=i*(h+l),r=(s.nr+i)%2?1:-1;zelle(M(i),0,y,W,h,u,{vx:r*W})}g.restore();return}
     if(k==='wechsel'){const l=8,h=(H-2*l)/3;for(let i=0;i<3;i++){const u=t-zt[i],v=t-zt[i+3],y=i*(h+l),r=(s.nr+i)%2?1:-1;g.save();g.beginPath();g.rect(0,y,W,h);g.clip();if(u>=0)zelle(M(i),0,y,W,h,u,{vx:r*W});else{fuell(m[0],0,0,W,H,1.1);flaeche(0,y,W,h,'rgba(4,8,20,.74)')}if(v>=0&&n>i+3)zelle(M(i+3),0,y,W,h,v,{vy:h});g.restore()}return}
     if(k==='mosaik'||k==='mosaik2'){const l=8,h1=Math.round(H*.58),h2=H-h1-l,w=(W-l)/2,um=s.nr%2;grund(m[0],t);[[0,um?h2+l:0,W,h1,{}],[0,um?0:h1+l,w,h2,{vx:-w}],[w+l,um?0:h1+l,w,h2,{vx:w}]].forEach((c,i)=>i<n&&zelle(M(i),c[0],c[1],c[2],c[3],t-zt[i],c[4]));return}
     if(k==='collage'){grund(m[0],t);const L=JFC[s.nr%2],z=1+.05*f;g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);const pl=n<4?[0,2,3]:n<5?[0,1,2,4]:[0,1,2,3,4];for(let i=0;i<Math.min(5,n);i++){let[x,y,w,h,r]=L[pl[i]];if(n<4){w*=1.18;h*=1.18}if(quer(M(i))!==w>h){const u=Math.sqrt(w*h);[w,h]=quer(M(i))?[u*1.2,u*.86]:[u*.88,u*1.16]}zelle(M(i),x*W-w/2,y*H-h/2,w,h,t-zt[i],{r,rand:12})}g.restore();return}
     // Ein Bild füllt den Schirm, das nächste schlägt auf den Takt ein
     let i=0;while(i<zt.length-1&&t>=zt[i+1])i++;const u=t-zt[i],Z=zt.length,bi=j=>Z<=n?Math.min(n-1,j):Math.min(n-1,Math.floor(j*n/Z)),wie=j=>{let r=0;while(j-r-1>=0&&bi(j-r-1)===bi(j))r++;return AUS[r%4]},
-      zeig=(j,z)=>{const[a,x,y]=wie(j);fuell(M(bi(j)),0,0,W,H,a*z,x,y)},z=(1.02+.16*(1-raus(u/.4))+.025*u)*zp,e=raus(u/.42);
+      zeig=(j,z)=>{const[a,x,y]=wie(j);fuell(M(bi(j)),0,0,W,H,a*z,x,y)},z=(1.02+.025*u)*zp,e=raus(u/.42);
     if(k==='paar'&&i){zeig(i-1,1.1);g.save();g.beginPath();const x=(W+420)*e;s.nr%2?(g.moveTo(0,0),g.lineTo(x,0),g.lineTo(x-420,H),g.lineTo(0,H)):(g.moveTo(W,0),g.lineTo(W-x+420,0),g.lineTo(W-x,H),g.lineTo(W,H));g.closePath();g.clip();zeig(i,z);g.restore();return}
     if((k==='schlag'||k==='schlag2'||k==='stufe')&&i&&e<1&&(s.nr+i)%2){const[x,y]=[[1,0],[0,1],[-1,0],[0,-1]][(s.nr+i>>1)%4];zeig(i-1,1.05);g.save();g.translate(x*W*(1-e),y*H*(1-e));g.beginPath();g.rect(0,0,W,H);g.clip();zeig(i,1.02*zp);g.restore();return}
     zeig(i,z)}}
