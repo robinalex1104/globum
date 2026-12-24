@@ -101,7 +101,7 @@ const GDEMO=[{name:'Alex Beispiel',email:'alex.beispiel@gmail.com',col:'#4d93a0'
 function googleSim(done){const s=sheet('Konto wählen',`<p class="small">Nur eine Simulation. In der fertigen App erscheint hier die echte Google-Anmeldung.</p><div class="list">${GDEMO.map((a,i)=>`<button class="li" data-do="pick|${i}">${face({name:a.name,col:a.col})}<span>${esc(a.name)}<small class="small">${esc(a.email)}</small></span></button>`).join('')}</div>`,{pick(i){s.close();done(GDEMO[+i])}})}
 const APPN='Globum';
 // Zurück-Taste: schließt immer genau die oberste Ebene
-let depth=0,skipPop=0;const layers=()=>(show?1:0)+[...$('#sheets').children].reduce((n,e)=>n+1,0)+($('.intro .itop circle:nth-of-type(2).d')?1:0)+(cur?1:0)+(active||!$('#peek').hidden?1:0)+(tab!=='feed'?1:0);
+let depth=0,skipPop=0;const layers=()=>(show?1:0)+[...$('#sheets').children].reduce((n,e)=>n+1,0)+($('.intro .itop circle:nth-of-type(2).d')?1:0)+($('#sheets>.edbig')?1:0)+(cur?1:0)+(active||!$('#peek').hidden?1:0)+(tab!=='feed'?1:0);
 const topZ=()=>1+Math.max(38,...$$('#sheets>.scr,#sheets>.wv').map(e=>+e.style.zIndex||38),cur&&+$('#album').dataset.z||38);
 function backOne(){if(show)return show.close();const t=$('#sheets').lastElementChild;if(cur&&t?.matches('.scr,.wv')&&+$('#album').dataset.z>+t.style.zIndex)return closeAlbum();if(t)return t.closeMe?t.closeMe():$('.x',t).click();if(cur)return closeAlbum();if(active)return select(null);if(!$('#peek').hidden)return spotOff();if(tab!=='feed')showTab('feed')}
 function syncBack(){try{const n=layers();while(depth<n){history.pushState({tv:depth+1},'');if(history.state?.tv!==depth+1)return;depth++}if(depth>n&&!skipPop&&history.state?.tv===depth){skipPop=1;const by=depth-n;depth=n;history.go(-by);setTimeout(()=>skipPop=0,400)}}catch(e){}}
