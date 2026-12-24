@@ -30,7 +30,7 @@ async function shareCard(a,fmtKey){const story=fmtKey==='story',W=1080,H=story?1
   let y=bot-tw-(tiles.length?54:0);g.fillStyle='#fff';g.letterSpacing='0px';g.font='500 42px Figtree, sans-serif';g.globalAlpha=.85;g.fillText(dates(a),P,y);g.globalAlpha=1;y-=68;g.letterSpacing='-3px';g.font=`700 ${fs}px ${F}`;for(const l of lines.reverse()){g.fillText(l,P,y);y-=fs*1.02}
   bm.forEach(b=>b.close?.());return new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
 // Nach draußen teilen. In der Android-App gehen die Bilder direkt an die gewählte App. Im Browser geht das nur über das Teilen-Menü des Geräts
-const teilText=(a,n)=>`${n===1?'Ein Bild aus':n?'Bilder aus':'Schau mal,'} ${n?'meiner':'meine'} Reise „${a.title}“ (${dates(a)}). Gesammelt mit ${APPN}: ${GLOBUM_LINK}`;
+const teilText=(a,n)=>`${n===1?'Ein Bild aus':n?'Bilder aus':'Schau mal,'} ${a.ev?'':n?'meiner Reise ':'meine Reise '}„${a.title}“ (${dates(a)}). Gesammelt mit ${APPN}: ${GLOBUM_LINK}`;
 const kannDatei=()=>{try{return!!navigator.canShare?.({files:[new File([new Blob(['x'])],'a.jpg',{type:'image/jpeg'})]})}catch(e){return false}};
 function zielHTML(ok){const h=HDAT(),da=h?h.apps(TEILEN.map(x=>x[2]).filter(p=>p.includes('.')).join(',')).split(','):[];
   if(!h&&kannDatei())return`<button class="btn" data-do="nat" ${ok?'':'disabled'}>${IC.share}Teilen</button><p class="small">Danach wählst du WhatsApp, Instagram oder eine andere App aus.</p>`;

@@ -1,5 +1,7 @@
 // Karten: Ortsnamen und Fotos sind echte Kartenpunkte und bewegen sich beim Zoomen und Schieben mit
 let map,routes,active=null;const maps=[];
+// Eine schon geschlossene Karte nicht noch einmal zeichnen
+{const r=L.Canvas.prototype._redraw;L.Canvas.include({_redraw(){if(this._ctx)r.call(this)}})}
 // Farbe besuchter Länder, bei k>0 Richtung Landfarbe abgeschwächt (k von 0 bis 1)
 const rgbOf=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
 function seenTint(k=0){const a=cssv('--seen');if(!k)return a;const x=rgbOf(a),y=rgbOf(cssv('--land')),t=k*.62;return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')})`}

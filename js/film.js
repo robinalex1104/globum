@@ -11,7 +11,7 @@ function filmZeig(a){if(cur?.id===a.id)drawAlbum();$$('#sheets .back').forEach(e
 async function filmLegen(a,f,bild,dur){const id=uid(),alt=a.film;let b=null;try{b=await(await fetch(bild)).blob()}catch(e){}if(b)await putBlob(id,b,1);if(!await putBlob(id+'-v',f,1)){dropBlobs([{id}]);toast('Dafür reicht der Speicher nicht. Platz schaffen',speicherSheet);return false}
   a.film={id,t:Date.now(),dur:+(dur||0).toFixed(1),gr:f.size};if(alt)dropBlobs([alt]);await keepNow();return true}
 const filmDatei=async a=>{const b=await dateiVon(a.film,true);if(!b)return null;const mp4=/mp4/.test(b.type);return new File([b],`${fileName(a.title)} Edit.${mp4?'mp4':'webm'}`,{type:mp4?'video/mp4':'video/webm'})};
-const filmTx=a=>/^jahr-/.test(a.id)?`${a.title}, zusammengestellt mit ${APPN}: ${GLOBUM_LINK}`:`Meine Reise „${a.title}“ als Edit. Gemacht mit ${APPN}: ${GLOBUM_LINK}`;
+const filmTx=a=>/^jahr-/.test(a.id)?`${a.title}, zusammengestellt mit ${APPN}: ${GLOBUM_LINK}`:`${a.ev?'':'Meine Reise '}„${a.title}“ als Edit. Gemacht mit ${APPN}: ${GLOBUM_LINK}`;
 const filmStill=()=>$$('.filmb video').forEach(v=>v.pause());
 Object.assign(SACT,{filmneu(id){filmStill();const a=filmAlb(id);if(a)editScreen(a)},
   async filmsich(id){const a=filmAlb(id),f=a&&await filmDatei(a);f?saveFile(f.name,f):toast('Das Video ließ sich nicht laden')},

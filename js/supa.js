@@ -46,6 +46,7 @@ function supaSheet(){if(!supaReady())return toast('Noch keine Server-Adresse ein
       if(r.status===0){err='Keine Verbindung zum Server';return draw()}
       if(!r.ok){err=/already|registered|exists/i.test(r.msg||r.error_description||r.message||'')?'Diese E-Mail ist schon angemeldet. Tippe auf „Anmelden“':/invalid/i.test(r.error_description||r.msg||r.error||'')?'E-Mail oder Passwort stimmt nicht':(r.msg||r.error_description||'Hat nicht geklappt');return draw()}
       if(!r.access_token){err='';s.close();return sheet('Fast geschafft','<p>Globum hat dir eine E-Mail geschickt. Tippe dort auf den Link und melde dich danach hier an.</p>')}
+      if(mode==='in'){busy=true;const z=await anmeldeCode(r,mail);busy=false;if(z.err){err=z.err;return draw()}r=z.r}
       supaStart(r);s.close();toast('Mit dem Globum-Server verbunden')},
     neu(){mail=$('#sbm').value;pw=$('#sbp').value;mode=mode==='neu'?'in':'neu';err='';draw()},
     async aus(){await sbAuth('logout');sbKeep(null);S.netOn=false;save();netStop();s.close();toast('Vom Server abgemeldet')}},'');
@@ -60,30 +61,33 @@ function supaSheet(){if(!supaReady())return toast('Noch keine Server-Adresse ein
 
 // Nach erfolgreicher Anmeldung am Server: Sitzung merken und das Netz starten
 function supaStart(r){sbKeep(r);if(X().net?.id!=='k'+sbSess.uid){netForget();X().net={id:'k'+sbSess.uid,seq:0,albums:[],posts:[],users:{}}}S.netOn=true;S.netMode='supa';save();netInit()}
-// Passwort am Server ändern. Das bisherige wird dabei am Server geprüft. Gibt einen Fehlertext zurück, '' = geändert
-async function supaPw(alt,neu){let mail=X().me.email;const t=await sbToken();
+// Passwort am Server ändern. Das bisherige wird dabei am Server geprüft, danach kommt ein Code per E-Mail. Gibt einen Fehlertext zurück, '' = geändert
+async function supaPw(alt,neu){if(alt===neu)return'Das neue Passwort ist dasselbe wie das bisherige';let mail=X().me.email;const t=await sbToken();
   if(t)try{const r=await fetch(SUPA.url+'/auth/v1/user',{headers:{apikey:SUPA.key,authorization:'Bearer '+t}});if(r.ok)mail=(await r.json()).email||mail}catch(e){return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war'}
-  const l=await sbAuth('token?grant_type=password',{email:mail,password:alt});if(l.status===0)return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war';if(l.status===429)return'Zu viele Versuche. Bitte warte kurz';if(!l.ok)return'Das bisherige Passwort stimmt nicht';
+  let l=await sbAuth('token?grant_type=password',{email:mail,password:alt});if(l.status===0)return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war';if(l.status===429)return'Zu viele Versuche. Bitte warte kurz';if(!l.ok)return'Das bisherige Passwort stimmt nicht';
+  const an=await mailAn();if(an!==false){await sbEnde(l.access_token);if(an===null)return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war';const z=await mailCode(mail,'recover','Passwort ändern','Passwort ändern');if(z.err)return z.err+'. Dein Passwort bleibt, wie es war';l=z.r}
   try{const r=await fetch(SUPA.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPA.key,authorization:'Bearer '+l.access_token,'content-type':'application/json'},body:JSON.stringify({password:neu})});
     if(!r.ok){const j=await r.json().catch(()=>({}));return/different|same/i.test((j.msg||j.message||'')+(j.error_code||''))?'Das neue Passwort ist dasselbe wie das bisherige':'Der Server hat das neue Passwort nicht angenommen'}}catch(e){return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war'}
   if(!sbSess||sbSess.uid===l.user?.id)supaOn()?sbKeep(l):supaStart(l);return''}
 // Bei der Anmeldung in der App gleich das Server-Konto: neu anlegen oder, wenn es die E-Mail schon gibt, mit demselben Passwort anmelden.
 // Gibt einen Fehlertext für das Formular zurück oder '' wenn alles geklappt hat
-async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let r=neu?await sbAuth('signup',{email:mail,password:pw}):null;
-  if(neu&&r.status===429)return mailFehler(r);if(!r||!r.ok&&/already|registered|exists/i.test(r.msg||r.error_description||r.message||''))r=await sbAuth('token?grant_type=password',{email:mail,password:pw});
+async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let da=0,r=neu?await sbAuth('signup',{email:mail,password:pw}):null;
+  if(neu&&r.status===429)return mailFehler(r);if(!r||!r.ok&&/already|registered|exists/i.test(r.msg||r.error_description||r.message||'')){da=1;r=await sbAuth('token?grant_type=password',{email:mail,password:pw})}
   if(r.status===0)return'Keine Verbindung zum Server. Bitte gleich nochmal versuchen';if(!r.ok&&/not.*authorized|invalid.*mail|address_invalid|sending/i.test((r.error_code||'')+(r.msg||'')))return mailFehler(r);if(!r.ok)return neu?'Diese E-Mail hat schon ein Konto mit einem anderen Passwort':'E-Mail oder Passwort stimmt nicht';
-  if(!r.access_token&&r.identities?.length===0){r=await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return MAILWEG;if(!r.ok&&!/confirm/i.test((r.error_code||'')+(r.msg||'')))return'Diese E-Mail hat schon ein Konto mit einem anderen Passwort'}
-  if(!r.access_token){r=await mailBestaetigen(mail,pw);if(!r)return'Deine E-Mail-Adresse ist noch nicht bestätigt'}supaStart(r);return''}
+  if(!r.access_token&&r.identities?.length===0){da=1;r=await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return MAILWEG;if(!r.ok&&!/confirm/i.test((r.error_code||'')+(r.msg||'')))return'Diese E-Mail hat schon ein Konto mit einem anderen Passwort'}
+  if(!r.access_token){r=await mailBestaetigen(mail,pw);if(!r)return'Deine E-Mail-Adresse ist noch nicht bestätigt'}else if(da){const z=await anmeldeCode(r,mail);if(z.err)return z.err;r=z.r}supaStart(r);return''}
 // Anmelden mit E-Mail oder Benutzername. Lädt das Profil vom Server, bevor das Netz startet: sonst würde ein neues Gerät es mit leeren Angaben überschreiben.
 // Ergebnis: {err} oder {r, mail, konto}, konto null = am Server gibt es noch kein Profil, undefined = Server kann es noch nicht sagen
-async function supaLogin(ken,pw){let mail=ken;const weg='Keine Verbindung zum Server. Bitte gleich nochmal versuchen',me=X().me;
+// sitz = Sitzung aus „Passwort vergessen“, dort wurde der Code gerade schon eingegeben
+async function supaLogin(ken,pw,sitz){let mail=ken;const weg='Keine Verbindung zum Server. Bitte gleich nochmal versuchen',me=X().me;
   if(!ken.includes('@')){let a;try{const r=await fetch(SUPA.url+'/rest/v1/rpc/anmelde_mail',{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json'},body:JSON.stringify({kennung:ken,passwort:pw})});a=r.ok?await r.json():{status:r.status}}catch(e){return{err:weg,netz:1}}
     if(a.status===429)return{err:'Zu viele Versuche. Bitte warte eine Viertelstunde oder nimm deine E-Mail-Adresse'};
     if(a.status===404){if(me.email&&(me.handle||'').toLowerCase()===ken)mail=me.email;else return{err:'Mit dem Benutzernamen geht es hier noch nicht. Bitte nimm deine E-Mail-Adresse'}}
     else if(a.mail)mail=a.mail;else return{err:'Benutzername oder Passwort stimmt nicht'}}
-  let r=await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return{err:weg,netz:1};if(r.status===429)return{err:'Zu viele Versuche. Bitte warte kurz'};
-  if(!r.ok&&/confirm/i.test((r.error_code||'')+(r.msg||''))){r=await mailBestaetigen(mail,pw,true);if(!r)return{err:'Deine E-Mail-Adresse ist noch nicht bestätigt'}}
+  let schon=!!sitz,r=sitz||await sbAuth('token?grant_type=password',{email:mail,password:pw});if(r.status===0)return{err:weg,netz:1};if(r.status===429)return{err:'Zu viele Versuche. Bitte warte kurz'};
+  if(!r.ok&&/confirm/i.test((r.error_code||'')+(r.msg||''))){r=await mailBestaetigen(mail,pw,true);if(!r)return{err:'Deine E-Mail-Adresse ist noch nicht bestätigt'};schon=true}
   if(!r.ok)return{err:ken.includes('@')?'E-Mail oder Passwort stimmt nicht':'Benutzername oder Passwort stimmt nicht'};
+  if(!schon){const z=await anmeldeCode(r,mail);if(z.err)return z;r=z.r}
   sbKeep(r);const p=await sbRpc('mein_konto');if(p.status===0){sbKeep(null);return{err:weg,netz:1}}return{r,mail,konto:p.ok?p.konto||null:undefined}}
 // Passwortmanager: nach dem Anmelden zum Speichern anbieten, beim Anmelden gespeicherte Zugänge vorschlagen.
 // In der Android-App über Android selbst (MainActivity), im Browser über dessen eigenen Speicher

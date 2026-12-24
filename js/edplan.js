@@ -86,9 +86,9 @@ const edFavFehlt=(a,sz)=>{const da=new Set(sz.flatMap(s=>s.p||[]));return edZeit
 function edStapel(sz,tb,tp,ruhig){const quer=p=>ar(p)>1.05,lang=[6,4.6,2.6][tp]*(ruhig?1.45:1);for(let i=0;i<sz.length;i++){const s=sz[i];if(s.typ!=='bild'||s.p?.length!==1||edW[s.p[0].id])continue;let u=[...s.p],gut=0,ziel=u;for(let j=i+1;j<sz.length;j++){const n=sz[j];if(n.typ!=='bild'||n.ort||n.erst||n.p?.length!==1||edW[n.p[0].id]||(n.b-s.a)*tb>lang||!edNeu(n.p[0],u))break;u=[...new Set([...u,...n.p])];if(u.length>(s.nr%3?3:2)||u.length===3&&!u.every(quer))break;if(u.length>1&&u.some(quer)){gut=j-i;ziel=u}}
     if(gut){s.b=sz[i+gut].b;s.p=ziel;s.det=0;sz.splice(i+1,gut)}}}
 // Halte der Reise in zeitlicher Folge: aufeinanderfolgende Bilder am selben Ort gehören zusammen
-function edStopps(a,l){const pl=a.places;if(!pl.length||!WORLD.length||!l.length)return[];const mit=l.filter(p=>p.lat!=null);
+function edStopps(a,l){const pl=a.places;if(!pl.length||!WORLD.length||!l.length)return[];const hier=p=>p.lat!=null&&!a.evo?.has(p.id),mit=l.filter(hier);
   if(!mit.length)return pl.map((o,i)=>({o,vag:1,vor:[],ph:l.slice(Math.floor(i*l.length/pl.length),Math.floor((i+1)*l.length/pl.length))})).filter(s=>s.ph.length);
-  let o=nearest(a,mit[0]);const g=[];for(const p of l){if(p.lat!=null)o=nearest(a,p);const z=g.at(-1);if(z&&z.o===o)z.ph.push(p);else g.push({o,ph:[p],vor:[]})}return g}
+  let o=nearest(a,mit[0]);const g=[];for(const p of l){if(hier(p))o=nearest(a,p);const z=g.at(-1);if(z&&z.o===o)z.ph.push(p);else g.push({o,ph:[p],vor:[]})}return g}
 // Höchstens n Halte: Anfang, Ende, dann jede Station mindestens einmal, dann die bilderreichsten. Was dazwischen liegt, erscheint während der Fahrt
 function edHalte(st,n){if(st.length>n){const da=new Set([st[0].o,st.at(-1).o]),r=st.map((s,i)=>{const neu=!da.has(s.o);da.add(s.o);return[i===0||i===st.length-1?1e9:s.ph.length+(neu?1e6:0),i]}).sort((x,y)=>y[0]-x[0]).slice(0,n).map(x=>x[1]);let vor=[];const o=[];st.forEach((s,i)=>{if(r.includes(i)){o.push({...s,vor});vor=[]}else vor=vor.concat(s.ph)});st=o}
   const o=[];for(const s of st){const v=o.at(-1);if(v&&v.o===s.o)v.ph=v.ph.concat(s.vor,s.ph);else o.push({...s})}return o}
@@ -99,7 +99,7 @@ function edWortPlatz(sz,l){for(const x of l){if(!edW[x.id]||sz.some(s=>s.typ==='
 function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2){edW=a.edit?.w||{};sortPhotos(a);const V=EDV[k],l=edZeit(a),alle=edStopps(a,l);let nr=mix;const tb=60/KLANG[k].bpm,sek=plan.ende*tb,
     // Mehr Bilder als Platz: weniger Karte, längere Halte, dichtere Bilder
     voll=l.length>sek*.4;const sz=[],teil=n=>plan.teile.find(t=>t.n===n),will=d=>{const v=V.viel[d>=2?2:d>=1?1:0];return voll&&v===3&&['nacht','vhs'].includes(V.art)?4:v},kurz=d=>voll&&d>=2&&will(d)<3?d/2:d;
-  const ort=p=>p&&p.lat!=null&&a.places.length?nearest(a,p).n:'';
+  const ort=p=>p&&a.evo?.has(p.id)?a.evo.get(p.id):a.ev?p?a.wo||'':'':p&&p.lat!=null&&a.places.length?nearest(a,p).n:'';
   const reihe=(a0,b0,tr0)=>{const o=[];let b=a0;while(b<b0-.01){const c=V.cut[nr%V.cut.length],w=tp>1?kurz(c):edSchnitt(c,tp,tb);let d=Math.min(w,b0-b);if(tp<2&&b0-b-d<=d/2)d=b0-b;o.push({typ:'bild',a:b,b:b+d,want:tp>1?will(d):Math.min(will(d),Math.max(1,Math.floor(d*tb/(tp?.5:.8)))),tr:b===a0?tr0:V.tr[nr%V.tr.length],nr});b+=d;nr++}return o};
   const worte=(i,n)=>{const w=a.title.split(' ');return w.slice(0,Math.max(1,Math.ceil((i+1)/n*w.length*1.6))).join(' ').replace(/\s*[–-]$/,'')};
   const zahlen=t=>{const z=edZahlen(a),d=(t.b-t.a)/z.length;return z.map((x,i)=>({typ:'zahl',a:t.a+i*d,b:t.a+(i+1)*d,z:x,nr:nr+i,tr:i?(V.art==='hart'?'zoom':'fade'):'blitz'}))};

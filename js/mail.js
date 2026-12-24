@@ -28,18 +28,25 @@ async function mailBestaetigen(mail,pw,schicken){let sitz=null;const neu=()=>sbA
       await sbPwSetzen(r.access_token,pw);return''}});return ok?sitz:null}
 async function sbPwSetzen(at,pw){try{const r=await fetch(SUPA.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPA.key,authorization:'Bearer '+at,'content-type':'application/json'},body:JSON.stringify({password:pw})}),j=await r.json().catch(()=>({}));return{ok:r.ok||/same_password|different from the old/i.test((j.error_code||'')+(j.msg||'')),status:r.status}}catch(e){return{ok:false,status:0}}}
 
+// Zweiter Schritt nach dem Passwort, beim Anmelden (otp) und beim Ändern des Passworts (recover): Code an die Adresse des Kontos.
+// Ergebnis: {r: neue Sitzung} oder {err}. Die Sitzung, die nur mit Passwort entstand, wird vorher beendet und nie gespeichert
+async function mailCode(mail,weg,titel,knopf){const neu=()=>sbAuth(weg,weg==='otp'?{email:mail,create_user:false}:{email:mail}),v=await neu(),eben=v.status===429&&/after \d+ sec/i.test(v.msg||'');if(!v.ok&&!eben)return{err:mailFehler(v)};let r=null;
+  await codeSheet({titel,text:`<p>${eben?`Der letzte Code an <b>${esc(mail)}</b> gilt noch. Gib ihn hier ein.`:`Zur Sicherheit hat ${APPN} einen Code an <b>${esc(mail)}</b> geschickt.`}</p>`,knopf,neu,async pruefe(c){const x=await sbAuth('verify',{type:weg==='otp'?'email':'recovery',email:mail,token:c});if(!x.ok||!x.access_token)return codeFehler(x);r=x;return''}});return r?{r}:{err:'Ohne den Code aus der E-Mail geht es nicht weiter'}}
+const sbEnde=at=>fetch(SUPA.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+at}}).catch(()=>{});
+async function anmeldeCode(r,mail){const an=await mailAn();if(an===false)return{r};await sbEnde(r.access_token);return an===null?{err:MAILWEG}:mailCode(mail,'otp','Code eingeben','Anmelden')}
+
 // Passwort vergessen: E-Mail eingeben, Code und neues Passwort eintippen, danach gleich anmelden
 async function pwVergessen(vor,fertig){const an=await mailAn();if(an===null)return toast(MAILWEG);
   if(!an)return sheet('Passwort vergessen?',`<p>${APPN} kann noch keine E-Mails verschicken. Deshalb lässt sich das Passwort gerade nicht zurücksetzen.</p>`,{},'<button class="btn" data-do="close">Verstanden</button>');
   let busy=false;const f=t=>{const e=$('#mverr',s.el);e.hidden=!t;e.textContent=t||''};
   const s=sheet('Passwort vergessen?',`<p>${APPN} schickt dir einen Code. Damit legst du ein neues Passwort fest.</p><label class="f"><span>E-Mail-Adresse</span><input id="mvm" class="inp" type="email" autocomplete="email" autocapitalize="none" value="${esc(vor?.includes('@')?vor:'')}" enterkeyhint="send"></label><small class="rerr" id="mverr" role="alert" hidden></small>`,{input(){f('')},
     async go(b){if(busy)return;const mail=$('#mvm',s.el).value.trim().toLowerCase();if(!MAILOK.test(mail)){f('Bitte prüf deine E-Mail-Adresse');return}busy=true;b.disabled=true;b.textContent='Einen Moment …';const neu=()=>sbAuth('recover',{email:mail}),r=await neu();busy=false;b.disabled=false;b.textContent='Code schicken';if(!s.el.isConnected)return;if(!r.ok)return f(mailFehler(r));
-      s.close();let at=null,npw='';const ok=await codeSheet({titel:'Neues Passwort',text:`<p>Wenn es zu <b>${esc(mail)}</b> ein Konto gibt, ist jetzt ein Code dorthin unterwegs.</p>`,feld:`<label class="f"><span>Neues Passwort</span><span class="pww"><input id="mpw" class="inp" type="password" maxlength="64" autocomplete="new-password" aria-describedby="pwr">${PWEYE}</span></label>${pwRules('')}`,knopf:'Passwort ändern',neu,
+      s.close();let at=null,sitz=null,npw='';const ok=await codeSheet({titel:'Neues Passwort',text:`<p>Wenn es zu <b>${esc(mail)}</b> ein Konto gibt, ist jetzt ein Code dorthin unterwegs.</p>`,feld:`<label class="f"><span>Neues Passwort</span><span class="pww"><input id="mpw" class="inp" type="password" maxlength="64" autocomplete="new-password" aria-describedby="pwr">${PWEYE}</span></label>${pwRules('')}`,knopf:'Passwort ändern',neu,
         async pruefe(c,x){npw=$('#mpw',x.el).value;if(pwWeak(npw))return'Dem neuen Passwort fehlt noch etwas, siehe oben';
           // Der Code gilt nur einmal: nach einem Fehler beim Ändern nicht noch einmal prüfen
-          if(!at){const v=await sbAuth('verify',{type:'recovery',email:mail,token:c});if(!v.ok||!v.access_token)return codeFehler(v);at=v.access_token}
+          if(!at){const v=await sbAuth('verify',{type:'recovery',email:mail,token:c});if(!v.ok||!v.access_token)return codeFehler(v);sitz=v;at=v.access_token}
           const p=await sbPwSetzen(at,npw);return p.ok?'':p.status===0?MAILWEG:'Der Server hat das neue Passwort nicht angenommen'}});
-      if(ok){toast('Dein neues Passwort gilt ab sofort');fertig(mail,npw)}}},'<button class="btn" data-do="go">Code schicken</button>');
+      if(ok){toast('Dein neues Passwort gilt ab sofort');fertig(mail,npw,sitz)}}},'<button class="btn" data-do="go">Code schicken</button>');
   s.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mvm'){e.preventDefault();$('[data-do=go]',s.el).click()}});setTimeout(()=>$('#mvm',s.el)?.focus(),350)}
 
 // Zustimmung der Eltern: Ein Elternteil bekommt den Code und gibt ihn ein. Der Server merkt sich Adresse und Zeitpunkt (Tabelle eltern).

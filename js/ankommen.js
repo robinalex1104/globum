@@ -12,7 +12,7 @@ function netBlob(p){if(!p?.d)return p;if(BILDOK.test(p.d)&&!(urls[p.id]||'').sta
 function netWahl(a){const l=sortPhotos(a),neu=NSV>=3,fv=x=>x.sort((p,q)=>(q.fav||0)-(p.fav||0));if(!neu)return l.filter(p=>!isVid(p)).slice(0,12);
   const vi=new Set(fv(l.filter(isVid)).slice(0,FILMMAX)),da=l.filter(p=>!isVid(p)||vi.has(p));if(da.length<=AUFMAX)return da;
   const n=new Set(da.filter(p=>p.fav||vi.has(p)||p.id===a.cover).slice(0,AUFMAX)),rest=da.filter(p=>!n.has(p)),k=AUFMAX-n.size;for(let i=0;i<k;i++)n.add(rest[Math.floor(i*rest.length/k)]);return da.filter(p=>n.has(p))}
-async function netBild(p){const d=await netThumb(p);if(!p.src&&!d)return null;return{id:netGid(p.id),...(d?{d}:{src:p.src}),t:p.t,lat:p.lat,lon:p.lon,cap:p.cap||'',land:p.land,...(p.ar?{ar:p.ar}:{}),...(isVid(p)?{video:1,dur:Math.round(Math.min(p.dur||5,FILMSEK))}:{})}}
+async function netBild(p){const d=await netThumb(p);if(!p.src&&!d)return null;return{id:netGid(p.id),...(d?{d}:{src:p.src}),t:p.t,...(evBild(p)?{}:{lat:p.lat,lon:p.lon}),cap:p.cap||'',land:p.land,...(p.ar?{ar:p.ar}:{}),...(isVid(p)?{video:1,dur:Math.round(Math.min(p.dur||5,FILMSEK))}:{})}}
 
 const FILMTYP=()=>['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});
 // Ein Video kleiner machen: läuft einmal unhörbar durch und wird dabei neu aufgenommen. So fallen auch Standort und andere Angaben aus der Datei weg
@@ -103,7 +103,7 @@ function ankEvent(e){const n=NETP(),d=e.daten||{},von=e.von,nm=()=>first(von);
   if(e.typ==='warnung'){if(von===n.id){const l=X().warn||=[];if(!l.some(w=>w.id===d.id))l.push({id:d.id,art:d.art,grund:String(d.grund||''),x:String(d.x||''),t:e.t})}return true}
   if(e.typ==='wieder'){((n.warda||={})[von]||={t:Date.now(),ids:[]}).ok=1;if(!X().friends.includes(von))X().friends.push(von);toast(`Du und ${nm()} seid wieder befreundet`,()=>profScreen(von));return true}
   if(e.typ==='bfoto'){const a=n.albums.find(x=>x.id===d.alb),f=d.foto;if(a&&a.by===von&&f?.id){const da=a.photos.find(p=>p.id===f.id);if(da){delete da.zuvor;if(a.zuvorT)a.zuvorT=Date.now()}else a.photos.push(f);netAlbum(a)}return true}
-  if(e.typ==='gmeta'){const m=d.meta||{},l=[n.albums.find(x=>x.id===d.alb),S.albums.find(x=>x.id===d.alb)].filter(a=>a&&owner(a)===von);for(const a of l){for(const k of['title','places','from','to'])if(m[k])a[k]=m[k];const c=albIn(m.cover);if(c&&a.photos.some(p=>p.id===c))a.cover=c}if(l[0]&&n.albums.includes(l[0]))netAlbum(l[0]);return true}
+  if(e.typ==='gmeta'){const m=d.meta||{},l=[n.albums.find(x=>x.id===d.alb),S.albums.find(x=>x.id===d.alb)].filter(a=>a&&owner(a)===von);for(const a of l){for(const k of['title','places','from','to','ev','wo'])if(m[k])a[k]=m[k];const c=albIn(m.cover);if(c&&a.photos.some(p=>p.id===c))a.cover=c}if(l[0]&&n.albums.includes(l[0]))netAlbum(l[0]);return true}
   if(e.typ==='kommentar_weg'){const p=netFind(d.post);if(!p||!d.cid)return true;const k=reLok(p,d.cid);p.cm=p.cm.filter(c=>c[3]!==d.cid&&c[4]!==k);if(X().comm[p.id])X().comm[p.id]=X().comm[p.id].filter(c=>p.id+'me'+c.t!==k&&c.re!==k);X().nx=(X().nx||[]).filter(x=>x.ck!==d.cid);return true}
   if(e.typ==='stempel'&&von===n.id){const p=netFind(d.post);if(p)delete X().react[p.id];return true}
   return false}

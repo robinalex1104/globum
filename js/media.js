@@ -36,7 +36,7 @@ function dupSheet(groups,done){const keep=new Set(groups.map(g=>bestOf(g).id)),n
   s.onclose=()=>{const rm=ok?groups.flat().filter(p=>!keep.has(p.id)):[];if(ok)for(const g of groups){const t=uid();g.forEach(p=>{if(keep.has(p.id))p.grp=t})}done(rm)};draw()}
 // Die Bilder stehen sofort im Album (vorlesen in import.js), Verkleinern und Speichern läuft danach im Hintergrund, dann folgt die Suche nach Doppelten
 // Neue Bilder ins Album einsortieren; neue Orte verlängern die Route
-function placeIn(a,n){a.photos.push(...n);sortPhotos(a);const add=[];for(const p of a.photos)if(n.includes(p)&&p.lat!=null&&!a.places.some(q=>km(p,q)<=40)){const q=nameAt(p.lat,p.lon);a.places.push(q);add.push(q.n)}
+function placeIn(a,n){a.photos.push(...n);sortPhotos(a);const add=[];for(const p of a.photos)if(!a.ev&&n.includes(p)&&p.lat!=null&&!a.places.some(q=>km(p,q)<=40)){const q=nameAt(p.lat,p.lon);a.places.push(q);add.push(q.n)}
   if(add.length){const first=q=>{const p=a.photos.find(p=>p.lat!=null&&nearest(a,p)===q);return p?kt(p):Infinity};a.places=a.places.map(q=>[q,first(q)]).sort((x,y)=>x[1]-y[1]).map(x=>x[0])}
   for(const p of n){const d=dayKey(kt(p));if(a.from&&d<a.from)a.from=d;if(a.to&&d>a.to)a.to=d}a.cover||=a.photos[0]?.id;return add}
 async function integrate(a,n){await pruefZeit(n,span(a)&&dayKey(span(a)[0]));await needGeo(n);n=await pruefOrt(n,fremde(n,a.places),a.places);if(!n.length)return;const add=placeIn(a,n);save();refresh();if(cur===a)drawAlbum();
