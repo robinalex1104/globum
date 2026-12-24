@@ -29,9 +29,11 @@ function jfTeil(a0,b0,l,nr,mix,karte){const o=[],quer=p=>ar(p)>1.05,ruhig=calm.m
     o.push({typ:'bild',a:b,b:b+d,p:[...new Set(q)],mu:k,zt:m.zt,nr,tr:erst?'iris':m.voll&&nr%3===0?['whip','hoch','zoom'][nr%9/3]:'cut'});b+=d;nr++}
   if(mk)o.push({typ:'bild',a:ende,b:b0,p:[l.at(-1)],mu:'farbe',wo:karte,nr,tr:'cut'});return o}
 // Ein Halt kann mehrere Alben enthalten (Events und Reisen ohne Standort): jedes bekommt seinen eigenen Abschnitt mit Namen
-function jfReihe(a,a0,b0,ph,nr,mix){let g=[];for(const p of ph){const n=a.evo.get(p.id)||'',z=g.at(-1);if(z&&z.n===n)z.l.push(p);else g.push({n,l:[p]})}
+// Farbkarten: bei vielen Reisen nur nach jeder dritten, abwechselnd Tage und Momente oder Land und Tage
+let jfKa=0;
+function jfReihe(a,a0,b0,ph,nr,mix){if(nr<4)jfKa=0;const st=a.halte?.length||1,je=st>6?3:st>3?2:1,dran=jfKa%je===0,art=Math.floor(jfKa/je)%2;jfKa++;let g=[];for(const p of ph){const n=a.evo.get(p.id)||'',z=g.at(-1);if(z&&z.n===n)z.l.push(p);else g.push({n,l:[p]})}
   const B=b0-a0;if(g.length*4>B)g=[{n:g[0].n,l:ph}];const L=g.map(()=>Math.min(4,B));let frei=B-g.length*4;while(frei>0){const d=Math.min(4,frei);let q=0;for(let j=1;j<g.length;j++)if(g[j].l.length/L[j]>g[q].l.length/L[q])q=j;L[q]+=d;frei-=d}
-  const o=[];let b=a0;g.forEach((x,j)=>{const t=Math.round((D(dayKey(x.l.at(-1).t)+'T12:00')-D(dayKey(x.l[0].t)+'T12:00'))/DAY)+1,n=x.l.length;o.push(...jfTeil(b,b+L[j],edWahl(x.l,Math.max(1,Math.floor(L[j]/4*7)),mix),nr+o.length,mix,t>1&&n>3?[t+' Tage',n+' Momente']:null));b+=L[j]});return o}
+  const o=[];let b=a0;g.forEach((x,j)=>{const t=Math.round((D(dayKey(x.l.at(-1).t)+'T12:00')-D(dayKey(x.l[0].t)+'T12:00'))/DAY)+1,n=x.l.length;o.push(...jfTeil(b,b+L[j],edWahl(x.l,Math.max(1,Math.floor(L[j]/4*7)),mix),nr+o.length,mix,(ld=>dran&&t>1&&n>3?art&&ld?[ld,t+' Tage']:[t+' Tage',n+' Momente']:null)(CBY[x.l.find(p=>p.k)?.k]?.n)));b+=L[j]});return o}
 // ---- Malen ----
 const JFF=[['#ffcf5a','#0b1830'],['#d9583d','#1a0d26'],['#2f9c8c','#07191d'],['#8f7bff','#110b2b'],['#f08a4b','#200d12']],
   JFC=[[[.5,.2,560,400,-.05],[.27,.52,400,500,.07],[.75,.5,400,460,-.06],[.33,.84,480,380,-.04],[.74,.82,400,480,.06]],[[.3,.22,430,520,-.06],[.76,.2,420,440,.07],[.5,.5,600,420,.03],[.26,.82,420,480,.06],[.74,.8,440,460,-.05]]];

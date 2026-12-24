@@ -16,5 +16,7 @@ function detectTrips(photos){
     const ph=t.flatMap(s=>s.photos),n=Math.round((D(dayKey(ph[ph.length-1].t)+'T12:00')-D(dayKey(ph[0].t)+'T12:00'))/DAY)+1;
     const why=!places.length?'In den Fotos steckt kein Standort. Wähle den Ort selbst aus.':places.length>1?`Route erkannt: ${places.length} Orte in ${n} Tagen.`:n>RULES.longStay?`Ein Ort über ${Math.round(n/30.4)||1} Monate: längerer Aufenthalt, keine Route.`:`Ein Ort, ${n} ${n>1?'Tage':'Tag'}.`;
     return{photos:ph,places,why,title:autoTitle(places,(+D(ph[0].t)+ +D(ph[ph.length-1].t))/2),on:true}})}
-const autoTitle=(pl,t)=>{const y=t?' '+D(t).getFullYear():'';return pl.length?(pl.length>1?pl[0].n+' – '+pl[pl.length-1].n:pl[0].n)+y:'Neue Reise'+y};
+// Albumnamen: höchstens 30 Zeichen (Robin, 24.12.2026), sonst werden sie im Film und auf der Titelseite mehrzeilig. Passen zwei Orte nicht hinein, bleibt der erste
+const TMAX=30,titelKurz=(l,y='')=>{for(const t of l)if((t+y).length<=TMAX)return t+y;let t=l.at(-1).slice(0,TMAX-y.length);if(l.at(-1)[t.length]!==' '&&t.includes(' ',8))t=t.slice(0,t.lastIndexOf(' '));return t.replace(/[\s,–-]+$/,'')+y};
+const autoTitle=(pl,t)=>{const y=t?' '+D(t).getFullYear():'';return pl.length?titelKurz([...(pl.length>1?[pl[0].n+' – '+pl[pl.length-1].n]:[]),pl[0].n],y):'Neue Reise'+y};
 // Bilder einlesen: readFiles in galerie.js

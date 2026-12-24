@@ -10,17 +10,19 @@ function filmZeig(a){if(cur?.id===a.id)drawAlbum();$$('#sheets .back').forEach(e
 // Neues Video ablegen, das alte weicht erst, wenn das neue sicher gespeichert ist
 async function filmLegen(a,f,bild,dur){const id=uid(),alt=a.film;let b=null;try{b=await(await fetch(bild)).blob()}catch(e){}if(b)await putBlob(id,b,1);if(!await putBlob(id+'-v',f,1)){dropBlobs([{id}]);toast('Dafür reicht der Speicher nicht. Platz schaffen',speicherSheet);return false}
   a.film={id,t:Date.now(),dur:+(dur||0).toFixed(1),gr:f.size};if(alt)dropBlobs([alt]);await keepNow();return true}
-const filmDatei=async a=>{const b=await dateiVon(a.film,true);if(!b)return null;const mp4=/mp4/.test(b.type);return new File([b],`${fileName(a.title)} Edit.${mp4?'mp4':'webm'}`,{type:mp4?'video/mp4':'video/webm'})};
+const filmDatei=async a=>{const b=await dateiVon(a.film,true);if(!b)return null;const mp4=/mp4/.test(b.type);return new File([b],`${fileName(a.title)} ${/^jahr-/.test(a.id)?'Film':'Edit'}.${mp4?'mp4':'webm'}`,{type:mp4?'video/mp4':'video/webm'})};
 const filmTx=a=>/^jahr-/.test(a.id)?`${a.title}, zusammengestellt mit ${APPN}: ${GLOBUM_LINK}`:`${a.ev?'':'Meine Reise '}„${a.title}“ als Edit. Gemacht mit ${APPN}: ${GLOBUM_LINK}`;
+// adr = fertige Adresse, sonst entsteht sie hier und verschwindet mit dem Fenster
+function filmTeilen(a,f,bild,adr){const u=adr||URL.createObjectURL(f),s=sheet('Video teilen',`<div class="edf"><video src="${u}" poster="${bild||''}" controls playsinline loop></video></div>${zielHTML(true).replace('Das Bild kannst','Das Video kannst').replace('unten sichern','vorher sichern')}${adr?'':`<p class="small">Kleine Fassung, ${Math.max(1,Math.round(f.size/1e6))} MB.</p>`}`,{an(k){zielTun(k,filmTx(a),[f],a.title)},nat(){zielTun('nat',filmTx(a),[f],a.title)}});if(!adr)s.onclose=()=>setTimeout(()=>URL.revokeObjectURL(u),6e4)}
 const filmStill=()=>$$('.filmb video').forEach(v=>v.pause());
 Object.assign(SACT,{filmneu(id){filmStill();if(/^jahr-/.test(id))return jahrSheet(id.slice(5),'film');const a=filmAlb(id);if(a)editScreen(a)},
   async filmsich(id){const a=filmAlb(id),f=a&&await filmDatei(a);f?saveFile(f.name,f):toast('Das Video ließ sich nicht laden')},
-  async filmteil(id){filmStill();const a=filmAlb(id),f=a&&await filmDatei(a);if(!f)return toast('Das Video ließ sich nicht laden');sheet('Video teilen',`<div class="edf"><video src="${urls[a.film.id+'-v']}" poster="${url(a.film)}" controls playsinline loop></video></div>${zielHTML(true).replace('Das Bild kannst','Das Video kannst').replace('unten sichern','vorher sichern')}`,{an(k){zielTun(k,filmTx(a),[f],a.title)},nat(){zielTun('nat',filmTx(a),[f],a.title)}})},
+  async filmteil(id){filmStill();const a=filmAlb(id),f=a&&await filmDatei(a);if(!f)return toast('Das Video ließ sich nicht laden');filmTeilen(a,f,url(a.film),urls[a.film.id+'-v'])},
   async filmweg(id){const a=filmAlb(id);if(!a?.film||!await confirmSheet('Video löschen?','Das Video verschwindet von diesem Gerät. Deine Bilder bleiben, und du kannst jederzeit ein neues machen.','Löschen'))return;dropBlobs([a.film]);a.film=undefined;save();filmZeig(a)}});
 
 // Albumnamen gibt es bei eigenen Alben nur einmal. Groß und klein oder doppelte Leerzeichen machen keinen Unterschied
 const nameNorm=t=>String(t||'').trim().toLowerCase().replace(/\s+/g,' '),nameDa=(t,a)=>S.albums.some(x=>x!==a&&!x.owner&&nameNorm(x.title)===nameNorm(t));
-function nameFrei(t,a){t=String(t||'').trim();if(!nameDa(t,a))return t;const kurz=t.replace(/ \(\d+\)$/,'').slice(0,64);for(let i=2;;i++)if(!nameDa(`${kurz} (${i})`,a))return`${kurz} (${i})`}
+function nameFrei(t,a){t=String(t||'').trim();if(!nameDa(t,a))return t;const kurz=t.replace(/ \(\d+\)$/,'').slice(0,25).trim();for(let i=2;;i++)if(!nameDa(`${kurz} (${i})`,a))return`${kurz} (${i})`}
 const nameTx=t=>`Ein Album „${esc(t.trim())}“ hast du schon.`,nameHTML=(id,t,a,alt)=>`<small class="rerr namf" id="${id}" role="alert" ${nameNorm(t)!==nameNorm(alt)&&nameDa(t,a)?'':'hidden'}>${nameTx(t)}</small>`;
 const namePruef=(id,t,a,alt)=>{const e=$('#'+id),d=nameNorm(t)!==nameNorm(alt)&&!!t.trim()&&nameDa(t,a);if(e){e.hidden=!d;e.innerHTML=nameTx(t)}return d};
 
