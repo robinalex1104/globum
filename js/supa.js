@@ -14,13 +14,17 @@ async function sbAuth(path,body){if(AUSFALL)return{ok:false,status:0};
   try{const r=await fetch(SUPA.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json',...(sbSess&&path==='logout'?{authorization:'Bearer '+sbSess.at}:{})},body:JSON.stringify(body||{})});
     const j=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,...j}}catch(e){return{ok:false,status:0}}}
 // Gültiger Zugangsschlüssel, bei Bedarf erneuert (er läuft nach einer Stunde ab)
+let sbNeu=null;
 async function sbToken(){if(!sbSess)return null;if(Date.now()<sbSess.exp-60000)return sbSess.at;
-  const r=await sbAuth('token?grant_type=refresh_token',{refresh_token:sbSess.rt});if(r.ok){sbKeep(r);return sbSess.at}if(r.status===0)return sbSess.at;sbKeep(null);return null}
+  return sbNeu||=sbFrisch().finally(()=>sbNeu=null)}
+// Nur eine echte Absage (400, 401, 403) meldet ab. Bei Störung oder zu vielen Anfragen bleibt die Anmeldung, der nächste Versuch kommt von selbst
+async function sbFrisch(){const alt=sbSess,r=await sbAuth('token?grant_type=refresh_token',{refresh_token:alt.rt});if(sbSess!==alt)return sbSess?.at||null;
+  if(r.ok&&r.access_token){sbKeep(r);return sbSess.at}if([400,401,403].includes(r.status)){sbKeep(null);return null}return alt.at}
 async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,status:401,fehler:'Bitte neu anmelden'};
   if(AUSFALL)return{ok:false,status:0,fehler:'Keine Verbindung'};
   try{const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(args||{})});
     // Fehler auf der Seite des Servers zählen wie keine Verbindung: Die App merkt sich alles und versucht es später noch einmal
-    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(j.code==='PT401')sbKeep(null);if(!r.ok)return{ok:false,status:r.status,fehler:r.status===404?'Das kann der Server noch nicht':j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+    const j=await r.json().catch(()=>({}));if(r.status>=500)return{ok:false,status:0,kaputt:1,fehler:'Der Server hat gerade ein Problem'};if(j.code==='PT401')sbKeep(null);if(r.status===401&&sbSess&&Date.now()>sbSess.exp-60000)return{ok:false,status:0,fehler:'Keine Verbindung'};if(!r.ok)return{ok:false,status:r.status,fehler:r.status===404?'Das kann der Server noch nicht':j.message||'Server-Fehler'};return{...j,ok:j.status===200}}catch(e){return{ok:false,status:0,fehler:'Keine Verbindung'}}}
 
 // Übersetzung der Test-Netz-Aufrufe
 async function supaCall(path,body){
