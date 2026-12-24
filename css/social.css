@@ -555,3 +555,9 @@ h1,h2,h3{overflow-wrap:anywhere}
 .wissen p{margin:0 0 14px;line-height:1.5}
 /* Vollbild (Edit, Video), das aus einem Fenster heraus aufgeht, liegt darüber. Spätere Fenster liegen wieder über dem Vollbild */
 #sheets>.back~.full{z-index:60}
+.holok{text-align:center;padding:10px 0 6px}
+.holok i{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:light-dark(#2d7a4b,#3f9a63);color:#fff}
+.holok.teil i{background:light-dark(#a8660f,#c98a2e)}
+.holok svg{width:38px;height:38px}
+.holok b{display:block;font-size:20px;line-height:1.3}
+.holok p{margin:6px 0 0}
