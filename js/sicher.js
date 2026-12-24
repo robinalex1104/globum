@@ -10,7 +10,7 @@ const idZeit=i=>{const t=parseInt(String(i).slice(-8),36);return t>17e11&&t<Date
 const alsApp=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 // Den Browser bitten, die Alben nie von selbst wegzuräumen. Einmal je Start, sobald es eigene Alben gibt
 let festDa=false;async function festhalten(){if(festDa||window.GlobumHuelle||!navigator.storage?.persist||!sichAlben().length)return;festDa=true;try{if(!await navigator.storage.persisted())await navigator.storage.persist()}catch(e){}}
-// Höchstens ein Hinweis über den Alben, weggetippt bleibt er zwei Wochen still
+// Zum Schutz der Alben höchstens ein Hinweis, weggetippt bleibt er zwei Wochen still. Mehrere Karten fasst hinwZeile in ui.js zusammen
 function sichCard(){festhalten();const ruhe=k=>Date.now()-(S.hinwX?.[k]||0)<14*DAY,karte=(k,act,ic,t,u)=>`<div class="sug hkart"><button data-act="${act}">${ic}<span><b>${t}</b><small>${u}</small></span></button><button class="x" data-act="hinwx|${k}" aria-label="Hinweis ausblenden">${IC.x}</button></div>`;
   if(!window.GlobumHuelle&&amIPhone()&&!alsApp()&&!ruhe('heim'))return karte('heim','heim',IC.down,'Globum auf den Home-Bildschirm','Damit deine Alben nicht verloren gehen');
   const n=sichNeu();if(n<5||ruhe('sich'))return'';return karte('sich','sichern',IC.down,S.sichT?'Zeit für eine neue Sicherung':'Deine Alben sind noch nicht gesichert',S.sichT?`${n} neue Bilder seit ${fmt(S.sichT,{day:'numeric',month:'long'})}`:'Sie liegen nur auf diesem Gerät')}
