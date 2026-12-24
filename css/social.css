@@ -553,3 +553,5 @@ h1,h2,h3{overflow-wrap:anywhere}
 .artk{display:inline-block;font-style:normal;font-size:12px;line-height:1;font-weight:600;padding:3px 7px;border:1px solid var(--line);border-radius:99px;margin-right:3px;vertical-align:1px;color:inherit}
 .darst{margin-bottom:4px}
 .wissen p{margin:0 0 14px;line-height:1.5}
+/* Vollbild (Edit, Video), das aus einem Fenster heraus aufgeht, liegt darüber. Spätere Fenster liegen wieder über dem Vollbild */
+#sheets>.back~.full{z-index:60}
