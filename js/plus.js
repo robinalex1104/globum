@@ -102,8 +102,8 @@ function googleSim(done){const s=sheet('Konto wählen',`<p class="small">Nur ein
 const APPN='Globum';
 // Zurück-Taste: schließt immer genau die oberste Ebene
 let depth=0,skipPop=0;const layers=()=>(show?1:0)+[...$('#sheets').children].reduce((n,e)=>n+1,0)+($('.intro .itop circle:nth-of-type(2).d')?1:0)+($('#sheets>.edbig')?1:0)+($('#sheets>.unterm')?1:0)+(cur?1:0)+(active||!$('#peek').hidden?1:0)+(tab!=='feed'?1:0);
-const topZ=()=>1+Math.max(38,...$$('#sheets>.scr,#sheets>.wv').map(e=>+e.style.zIndex||38),cur&&+$('#album').dataset.z||38);
-function backOne(){if(show)return show.close();const t=$('#sheets').lastElementChild;if(cur&&t?.matches('.scr,.wv')&&+$('#album').dataset.z>+t.style.zIndex)return closeAlbum();if(t)return t.closeMe?t.closeMe():$('.x',t).click();if(cur)return closeAlbum();if(active)return select(null);if(!$('#peek').hidden)return spotOff();if(tab!=='feed')showTab('feed')}
+const topZ=()=>1+Math.max(38,...$$('#sheets>.scr,#sheets>.wv,#sheets>.jsch:not(.weg)').map(e=>+e.style.zIndex||38),cur&&+$('#album').dataset.z||38);
+function backOne(){if(show)return show.close();const t=$('#sheets').lastElementChild;if(cur&&t?.matches('.scr,.wv,.jsch')&&+$('#album').dataset.z>+t.style.zIndex)return closeAlbum();if(t)return t.closeMe?t.closeMe():$('.x',t).click();if(cur)return closeAlbum();if(active)return select(null);if(!$('#peek').hidden)return spotOff();if(tab!=='feed')showTab('feed')}
 // Ist der Verlauf voll (50 Einträge), wirft der Browser Einträge weg, die ohne Antippen entstanden. HK merkt sich je Ebene den Schlüssel, damit history.go nie aus der App hinausspringt
 const HK=[],hKey=()=>window.navigation?.currentEntry?.key,hWeit=n=>{const l=window.navigation?.entries?.();if(!l||!HK[n])return n-depth;const i=l.findIndex(e=>e.key===HK[n]);return i<0?0:i-navigation.currentEntry.index};
 function syncBack(){try{const n=layers();while(depth<n){history.pushState({tv:depth+1},'');if(history.state?.tv!==depth+1)return;depth++;HK[depth]=hKey()}if(depth>n&&!skipPop&&history.state?.tv===depth){const d=hWeit(n);depth=n;if(d<0){skipPop=1;history.go(d);setTimeout(()=>skipPop=0,400)}else history.replaceState({tv:n},'')}}catch(e){}}
@@ -130,3 +130,7 @@ function rechtSheet(k){const w=RECHT_WER,fill=t=>t.replace(/\{\{(name|anschrift|
 function legalCheck(){if(!S.intro||X().me.legal?.v===RECHT_V||$('.intro'))return;const el=document.createElement('div');el.className='intro';el.setAttribute('role','dialog');el.setAttribute('aria-label','Nutzungsbedingungen und Datenschutz');$('#sheets').append(el);let on=false,err=false;el.closeMe=()=>{};
   const draw=()=>{el.innerHTML=`<div class="itop"></div><div class="iwin ilegal" aria-hidden="true">${IC.lock}</div><div class="itx">${legalHTML(on,err)}</div><div class="ibt"><button class="btn" data-i="n">Weiter</button></div>`};
   el.onclick=e=>{const k=e.target.closest('[data-i]')?.dataset.i;if(k==='legal'){on=!on;err=false;draw()}if(k==='ds'||k==='imp'||k==='nb')rechtSheet({ds:'datenschutz',imp:'impressum',nb:'nutzung'}[k]);if(k==='n'){if(!on){err=true;return draw()}X().me.legal={v:RECHT_V,t:Date.now()};save();el.remove()}};draw()}
+// Seite nicht vergrößern: iPhones achten nicht auf die Angabe in index.html, deshalb hier. Fotos und Karten haben ihr eigenes Zoomen und bleiben, Strg und Plus im Browser auch
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
