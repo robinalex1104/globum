@@ -10,13 +10,13 @@ const codeFehler=r=>r.status===0?MAILWEG:r.status===429?'Zu viele Versuche. Bitt
 const codeFeld=`<label class="f"><span>Code aus der E-Mail</span><input id="mcode" class="inp mcode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" enterkeyhint="done"></label>`;
 
 // Fenster mit Code-Feld. pruefe(code) gibt einen Fehlertext zurück oder '' wenn alles stimmt. Ergebnis: true, oder false beim Schließen
-function codeSheet({titel,text,feld='',knopf='Weiter',pruefe,neu}){return new Promise(fertig=>{let ok=false,busy=false,t0=Date.now(),uhr;
+function codeSheet({titel,text,knopf='Weiter',pruefe,neu}){return new Promise(fertig=>{let ok=false,busy=false,t0=Date.now(),uhr;
   const f=t=>{const e=$('#mcerr',s.el);if(e){e.hidden=!t;e.textContent=t||''}},last=(on,t)=>{busy=on;const b=$('[data-do=go]',s.el);if(b){b.disabled=on;b.textContent=on?'Einen Moment …':knopf}},
     warte=()=>{const b=$('[data-do=neu]',s.el);if(!b)return clearInterval(uhr);const r=60-Math.floor((Date.now()-t0)/1000);b.disabled=r>0;b.textContent=r>0?`Neuer Code in ${r} s`:'Neuen Code schicken'};
-  const s=sheet(titel,`${text}${codeFeld}${feld}<small class="rerr" id="mcerr" role="alert" hidden></small><p><button class="pwlost" data-do="neu" disabled></button></p><p class="small">Nichts angekommen? Schau auch im Spam-Ordner nach.</p>`,{
+  const s=sheet(titel,`${text}${codeFeld}<small class="rerr" id="mcerr" role="alert" hidden></small><p><button class="pwlost" data-do="neu" disabled></button></p><p class="small">Nichts angekommen? Schau auch im Spam-Ordner nach.</p>`,{
     async go(){if(busy)return;const c=$('#mcode',s.el).value.replace(/\D/g,'');if(c.length<6){f('Der Code hat mindestens 6 Ziffern');return $('#mcode',s.el).focus()}f('');last(true);const e=await pruefe(c,s);last(false);if(!s.el.isConnected)return;if(e){f(e);return}ok=true;s.close()},
     async neu(){if(busy)return;t0=Date.now();warte();const r=await neu();if(!s.el.isConnected)return;if(r.ok){f('');toast('Ein neuer Code ist unterwegs')}else f(mailFehler(r))},
-    input(t){f('');if(t.id==='mpw')$('#pwr',s.el).outerHTML=pwRules(t.value)}},`<button class="btn" data-do="go">${knopf}</button>`);
+    input(){f('')}},`<button class="btn" data-do="go">${knopf}</button>`);
   s.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('[data-do=go]',s.el).click()}});
   warte();uhr=setInterval(warte,1000);s.onclose=()=>{clearInterval(uhr);fertig(ok)};setTimeout(()=>$('#mcode',s.el)?.focus(),350)})}
 
@@ -30,24 +30,29 @@ async function sbPwSetzen(at,pw){try{const r=await fetch(SUPA.url+'/auth/v1/user
 
 // Zweiter Schritt nach dem Passwort, beim Anmelden (otp) und beim Ändern des Passworts (recover): Code an die Adresse des Kontos.
 // Ergebnis: {r: neue Sitzung} oder {err}. Die Sitzung, die nur mit Passwort entstand, wird vorher beendet und nie gespeichert
-async function mailCode(mail,weg,titel,knopf){const neu=()=>sbAuth(weg,weg==='otp'?{email:mail,create_user:false}:{email:mail}),v=await neu(),eben=v.status===429&&/after \d+ sec/i.test(v.msg||'');if(!v.ok&&!eben)return{err:mailFehler(v)};let r=null;
-  await codeSheet({titel,text:`<p>${eben?`Der letzte Code an <b>${esc(mail)}</b> gilt noch. Gib ihn hier ein.`:`Zur Sicherheit hat ${APPN} einen Code an <b>${esc(mail)}</b> geschickt.`}</p>`,knopf,neu,async pruefe(c){const x=await sbAuth('verify',{type:weg==='otp'?'email':'recovery',email:mail,token:c});if(!x.ok||!x.access_token)return codeFehler(x);r=x;return''}});return r?{r}:{err:'Ohne den Code aus der E-Mail geht es nicht weiter'}}
+async function mailCode(mail,weg,titel,knopf,satz,los){const neu=()=>sbAuth(weg,weg==='otp'?{email:mail,create_user:false}:{email:mail}),v=await neu(),eben=v.status===429&&/after \d+ sec/i.test(v.msg||'');if(!v.ok&&!eben)return{err:mailFehler(v)};los?.();let r=null;
+  await codeSheet({titel,text:`<p>${eben?`Der letzte Code an <b>${esc(mail)}</b> gilt noch. Gib ihn hier ein.`:satz||`Zur Sicherheit hat ${APPN} einen Code an <b>${esc(mail)}</b> geschickt.`}</p>`,knopf,neu,async pruefe(c){const x=await sbAuth('verify',{type:weg==='otp'?'email':'recovery',email:mail,token:c});if(!x.ok||!x.access_token)return codeFehler(x);r=x;return''}});return r?{r}:{zu:1,err:'Ohne den Code aus der E-Mail geht es nicht weiter'}}
 const sbEnde=at=>fetch(SUPA.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+at}}).catch(()=>{});
 async function anmeldeCode(r,mail){const an=await mailAn();if(an===false)return{r};await sbEnde(r.access_token);return an===null?{err:MAILWEG}:mailCode(mail,'otp','Code eingeben','Anmelden')}
 
-// Passwort vergessen: E-Mail eingeben, Code und neues Passwort eintippen, danach gleich anmelden
+// Zuerst der Code, danach ein eigenes Fenster für das neue Passwort. fertig(passwort, sitzung) erst, wenn es am Server gilt
+async function pwMitCode(mail,fertig,satz,los){const z=await mailCode(mail,'recover','Passwort vergessen?','Weiter',satz,los);if(!z.r)return z;let ok=false,busy=false;const f=t=>{const e=$('#mverr',s.el);e.hidden=!t;e.textContent=t||''};
+  const s=sheet('Neues Passwort',`<p>Der Code stimmt. Leg jetzt dein neues Passwort fest.</p><label class="f"><span>Neues Passwort</span><span class="pww"><input id="mpw" class="inp" type="password" maxlength="64" autocomplete="new-password" aria-describedby="pwr" enterkeyhint="done">${PWEYE}</span></label>${pwRules('')}<small class="rerr" id="mverr" role="alert" hidden></small>`,{input(t){f('');if(t.id==='mpw')$('#pwr',s.el).outerHTML=pwRules(t.value)},
+    async go(b){if(busy)return;const n=$('#mpw',s.el).value;if(pwWeak(n))return f('Dem neuen Passwort fehlt noch etwas, siehe oben');busy=true;b.disabled=true;b.textContent='Einen Moment …';const p=await sbPwSetzen(z.r.access_token,n);busy=false;if(p.ok){ok=true;s.close();return fertig(n,z.r)}if(!s.el.isConnected)return;b.disabled=false;b.textContent='Passwort speichern';f(p.status===0?MAILWEG:'Der Server hat das neue Passwort nicht angenommen')}},'<button class="btn" data-do="go">Passwort speichern</button>');
+  s.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mpw'){e.preventDefault();$('[data-do=go]',s.el).click()}});setTimeout(()=>$('#mpw',s.el)?.focus(),350);
+  s.onclose=()=>{if(ok||busy)return;sbEnde(z.r.access_token);toast('Dein Passwort bleibt, wie es war')};return z}
+// Beim Anmelden: E-Mail eingeben, Code, neues Passwort, danach gleich anmelden
 async function pwVergessen(vor,fertig){const an=await mailAn();if(an===null)return toast(MAILWEG);
   if(!an)return sheet('Passwort vergessen?',`<p>${APPN} kann noch keine E-Mails verschicken. Deshalb lässt sich das Passwort gerade nicht zurücksetzen.</p>`,{},'<button class="btn" data-do="close">Verstanden</button>');
   let busy=false;const f=t=>{const e=$('#mverr',s.el);e.hidden=!t;e.textContent=t||''};
   const s=sheet('Passwort vergessen?',`<p>${APPN} schickt dir einen Code. Damit legst du ein neues Passwort fest.</p><label class="f"><span>E-Mail-Adresse</span><input id="mvm" class="inp" type="email" autocomplete="email" autocapitalize="none" value="${esc(vor?.includes('@')?vor:'')}" enterkeyhint="send"></label><small class="rerr" id="mverr" role="alert" hidden></small>`,{input(){f('')},
-    async go(b){if(busy)return;const mail=$('#mvm',s.el).value.trim().toLowerCase();if(!MAILOK.test(mail)){f('Bitte prüf deine E-Mail-Adresse');return}busy=true;b.disabled=true;b.textContent='Einen Moment …';const neu=()=>sbAuth('recover',{email:mail}),r=await neu();busy=false;b.disabled=false;b.textContent='Code schicken';if(!s.el.isConnected)return;if(!r.ok)return f(mailFehler(r));
-      s.close();let at=null,sitz=null,npw='';const ok=await codeSheet({titel:'Neues Passwort',text:`<p>Wenn es zu <b>${esc(mail)}</b> ein Konto gibt, ist jetzt ein Code dorthin unterwegs.</p>`,feld:`<label class="f"><span>Neues Passwort</span><span class="pww"><input id="mpw" class="inp" type="password" maxlength="64" autocomplete="new-password" aria-describedby="pwr">${PWEYE}</span></label>${pwRules('')}`,knopf:'Passwort ändern',neu,
-        async pruefe(c,x){npw=$('#mpw',x.el).value;if(pwWeak(npw))return'Dem neuen Passwort fehlt noch etwas, siehe oben';
-          // Der Code gilt nur einmal: nach einem Fehler beim Ändern nicht noch einmal prüfen
-          if(!at){const v=await sbAuth('verify',{type:'recovery',email:mail,token:c});if(!v.ok||!v.access_token)return codeFehler(v);sitz=v;at=v.access_token}
-          const p=await sbPwSetzen(at,npw);return p.ok?'':p.status===0?MAILWEG:'Der Server hat das neue Passwort nicht angenommen'}});
-      if(ok){toast('Dein neues Passwort gilt ab sofort');fertig(mail,npw,sitz)}}},'<button class="btn" data-do="go">Code schicken</button>');
+    async go(b){if(busy)return;const mail=$('#mvm',s.el).value.trim().toLowerCase();if(!MAILOK.test(mail)){f('Bitte prüf deine E-Mail-Adresse');return}busy=true;b.disabled=true;b.textContent='Einen Moment …';
+      const z=await pwMitCode(mail,(pw,sitz)=>{toast('Dein neues Passwort gilt ab sofort');fertig(mail,pw,sitz)},`Wenn es zu <b>${esc(mail)}</b> ein Konto gibt, ist jetzt ein Code dorthin unterwegs.`,()=>s.close());
+      busy=false;if(!s.el.isConnected||z.r||z.zu)return;b.disabled=false;b.textContent='Code schicken';f(z.err)}},'<button class="btn" data-do="go">Code schicken</button>');
   s.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mvm'){e.preventDefault();$('[data-do=go]',s.el).click()}});setTimeout(()=>$('#mvm',s.el)?.focus(),350)}
+// In den Einstellungen, wenn man das bisherige Passwort nicht mehr weiß
+async function pwVergessenHier(){const an=await mailAn();if(!an)return toast(an===null?MAILWEG:'Gerade lassen sich keine E-Mails verschicken');const mail=await sbMail();if(!mail)return toast(MAILWEG);
+  const z=await pwMitCode(mail,async(pw,sitz)=>{sbNimm(sitz);X().me.pwh=await pwHash(pw);save();pwMerken(mail,pw);toast('Dein Passwort ist geändert')});if(z.err)toast(z.zu?'Dein Passwort bleibt, wie es war':z.err)}
 
 // Zustimmung der Eltern: Ein Elternteil bekommt den Code und gibt ihn ein. Der Server merkt sich Adresse und Zeitpunkt (Tabelle eltern).
 async function elternFragen(){const st=await sbRpc('eltern_stand');if(st.ok&&st.ja)return true;if(st.status===0){toast(MAILWEG);return false}

@@ -61,14 +61,17 @@ function supaSheet(){if(!supaReady())return toast('Noch keine Server-Adresse ein
 
 // Nach erfolgreicher Anmeldung am Server: Sitzung merken und das Netz starten
 function supaStart(r){sbKeep(r);if(X().net?.id!=='k'+sbSess.uid){netForget();X().net={id:'k'+sbSess.uid,seq:0,albums:[],posts:[],users:{}}}S.netOn=true;S.netMode='supa';save();netInit()}
+// Adresse des Kontos, wie der Server sie kennt. null = keine Verbindung
+async function sbMail(){const mail=X().me.email,t=await sbToken();if(t)try{const r=await fetch(SUPA.url+'/auth/v1/user',{headers:{apikey:SUPA.key,authorization:'Bearer '+t}});if(r.ok)return(await r.json()).email||mail}catch(e){return null}return mail}
+// Neue Sitzung desselben Kontos übernehmen
+const sbNimm=l=>{if(!sbSess||sbSess.uid===l.user?.id)supaOn()?sbKeep(l):supaStart(l)};
 // Passwort am Server ändern. Das bisherige wird dabei am Server geprüft, danach kommt ein Code per E-Mail. Gibt einen Fehlertext zurück, '' = geändert
-async function supaPw(alt,neu){if(alt===neu)return'Das neue Passwort ist dasselbe wie das bisherige';let mail=X().me.email;const t=await sbToken();
-  if(t)try{const r=await fetch(SUPA.url+'/auth/v1/user',{headers:{apikey:SUPA.key,authorization:'Bearer '+t}});if(r.ok)mail=(await r.json()).email||mail}catch(e){return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war'}
+async function supaPw(alt,neu){if(alt===neu)return'Das neue Passwort ist dasselbe wie das bisherige';const mail=await sbMail();if(!mail)return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war';
   let l=await sbAuth('token?grant_type=password',{email:mail,password:alt});if(l.status===0)return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war';if(l.status===429)return'Zu viele Versuche. Bitte warte kurz';if(!l.ok)return'Das bisherige Passwort stimmt nicht';
   const an=await mailAn();if(an!==false){await sbEnde(l.access_token);if(an===null)return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war';const z=await mailCode(mail,'recover','Passwort ändern','Passwort ändern');if(z.err)return z.err+'. Dein Passwort bleibt, wie es war';l=z.r}
   try{const r=await fetch(SUPA.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPA.key,authorization:'Bearer '+l.access_token,'content-type':'application/json'},body:JSON.stringify({password:neu})});
     if(!r.ok){const j=await r.json().catch(()=>({}));return/different|same/i.test((j.msg||j.message||'')+(j.error_code||''))?'Das neue Passwort ist dasselbe wie das bisherige':'Der Server hat das neue Passwort nicht angenommen'}}catch(e){return'Keine Verbindung zum Server. Dein Passwort bleibt, wie es war'}
-  if(!sbSess||sbSess.uid===l.user?.id)supaOn()?sbKeep(l):supaStart(l);return''}
+  sbNimm(l);return''}
 // Bei der Anmeldung in der App gleich das Server-Konto: neu anlegen oder, wenn es die E-Mail schon gibt, mit demselben Passwort anmelden.
 // Gibt einen Fehlertext für das Formular zurück oder '' wenn alles geklappt hat
 async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let da=0,r=neu?await sbAuth('signup',{email:mail,password:pw}):null;

@@ -1,4 +1,5 @@
 // Hilfe (Einstellungen → Allgemein): kurze Anleitungen, Schritt für Schritt. w = nur zeigen, wenn es auf diesem Gerät passt, k = Knopf darunter [Text, Aufgabe]
+IC2.out=I('<path d="M12.500 4.500h-6A1.500 1.500 0 0 0 5 6v12a1.500 1.500 0 0 0 1.500 1.500h6"/><path d="M10 12h10M16.500 8.500 20 12l-3.500 3.500"/>');
 IC2.help=I('<circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.700a2.500 2.500 0 1 1 3.700 2.200c-.8.4-1.200.9-1.200 1.800"/><path d="M12 16.700h.01"/>');
 const hilfApp=()=>!!window.GlobumHuelle,hilfEin=()=>`<b>Pass, Einstellungen</b>`;
 const HILFE=()=>[
