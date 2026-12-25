@@ -8,6 +8,7 @@ const TIPPS=()=>[
   ['event',()=>new Date().getMonth()===11&&sichAlben().length>0&&!S.albums.some(a=>a.ev),()=>'Auch Weihnachten passt hier rein','Feste sammelst du unter „Events“',IC.cal,()=>evSetz(1)],
   ['qr',()=>supaOn()&&!X().friends.length&&sichAlben().length>0,()=>'Freunde in Sekunden hinzufügen','Zeig ihnen einfach deinen Code',IC2.qr,()=>qrSheet()],
   ['crew',()=>X().friends.length&&tippAlb(5,a=>!a.ev&&!a.with?.length),a=>`Wart ihr zusammen dort? „${esc(a.title)}“`,'Lass Freunde ihre Bilder ergänzen',IC.addp,a=>{openAlbum(a.id);crewSheet(a.id)}],
+  ['um',()=>Object.entries(X().gr||{}).find(([k,g])=>!g.weg&&!g.c.some(umVon)),()=>'Könnt ihr euch nicht einigen?','Stimmt in eurer Gruppe einfach ab',IC.order,([k])=>{chatScreen(k);umNeu(k,()=>chatNeu(k))}],
   ['pdf',()=>tippAlb(20),a=>`„${esc(a.title)}“ zum Verschenken`,'Mach daraus ein PDF zum Ausdrucken',IC.book2||IC.photo,a=>pdfSheet(a)],
   ['suche',()=>sichAlben().length>=8,()=>'Du suchst ein bestimmtes Bild?','Die Suche findet auch deine Bildtexte',IC.eye,()=>$('#q').focus()]];
 function tippDran(){if(EINF()||!S.intro)return null;const s=S.tipp||={t:0,weg:{}},l=TIPPS(),geht=x=>{const z=!s.weg[x[0]]&&x[1]();return z?[x,z]:null},da=l.find(x=>x[0]===s.da);

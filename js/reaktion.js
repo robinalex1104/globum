@@ -44,6 +44,7 @@ function rkIn(e){const d=e.daten||{},r=/^rk:([\w.\/-]+):(\d+)$/.exec(d.re||'');i
   if(d.x==='-da'){const w=ichIn(r[1])==='me'&&(X().cweg||[]).find(w=>w.k===k&&w.m.t===+r[2]);if(w){X().cweg=X().cweg.filter(x=>x!==w);const l=rkRoh(k);l.push(w.m);l.sort((a,b)=>a.t-b.t);toast(`${first(e.von)} hatte die Nachricht schon gelesen, sie bleibt stehen`)}return true}
   if(!m)return true;
   if(d.x==='-weg'){if(!wegGilt(e))return true;if((X().gel?.[k]||0)>=m.t)netTun(g?'gchat':'chat',g?null:k,{x:'-da',t:Date.now(),st:'weg',re:d.re,...(g?{gr:k}:{})});else{const l=rkRoh(k);l.splice(l.indexOf(m),1)}return true}
+  if(/^-um:/.test(d.x||'')){umIn(m,e.von,d.x,k);return true}
   const s=STAMPS[d.st]?d.st:'';rkTrag(m,e.von,s);if(m.me&&s&&!chatOffen(k)&&!(g?grp(k)?.stumm:isMute(e.von)))toast(`${first(e.von)} hat mit „${STAMPS[s][0]}“ reagiert`,()=>chatScreen(k));return true}
 const rkTx=m=>m.x||(m.alb||m.at?'Album „'+(m.alb&&album(m.alb)?.title||m.at||'')+'“':m.st&&STAMPS[m.st]?'Stempel „'+STAMPS[m.st][0]+'“':'Nachricht'),rkKurz=(x,n)=>x.length>n?x.slice(0,n-2)+' …':x;
 IC.antw=I('<path d="M9.500 6 4 11.500 9.500 17M4.500 11.500H14a6 6 0 0 1 6 6v1"/>');IC.kopi=I('<rect x="8.500" y="8.500" width="11.500" height="12" rx="2.500"/><path d="M15.500 8.500V6A2.500 2.500 0 0 0 13 3.500H6.500A2.500 2.500 0 0 0 4 6v7a2.500 2.500 0 0 0 2.500 2.500h2"/>');
