@@ -10,7 +10,7 @@ const NETP=()=>X().net;
 let AUSFALL='';
 const isNet=u=>!!USERS[u]?.net;
 const netGid=id=>NETP().id+'/'+id;
-async function netCall(path,body){if(AUSFALL){netOffline(true);return{ok:false,status:0,fehler:'Keine Verbindung'}}try{const r=await fetch(NETBASE+'/api/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});const j=await r.json().catch(()=>({}));netOffline(false);return{ok:r.ok,status:r.status,...j}}catch(e){netOffline(true);return{ok:false,status:0,fehler:'Keine Verbindung'}}}
+async function netCall(path,body){if(AUSFALL){netOffline(true);return{ok:false,status:0,fehler:'Keine Verbindung'}}try{const r=await fetch(NETBASE+'/api/'+path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});const j=await r.json().catch(()=>({}));if(SPRACHE==='en'&&j.fehler)j.fehler=enFehl(j.fehler);netOffline(false);return{ok:r.ok,status:r.status,...j}}catch(e){netOffline(true);return{ok:false,status:0,fehler:'Keine Verbindung'}}}
 // Ohne Verbindung: Hinweis oben mit drehendem Symbol. Aktionen werden gemerkt und nachgeholt, sobald es wieder geht
 // Hat das Gerät Netz, aber der Server antwortet nicht, ist es eine Störung. Dann fragt die App bei der Webseite nach, ob dort ein Hinweis steht (status.json)
 let stoerT=0,stoerX='';

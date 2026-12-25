@@ -14,7 +14,7 @@ const evWann=a=>esc(dates(a))+(a.ev&&a.wo?', '+esc(a.wo):'');
 const evBild=p=>S.albums.some(a=>a.ev&&a.photos.includes(p));
 // Umschalter über der Suche
 function evSchalter(){const e=$('#artw');e.hidden=tab!=='alben';e.innerHTML=[[0,'Reisen'],[1,'Events']].map(([v,n])=>`<button class="${+evAn===v?'on':''}" data-act="art|${v}" aria-pressed="${+evAn===v}">${n}</button>`).join('');
-  const f=$('#fab'),n=tab==='alben'&&evAn?'Neues Event':'Neues Album';f.setAttribute('aria-label',n);$('span',f).textContent=n;$('#q').placeholder=tab==='karte'?'Reise oder Ort suchen':evAn?'Event suchen':'Reise suchen'}
+  const f=$('#fab'),n=tab==='alben'&&evAn?'Neues Event':tab==='karte'&&S.nurW?'Neues Ziel':'Neues Album';f.setAttribute('aria-label',n);$('span',f).textContent=n;$('#q').placeholder=tab==='karte'?'Reise oder Ort suchen':evAn?'Event suchen':'Reise suchen'}
 function evSetz(v){evAn=!!v;evSchalter();drawChips();drawGrid();$('#v-alben').scrollTop=0}
 // Aus einer Reise ein Event machen und zurück. Die Orte der Reise bleiben in a.plx aufgehoben
 function evWechsel(a,ev,wo){if(ev){if(!a.ev){a.plx=a.places;a.places=[];delete a.live;delete a.plan}a.ev=ev;a.wo=(wo||'').trim();return}

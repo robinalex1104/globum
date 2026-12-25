@@ -1,0 +1,59 @@
+// Zustand + Speicherung (IndexedDB, nur auf diesem Gerät)
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let S,db=null,firstRun=false;const urls={};
+// Andere Konten auf diesem Gerät (wechsel.js). parkIds = alles, was dort vorkommt. Solche Bilder löscht dropBlobs nie
+let PARK=[],parkIds=new Set;const idsIn=x=>(JSON.stringify(x)?.match(/"[\w.:\/-]{3,140}"/g)||[]).map(i=>i.slice(1,-1)),parkNeu=()=>{parkIds=new Set(idsIn(PARK.map(p=>p.S)))},parkSichern=()=>req(db.transaction('kv','readwrite').objectStore('kv').put(PARK,'park'));
+const freshState=()=>({v:3,lines:false,dots:[],social:freshSocial(),mode:'system',theme:'papier',view:'book',
+  people:SAMPLE_PEOPLE.map(([id,name,col])=>({id,name,col})),
+  albums:SAMPLE_ALBUMS.map(a=>({...a,
+    places:a.places.map(([n,lat,lon,k])=>({n,lat,lon,k})),
+    photos:a.photos.map(([src,t,pi,cap])=>samplePhoto(src,t,a.places[pi][1],a.places[pi][2],cap)),
+    stays:a.stays.map(s=>({...s,id:uid(),photos:s.photos.map(p=>samplePhoto(p))}))})),
+  ticks:structuredClone(SAMPLE_TICKS),sug:freshSug()});
+const samplePhoto=(src,t,lat,lon,cap='')=>({id:src,src,t,lat,lon,cap,land:!PORTRAIT.has(src)});
+// Alles, was von anderen Konten kommt, geht hier durch: Bilder müssen echte Bilder sein, Kennungen haben nur harmlose Zeichen, Zahlen sind Zahlen.
+// So kann niemand über ein Album oder einen Kommentar eigenen Code in die App bringen. Der Server prüft dasselbe noch einmal
+const BILDOK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/,REINK=new Set('id,alb,cover,post,cid,re,u,von,by,src,style,type,k,s,mit,freunde,gr,chefin,wen,ref'.split(',')),REINZ=new Set(['lat','lon','fx','fy','ar']),REINT=new Set(['t','from','to']);
+function rein(x,k='',tief=0){if(tief>9)return null;if(typeof x==='string')return k==='d'?BILDOK.test(x)?x:'':REINK.has(k)?x.replace(/[^\w.:/-]/g,'').slice(0,140):REINT.has(k)?/^[0-9T:. +Z-]{4,40}$/.test(x)?x:'':x.slice(0,3000);
+  if(typeof x==='number')return Number.isFinite(x)?x:0;if(typeof x==='boolean'||x==null)return x??null;if(Array.isArray(x))return x.slice(0,5000).map(y=>rein(y,k,tief+1));if(typeof x!=='object')return null;
+  const o={};for(const n of Object.keys(x)){if(!/^[\w-]{1,60}$/.test(n)||/^(__proto__|constructor|prototype)$/.test(n))continue;const v=x[n];if(REINZ.has(n)&&typeof v!=='number'||REINT.has(n)&&v!=null&&typeof v!=='number'&&typeof v!=='string')continue;o[n]=rein(v,n,tief+1)}return o}
+const url=p=>!p?'':p.src?`img/${p.src}.jpg`:urls[p.id]||'';
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function loadState(){buildFR();
+  try{const o=indexedDB.open('reisealben',1);o.onupgradeneeded=()=>{o.result.createObjectStore('kv');o.result.createObjectStore('blobs')};db=await req(o);
+    S=await req(db.transaction('kv').objectStore('kv').get('state'));firstRun=!S;PARK=await req(db.transaction('kv').objectStore('kv').get('park'))||[];parkNeu();
+    const st=db.transaction('blobs').objectStore('blobs'),[k,b]=await Promise.all([req(st.getAllKeys()),req(st.getAll())]);k.forEach((id,i)=>urls[id]=URL.createObjectURL(b[i]));
+  }catch(e){db=null}
+  S||=freshState();S.sug||=freshSug();migrate();S.dots||=[];S.social||=freshSocial();upgrade();if(OHNE_BEISPIELE)leerStart();S.trash||=[];S.social.posts=S.social.posts.filter(p=>S.albums.some(a=>a.id===p.alb)||S.trash.some(e=>e.a.id===p.alb));
+}
+// Stand von vorher übernehmen: eigene Alben bleiben, Beispielalben werden durch die neuen ersetzt
+function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a=>a.id.startsWith('s-'));S.albums=[...(had?f.albums:[]),...S.albums.filter(a=>!a.id.startsWith('s-'))];
+  for(const a of S.albums)a.style={tagebuch:'magazin',polaroid:'buch',sommer:'ton'}[a.style]||a.style;for(const a of S.albums)for(const p of a.photos){delete p.h;delete p.mean}S.sug=had?f.sug:[];S.theme||='papier';S.v=2;save()}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Saving didn’t work')}},150)}
+// Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)
+function keepNow(){clearTimeout(saveT);return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
+async function putBlob(id,blob,still){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){if(!still)toast('Storage full: the photo only stays until you close the app. Make space',speicherSheet);return false}return true}
+function dropBlobs(photos){for(const p of photos)if(p.tmp)LADE.weg.add(p.id);for(const p of photos)if(!p.src&&!parkIds.has(String(p.id).replace(/-v$/,'')))for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
+const album=id=>S.albums.find(a=>a.id===id)||forEyes(FR.find(a=>a.id===id)),person=id=>S.people.find(p=>p.id===id);
+// Datum
+const D=t=>new Date(t),dayKey=t=>{const d=D(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fmt=(t,o)=>D(t).toLocaleDateString('en-GB',o);
+const kt=p=>p.o??+D(p.t); // Sortierschlüssel: Aufnahmezeit, außer man hat das Bild verschoben
+const sortPhotos=a=>a.photos.sort((x,y)=>kt(x)-kt(y));
+const span=a=>{const p=a.photos,f=a.from||(p[0]&&dayKey(kt(p[0]))),t=a.to||(p.length&&dayKey(kt(p[p.length-1])))||f;return f?[f+'T12:00',t+'T12:00']:null};
+const year=a=>{const s=span(a);return s?D(s[0]).getFullYear():0};
+function dates(a){const s=span(a);if(!s)return a.plan?'Date still open':'No date';const[f,t]=s,long={day:'numeric',month:'long',year:'numeric'};if(a.live)return'Since '+fmt(f,long);if(dayKey(f)===dayKey(t))return fmt(f,long);
+  const same=D(f).getFullYear()===D(t).getFullYear(),sm=same&&D(f).getMonth()===D(t).getMonth();return(sm?D(f).getDate():fmt(f,same?{day:'numeric',month:'long'}:long))+' to '+fmt(t,long)}
+const ar=p=>p.ar||(p.land?1.5:.75);
+const cover=a=>a.own||a.photos.find(p=>p.id===a.cover)||a.photos[0]||a.stays.flatMap(s=>s.photos)[0];
+const pos=a=>a.fy!=null?`object-position:${a.fx}% ${a.fy}%`:'';
+const covImg=(a,cls='',x='')=>{const c=cover(a);return c?`<img class="${cls}" src="${url(c)}" alt="" style="${pos(a)}" ${x}>`:`<span class="${cls} nocov">${IC.photo}</span>`};
+
+// Web-Version für Freunde (github.io): ohne erfundene Freunde, Beispielreisen, Fensterplätze und Mitteilungen. Zum Testen am PC: localStorage globum.leer = 1
+const OHNE_BEISPIELE=location.hostname.endsWith('github.io')||localStorage.getItem('globum.leer')==='1';
+function leerStart(){if(firstRun){S.albums=[];S.ticks={c:{},r:{}};S.sug=[];S.dots=[]}const x=S.social,netz=u=>/^k/.test(u);
+  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>S.albums.some(a=>a.id===id));x.nx=(x.nx||[]).filter(n=>n.k==='jahr'||netz(n.by));
+  if(firstRun)x.posts=[];S.albums=S.albums.filter(a=>!a.id.startsWith('s-'));
+  for(const u in USERS)if(!USERS[u].net)delete USERS[u];FR=[];FPOSTS.length=0;FNOTES.length=0;for(const u in FSTORIES)delete FSTORIES[u]}

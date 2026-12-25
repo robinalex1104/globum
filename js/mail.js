@@ -10,10 +10,10 @@ const codeFehler=r=>r.status===0?MAILWEG:r.status===429?'Zu viele Versuche. Bitt
 const codeFeld=`<label class="f"><span>Code aus der E-Mail</span><input id="mcode" class="inp mcode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" enterkeyhint="done"></label>`;
 
 // Fenster mit Code-Feld. pruefe(code) gibt einen Fehlertext zurück oder '' wenn alles stimmt. Ergebnis: true, oder false beim Schließen
-function codeSheet({titel,text,knopf='Weiter',pruefe,neu}){return new Promise(fertig=>{let ok=false,busy=false,t0=Date.now(),uhr;
+function codeSheet({titel,text,unten='',knopf='Weiter',pruefe,neu}){return new Promise(fertig=>{let ok=false,busy=false,t0=Date.now(),uhr;
   const f=t=>{const e=$('#mcerr',s.el);if(e){e.hidden=!t;e.textContent=t||''}},last=(on,t)=>{busy=on;const b=$('[data-do=go]',s.el);if(b){b.disabled=on;b.textContent=on?'Einen Moment …':knopf}},
     warte=()=>{const b=$('[data-do=neu]',s.el);if(!b)return clearInterval(uhr);const r=60-Math.floor((Date.now()-t0)/1000);b.disabled=r>0;b.textContent=r>0?`Neuer Code in ${r} s`:'Neuen Code schicken'};
-  const s=sheet(titel,`${text}${codeFeld}<small class="rerr" id="mcerr" role="alert" hidden></small><p><button class="pwlost" data-do="neu" disabled></button></p><p class="small">Nichts angekommen? Schau auch im Spam-Ordner nach.</p>`,{
+  const s=sheet(titel,`${text}${codeFeld}<small class="rerr" id="mcerr" role="alert" hidden></small>${unten}<p><button class="pwlost" data-do="neu" disabled></button></p><p class="small">Nichts angekommen? Schau auch im Spam-Ordner nach.</p>`,{
     async go(){if(busy)return;const c=$('#mcode',s.el).value.replace(/\D/g,'');if(c.length<6){f('Der Code hat mindestens 6 Ziffern');return $('#mcode',s.el).focus()}f('');last(true);const e=await pruefe(c,s);last(false);if(!s.el.isConnected)return;if(e){f(e);return}ok=true;s.close()},
     async neu(){if(busy)return;t0=Date.now();warte();const r=await neu();if(!s.el.isConnected)return;if(r.ok){f('');toast('Ein neuer Code ist unterwegs')}else f(mailFehler(r))},
     input(){f('')}},`<button class="btn" data-do="go">${knopf}</button>`);
@@ -30,10 +30,10 @@ async function sbPwSetzen(at,pw){try{const r=await fetch(SUPA.url+'/auth/v1/user
 
 // Zweiter Schritt nach dem Passwort, beim Anmelden (otp) und beim Ändern des Passworts (recover): Code an die Adresse des Kontos.
 // Ergebnis: {r: neue Sitzung} oder {err}. Die Sitzung, die nur mit Passwort entstand, wird vorher beendet und nie gespeichert
-async function mailCode(mail,weg,titel,knopf,satz,los){const neu=()=>sbAuth(weg,weg==='otp'?{email:mail,create_user:false}:{email:mail}),v=await neu(),eben=v.status===429&&/after \d+ sec/i.test(v.msg||'');if(!v.ok&&!eben)return{err:mailFehler(v)};los?.();let r=null;
-  await codeSheet({titel,text:`<p>${eben?`Der letzte Code an <b>${esc(mail)}</b> gilt noch. Gib ihn hier ein.`:satz||`Zur Sicherheit hat ${APPN} einen Code an <b>${esc(mail)}</b> geschickt.`}</p>`,knopf,neu,async pruefe(c){const x=await sbAuth('verify',{type:weg==='otp'?'email':'recovery',email:mail,token:c});if(!x.ok||!x.access_token)return codeFehler(x);r=x;return''}});return r?{r}:{zu:1,err:'Ohne den Code aus der E-Mail geht es nicht weiter'}}
+async function mailCode(mail,weg,titel,knopf,satz,los,vt){const neu=()=>sbAuth(weg,weg==='otp'?{email:mail,create_user:false}:{email:mail}),v=await neu(),eben=v.status===429&&/after \d+ sec/i.test(v.msg||'');if(!v.ok&&!eben)return{err:mailFehler(v)};los?.();let r=null;
+  await codeSheet({titel,text:`<p>${eben?`Der letzte Code an <b>${esc(mail)}</b> gilt noch. Gib ihn hier ein.`:satz||`Zur Sicherheit hat ${APPN} einen Code an <b>${esc(mail)}</b> geschickt.`}</p>`,unten:vt?vtFeld:'',knopf,neu,async pruefe(c,s){const merk=$('#vtja',s.el)?.checked;const x=await sbAuth('verify',{type:weg==='otp'?'email':'recovery',email:mail,token:c});if(!x.ok||!x.access_token)return codeFehler(x);r=x;if(merk&&!await vtNeu(x))toast('Das Gerät ließ sich nicht merken. Beim nächsten Mal kommt wieder ein Code');return''}});return r?{r}:{zu:1,err:'Ohne den Code aus der E-Mail geht es nicht weiter'}}
 const sbEnde=at=>fetch(SUPA.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+at}}).catch(()=>{});
-async function anmeldeCode(r,mail){const an=await mailAn();if(an===false)return{r};await sbEnde(r.access_token);return an===null?{err:MAILWEG}:mailCode(mail,'otp','Code eingeben','Anmelden')}
+async function anmeldeCode(r,mail){const an=await mailAn();if(an===false||an&&await vtDa(r))return{r};await sbEnde(r.access_token);return an===null?{err:MAILWEG}:mailCode(mail,'otp','Code eingeben','Anmelden','',null,1)}
 
 // Zuerst der Code, danach ein eigenes Fenster für das neue Passwort. fertig(passwort, sitzung) erst, wenn es am Server gilt
 async function pwMitCode(mail,fertig,satz,los){const z=await mailCode(mail,'recover','Passwort vergessen?','Weiter',satz,los);if(!z.r)return z;let ok=false,busy=false;const f=t=>{const e=$('#mverr',s.el);e.hidden=!t;e.textContent=t||''};
@@ -65,7 +65,7 @@ async function elternFragen(){const st=await sbRpc('eltern_stand');if(st.ok&&st.
             // Kurz mit dem Zugang der Eltern zustimmen, er wird nicht gespeichert
             try{const q=await fetch(SUPA.url+'/rest/v1/rpc/eltern_ja',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+v.access_token,'content-type':'application/json'},body:JSON.stringify({kind:sbSess?.uid})}),j=await q.json().catch(()=>({}));
               fetch(SUPA.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+v.access_token}}).catch(()=>{});
-              return q.ok&&j.status===200?'':(j.fehler||'Die Zustimmung ließ sich nicht speichern')+'. Bitte fordere einen neuen Code an'}catch(e){return MAILWEG}}});fertig(ok)}},'<button class="btn" data-do="go">Code schicken</button>');
+              return q.ok&&j.status===200?'':((SPRACHE==='en'?enFehl(j.fehler):j.fehler)||'Die Zustimmung ließ sich nicht speichern')+'. Bitte fordere einen neuen Code an'}catch(e){return MAILWEG}}});fertig(ok)}},'<button class="btn" data-do="go">Code schicken</button>');
     s.onclose=()=>{if(!weiter)fertig(false)}})}
 // Der Server lässt ein Konto unter ELTERNAGE ohne Zustimmung nicht zu (Antwort eltern:true bei hallo)
 let elternOffen=false;async function elternNoetig(){if(elternOffen||$('.intro'))return;elternOffen=true;try{if(await elternFragen()){X().me.legal={...(X().me.legal||{}),eltern:2};save();netInit();toast('Danke, die Zustimmung ist gespeichert')}else toast('Ohne Zustimmung bleibst du vom Server getrennt. Du findest das beim nächsten Start wieder')}finally{elternOffen=false}}

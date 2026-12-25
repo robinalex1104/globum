@@ -1,0 +1,48 @@
+// Album als PDF (Robin, 25.12.2026): zum Ausdrucken und Verschenken. Ohne Bibliothek: Jede Seite wird gemalt und als Bild ins PDF gelegt, 200 Punkte je Zoll
+// Bilder werden nie beschnitten. Von Videos kommt das Standbild hinein
+function pdfNeu(titel,wPt,hPt){const T=[],pos=[];let gr=0,n=2;const enc=new TextEncoder,put=x=>{const b=typeof x==='string'?enc.encode(x):x;T.push(b);gr+=b.size??b.length},obj=(i,...x)=>{pos[i]=gr;put(`${i} 0 obj\n`);x.forEach(put);put('\nendobj\n')},seiten=[];
+  put('%PDF-1.4\n%\u00e2\u00e3\n');const hex=[...('\ufeff'+titel)].flatMap(c=>c.length>1?[c.charCodeAt(0),c.charCodeAt(1)]:[c.charCodeAt(0)]).map(c=>c.toString(16).padStart(4,'0')).join('');
+  return{get zahl(){return seiten.length},seite(jpg,w,h){const s=++n,c=++n,b=++n,z=`q ${wPt} 0 0 ${hPt} 0 0 cm /B Do Q`;seiten.push(s);
+    obj(s,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${wPt} ${hPt}]/Resources<</XObject<</B ${b} 0 R>>>>/Contents ${c} 0 R>>`);obj(c,`<</Length ${z.length}>>\nstream\n${z}\nendstream`);
+    obj(b,`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.size}>>\nstream\n`,jpg,'\nendstream')},
+  ende(){const i=++n;obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${seiten.length}/Kids[${seiten.map(s=>s+' 0 R').join(' ')}]>>`);obj(i,`<</Title<${hex}>/Producer(Globum)>>`);const x=gr;
+    put(`xref\n0 ${n+1}\n0000000000 65535 f \n${Array.from({length:n},(_,k)=>String(pos[k+1]).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${n+1}/Root 1 0 R/Info ${i} 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(T,{type:'application/pdf'})}}}
+// toBlob wartet in Chrome je Seite rund eine Sekunde auf Leerlauf, toDataURL ist sofort fertig
+const pdfJpg=c=>{const s=atob(c.toDataURL('image/jpeg',.88).split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);return new Blob([u])};
+const PDFF={a4:['A4 portrait',1654,2339,595.28,841.89],qu:['Square',1654,1654,595.28,595.28]},PDFT='#25303f',PDFS='#6d7683',PDFR=120;
+// Alle Aufteilungen von n Bildern in Zeilen
+const PDFZ=n=>n?Array.from({length:Math.min(3,n)},(_,i)=>PDFZ(n-i-1).map(r=>[i+1,...r])).flat():[[]];
+// Wie viele der nächsten Bilder kommen auf die Seite und wie? Gesucht ist die Aufteilung, die den Platz am besten füllt. v = Verhältnis Breite zu Höhe, t = Höhe der Bildtexte
+function pdfPlan(v,t,W,H,G,vor){let best=null;for(let n=1;n<=Math.min(4,v.length);n++)for(const r of PDFZ(n)){let i=0,h=0,min=1e9;const z=r.map(k=>{const l=v.slice(i,i+k),x=Math.max(...t.slice(i,i+k)),o={i,k,h:(W-G*(k-1))/l.reduce((a,b)=>a+b,0),t:x};i+=k;h+=o.h+x;return o});h+=G*(r.length-1);const fest=G*(r.length-1)+z.reduce((a,o)=>a+o.t,0),k=Math.min(1,(H-fest)/(h-fest));if(k<=.2)continue;
+      let fl=0;for(const o of z){min=Math.min(min,o.h*k);fl+=o.h*k*W*k}const wert=fl/(W*H)-(min<H*.2?.35:0)-(vor===r.join()?.14:0)-(n===1&&v[0]>1.15?.12:0);if(!best||wert>best.wert)best={wert,n,z,k,r:r.join()}}
+  return best}
+async function pdfBauen(a,{form='a4',nur=false},on,ab){const[,W,H,wp,hp]=PDFF[form],P=pdfNeu(a.title,wp,hp),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),T='"Schibsted Grotesk"',X='Figtree, sans-serif',B=W-2*PDFR;
+  await Promise.all([document.fonts.load(`700 90px ${T}`),document.fonts.load('500 40px Figtree')]).catch(()=>{});
+  const l=[...a.photos].sort((x,y)=>kt(x)-kt(y)).filter(p=>!nur||p.fav),bild=async p=>{const b=await(await fetch(url(p))).blob();return createImageBitmap(b,{resizeWidth:1654,resizeQuality:'high'})},
+    leer=()=>{g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textAlign='left';g.textBaseline='alphabetic';g.letterSpacing='0px'},fertig=async()=>P.seite(pdfJpg(c),W,H),
+    zeilen=(t,b,max)=>{const o=[];let z='';for(let w of String(t).split(/\s+/)){while(g.measureText(w).width>b){let k=w.length;while(k>1&&g.measureText(w.slice(0,k)).width>b)k--;if(z){o.push(z);z=''}o.push(w.slice(0,k));w=w.slice(k)}const n=z?z+' '+w:w;if(g.measureText(n).width>b){o.push(z);z=w}else z=n}if(z)o.push(z);if(o.length>max){o.length=max;o[max-1]=o[max-1].replace(/.{0,2}$/,'')+' …'}return o};
+  // Titelseite
+  leer();const cv=cover(a);if(cv){const b=await bild(cv),k=Math.max(W/b.width,H/b.height),x=(a.fx??50)/100,y=(a.fy??50)/100;g.drawImage(b,(W-b.width*k)*x,(H-b.height*k)*y,b.width*k,b.height*k);b.close();const s=g.createLinearGradient(0,H*.45,0,H);s.addColorStop(0,'rgba(8,12,20,0)');s.addColorStop(1,'rgba(8,12,20,.82)');g.fillStyle=s;g.fillRect(0,0,W,H)}
+  {const f=cv?'#fff':PDFT;let fs=150,z;do{g.font=`700 ${fs}px ${T}`;g.letterSpacing=-fs*.025+'px';z=zeilen(a.title,B,9);fs-=8}while(z.length>3&&fs>70);g.fillStyle=f;let y=H-PDFR-90-(z.length-1)*(fs+8)*1.04;for(const t of z){g.fillText(t,PDFR,y);y+=(fs+8)*1.04}g.letterSpacing='0px';g.font=`500 46px ${X}`;g.fillText(dates(a),PDFR,H-PDFR+4)}
+  await fertig();
+  // Karte mit den Stationen
+  if(!a.ev&&a.places.length&&WORLD.length){await Promise.all([...new Set(a.places.map(p=>p.k))].filter(Boolean).slice(0,8).map(loadLand)).catch(()=>{});leer();const h=form==='a4'?B*1.12:B*.72,m=mapTile(a,false,{W:B,H:h});g.save();g.beginPath();g.roundRect(PDFR,PDFR,B,h,36);g.clip();g.drawImage(m,PDFR,PDFR,B,h);g.restore();
+    let y=PDFR+h+110;g.fillStyle=PDFT;g.font=`700 76px ${T}`;g.fillText(a.places.length===1?'I was here':'My route',PDFR,y);y+=76;g.font=`500 42px ${X}`;const st=a.places.map(p=>p.n).filter((n,i,x)=>n!==x[i-1]).join('  ·  ');for(const t of zeilen(st,B,Math.max(1,Math.floor((H-PDFR-y-60)/60)))){g.fillText(t,PDFR,y);y+=60}
+    g.fillStyle=PDFS;g.fillText([a.places.length===1?'1 stop':a.places.length+' stops',cnt(l)].join(', '),PDFR,Math.min(H-PDFR,y+14));await fertig()}
+  // Bilder
+  const oben=PDFR+70,Hb=H-oben-PDFR-50,G=34,puf=[],txt=p=>{const t=[p.cap].filter(Boolean)[0];return t?String(t):''};let i=0,vor='',seite=P.zahl;
+  try{while(i<l.length||puf.length){if(ab())return null;while(puf.length<4&&i<l.length){const p=l[i++];try{puf.push([p,await bild(p)])}catch(e){}}if(!puf.length)break;
+    g.font=`500 34px ${X}`;const plan=pdfPlan(puf.map(([,b])=>b.width/b.height),puf.map(([p])=>txt(p)?104:0),B,Hb,G,vor),nimm=puf.splice(0,plan.n);vor=plan.r;leer();seite++;
+    const p0=nimm[0][0],p1=nimm.at(-1)[0],tag=t=>fmt(t,{day:'numeric',month:'long',year:'numeric'}),ort=p0.lat!=null&&a.places.length?nearest(a,p0)?.n:'';g.fillStyle=PDFS;g.font=`500 34px ${X}`;
+    if(p0.t){const d=dayKey(p0.t)===dayKey(p1.t)?tag(p0.t):`${fmt(p0.t,{day:'numeric',month:'long'})} to ${tag(p1.t)}`;g.fillText([d,ort].filter(Boolean).join('  ·  '),PDFR,PDFR+14)}g.textAlign='right';g.fillText(String(seite),W-PDFR,H-PDFR+30);g.textAlign='left';
+    const hoch=plan.z.reduce((s,z)=>s+z.h*plan.k+z.t,0)+G*(plan.z.length-1);let y=oben+Math.max(0,(Hb-hoch)/2);
+    for(const z of plan.z){const h=z.h*plan.k,l2=nimm.slice(z.i,z.i+z.k),br=l2.reduce((s,[,b])=>s+b.width/b.height*h,0)+G*(z.k-1);let x=PDFR+(B-br)/2;for(const[p,b]of l2){const w=b.width/b.height*h;g.drawImage(b,x,y,w,h);if(txt(p)){g.fillStyle=PDFT;g.font=`500 34px ${X}`;zeilen(txt(p),w,2).forEach((t,k)=>g.fillText(t,x,y+h+46+k*42))}x+=w+G}y+=h+z.t+G}
+    nimm.forEach(([,b])=>b.close());await fertig();on((i-puf.length)/l.length);await new Promise(r=>setTimeout(r))}}finally{puf.forEach(([,b])=>b.close());c.width=c.height=1}
+  return P}
+function pdfSheet(a){let form='a4',nur=false,lauf=0,blob=null,n=0;const fav=a.photos.filter(p=>p.fav).length,name=fileName(a.title)+'.pdf',teil=()=>{try{return!HDAT()&&navigator.canShare?.({files:[new File([blob],name,{type:'application/pdf'})]})}catch(e){return false}};
+  const seg=(k,o,w)=>`<div class="seg">${o.map(([v,t])=>`<button class="${v===w?'on':''}" data-do="${k}|${v}" aria-pressed="${v===w}">${t}</button>`).join('')}</div>`;
+  const draw=()=>{if(blob){s.draw(`<div class="holok" role="status"><i>${IC.ok}</i><b>${n} pages, ${grText(blob.size)}</b><p>Your album is ready. You can print it at home or send it to a copy shop.</p></div>`);return s.foot(`${teil()?'<button class="btn ghost" data-do="raus">Share</button>':''}<button class="btn" data-do="sich">Save</button>`)}
+    s.draw(`<p>Cover, ${a.ev||!a.places.length?'':'map '}${a.ev||!a.places.length?'':'and '}all photos with your texts, ready to print.${a.photos.some(isVid)?' Videos are included as a still image.':''}</p><div class="f"><span>Format</span>${seg('form',Object.entries(PDFF).map(([k,v])=>[k,v[0]]),form)}</div>${fav&&fav<a.photos.length?`<div class="f"><span>Photos</span>${seg('nur',[['0',`All ${a.photos.length}`],['1',fav===1?'1 favourite':fav+' favourites']],nur?'1':'0')}</div>`:''}`);s.foot('<button class="btn" data-do="go">Create PDF</button>')};
+  const s=sheet('As a PDF','',{form(k){form=k;draw()},nur(k){nur=k==='1';draw()},sich(){return saveFile(name,blob)},raus(){navigator.share({files:[new File([blob],name,{type:'application/pdf'})],title:a.title}).catch(e=>{if(e.name!=='AbortError')toast('Sharing didn’t work')})},
+    async go(){const m=++lauf;s.draw(`<div class="prgbox"><b class="przahl">0 %</b><div class="pbar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="prwas" role="status">Designing pages …</p></div>`);s.foot('<button class="btn ghost" data-do="close">Cancel</button>');
+      try{const P=await pdfBauen(a,{form,nur},x=>{const z=Math.round(x*100);if(m!==lauf||!s.el.isConnected)return;$('.przahl',s.el).textContent=z+' %';$('.pbar i',s.el).style.width=z+'%';$('.pbar',s.el).setAttribute('aria-valuenow',z)},()=>m!==lauf);if(!P||m!==lauf)return;n=P.zahl;blob=P.ende()}catch(e){console.error(e);toast('The PDF couldn’t be created')}if(s.el.isConnected)draw()}},' ');s.onclose=()=>{lauf++};draw()}

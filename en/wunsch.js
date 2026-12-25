@@ -1,0 +1,13 @@
+// Wunschziele (Robin, 25.12.2026): Orte, an die man noch möchte. S.wunsch = [{n,lat,lon,k,area,t}], bleibt auf dem Gerät und steckt in der Sicherung
+const WU=()=>S.wunsch||=[],wunschVon=p=>WU().find(q=>q.n===p.n&&km(q,p)<2);
+// Geschafft = Album mit Bildern in der Nähe, bei ganzen Ländern: Land besucht
+const wunschDa=p=>istLand(p)?!!seenC[p.k]:S.albums.some(a=>!a.ev&&!upc(a)&&a.photos.length&&a.places.some(q=>km(q,p)<30));
+function wunschNeu(p){if(wunschVon(p))return toast(`${p.n} is already on your list`);WU().push({n:p.n,lat:p.lat,lon:p.lon,k:p.k,...(p.area?{area:p.area}:{}),t:Date.now()});wunschStand();toast(`${p.n} is now a dream destination`)}
+function wunschWeg(p){const w=wunschVon(p);if(!w)return;S.wunsch=WU().filter(q=>q!==w);wunschStand();toast(`${w.n} is off the list. Tap to bring it back`,()=>{if(!wunschVon(w)){WU().push(w);wunschStand()}})}
+function wunschStand(){save();routeKey='';if(map)drawPins();drawChips();if(tab==='profil'&&ptab==='saved')drawPBody();$$('#sheets>.back').forEach(e=>e.wunsch?.())}
+const wunschListe=()=>{const l=[...WU()].sort((a,b)=>b.t-a.t),z=(p,da)=>`<div class="li wzl${da?' da':''}"><button data-act="wzkarte|${p.t}">${da?IC.ok:IC.flag}<span>${esc(p.n)}<small class="small">${da?'Made it':esc(placeSub(p))}</small></span></button><button class="x" data-act="wzweg|${p.t}" aria-label="Remove ${esc(p.n)}">${IC.x}</button></div>`,da=l.filter(wunschDa),off=l.filter(p=>!da.includes(p));
+  return(off.length?`<div class="list">${off.map(p=>z(p)).join('')}</div>`:'')+(da.length?`<div class="f"><span>Already been there</span><div class="list">${da.map(p=>z(p,1)).join('')}</div></div>`:'')};
+function wunschSheet(){const draw=()=>s.draw(WU().length?wunschListe():'<p>Where else would you like to go? Collect cities, countries and sights here. They appear as little flags on your map and tick themselves off as soon as you have an album from there.</p>');
+  const s=sheet('Dream destinations','',{neu(){placePicker(wunschNeu,'Where would you like to go?')}},`<button class="btn" data-do="neu">${IC.plus}Add destination</button>`);s.el.wunsch=draw;draw()}
+const wunschMarken=()=>{for(const p of WU())if(!wunschDa(p))L.marker([p.lat,p.lon],{keyboard:false,title:'Dream destination: '+p.n,icon:fahneIcon(Date.now()-p.t<1500)}).on('click',()=>placeCard(p)).addTo(routes)};
+Object.assign(PLACT,{wunsch:()=>wunschSheet(),wzneu:()=>placePicker(wunschNeu,'Where would you like to go?'),wzweg(t){const p=WU().find(p=>p.t===+t);if(p)wunschWeg(p)},wzkarte(t){const p=WU().find(p=>p.t===+t);if(!p)return;$$('#sheets>.back').forEach(e=>e.closeMe?.());if(tab!=='karte')showTab('karte');setTimeout(()=>placeCard(p,true),260)}});

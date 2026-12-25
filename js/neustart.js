@@ -2,7 +2,7 @@
 // Alle Bilder und Videos vom Gerät nehmen, auch aus Papierkorb, Entwurf, Fensterplatz und Chats. Die genannten Bilder bleiben
 function dateienWeg(...bleibt){const da=new Set(bleibt.filter(Boolean).flatMap(b=>[b.id,b.org?.id]));dropDraft();dropBlobs(S.albums.flatMap(a=>a.photos));dropBlobs(Object.keys(urls).filter(k=>!da.has(k.replace(/-v$/,''))).map(id=>({id})))}
 // Neuer leerer Stand. Einstellungen bleiben alle, es fallen nur die hier genannten Inhalte weg
-function leererStand(){const x=X(),n=x.net,s={...S,albums:[],trash:[],people:[],ticks:{c:{},r:{}},sug:[],dots:[],wunsch:[]};for(const k of['draft','jahre','sichT','umz','tipp'])delete s[k];
+function leererStand(){const x=X(),n=x.net,s={...S,albums:[],trash:[],people:[],ticks:{c:{},r:{}},sug:[],dots:[],wunsch:[]};for(const k of['draft','jahre','sichT','umz','tipp','auto'])delete s[k];
   const social={me:x.me,friends:[],req:[],sent:[],posts:[],react:{},comm:{},saved:[],seen:{},stories:[],read:[],inv:[],nx:[],chats:{}};for(const k of['block','hinwWeg','warn','avNeu','fbq'])if(x[k]!==undefined)social[k]=x[k];
   if(n){social.net={id:n.id,seq:n.seq,albums:[],posts:[],users:{},filmNach:1};for(const k of['handle','avS','einfS','kl'])if(n[k]!==undefined)social.net[k]=n[k];for(const u of x.block||[])if(n.users?.[u])social.net.users[u]=n.users[u]}
   s.social=social;return s}

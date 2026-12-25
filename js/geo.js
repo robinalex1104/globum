@@ -1,6 +1,6 @@
 // Karten-, Orts- und Länderdaten
 const LAND={};let C=[],CBY={},WORLD=[],LAKES=[],CITIES=[],REG=[],REGBY={},regReady;
-const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+const getJSON=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()}).then(j=>SPRACHE==='en'?enDaten(u,j):j);
 const ringsOf=f=>f.geometry?(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.type==='MultiPolygon'?f.geometry.coordinates:[]):[];
 const feats=t=>topojson.feature(t,Object.values(t.objects)[0]).features.map(f=>{let b=[180,90,-180,-90];for(const p of ringsOf(f))for(const[x,y]of p[0]){if(x<b[0])b[0]=x;if(y<b[1])b[1]=y;if(x>b[2])b[2]=x;if(y>b[3])b[3]=y}f.b=b;return f});
 const inRing=(r,x,y)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const[a,b]=r[i],[p,q]=r[j];if(b>y!==q>y&&x<(p-a)*(y-b)/(q-b)+a)c=!c}return c};
