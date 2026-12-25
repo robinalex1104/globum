@@ -656,3 +656,6 @@ html{touch-action:pan-x pan-y}
 /* Filter auf der Karte: nie zur Seite wischen, was nicht passt, kommt in die nächste Zeile */
 .kchips{flex-wrap:wrap;overflow:visible}.kchips .chip{max-width:100%}.chip.kart{display:inline-grid;justify-items:center}.kart span{grid-area:1/1;display:inline-flex;align-items:center;gap:7px;visibility:hidden}.kart .da{visibility:visible}
 @media(max-width:389px){.kchips{gap:6px}.kchips .chip{padding:0 11px;gap:5px}}@media(max-width:345px){.kchips .chip{padding:0 8px;font-size:14px}}
+
+/* Rückblick bis zum unteren Bildschirmrand (randlos in jahrschau.js), nur in der Android-App */
+.rlos .jsp{padding-bottom:calc(74px + var(--ru))}.rlos .jsp.js-film{padding-bottom:0}.rlos .jsp.js-ende{padding-bottom:calc(20px + var(--ru))}.rlos .jswf{margin-bottom:calc(-74px - var(--ru))}.rlos .jshin{bottom:calc(12px + var(--ru))}.rlos .jsort{bottom:calc(16px + var(--ru))}.rlos .js-film .jsfb{padding-bottom:calc(62px + var(--ru))}.rlos .jsrec .js-film .jsfb{padding-bottom:calc(34px + var(--ru))}.rlos .edfest .edbar{bottom:var(--ru)}.rlos #sheets .sheet{padding-bottom:var(--ru)}
