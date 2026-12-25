@@ -1,0 +1,19 @@
+// Geführter Umzug (Robin, 25.12.2026), Knopf unter der Anleitung „Auf ein neues Handy umziehen“. S.umz = {r:'alt'|'neu', t: Beginn, ok:{Schritt:1}}
+// Was die App selbst erkennt, hakt sie selbst ab: angemeldet, gesichert, eingespielt
+function umzugSheet(){let alt='';const U=()=>S.umz||={r:'',t:Date.now(),ok:{}},zahl=()=>{const l=sichAlben();return`<b>${l.length===1?'1 Album':l.length+' Alben'}</b> mit <b>${cnt(Array(l.reduce((n,a)=>n+a.photos.length,0)))}</b>`};
+  const SCHR={alt:()=>[
+    ['sich','Alben sichern',`Auf diesem Handy liegen ${zahl()}. Sicher sie als Datei.`,(S.sichT||0)>U().t,['Jetzt sichern','sich']],
+    ['weg','Dateien aufs neue Handy bringen',`${HDAT()?'Sie liegen in deinen Downloads im Ordner „Globum“.':'Sie heißen „Globum-Sicherung“ und liegen meist in deinen Downloads.'} Am einfachsten geht es über deinen Cloud-Speicher oder mit Quick Share, beim iPhone mit AirDrop.`,0,['Erledigt','ok|weg']],
+    ['auf',`${APPN} auf dem neuen Handy öffnen`,`Scann diesen Code mit der Kamera des neuen Handys. Melde dich dort an und öffne <b>Pass, Einstellungen, Hilfe, Auf ein neues Handy umziehen</b>.<canvas class="qrc klein" data-qr="${GLOBUM_LINK}"></canvas>`,0,['Erledigt','ok|auf']],
+    ['zahl','Vergleichen',`Auf dem neuen Handy müssen genauso viele Alben und Bilder ankommen: ${zahl()}. Lösch ${APPN} hier erst, wenn das stimmt.`,0,['Stimmt überein','ok|zahl']]],
+   neu:()=>[
+    ['an','Anmelden',supaOn()?`Du bist als <b>@${esc(X().me.handle||'')}</b> angemeldet. Ist das dasselbe Konto wie auf dem alten Handy? Dann sind deine Freunde schon da.`:'Melde dich mit derselben E-Mail-Adresse und demselben Passwort an wie auf dem alten Handy.',supaOn()],
+    ['hol','Sicherung einspielen','Wähl alle Dateien auf einmal aus, die du vom alten Handy herübergebracht hast.',0,['Dateien auswählen','hol']],
+    ['zahl','Vergleichen',`Hier liegen jetzt ${zahl()}. Steht auf dem alten Handy dasselbe? Dann ist der Umzug geschafft.`,0,['Stimmt überein','ok|zahl']]]};
+  const draw=()=>{const u=U();if(!u.r){s.title('Umziehen');s.draw(`<p>${APPN} führt dich Schritt für Schritt. Nimm am besten beide Handys zur Hand.</p><p><b>Welches Handy ist das hier?</b></p><div class="list"><button class="li" data-do="r|alt">${IC.phone||IC.box}<span>Mein altes Handy<small class="small">Hier liegen meine Alben</small></span>${IC.next}</button><button class="li" data-do="r|neu">${IC.down}<span>Mein neues Handy<small class="small">Hier sollen sie hin</small></span>${IC.next}</button></div>`);return s.foot('')}
+    const l=SCHR[u.r]().map(x=>[...x.slice(0,3),!!(x[3]||u.ok[x[0]]),x[4]]),n=l.findIndex(x=>!x[3]);s.title(u.r==='alt'?'Altes Handy':'Neues Handy');
+    s.draw(`<ol class="umz">${l.map(([k,t,x,ok,b],i)=>`<li class="${ok?'ok':i===n?'an':''}"><i>${ok?IC.ok:i+1}</i><div><b>${t}</b>${i===n?`<p>${x}</p>${b?`<button class="btn" data-do="${b[1]}">${b[0]}</button>`:''}`:''}</div></li>`).join('')}</ol>${n<0?`<div class="holok" role="status"><i>${IC.ok}</i><b>${u.r==='alt'?'Hier ist alles erledigt':'Umzug geschafft'}</b><p>${u.r==='alt'?'Warte mit dem Löschen lieber noch ein paar Tage.':'Benutz dein Konto ab jetzt nur noch auf diesem Handy. Chats ziehen nicht mit um.'}</p></div>`:''}`);
+    for(const c of $$('[data-qr]',s.el))qrMal(c,c.dataset.qr);s.foot(n<0?'<button class="btn" data-do="ende">Fertig</button>':'<button class="btn ghost" data-do="neu">Von vorn</button>')};
+  const s=sheet('Umziehen','',{r(k){S.umz={r:k,t:Date.now(),ok:{}};save();draw()},sich(){sicherSheet()},hol(){holErg=null;holSheet()},ok(k){U().ok[k]=1;save();draw()},neu(){delete S.umz;save();draw()},ende(){delete S.umz;save();s.close()}});
+  // Schritte, die in einem anderen Fenster passieren
+  const uhr=setInterval(()=>{if(!s.el.isConnected)return clearInterval(uhr);const u=U();if(u.r==='neu'&&holErg&&!holErg.teil&&!u.ok.hol){u.ok.hol=1;save()}const z=[u.r,JSON.stringify(u.ok),S.sichT,supaOn(),sichAlben().length].join();if(z!==alt){alt=z;draw()}},600);draw()}

@@ -3,7 +3,7 @@
 const SICHMAX=15e7,SICHTYP=/^(image\/(jpeg|png|webp|heic|avif|gif)|video\/(mp4|webm|quicktime))$/;
 const sichAlben=()=>S.albums.filter(a=>!a.id.startsWith('s-')&&!a.owner);
 const sichFotos=a=>[...a.photos,...(a.own?[a.own]:[]),...(a.stays||[]).flatMap(x=>x.photos||[])].filter(p=>p&&!p.src),sichAlles=a=>[...sichFotos(a),...(a.film?[a.film]:[])],sichJahr=()=>Object.values(S.jahre||{}).map(j=>j.film).filter(Boolean);
-function sichStand(){const l=sichAlben();return{art:'globum-sicherung',v:1,t:Date.now(),albums:l,jahre:S.jahre||{},people:S.people.filter(p=>l.some(a=>a.people?.includes(p.id)))}}
+function sichStand(){const l=sichAlben();return{art:'globum-sicherung',v:1,t:Date.now(),albums:l,jahre:S.jahre||{},wunsch:S.wunsch||[],people:S.people.filter(p=>l.some(a=>a.people?.includes(p.id)))}}
 // Neue eigene Bilder seit der letzten Sicherung. In jeder Kennung (uid) steckt hinten die Zeit, zu der sie entstanden ist
 const idZeit=i=>{const t=parseInt(String(i).slice(-8),36);return t>17e11&&t<Date.now()+DAY?t:0},sichNeu=()=>sichAlben().flatMap(a=>a.photos).filter(p=>!p.src&&!p.by&&idZeit(p.id)>(S.sichT||0)).length;
 // iPhone im Browser: Safari räumt auf, wenn man eine Seite länger nicht öffnet. Vom Home-Bildschirm gestartet bleibt alles liegen
@@ -39,6 +39,7 @@ async function sichHol(fs,sag){const lies=async f=>{const z=await JSZip.loadAsyn
   const jung=[...gruppen.values()].map(g=>g.j).sort((a,b)=>b.t-a.t),weg=new Set((S.trash||[]).map(e=>e.a.id)),neu=[],dazu=[];
   for(const j of jung)for(const a of rein(j.albums)){if(!a||!a.id||!Array.isArray(a.photos)||!Array.isArray(a.places)||weg.has(a.id)||neu.some(x=>x.id===a.id))continue;if(j!==jung[0]&&jung[0].t>j.t&&!jung[0].albums.some(x=>x.id===a.id))continue;const da=album(a.id);if(!da)neu.push(a);else if(!da.owner){// Kam das Album aus einer älteren Sicherung (a.siT), bringt eine jüngere die Bilder mit, die danach entstanden sind
     if(da.siT&&j.t>da.siT){const hat=new Set([...da.photos,...(da.sfehl||[])].map(p=>p.id)),mehr=a.photos.filter(p=>p?.id&&!hat.has(p.id));if(mehr.length)da.sfehl=[...(da.sfehl||[]),...mehr];da.siT=j.t}if(da.sfehl?.length&&!dazu.includes(da))dazu.push(da)}}
+  for(const p of rein(jung[0].wunsch||[]))if(p&&typeof p.n==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&!wunschVon(p))WU().push({n:p.n.slice(0,60),lat:p.lat,lon:p.lon,k:p.k,...(p.area?{area:String(p.area)}:{}),t:+p.t||Date.now()+WU().length});save();
   if(!neu.length&&!dazu.length)return'Alle Alben aus dieser Sicherung sind schon da.';
   const J=rein(jung[0].jahre||{}),jfilm=[];for(const y in J)if(/^\d{4}$/.test(y)&&!S.jahre?.[y]&&J[y]&&typeof J[y]==='object')jfilm.push(y);
   const soll=new Set([...neu.flatMap(sichAlles),...dazu.flatMap(a=>a.sfehl),...jfilm.map(y=>J[y].film).filter(Boolean)].flatMap(p=>[p.id,p.id+'-v']));let i=0,voll=false;
