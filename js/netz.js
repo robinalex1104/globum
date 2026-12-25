@@ -85,7 +85,7 @@ async function netPost(p){if(!S.netOn||!NETP())return;const a=album(p.alb);if(!a
   if(a.own){const d=await netThumb(a.own);if(d)album_.own={id:netGid(a.own.id),d,cap:'',land:!!a.own.land,ar:a.own.ar};if(a.fy!=null)Object.assign(album_,{fx:a.fx,fy:a.fy})}
   const r=await netTun('beitrag',null,{id:post.id,album:{...album_,photos:out},post,...(p.gr?{gr:p.gr}:{}),...(p.nurAn?{nur:p.nurAn}:p.only?{nur:X().friends.filter(isNet)}:{})});if(r?.ok&&NSV>=3){for(const x of rest)aufDazu({a:'bild',alb:a.id,p:x.id,id:netGid(x.id),ort:post.id});for(const x of wahl)if(isVid(x)&&!x.src)aufDazu({a:'film',alb:a.id,p:x.id,id:netGid(x.id),ort:post.id});save()}
   if(r?.ok&&NSV>=3&&rest.length)toast(`Verschickt. ${rest.length===1?'Ein weiteres Bild folgt':rest.length+' weitere Bilder folgen'}, lass ${APPN} so lange offen`);else if(r?.ok&&!p.gr&&!p.nurAn)r.an?toast(`An ${r.an} ${r.an===1?'Freund':'Freunde'} verschickt`):toast('Du hast hier noch keine Freunde. Lade jemanden ein',freundeHin)}
-async function netGone(){if(S.netOn&&NETP())await netCall('weg',{id:NETP().id})}
+async function netGone(){if(S.netOn&&NETP())return netCall('weg',{id:NETP().id})}
 
 // Bestehende Knöpfe umleiten, wenn es um ein Konto im Netz geht
 (()=>{const add=SACT.addu,st=SACT.stampit,ans=answerReq;

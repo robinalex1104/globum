@@ -90,7 +90,7 @@ function loginScreen(vor){const me=X().me,war=!!me.out,el=document.createElement
     if(x.err){const hier=war&&me.pwh&&[me.email,me.handle].some(k=>(k||'').toLowerCase()===ken);
       if(x.netz&&hier&&await pwHash(pw)===me.pwh){done();if(supaReady())setTimeout(()=>sheet('Nicht mit dem Server verbunden','<p>Du bist nur auf diesem Gerät angemeldet, weil gerade keine Verbindung besteht.</p><p class="small">Nachrichten und Reisen von Freunden kommen erst wieder an, wenn du dich abmeldest und neu anmeldest.</p>',{},'<button class="btn" data-do="close">Verstanden</button>'),400);return}
       fehler(x.err);return $('#lpw',el).focus()}
-    const gleich=(me.email||'').toLowerCase()===x.mail.toLowerCase();if(!gleich&&!await fremdesKonto(x.mail)){sbKeep(null);return}
+    const gleich=(me.email||'').toLowerCase()===x.mail.toLowerCase();if(typeof kontoWechsel==='function'&&parkVon(x.r.user?.id)){const p=parkVon(x.r.user.id);p.S.social.me.out=0;p.S.intro=1;const f=await kontoWechsel({uid:p.uid,S:p.S,sess:{...sbSess}});if(f)fehler(f);return}if(!gleich&&!await fremdesKonto(x.mail)){sbKeep(null);return}
     // Kein Profil am Server oder nicht abrufbar, und auch hier keins: kurz ergänzen
     if(!x.konto&&!(gleich&&me.handle&&me.handle!=='dein.name')){el.remove();return intro({reg:1,neu:1,mail:x.mail,pw})}
     const k=x.konto;X().me={...(gleich?me:MENEU()),...(k?{name:k.name,handle:k.handle,bio:k.bio||'',open:!!k.offen,born:k.geburt||(gleich?me.born:'')}:{}),email:x.mail,google:false,pwh:await pwHash(pw),out:0};S.intro=1;if(!gleich)S.heim=null;if(k&&'einfach'in k)S.einfach=k.einfach?1:0;if(k?.bild&&!X().me.av)await avVomServer(k.bild);supaStart(x.r);if(!ausManager)pwMerken(x.mail,pw);done()};

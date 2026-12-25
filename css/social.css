@@ -630,3 +630,5 @@ html{touch-action:pan-x pan-y}
 .jsnacht{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}.jsch:not(.jsfilmda) .jsp.js-film{background:none}.jsp.js-film>div{opacity:0}.jsfilmda .jsp.js-film>div{opacity:1;transition:opacity .7s .45s}
 /* Gesperrtes Konto */
 .sperrk{max-width:520px;margin:0 auto;padding:22px 18px 40px;display:grid;gap:16px;text-align:left}.sperrk h2{font-size:26px;margin:0}.sperrk h3{margin:0 0 6px;font-size:18px}.sperrk p{margin:0}.sperrk .warng{margin:0}.sperri{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--card);color:var(--pin)}.sperri svg{width:28px;height:28px}.sperra{display:grid;gap:10px;padding:16px;border-radius:18px;background:var(--card)}.sperra h3{margin:0}.sperra blockquote{margin:0;padding:12px 14px;border-radius:12px;background:var(--paper);overflow-wrap:anywhere;white-space:pre-line}.sperra blockquote small{display:block;margin-top:8px}.sperrw{overflow-wrap:anywhere;white-space:pre-line}
+.sperrl{overflow-wrap:anywhere;white-space:normal}
+.nullu{margin:0;padding-left:1.2em;display:grid;gap:6px}

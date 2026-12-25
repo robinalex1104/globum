@@ -32,6 +32,7 @@ async function supaCall(path,body){
   if(path.startsWith('post?')){const a={nach:+new URLSearchParams(path.slice(5)).get('nach')||0},r=await sbRpc('abholen',{...a,dazu:netKennt()});return r.status===404?sbRpc('abholen',a):r}
   if(path==='tun')return sbRpc('tun',{typ:body.typ,an:body.an||null,daten:body.daten||{}});
   if(path==='gemerkt')return sbRpc('gemerkt',{ids:body.ids,ohne:body.ohne||[]});
+  if(path==='zuruecksetzen')return sbRpc('zuruecksetzen');
   if(path==='weg'){const r=await sbRpc('weg');if(r.ok)sbKeep(null);return r}
   return{ok:false,status:404,fehler:'Gibt es nicht'}}
 (()=>{const old=netCall;netCall=async(path,body)=>{if(!supaOn())return old(path,body);const r=await supaCall(path,body);netOffline(r.status===0&&!r.zu);if(r.status===401&&!sbSess)supaLost();return r}})();
@@ -86,7 +87,8 @@ async function supaJoin(mail,pw,neu){if(!supaReady()||!mail||!pw)return'';let da
 // Anmelden mit E-Mail oder Benutzername. Lädt das Profil vom Server, bevor das Netz startet: sonst würde ein neues Gerät es mit leeren Angaben überschreiben.
 // Ergebnis: {err} oder {r, mail, konto}, konto null = am Server gibt es noch kein Profil, undefined = Server kann es noch nicht sagen
 // sitz = Sitzung aus „Passwort vergessen“, dort wurde der Code gerade schon eingegeben
-async function supaLogin(ken,pw,sitz){let mail=ken;const weg='Keine Verbindung zum Server. Bitte gleich nochmal versuchen',me=X().me;
+// still = nur prüfen und das Profil holen, das offene Konto bleibt angemeldet (wechsel.js)
+async function supaLogin(ken,pw,sitz,still){let mail=ken;const weg='Keine Verbindung zum Server. Bitte gleich nochmal versuchen',me=X().me;
   if(!ken.includes('@')){let a;try{const r=await fetch(SUPA.url+'/rest/v1/rpc/anmelde_mail',{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json'},body:JSON.stringify({kennung:ken,passwort:pw})});a=r.ok?await r.json():{status:r.status}}catch(e){return{err:weg,netz:1}}
     if(a.status===429)return{err:'Zu viele Versuche. Bitte warte eine Viertelstunde oder nimm deine E-Mail-Adresse'};
     if(a.status===404){if(me.email&&(me.handle||'').toLowerCase()===ken)mail=me.email;else return{err:'Mit dem Benutzernamen geht es hier noch nicht. Bitte nimm deine E-Mail-Adresse'}}
@@ -95,10 +97,11 @@ async function supaLogin(ken,pw,sitz){let mail=ken;const weg='Keine Verbindung z
   if(!r.ok&&/confirm/i.test((r.error_code||'')+(r.msg||''))){r=await mailBestaetigen(mail,pw,true);if(!r)return{err:'Deine E-Mail-Adresse ist noch nicht bestätigt'};schon=true}
   if(!r.ok)return{err:ken.includes('@')?'E-Mail oder Passwort stimmt nicht':'Benutzername oder Passwort stimmt nicht'};
   if(!schon){const z=await anmeldeCode(r,mail);if(z.err)return z;r=z.r}
+  if(still)try{const q=await fetch(SUPA.url+'/rest/v1/rpc/mein_konto',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+r.access_token,'content-type':'application/json'},body:'{}'}),p=await q.json();return q.ok&&p.status===200?{r,mail,konto:p.konto||null}:{err:p.message||p.fehler||weg}}catch(e){return{err:weg,netz:1}}
   sbKeep(r);const p=await sbRpc('mein_konto');if(!sbSess)return{err:p.fehler};if(p.status===0){sbKeep(null);return{err:weg,netz:1}}return{r,mail,konto:p.ok?p.konto||null:undefined}}
 // Passwortmanager: nach dem Anmelden zum Speichern anbieten, beim Anmelden gespeicherte Zugänge vorschlagen.
 // In der Android-App über Android selbst (MainActivity), im Browser über dessen eigenen Speicher
 function pwMerken(id,pw){const h=window.GlobumHuelle;try{if(h){h.passwortMerken?.(id,pw);return}if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id,password:pw,name:X().me.name||id})).catch(()=>{})}catch(e){}}
 let pwDa=null;function pwHolen(f){const h=window.GlobumHuelle;if(!h?.passwortHolen)return;pwDa=(id,pw)=>{pwDa=null;f(id,pw)};h.passwortHolen()}
 // Neues Gerät: das kleine Passfoto vom Server übernehmen, falls hier noch keins liegt
-async function avVomServer(d){if(!BILDOK.test(d))return;try{const b=await(await fetch(d)).blob(),id=uid();await putBlob(id,b);X().me.av={id,t:Date.now(),lat:null,lon:null,cap:'',land:false,ar:.8,px:128e3};X().avNeu=id}catch(e){}}
+async function avVomServer(d,x=X()){if(!BILDOK.test(d))return;try{const b=await(await fetch(d)).blob(),id=uid();await putBlob(id,b);x.me.av={id,t:Date.now(),lat:null,lon:null,cap:'',land:false,ar:.8,px:128e3};x.avNeu=id}catch(e){}}

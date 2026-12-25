@@ -3,6 +3,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 let S,db=null,firstRun=false;const urls={};
+// Andere Konten auf diesem Gerät (wechsel.js). parkIds = alles, was dort vorkommt. Solche Bilder löscht dropBlobs nie
+let PARK=[],parkIds=new Set;const idsIn=x=>(JSON.stringify(x)?.match(/"[\w.:\/-]{3,140}"/g)||[]).map(i=>i.slice(1,-1)),parkNeu=()=>{parkIds=new Set(idsIn(PARK.map(p=>p.S)))},parkSichern=()=>req(db.transaction('kv','readwrite').objectStore('kv').put(PARK,'park'));
 const freshState=()=>({v:3,lines:false,dots:[],social:freshSocial(),mode:'system',theme:'papier',view:'book',
   people:SAMPLE_PEOPLE.map(([id,name,col])=>({id,name,col})),
   albums:SAMPLE_ALBUMS.map(a=>({...a,
@@ -21,7 +23,7 @@ const url=p=>!p?'':p.src?`img/${p.src}.jpg`:urls[p.id]||'';
 const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function loadState(){buildFR();
   try{const o=indexedDB.open('reisealben',1);o.onupgradeneeded=()=>{o.result.createObjectStore('kv');o.result.createObjectStore('blobs')};db=await req(o);
-    S=await req(db.transaction('kv').objectStore('kv').get('state'));firstRun=!S;
+    S=await req(db.transaction('kv').objectStore('kv').get('state'));firstRun=!S;PARK=await req(db.transaction('kv').objectStore('kv').get('park'))||[];parkNeu();
     const st=db.transaction('blobs').objectStore('blobs'),[k,b]=await Promise.all([req(st.getAllKeys()),req(st.getAll())]);k.forEach((id,i)=>urls[id]=URL.createObjectURL(b[i]));
   }catch(e){db=null}
   S||=freshState();S.sug||=freshSug();migrate();S.dots||=[];S.social||=freshSocial();upgrade();if(OHNE_BEISPIELE)leerStart();S.trash||=[];S.social.posts=S.social.posts.filter(p=>S.albums.some(a=>a.id===p.alb)||S.trash.some(e=>e.a.id===p.alb));
@@ -33,7 +35,7 @@ let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.tran
 // Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)
 function keepNow(){clearTimeout(saveT);return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
 async function putBlob(id,blob,still){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){if(!still)toast('Speicher voll: Foto bleibt nur bis zum Schließen. Platz schaffen',speicherSheet);return false}return true}
-function dropBlobs(photos){for(const p of photos)if(p.tmp)LADE.weg.add(p.id);for(const p of photos)if(!p.src)for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
+function dropBlobs(photos){for(const p of photos)if(p.tmp)LADE.weg.add(p.id);for(const p of photos)if(!p.src&&!parkIds.has(String(p.id).replace(/-v$/,'')))for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
 const album=id=>S.albums.find(a=>a.id===id)||forEyes(FR.find(a=>a.id===id)),person=id=>S.people.find(p=>p.id===id);
 // Datum
 const D=t=>new Date(t),dayKey=t=>{const d=D(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
