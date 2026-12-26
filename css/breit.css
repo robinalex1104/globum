@@ -1,0 +1,40 @@
+/* Quer auf dem Tablet und am PC, siehe js/breit.js. Handys und hochkant bleiben, wie sie sind */
+.frand,.fzul{display:none}
+/* Ab Tablet, auch hochkant: Alben füllen die Zeile, der Kopf ist so breit wie die Alben */
+@media(min-width:700px){
+#top:not([hidden]){max-width:none}#artw{max-width:none}
+#grid .covers{display:flex;flex-wrap:wrap;gap:24px 16px}#grid .covers button{flex:1 1 230px;min-width:0}#grid .covers .pic,#grid .lead .pic{aspect-ratio:auto;height:290px;min-height:0;width:100%}#grid .covers .lead{flex:2 1 460px;max-width:none}#grid .lead b{font-size:20px}
+.postl .sin>*{max-width:640px;margin-left:auto;margin-right:auto}
+}
+@media(min-width:1000px){
+.uhead{max-width:1220px;padding-left:28px;padding-right:28px}
+#grid .covers button{max-width:600px}
+/* Feed: links Beiträge, rechts die Seitenspalte */
+#v-feed:has(>.frand):not([hidden]){display:grid;grid-template-columns:minmax(0,760px) 380px;column-gap:40px;justify-content:center;grid-template-rows:auto auto auto auto 1fr;align-content:start}
+#v-feed:has(>.frand)>*{grid-column:1;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-feed:has(>.frand)>.uhead{grid-column:1/-1;padding-left:18px;padding-right:0}
+#v-feed>.frand{display:grid;gap:26px;align-content:start;grid-column:2;grid-row:2/span 5;padding:10px 0 110px;position:sticky;top:0;align-self:start}
+.frand h3{font-size:17px;margin:0 0 10px}.frand .where{margin:0;border-radius:22px;overflow:hidden}.frand .fr{display:flex;align-items:center;gap:12px;padding:0}.frand .fgo{min-height:62px}.frand .fgo b{display:block}.frand .fgo small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft)}.frand .frcov{width:50px;height:50px;border-radius:14px;object-fit:cover;flex:none}
+/* Freunde: links die Liste, rechts Karte und Chat */
+#v-freunde:not([hidden]){display:grid;grid-template-columns:440px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start}
+#v-freunde>*{grid-column:1;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-freunde>.uhead{padding:16px 14px 10px 24px}#v-freunde>.anfw{padding:0 14px 0 24px;margin-bottom:14px}#v-freunde>.fwrap{padding:0 14px 110px 24px}
+#v-freunde>.frr{grid-column:2;grid-row:1/span 3;padding:20px 20px 110px;position:sticky;top:0;align-self:start}.frr .where{max-width:none;margin:0;border-radius:26px;overflow:hidden}.frr .wcap{max-width:none;padding-left:6px}
+.fzul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;padding-top:6px}.fzul button{text-align:left}.fzul .pic{position:relative;display:block;height:150px;border-radius:20px;overflow:hidden;background:var(--line);margin-bottom:9px}.fzul .pic>img:first-child,.fzul .pic>.nocov{width:100%;height:100%;object-fit:cover;display:block}.fzul .pic .av{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border:2.5px solid #fff}.fzul b,.fzul small{display:block}.fzul b{font:700 16px/1.2 var(--title)}.fzul small{color:var(--soft)}
+/* Chats und Post als Seitenfenster, bei Freunden liegt der Chat fest rechts */
+.scr.chat,.scr.postl{left:auto;width:520px;box-shadow:-18px 0 60px rgba(8,9,13,.35)}.scr.chat{overflow:visible}.scr.chat::before,.scr.postl::before{content:"";position:absolute;top:-20vh;bottom:-20vh;right:100%;width:100vw;background:rgba(8,9,13,.5)}
+.chat .sin{padding-left:18px;padding-right:18px}.chat>.shead{padding-left:10px;padding-right:10px}.chat>.cin{padding-left:12px;padding-right:12px}.chat>.cin input{min-width:0}.scr.postl>.shead{margin:0;max-width:none}
+body:not(.einf)[data-tab=freunde] .scr.chat{left:440px;width:auto;box-shadow:none;border-left:1px solid var(--line)}body:not(.einf)[data-tab=freunde] .scr.chat::before{display:none}body:not(.einf)[data-tab=freunde] .chat .sin{padding-left:28px;padding-right:28px}
+.einf #v-freunde:not([hidden]){display:block;max-width:660px;margin-left:auto;margin-right:auto}.einf .frr{display:none}
+#nav{transition:translate .28s cubic-bezier(.2,.8,.3,1)}body:not(.einf)[data-tab=freunde]:has(#sheets>.scr.chat) #nav{translate:calc(220px - 50vw) 0}
+/* Pass: links die Karte, rechts die Reiter */
+#v-profil:not([hidden]),.scr>.sin:has(>.pass){display:grid;grid-template-columns:480px minmax(0,680px);column-gap:36px;justify-content:center;align-content:start;grid-template-rows:auto auto 1fr}
+#v-profil>.uhead{grid-column:1/-1;width:100%;box-sizing:border-box;padding:16px 0 10px}#v-profil>.pass{grid-column:1;grid-row:2/span 2;width:100%;margin:4px 0 110px;position:sticky;top:16px;align-self:start}#v-profil>:is(.words,#pbody){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-profil>.words{padding-top:8px;min-height:72px;overflow:visible}#v-profil>#pbody>*{max-width:none}
+.scr>.sin:has(>.pass)>.pass{grid-column:1;grid-row:1/span 3;width:100%;margin:4px 0 40px;position:sticky;top:4px;align-self:start}.scr>.sin:has(>.pass)>:not(.pass){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}.scr:has(>.sin>.pass)>.shead{max-width:1196px}
+/* Alben: Kopf in einer Zeile, Bilder füllen die Breite */
+#top:not([hidden]){max-width:none;display:flex;align-items:center;gap:14px;padding:14px 28px 10px;flex-wrap:wrap}#top #artw{width:300px;margin:0;flex:none}#top .bar{flex:1;max-width:460px}#top .chips{margin:0;padding:0}#top #hits{flex-basis:100%;max-width:760px}
+#grid,.einf #grid{max-width:none;padding:96px 28px 110px}
+/* Album: weiche Farben des Titelbilds hinter dem Buch, Bilder beim Scrollen größer */
+.umfeld{isolation:isolate;overflow:hidden}.umfeld::before{content:"";position:absolute;inset:-80px;z-index:-1;background:var(--bcov) center/cover;filter:blur(60px) saturate(1.2);opacity:.42;pointer-events:none}
+.cl,.cday header{max-width:860px}
+/* Anmeldung: links ein Reisebild, rechts das Formular */
+.intro{padding-left:calc(46vw + 22px)}.intro::before{content:"";position:fixed;left:18px;top:18px;bottom:18px;width:calc(46vw - 36px);border-radius:32px;background:url(../img/v08.jpg) 70% center/cover}
+}
