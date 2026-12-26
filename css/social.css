@@ -681,3 +681,7 @@ html{touch-action:pan-x pan-y}
 .einf .kmon b{font-size:18px}
 /* Zwischen den Reitern wischen (wischen.js) */
 .view:not(#v-karte),#nav,#top{touch-action:pan-y}
+/* Album als Doppelseite, quer auf dem Tablet (dopp in album.js) */
+.book.dop{perspective:2600px;padding:2px 24px 10px}.buch{position:relative;width:min(100%,calc((100dvh - 146px)*1.36),1200px);aspect-ratio:1.36;transform-style:preserve-3d}
+.buch>.ds,.blt{position:absolute;top:0;bottom:0;left:50%;width:50%}.buch>.ds.dl{left:0}.blt{transform-origin:left center;transform-style:preserve-3d}.blt .ds{position:absolute;inset:0;backface-visibility:hidden}.blt .dh{transform:rotateY(180deg)}.buch .ds{pointer-events:none}.buch .ds:not([inert])>.leaf{pointer-events:auto}
+.buch .leaf{box-shadow:0 10px 30px rgba(8,9,13,.22)}.buch .dl .leaf{border-radius:8px 2px 2px 8px}.buch .dl .leaf::after{background:linear-gradient(270deg,rgba(8,9,13,.2),rgba(8,9,13,.04) 3%,transparent 8%)}.buch .dl .no{right:auto;left:20px}
