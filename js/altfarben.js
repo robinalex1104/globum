@@ -1,0 +1,9 @@
+// Ältere Browser (unter 123, zum Beispiel auf Huawei-Geräten) kennen light-dark() nicht. Dort schreibt dieses Skript die Farben beim Start um, neuere Geräte überspringen es.
+// So geht es: --hl und --du sind Schalter. In hell ist --hl ungesetzt, dann gilt die helle Farbe, und --du ist leer. In dunkel umgekehrt. Sie stehen überall dort, wo color-scheme steht.
+// Die Farben der Farbwelt gibt es zusätzlich einzeln (--paper1 hell, --paper2 dunkel), damit ein dunkles Album in heller App die richtigen bekommt
+const ALTF=!CSS.supports('color','light-dark(#fff,#000)'),AFK='paper card ink soft line sea land border seen pen onpen pin onpin onseen'.split(' ');
+const hellDu=(l,d)=>ALTF?`var(--hl,${l}) var(--du,${d})`:`light-dark(${l},${d})`;
+const afSchalt=(d,k)=>(d?'--hl: ;--du:initial;':'--hl:initial;--du: ;')+(k?AFK.map(n=>`--${n}:var(--${n}${d?2:1});`).join(''):'');
+function afCss(t,wurzel){let o='',i=0;for(;;){const j=t.indexOf('light-dark(',i);if(j<0){o+=t.slice(i);break}o+=t.slice(i,j);let k=j+11,n=0,m=0;for(;k<t.length;k++){const c=t[k];if(c==='(')n++;else if(c===')'){if(!n)break;n--}else if(c===','&&!n&&!m)m=k}o+=hellDu(afCss(t.slice(j+11,m)),afCss(t.slice(m+1,k)));i=k+1}
+  return o.replace(/(?<!prefers-|-)color-scheme:(light dark|light|dark|inherit)/g,(x,a)=>x+';'+(a==='inherit'?'--hl:inherit;--du:inherit;'+AFK.map(n=>`--${n}:inherit;`).join(''):afSchalt(a==='dark',!wurzel)).slice(0,-1))}
+if(ALTF)for(const l of document.querySelectorAll('link[rel=stylesheet][href*="css/"]'))try{const r=new XMLHttpRequest;r.open('GET',l.href,false);r.send();const w=l.href.includes('app.css'),s=document.createElement('style');s.textContent=(w?'@media(prefers-color-scheme:dark){:root:root{'+afSchalt(1)+'}}':'')+afCss(r.responseText,w).replace(/url\((['"]?)(?!['"]|data:|#|%|https?:|\/)/g,(x,q)=>`url(${q}${new URL('.',l.href).href}`);l.replaceWith(s)}catch(e){}

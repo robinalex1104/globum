@@ -679,3 +679,5 @@ html{touch-action:pan-x pan-y}
 .kleg{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:13px;color:var(--soft);padding:10px 0 2px}.kleg span{display:flex;align-items:center;gap:6px}.kleg i{width:12px;height:12px;border-radius:50%;background:var(--kr)}.kleg .e{background:var(--ke)}.kleg .g{background:none;border:2px dashed var(--kr)}.kleg .geb{background:none;box-shadow:inset 0 0 0 2.5px var(--kge)}
 .kunt h3{font-size:19px;padding:18px 0 10px}.kbi{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none!important}.kic,.kbi.nocov{display:grid;place-items:center;background:var(--paper)}.kunt .av{flex:none;width:44px;height:44px}.kfa{width:10px;height:10px;border-radius:50%;flex:none;background:var(--kr)}.kfa.e{background:var(--ke)}.kfa.g{background:none;border:2px dashed var(--kr)}.kgeb{margin-top:14px}
 .einf .kmon b{font-size:18px}
+/* Zwischen den Reitern wischen (wischen.js) */
+.view:not(#v-karte),#nav,#top{touch-action:pan-y}
