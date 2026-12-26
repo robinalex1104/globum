@@ -1,12 +1,12 @@
 // Jahresrückblick, die Grundlagen: welche Reisen in ein Jahr gehören, Hinweis in der Post und am Handy. Der Bildschirm selbst (jahrSheet) steht in jahrschau.js. Alles entsteht nur auf dem Gerät.
 // jahrAlbum(y) ist ein gedachtes Album (Kennung jahr-2026), es steht nie in S.albums. Was dazu gemerkt wird, liegt in S.jahre[y] = {edit, film, post}
-const JAHRMIN=5,JAHRAB=25,JAHRBIS=8,JAHRMAX=240;
+const JAHRMIN=5,JAHRAB=25,JAHRBIS=8,JAHRMAX=520;
 const jahrVon=p=>D(p.t).getFullYear(),jahrReisen=y=>S.albums.filter(a=>!a.by&&!upc(a)).map(a=>[a,a.photos.filter(p=>!p.by&&url(p)&&jahrVon(p)===y)]).filter(([,l])=>l.length).sort((x,z)=>kt(x[1][0])-kt(z[1][0]));
 const jahrZahl=y=>jahrReisen(y).reduce((n,[,l])=>n+l.length,0);
 // Ab dem 25. Dezember ist das laufende Jahr reif, frühere immer
 const jahrReif=(y,t=new Date)=>(y<t.getFullYear()||y===t.getFullYear()&&t.getMonth()===11&&t.getDate()>=JAHRAB)&&jahrZahl(y)>=JAHRMIN;
 const jahrMerk=y=>((S.jahre||={})[y]||={});
-function jahrAlbum(y){const r=jahrReisen(y),alle=r.reduce((n,[,l])=>n+l.length,0);edW=S.jahre?.[y]?.edit?.w||{};
+function jahrAlbum(y,ohne){const r=ohne?.size?jahrReisen(y).map(([a,l])=>[a,l.filter(p=>!ohne.has(p.id))]).filter(([,l])=>l.length):jahrReisen(y),alle=r.reduce((n,[,l])=>n+l.length,0);edW=S.jahre?.[y]?.edit?.w||{};
   // Sehr viele Bilder: jede Reise bekommt ihren Anteil, kleine mindestens vier
   const ph=r.flatMap(([,l])=>alle>JAHRMAX?edWahl([...l].sort((p,q)=>kt(p)-kt(q)),Math.max(4,l.filter(edMuss).length,Math.round(l.length/alle*JAHRMAX)),0):l).sort((p,q)=>+D(p.t)-+D(q.t)),pl=[];
   for(const[a]of r)for(const o of a.places)if(o.lat!=null&&!pl.some(q=>km(q,o)<30))pl.push(o);

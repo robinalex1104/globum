@@ -96,17 +96,18 @@ const jahrKern=o=>[...(o.tr.length?[[jsZ(o.tr.length),o.tr.length===1?'Reise':'R
 
 // ---- Jahresfilm ----
 // Das gedachte Album für den Film: jede Reise ist genau ein Halt auf der Kugel. Bilder ohne Reise (Events) hängen am Halt davor und tragen ihren eigenen Namen
-function jahrFilmAlbum(o){const b=jahrAlbum(o.y),h=o.halt.map(x=>({o:{n:x.a.title,lat:x.p.lat,lon:x.p.lon,k:x.p.k||kOf(x.p)},ids:new Set(x.l.map(p=>p.id)),t:Math.min(...x.l.map(p=>+D(p.t)))})).sort((x,z)=>x.t-z.t),nam=new Map(o.r.flatMap(([a,l])=>l.map(p=>[p.id,a.title])));
+function jahrFilmAlbum(o){const b=jahrAlbum(o.y,o.ohne),h=o.halt.map(x=>({o:{n:x.a.title,lat:x.p.lat,lon:x.p.lon,k:x.p.k||kOf(x.p)},ids:new Set(x.l.map(p=>p.id)),t:Math.min(...x.l.map(p=>+D(p.t)))})).sort((x,z)=>x.t-z.t),nam=new Map(o.r.flatMap(([a,l])=>l.map(p=>[p.id,a.title])));
   if(!h.length&&o.zu)h.push({o:{n:o.zu.n,lat:o.zu.lat,lon:o.zu.lon,k:o.zu.k||kOf(o.zu)},ids:new Set(b.photos.map(p=>p.id)),t:0});
-  for(const p of b.photos)if(h.length&&!h.some(x=>x.ids.has(p.id)))(h.filter(x=>x.t<=+D(p.t)).at(-1)||h[0]).ids.add(p.id);
+  for(const p of b.photos)if(h.length&&!h.some(x=>x.ids.has(p.id)))(h.filter(x=>x.t<=+D(p.t)).at(-1)||h[0]).ids.add(p.id);if(o.ohne?.size)for(let i=h.length;i--;)if(h.length>1&&!b.photos.some(p=>h[i].ids.has(p.id)))h.splice(i,1);
   b.evo=nam;b.places=h.map(x=>x.o);b.lk=o.land.map(l=>l.k);b.zahlen=[[o.r.length,o.ev.length?(o.r.length===1?'Album':'Alben'):o.r.length===1?'Reise':'Reisen'],...(o.land.length?[[o.lz.length,jsLand(o)]]:[]),[o.ph.length,'Momente']];if(h.length)b.halte=h;return b}
 // Je mehr Bilder, desto länger: 15 Sekunden bis 3 Minuten. Jede Reise braucht außerdem Platz für ihren Anflug
 // Für jede Länge liegt ein eigenes Stück in ton/ (jahr-<Sekunden>.aac)
-const JFL=[[15,0],[30,24],[45,44],[60,64],[90,94],[120,134],[150,174],[180,214]];
+// Die Zahlen sind hoch genug, dass die Bilder schnell aufeinander folgen und keins zweimal kommt (Robin, 26.12.2026)
+const JFL=[[15,0],[30,45],[45,80],[60,120],[90,190],[120,265],[150,345],[180,420]];
 // Ein Video braucht mehr Platz als ein Foto, sonst fehlt bei fast nur Videos die Hälfte
-function jahrLang(o){const n=o.foto+o.video.length*2.5;let i=JFL.findLastIndex(x=>n>=x[1]);const passt=s=>{const h=edPlan('jahr',s).teile.filter(t=>/^hoch/.test(t.n)).map(t=>t.b-t.a);return h.reduce((m,x)=>m+Math.max(1,Math.floor((x+4)/8)),0)>=o.halt.length&&h.reduce((m,x)=>m+x/4,0)>=o.r.length+o.halt.length};while(i<JFL.length-1&&!passt(JFL[i][0]))i++;
+function jahrLang(o){const da=o.ohne?.size?o.ph.filter(p=>!o.ohne.has(p.id)):o.ph,fv=da.filter(p=>p.fav),n=da.reduce((s,p)=>s+(isVid(p)?2.5:1),0);let i=JFL.findLastIndex(x=>n>=x[1]);const passt=s=>{const h=edPlan('jahr',s).teile.filter(t=>/^hoch/.test(t.n)).map(t=>t.b-t.a);return h.reduce((m,x)=>m+Math.max(1,Math.floor((x+4)/8)),0)>=o.halt.length&&h.reduce((m,x)=>m+x/4,0)>=o.r.length+o.halt.length};while(i<JFL.length-1&&!passt(JFL[i][0]))i++;
   // Alle Favoriten müssen groß zu sehen sein: sonst die nächste Länge
-  if(o.ph.some(p=>p.fav)){const a=jahrFilmAlbum(o),fehlt=s=>{const da=new Set(edSzenen(a,'jahr',edPlan('jahr',s),0,EDV.jahr.tour,1).sz.flatMap(x=>x.typ==='bild'?x.p:[]));return o.ph.some(p=>p.fav&&!da.has(p))};while(i<JFL.length-1&&fehlt(JFL[i][0]))i++}return JFL[i][0]}
+  if(fv.length){const a=jahrFilmAlbum(o),fehlt=s=>{const da=new Set(edSzenen(a,'jahr',edPlan('jahr',s),0,EDV.jahr.tour,1).sz.flatMap(x=>x.typ==='bild'&&x.mu!=='farbe'?x.p:[]));return fv.some(p=>!da.has(p))};while(i<JFL.length-1&&fehlt(JFL[i][0]))i++}return JFL[i][0]}
 
 // ---- Bildschirm ----
 // Musik so früh wie möglich: Die ersten 12 Sekunden werden schon beim Laden herausgenommen und gespielt, das ganze Stück übernimmt später an genau derselben Stelle
@@ -221,16 +222,18 @@ function jahrSheet(y,ziel){y=+y;if(!jahrZahl(y))return toast(`Für ${y} gibt es 
   let ac=null,laut=null,tonNeu=0;const tonAn=async an=>{const will=an&&!S.jsStumm&&!document.hidden;if(!ac){if(!will)return tonKn();try{ac=new(window.AudioContext||window.webkitAudioContext);laut=ac.createGain();laut.gain.value=0;laut.connect(ac.destination);const c=ac,pl=edPlan('fernweh',45),ende=pl.teile.at(-1).a*60/KLANG.fernweh.bpm;c.resume?.();await tonFrueh(c,`ton/fernweh-45.aac`,()=>edTon(c,'fernweh',45,pl),laut,ende,()=>zu);if(zu)return;tonNeu=.12}catch(e){ac=null;return}}
     const hin=S1[jetzt]?.id!=='film'&&!S.jsStumm&&!document.hidden&&!zu&&!still;if(hin)ac.resume?.();laut?.gain.setTargetAtTime(hin?.5:0,ac.currentTime,hin?tonNeu||.7:.12);tonNeu=0;tonKn()},tonKn=()=>{const b=$('[data-j=ton]',el);b.hidden=S1[jetzt]?.id==='film';b.innerHTML=S.jsStumm?ICSTUMM:ICTON;b.setAttribute('aria-label',S.jsStumm?'Musik an':'Musik aus')};
   // Diashow, Edit oder ein Video mit Ton haben Vorrang, danach geht es leise weiter
+  // Bilder schon nebenbei vergleichen, dann ist der Film schneller fertig (jahrVergleich in jahrfilm.js)
+  setTimeout(()=>zu||jahrVergleich(o.ph,1),5000);
   randlos(true);let still=false;const horch=setInterval(()=>{randlos(!drunter());const n=!!show||!!$('#album .edit,#sheets>.edit')||$$('video,audio').some(v=>!v.paused&&!v.muted&&v.volume>0&&v.id!=='wachv'&&!el.contains(v));if(n!==still){still=n;tonAn(true)}},300);
   const sicht=()=>{if(document.hidden){laut?.gain.setValueAtTime(0,ac.currentTime);ac?.suspend?.()}else tonAn(true)};document.addEventListener('visibilitychange',sicht);
   // ---- Film ----
   // Der Film füllt den Schirm. Solange er läuft, ist nichts anderes zu sehen, nach dem Ende kommen unten die Knöpfe dazu. Antippen hält an
   let gesehen=false,vorher=false,danach='',zurueck=false;const fh=()=>$('.jsfilm',el),vid=()=>$('video',fh()),stand=k=>{if(k==='ende')gesehen=true;el.dataset.film=k;knopf();edgeSoon()},
     // Kennzeichen der Bilder, aus denen der Film geschnitten ist. Kommen danach welche dazu, sagt es der Rückblick
-    sig=()=>o.ph.length+'-'+passHash(o.ph.map(p=>p.id).join()),filmAlt=()=>{const f=film();return!!f?.sg&&f.sg!==sig()},
+    sig=()=>'2-'+o.ph.length+'-'+passHash(o.ph.map(p=>p.id).join()),filmAlt=()=>{const f=film();return!!f?.sg&&f.sg!==sig()},
     // Was nach dem Rechnen passiert: sichern oder teilen
     tun=async()=>{const w=danach;danach='';if(zurueck){zurueck=false;geh(S1.length-1,false)}if(w==='sich'){const d=await filmDatei(jahrAlbum(y));if(d)saveFile(d.name,d);else toast('Der Film ließ sich nicht laden')}else if(w==='teil'){const g=film()?.gr||0,dr=film()?.dur||180,br=Math.max(9e5,Math.min(3e6,216e6/dr-16e4));if(g<3e7)return SACT.filmteil('jahr-'+y);const s=sheet('Welche Fassung?',zeile('klein',IC.share,'Kleine Datei',`Etwa ${Math.round((br+16e4)*dr/8e6)} MB, gut für WhatsApp und E-Mail. Wird vorher einmal gerechnet`)+zeile('voll',IC.play,'Volle Qualität',Math.round(g/1e6)+' MB'),{klein(){s.close();filmHol('klein',br)},voll(){s.close();SACT.filmteil('jahr-'+y)}})}},
-    filmBau=()=>{if(ed||!fh())return;const a=jahrFilmAlbum(o);editScreen(a,{host:fh(),vor:!film()&&!gesehen,s:jahrLang(o),lauf(an){if(!vid())stand(an?'an':'pause')},ende(){stand('ende');wach()},rec(an){sperr=an;el.classList.toggle('jsrec',an);knopf()},async fertig(f,b,d){if(danach==='klein'){danach='';if(zu)return;const z=zurueck;zurueck=false;gesehen=vorher;ende();if(z)geh(S1.length-1,false);return filmTeilen(a,f,b)}if(!await filmLegen(a,f,b,d)){danach='';stand('ende');return}S.jahre[y].film.sg=sig();save();if(zu)return;filmVid();ende();toast('Dein Jahresfilm ist gespeichert');tun()}});ed=$('.edfest',fh());knopf()},
+    filmBau=()=>{if(ed||!fh())return;const a=jahrFilmAlbum(o);editScreen(a,{host:fh(),vor:!film()&&!gesehen,s:jahrLang(o),async vorher(f){await jahrVergleich(o.ph,4,f);jahrAlbum(y);o.ohne=jahrDoppelt(o.ph);Object.assign(a,jfNur(jahrFilmAlbum(o)));return jahrLang(o)},lauf(an){if(!vid())stand(an?'an':'pause')},ende(){stand('ende');wach()},rec(an){sperr=an;el.classList.toggle('jsrec',an);knopf()},async fertig(f,b,d){if(danach==='klein'){danach='';if(zu)return;const z=zurueck;zurueck=false;gesehen=vorher;ende();if(z)geh(S1.length-1,false);return filmTeilen(a,f,b)}if(!await filmLegen(a,f,b,d)){danach='';stand('ende');return}S.jahre[y].film.sg=sig();save();if(zu)return;filmVid();ende();toast('Dein Jahresfilm ist gespeichert');tun()}});ed=$('.edfest',fh());knopf()},
     weg=()=>{const e=ed;ed=null;e?.closeMe()},filmAus=()=>{ed?.halt();vid()?.pause()},
     // Schlussbild mit der Weltkugel, die sich weiterdreht. Beim gespeicherten Film liegt sie unter dem Video und kommt hervor, sobald sie bereit ist
     ende=()=>{stand('ende');wach();filmBau();ed?.nachlauf(()=>{if(!zu&&S1[jetzt]?.id==='film'&&el.dataset.film==='ende'){const v=vid();if(v)v.classList.add('aus')}else ed?.halt()})},

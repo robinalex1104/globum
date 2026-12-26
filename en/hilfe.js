@@ -46,7 +46,7 @@ const WISSEN=()=>[
   ['nein','Declined or blocked',IC.ban,['If you decline a friend request, the person can only try again after a week.','Blocked people can’t message you or send you requests. They aren’t told that you’ve blocked them.']]]],
  ['Your account',[
   ['code','Why you get a code by e-mail',IC.mail,['You get a code every time you log in. So your password alone isn’t enough to get into your account.','Never pass the code on. Nobody from the team will ask you for it.','If nothing arrives, look in your spam folder. After a minute you can request a new code.']],
-  ['alter','What’s possible at what age',IC2.help,[`${APPN} is for ages ${MINAGE} and up. Under ${ELTERNAGE}, your parents have to agree.`,`Under ${OPENAGE} the simple view is always on, and strangers can’t find you.`,'Nobody sees your date of birth.']],
+  ['alter','What’s possible at what age',IC2.help,[`${APPN} is for ages ${MINAGE} and up. Under ${ELTERNAGE}, your parents have to agree.`,`Under ${OPENAGE} the simple view is always on, and strangers can’t find you.`,'Nobody sees your date of birth. Day and month only show up in your friends\' calendars if you switch that on there.']],
   ['name','Change username',IC.pen,['You can change your username every 30 days if the new one is still available.']]]]];
 function wissenSheet(){const s=sheet('Good to know','',{auf(k){const x=WISSEN().flatMap(g=>g[1]).find(x=>x[0]===k);sheet(x[1],`<div class="wissen">${x[3].map(z=>`<p>${z}</p>`).join('')}</div>`)}});
   s.draw(WISSEN().map(([n,l])=>`<div class="f"><span>${n}</span><div class="list">${l.map(([k,t,i])=>`<button class="li" data-do="auf|${k}">${i}<span>${t}</span>${IC.next}</button>`).join('')}</div></div>`).join(''))}
