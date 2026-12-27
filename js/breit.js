@@ -1,21 +1,21 @@
 // Quer auf dem Tablet und am PC (ab 1000 px Breite, Robin, 26.12.2026): Die Ränder sollen nicht leer sein.
 // Aussehen in css/breit.css, dort steht dieselbe Grenze. Nur die Breite zählt: Die Tastatur ändert die Höhe und darf nichts umbauen
 const BREIT=()=>innerWidth>=1000,FLINKS=440;
-// Breite der Freundekarte: rechts neben der Liste, im Feed die Seitenspalte
+// Breite der Freundekarte: rechts neben der Liste
 const wBreite=()=>BREIT()?($('#v-freunde')?.clientWidth||innerWidth)-FLINKS-40:Math.min(680,innerWidth);
 const fZuletzt=()=>X().friends.map(u=>[u,lastOf(u)]).filter(x=>x[1]);
-// Seitenspalte im Feed: wo Freunde zuletzt waren, Nachrichten, was als Nächstes kommt
+// Seitenspalte im Feed: die Post, darunter was als Nächstes kommt. Karte und Nachrichten standen hier kurz, die gibt es aber schon bei „Freunde“ (Robin, 27.12.2026).
+// Die Spalte bleibt immer dieselbe, auch wenn der Feed neu gezeichnet wird: So bleiben Reiter und Rollstand erhalten
+let postRechts=null;
 function feedRand(el){const war=$('.frand',el);if(!BREIT()||EINF()){war?.remove();return}
   // Jeder Teil für sich: Klappt einer nicht, bleiben die anderen stehen (vorher war dann der ganze Rand leer)
-  const heil=(f,sonst='')=>{try{return f()}catch(e){fehlerMerk(e);return sonst}},at=heil(fZuletzt,[]),b=380,h=new Date,
-  chats=heil(()=>[...X().friends,...Object.keys(X().gr||{})].map(k=>[k,grp(k)?grp(k).c?.at(-1):(X().chats[k]||[]).at(-1)]).filter(x=>x[1]).sort((p,q)=>(q[1].t||0)-(p[1].t||0)).slice(0,4),[]),
+  const heil=(f,sonst='')=>{try{return f()}catch(e){fehlerMerk(e);return sonst}},h=new Date,
   geb=heil(()=>gebListe().filter(([u])=>u!=='me').map(([u,md])=>{let y=h.getFullYear(),k=y+'-'+gebTag(md,y);if(k<today())k=++y+'-'+gebTag(md,y);return[k,u]}).filter(x=>D(x[0]+'T12:00')-h<45*DAY),[]),
   reisen=heil(()=>S.albums.filter(a=>!a.by&&!a.arch&&upc(a)&&a.from).map(a=>[a.from,null,a]),[]),
   bald=[...geb,...reisen].sort((p,q)=>p[0]<q[0]?-1:1).slice(0,4),
-  t=heil(()=>at.length?`<section><h3>Zuletzt unterwegs</h3><div class="where"><button class="wall" data-act="fmap" aria-label="Karte groß öffnen"><canvas></canvas></button><span class="zoomi">${IC.big}</span>${friendDots(at,b)}</div></section>`:'')
-   +heil(()=>chats.length?`<section><h3>Nachrichten</h3>${chats.map(([k,m])=>heil(()=>{const g=grp(k);return`<div class="fr">${g?grAva(g):avBtn(k)}<button class="fgo" data-act="chat|${k}"><span><b>${esc(g?g.n:usr(k).name)}</b><small class="${neuIn(k)?'ung':''}">${vorschau(k,m)}</small></span></button></div>`})).join('')}</section>`:'')
-   +heil(()=>bald.length?`<section><h3>Demnächst</h3>${bald.map(([k,u,a])=>heil(()=>a?`<div class="fr">${covImg(a,'frcov')}<button class="fgo" data-act="open|${a.id}"><span><b>${esc(a.title)}</b><small>${until(a)}</small></span></button></div>`:`<div class="fr">${avBtn(u)}<button class="fgo" data-act="prof|${u}"><span><b>${esc(usr(u).name)}</b><small>Geburtstag, ${fmt(k+'T12:00',{day:'numeric',month:'long'})}</small></span></button></div>`)).join('')}</section>`:'');
-  if(!t){war?.remove();return}const r=war||document.createElement('aside');r.className='frand';const neu=malNeu(r,t);if(!war)el.append(r);const c=$('canvas',r);if(c&&WORLD.length&&(neu||!r._welt)){r._welt=1;requestAnimationFrame(()=>paintWorld(c,{}))}}
+  t=heil(()=>bald.length?`<h3>Demnächst</h3>${bald.map(([k,u,a])=>heil(()=>a?`<div class="fr">${covImg(a,'frcov')}<button class="fgo" data-act="open|${a.id}"><span><b>${esc(a.title)}</b><small>${until(a)}</small></span></button></div>`:`<div class="fr">${avBtn(u)}<button class="fgo" data-act="prof|${u}"><span><b>${esc(usr(u).name)}</b><small>Geburtstag, ${fmt(k+'T12:00',{day:'numeric',month:'long'})}</small></span></button></div>`)).join('')}`:'');
+  let r=postRechts;if(!r){r=document.createElement('aside');r.className='frand';r.innerHTML='<div class="shead"><h2>Post</h2><span class="sx"></span></div><div class="sin"></div><section></section>';r.addEventListener('scroll',()=>{if(r.isConnected)r._st=r.scrollTop},{passive:true});heil(()=>postBlatt({el:r,in:$('.sin',r),spalte:1}));postRechts=r}else heil(()=>r.redraw?.());
+  malNeu($('section:last-child',r),t);if(war!==r){war?.remove();const st=r._st||0;el.append(r);r.scrollTop=st}}
 // Unter der großen Freundekarte: die letzte Reise von jedem
 const freundReisen=at=>BREIT()&&!EINF()&&at.length?`<div class="fzul">${[...at].sort((p,q)=>span(p[1])[0]<span(q[1])[0]?1:-1).slice(0,6).map(([u,a])=>`<button data-act="prof|${u}"><span class="pic">${covImg(a,'','loading="lazy"')}${ava(u)}</span><b>${esc(a.title)}</b><small>${esc(first(u))}</small></button>`).join('')}</div>`:'';
 // Ein Chat liegt bei „Freunde“ rechts neben der Liste: immer nur einer, und beim Reiterwechsel geht er zu

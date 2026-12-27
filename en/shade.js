@@ -32,7 +32,7 @@ const FSHADE={
  p5:{c:'koralle',s:[{k:'s:welle',x:38,y:26,w:42,r:-5},{k:'s:segel',x:72,y:42,w:32,r:7},{k:'l:IDN:2026',x:31,y:52,w:34,r:-9},{k:'s:ballon',x:66,y:64,w:31,r:6},{k:'t:Immer ans Meer',x:46,y:80,w:46,r:-3}]}};
 const shadeOf=u=>(isMe(u)?X().me.shade:FSHADE[u]||fenVon(u).at(-1)?.r)||{c:'creme',s:[]};
 const stickHTML=(s,i)=>`<span class="sti ${s.k[0]==='t'?'tx':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%;--w:${s.w};--r:${s.r}deg">${stickSVG(s)}</span>`;
-const shadeIn=d=>`<span class="sgrp">${d.s.map(stickHTML).join('')}</span><b></b>`,tintOf=d=>`--t:${(SHCOL[d.c]||SHCOL.creme)[1]}`;
+const shadeIn=d=>`<span class="sgrp">${(d.s||[]).filter(s=>typeof s?.k==='string').map(stickHTML).join('')}</span><b></b>`,tintOf=d=>`--t:${(SHCOL[d.c]||SHCOL.creme)[1]}`;
 const SHADE=(c,u)=>{const d=shadeOf(u);return`<i class="shade ${c}" style="${tintOf(d)}">${shadeIn(d)}</i>`};
 // Werkstatt für das eigene Rollo
 // Aussichten in der Rollo-Werkstatt: gemischter Stapel, jede kommt einmal dran, bevor sich etwas wiederholt

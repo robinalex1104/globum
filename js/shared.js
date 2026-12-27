@@ -3,7 +3,7 @@ const owner=a=>a.by||a.owner||'me',mems=a=>[owner(a),...(a.with||[]).filter(w=>w
 const allAlb=()=>[...S.albums,...FR.filter(a=>!S.albums.some(b=>b.id===a.id))];
 const sayNames=l=>{const n=[...l].sort((a,b)=>(b==='me')-(a==='me')).map((u,i)=>u==='me'?(i?'du':'Du'):first(u));return n.length<2?n[0]||'':n.slice(0,-1).join(', ')+' und '+n[n.length-1]};
 const avs=l=>`<span class="avs">${[...l].slice(0,3).map(u=>avaF(u)).join('')}</span>`;
-function upgrade(){upgrade4();if(S.v<5){S.v=5;closeWindows()}if(S.v<6){S.v=6;const m=X().me.shade;if(m?.s)m.s=oneEach(m.s)}if(S.v<7){S.v=7;if(X().me.bio==='Hier ist Platz für dein Lieblingszitat oder ein paar Worte über dich.')X().me.bio='';save()}}
+function upgrade(){upgrade4();{/* Beschädigte Rollos aufräumen, das heile kommt vom anderen Gerät */const m=S.social?.me,d=m?.shade;if(d&&(!Array.isArray(d.s)||d.s.some(s=>typeof s?.k!=='string'))){d.s=(Array.isArray(d.s)?d.s:[]).filter(s=>typeof s?.k==='string');if(!d.s.length)m.shade=null}}if(S.v<5){S.v=5;closeWindows()}if(S.v<6){S.v=6;const m=X().me.shade;if(m?.s)m.s=oneEach(m.s)}if(S.v<7){S.v=7;if(X().me.bio==='Hier ist Platz für dein Lieblingszitat oder ein paar Worte über dich.')X().me.bio='';save()}}
 function upgrade4(){if((S.v|0)>=4)return;S.v=4;const a=S.albums.find(x=>x.id==='s-dolomiten');if(a&&!a.with){a.with=[{u:'p2',st:'in'}];sortPhotos(a).forEach((p,i)=>{if(p.src&&i%3===1)p.by='p2'})}X().inv||=[{u:'p2',alb:'f-boston',t:H(1.5)}];X().nx||=[];save()}
 const ensureP=u=>{if(!person(u)){S.people.push({id:u,name:first(u),col:'#4c7a52'});save()}return u};
 // Einladen. Im Prototyp sagt jeder nach ein paar Sekunden zu
@@ -53,7 +53,10 @@ const hereCard=h=>{const c=$('#herecard');c.innerHTML=h;c.hidden=!h};
 function markMe(){meMark?.remove();meMark=null;if(S.home)meMark=L.marker([S.home.lat,S.home.lon],{interactive:false,keyboard:false,zIndexOffset:-500,icon:icon('<div class="medot"></div>',[22,22])}).addTo(map)}
 const locateMe=()=>new Promise((ok,no)=>{if(!navigator.geolocation)return no(Error('kein Standort'));const t=setTimeout(()=>no(Error('zeit')),9000);navigator.geolocation.getCurrentPosition(p=>{clearTimeout(t);ok(p.coords)},e=>{clearTimeout(t);no(e)},{maximumAge:60000,timeout:8500})});
 // Startansicht der Karte: das ganze Land, in dem man gerade ist. Der Standort-Knopf geht weiterhin nah ran
-function landView(lat,lon,an){const f=locate(WORLD,lat,lon),b=f&&(FOCUS[f.properties.k]||f.b);if(!b)return map.setView([lat,lon],5,{animate:!!an});map[an&&!calm.matches?'flyToBounds':'fitBounds']([[b[1],b[0]],[b[3],b[2]]],{paddingTopLeft:[18,120],paddingBottomRight:[18,96],maxZoom:7,animate:!!an,duration:.8})}
+function landView(lat,lon,an){const f=locate(WORLD,lat,lon),b=f&&(FOCUS[f.properties.k]||f.b);if(!b)return map.setView([lat,lon],5,{animate:!!an});const g=L.latLngBounds([[b[1],b[0]],[b[3],b[2]]]),o={paddingTopLeft:[18,120],paddingBottomRight:[18,96],maxZoom:7,animate:!!an,duration:.8};
+  // Steht sie schon genau so da, nicht noch einmal malen: das hängt auf dem Tablet jedes Mal eine Drittelsekunde (gemessen 27.12.2026)
+  if(!an&&map._loaded&&map.getSize().x)try{const z=map._getBoundsCenterZoom(g,o),y=map.getZoom();if(Math.abs(z.zoom-y)<.02&&map.project(z.center,y).distanceTo(map.project(map.getCenter(),y))<4)return}catch(e){}
+  map[an&&!calm.matches?'flyToBounds':'fitBounds'](g,o)}
 function homeView(an){if(!map)return;S.home?landView(S.home.lat,S.home.lon,an):here()}
 // Startansicht der Karte: das ganze Land der Heimat
 function kartStart(){if(S.home)return landView(S.home.lat,S.home.lon);const n=Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').pop().replace('_',' '),c=CITIES.find(c=>c.n===n);landView(c?.lat??50,c?.lon??10)}
