@@ -36,7 +36,7 @@ navigator.serviceWorker?.addEventListener('message',e=>{const d=e.data||{};if(ty
 const pwRaum=()=>{if(!document.hidden&&klW())navigator.serviceWorker.getRegistration().then(r=>r?.getNotifications?.()).then(l=>l?.forEach(n=>n.close())).catch(()=>{})};document.addEventListener('visibilitychange',pwRaum);setTimeout(pwRaum,3000);
 // Von einem Hinweis gekommen: gleich an die passende Stelle, sobald die Nachricht abgeholt ist
 window.klSpring=async()=>{if(!klH()?.klingelZiel&&!klZiel||$('.intro')||$('#splash'))return;const z=klH()?klH().klingelZiel():klZiel;if(!klH())klZiel='';if(!z)return;if(/^jahr\|/.test(z))return jahrSheet(z.slice(5));if(z.startsWith('drive:'))return drZurueck(z.slice(6));if(!supaOn())return;await netPoll();const k=z.split('|')[0];if($('#sheets>*'))return;if(GR()[k]||X().friends.includes(k)){if(!$('.scr.chat'))chatScreen(k)}else if(/^(anfrage|ja|einladung)$/.test(k)&&!$('.scr'))notesScreen()};
-(()=>{const alt=netPoll;netPoll=async()=>{await alt();klSync();klFrage();klSpring()};setTimeout(()=>{if(X()&&!supaOn())klSync()},4000)})();
+(()=>{const alt=netPoll;netPoll=async()=>{await alt();klSync();klFrage();klSpring()};setTimeout(()=>{if(S&&X()&&!supaOn())klSync()},4000)})();
 
 // Feedback: Jeder kann eine Idee, einen Fehler oder ein Lob schicken. Ohne Netz geht es später raus
 const FBART={idee:['Idee','Was fehlt dir oder was könnte besser sein?'],fehler:['Fehler','Was hast du gemacht, und was ist dann passiert?'],lob:['Lob','Was gefällt dir?']};
