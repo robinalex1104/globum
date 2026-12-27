@@ -82,7 +82,7 @@ function gerSetz(k,v,voll){const x=X(),n=NETP(),p=String(k).split('|'),a=p[0],i=
 let gerNeu=0;
 function gerEvent(e){const n=NETP(),d=e.daten||{};if(e.von!==n.id)return false;
   if(e.typ==='geleert'){if(gerN===null)return true;if(n.nullEv)delete n.nullEv;else{gerLeere();if(sichAlben().length)gerLeerFrage()};return true}
-  if(e.typ!=='ich')return false;if(d.ger===gerId())return true;if(d.sz)einEvent(d,e.t);if(d.dr){delete n.drF;drBald()}
+  if(e.typ!=='ich')return false;if(d.ger===gerId())return true;if(d.sz)einEvent(d,e.t);if(d.dr===2)drPruef();else if(d.dr){delete n.drF;n.dr?.weg?drPruef():drBald()}
   if(d.hol&&/^[\w-]{1,40}$/.test(d.ger||'')&&!(n.gan||=[]).includes(d.ger))n.gan.push(d.ger);
   for(const x of Array.isArray(d.l)?d.l:[])if(Array.isArray(x)&&typeof x[0]==='string')try{gerSetz(x[0],x[1]??null,!!d.voll)}catch(f){console.error(x[0],f)}
   if(gerNeu){gerNeu=0;refresh?.()}return true}
@@ -121,5 +121,5 @@ function gerSheet(){let l=null,err='',tx='',busy=false;const zeit=t=>Date.now()-
     ${typeof drHTML==='function'?drHTML(tx,busy):''}`)};
   const los=async f=>{if(busy)return;busy=true;tx='';draw();const e=await f();busy=false;tx=e||'';draw()};
   const s=sheet('My devices','',{drv(){los(drVerbinden)},drj(){los(async()=>await drLauf(true)||'Everything is up to date')},async drx(){if(await confirmSheet('Disconnect Google Drive?',`Your albums stay on this device and in your Drive. But they won’t be synced any more, on any of your devices.`,'Disconnect'))los(drTrennen)}});
-  s.el.gerDraw=draw;draw();
+  s.el.gerDraw=draw;draw();if(supaOn()&&!drBusy)drPruef();
   if(!supaOn()){err='Sign in and your devices will be listed here.';return draw()}sbRpc('geraete_da').then(r=>{if(r.ok)l=r.liste;else err=r.status===404?'The server can’t do this yet. Until then it’s best to use your account on one device only.':'The list couldn’t be loaded';draw()})}

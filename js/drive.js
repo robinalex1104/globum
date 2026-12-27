@@ -159,14 +159,19 @@ const drB64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,
 async function drVerbinden(){const v=drZufall(48),s=drZufall(18)+(window.GlobumHuelle?'.a':'.w');if(drTest())return drFertig('test',v);
   localStorage.setItem('globum.drive',JSON.stringify({v,s,t:Date.now(),id:NETP().id}));const c=drB64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));await keepNow();
   location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:DRIVE_ID,redirect_uri:DRZIEL,response_type:'code',scope:'https://www.googleapis.com/auth/drive.file',access_type:'offline',prompt:'consent',state:s,code_challenge:c,code_challenge_method:'S256'});return window.GlobumHuelle?'Weiter geht es im Browser. Danach kommst du hierher zurück.':''}
-async function drFertig(code,v){try{await drRuf({was:'neu',code,v})}catch(e){return e.message}const n=NETP();n.dr={b:n.dr?.b||{},an:1};save();$$('#sheets>.back').forEach(b=>b.gerDraw?.());toast('Google Drive ist verbunden',()=>gerSheet());drLauf(true);return''}
+async function drFertig(code,v){try{await drRuf({was:'neu',code,v})}catch(e){return e.message}const n=NETP();n.dr={b:n.dr?.b||{},an:1};save();$$('#sheets>.back').forEach(b=>b.gerDraw?.());toast('Google Drive ist verbunden',()=>gerSheet());gerSchick([],{dr:1}).catch(()=>0);drLauf(true);return''}
 // Zurück aus dem Browser: x = Teil hinter dem Fragezeichen
 async function drZurueck(x){const q=new URLSearchParams(x),m=JSON.parse(localStorage.getItem('globum.drive')||'null');localStorage.removeItem('globum.drive');if(!m||q.get('state')!==m.s||Date.now()-m.t>36e5)return;if(!q.get('code'))return toast('Google Drive wurde nicht verbunden');
   for(let i=0;i<40&&!(supaOn()&&NETP());i++)await new Promise(r=>setTimeout(r,500));if(NETP()?.id!==m.id)return toast('Google Drive wurde nicht verbunden');const f=await drFertig(q.get('code'),m.v);if(f)toast(f,()=>gerSheet())}
 // Nach dem Anmelden, sobald kein anderes Fenster offen ist
 function drStart2(){let i=0;const t=setInterval(()=>{if(++i>40)clearInterval(t);if(!supaOn()||!S.intro||$('.intro,#splash')||$('#sheets>*')||$('.scr')||NSV<3||!gerN)return;clearInterval(t);drFrage()},1500)}
 function drStart(){const x=sessionStorage.getItem('globum.drivezurueck');if(x){sessionStorage.removeItem('globum.drivezurueck');drZurueck(x)}}
-async function drTrennen(){try{await drRuf({was:'aus'})}catch(e){if(!e.weg)return e.message}const n=NETP();drTok=null;n.dr={weg:1};save();return'Google Drive ist getrennt'}
+async function drTrennen(){try{await drRuf({was:'aus'})}catch(e){if(!e.weg)return e.message}const n=NETP();drTok=null;n.dr={weg:1};save();drWegSag();return'Google Drive ist getrennt'}
+// Trennen gilt für das ganze Konto (Robin, 28.12.2026): Die anderen eigenen Geräte bekommen Bescheid (dr:2) und fragen dann beim Server nach, statt der Nachricht blind zu glauben
+function drWegSag(i=0){gerSchick([],{dr:2}).catch(()=>0).then(r=>{if(r!==true&&i<5&&!NETP()?.dr?.an)setTimeout(()=>drWegSag(i+1),8e3)})}
+// Stimmt „verbunden“ noch? Bei Störungen bleibt der Stand, nur eine klare Absage vom Server (drRuf) trennt. Auch umgekehrt: Anderswo neu verbunden gilt hier wieder
+async function drPruef(){const n=NETP();if(!drDa()||!n?.dr)return;const war=!!n.dr.an;drTok=null;try{await drZugang();if(n===NETP()&&n.dr&&!n.dr.an){n.dr={b:n.dr.b||{},an:1};save();drBald()}}catch(e){if(e.weg&&n===NETP()){n.dr={b:n.dr?.b||{},weg:1};save();if(war&&!$$('#sheets>.back').some(b=>b.gerDraw))toast('Google Drive ist getrennt',()=>gerSheet())}}
+  $$('#sheets>.back').forEach(b=>b.gerDraw?.())}
 // Konto zurücksetzen: Der Ordner wandert im Drive in den Papierkorb und der Zugang endet
 async function drLeer(){if(!drDa()||!DR().an)return;try{const o=await drOrdner();await drMuell(o)}catch(e){}try{await drRuf({was:'aus'})}catch(e){}drTok=null}
 
