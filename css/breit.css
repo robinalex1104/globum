@@ -44,6 +44,8 @@ body:not(.einf)[data-tab=freunde] .scr.chat{left:440px;width:auto;box-shadow:non
 .scr>.sin.nurpass{display:block}.scr>.sin.nurpass>.pass{position:relative;top:0;max-width:640px;max-height:none;margin:max(10px,calc(50dvh - 380px)) auto 0}.scr>.sin.nurpass>.empty{max-width:640px;margin:0 auto;padding:34px 20px}.scr:has(>.sin.nurpass)>.shead{max-width:660px}
 /* Alben: Kopf in einer Zeile, Bilder füllen die Breite */
 #top:not([hidden]){max-width:none;display:flex;align-items:center;gap:14px;padding:14px 28px 10px;flex-wrap:wrap}#top #artw{width:300px;margin:0;flex:none}#top .bar{flex:1;max-width:460px}#top .chips{margin:0;padding:0}#top #hits{flex-basis:100%;max-width:760px}
+/* Karte: Filter unter der Suche (Robin, 27.12.2026) */
+#top:not([hidden]):has(.kchips){flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:10px}#top:has(.kchips) .bar{flex:none;width:460px}#app:has(#hits:not([hidden])) #herecard{display:none}#top:has(.kchips) #hits{width:460px;margin-top:0;flex:none}
 #grid,.einf #grid{max-width:none;padding:96px 28px 110px}
 /* Album: weiche Farben des Titelbilds hinter dem Buch, Bilder beim Scrollen größer */
 .umfeld{isolation:isolate;overflow:hidden}.umfeld::before{content:"";position:absolute;inset:-80px;z-index:-1;background:var(--bcov) center/cover;filter:blur(60px) saturate(1.2);opacity:.42;pointer-events:none}
