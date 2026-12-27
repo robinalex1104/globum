@@ -23,7 +23,7 @@ async function readGal(f){if(f.video){const r=await fetch('/galerie/video/'+f.ga
   return{id,t:f.t>0?f.t:t>0?t:Date.now(),lat:x.lat!=null?+x.lat.toFixed(6):null,lon:x.lon!=null?+x.lon.toFixed(6):null,cap:'',land:x.w>=x.h,ar:+(x.w/x.h).toFixed(3),px:x.w*x.h}}
 
 // Jede Bildauswahl in der App läuft über die eigene Galerie, sobald es sie gibt
-if(GAL)document.addEventListener('click',async e=>{const inp=e.target.matches?.('input[type=file]')?e.target:e.target.closest?.('label')?.querySelector('input[type=file]');if(!inp)return;if(inp._sys){inp._sys=0;return}
+if(GAL)document.addEventListener('click',async e=>{const inp=e.target.matches?.('input[type=file]')?e.target:e.target.closest?.('label')?.querySelector('input[type=file]');if(!inp)return;/* Nur für Bilder und Videos. Eine Sicherung (.zip) braucht die Dateiauswahl von Android */if(inp.accept&&!/image|video/.test(inp.accept))return;if(inp._sys){inp._sys=0;return}
   e.preventDefault();e.stopPropagation();const l=await galerie({multi:inp.multiple,video:/video/.test(inp.accept)});if(l==='system'){delete inp.files;inp._sys=1;inp.click();return}if(!l?.length)return;Object.defineProperty(inp,'files',{value:l,configurable:true});inp.dispatchEvent(new Event('change',{bubbles:true}))},true);
 function galerie({multi,video}){return new Promise(res=>{let all=null,from=0,shown=0,asked=0,over=false;const sel=new Set,el=document.createElement('div');el.className='gal';el.setAttribute('role','dialog');el.setAttribute('aria-label','Choose photos');$('#sheets').append(el);
   const end=v=>{if(over)return;over=true;document.removeEventListener('visibilitychange',back);window.galFrei=null;el.remove();res(v)};el.closeMe=()=>end(null);

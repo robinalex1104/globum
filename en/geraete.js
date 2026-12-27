@@ -39,7 +39,7 @@ async function gerWert(k,o){const p=k.split('|');if(!(k in o))return null;let v=
 const gerD=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
 let gerAn=false,gerT=0;
 async function gerSchick(l,mehr={},ziel=null){// in Paketen von höchstens 600 kB
-  let teil=[],gr=0;const los=async()=>{if(!teil.length&&!mehr.hol)return true;const r=await sbRpc('geraete_senden',{geraet:gerId(),daten:{l:teil,...mehr},ziel});teil=[];gr=0;return r.ok?true:r};
+  let teil=[],gr=0;const los=async()=>{if(!teil.length&&!mehr.hol&&!mehr.dr&&!mehr.sz)return true;const r=await sbRpc('geraete_senden',{geraet:gerId(),daten:{l:teil,...mehr},ziel});teil=[];gr=0;return r.ok?true:r};
   for(const x of l){const n=JSON.stringify(x).length;if(n>6e5)continue;if(gr+n>6e5||teil.length>=400){const r=await los();if(r!==true)return r}teil.push(x);gr+=n}return los()}
 async function gerSende(){const n=NETP();if(gerAn||!gerN?.gz||!supaOn()||Date.now()<gerT)return;const ks=Object.keys(n.gq||{});if(!ks.length&&!n.ghol&&!n.gan?.length)return;gerAn=true;
   try{if(n.ghol){const r=await gerSchick([],{hol:1});if(r!==true){gerT=Date.now()+(r.warte?3e5:15e3);return}delete n.ghol;save()}
@@ -81,7 +81,7 @@ function gerSetz(k,v,voll){const x=X(),n=NETP(),p=String(k).split('|'),a=p[0],i=
 let gerNeu=0;
 function gerEvent(e){const n=NETP(),d=e.daten||{};if(e.von!==n.id)return false;
   if(e.typ==='geleert'){if(gerN===null)return true;if(n.nullEv)delete n.nullEv;else{gerLeere();if(sichAlben().length)gerLeerFrage()};return true}
-  if(e.typ!=='ich')return false;if(d.ger===gerId())return true;
+  if(e.typ!=='ich')return false;if(d.ger===gerId())return true;if(d.sz)einEvent(d,e.t);if(d.dr){delete n.drF;drBald()}
   if(d.hol&&/^[\w-]{1,40}$/.test(d.ger||'')&&!(n.gan||=[]).includes(d.ger))n.gan.push(d.ger);
   for(const x of Array.isArray(d.l)?d.l:[])if(Array.isArray(x)&&typeof x[0]==='string')try{gerSetz(x[0],x[1]??null,!!d.voll)}catch(f){console.error(x[0],f)}
   if(gerNeu){gerNeu=0;refresh?.()}return true}
@@ -115,10 +115,10 @@ function gerAlbumDa(a,ids=[],neu=0){const n=NETP();if(!n)return;const gid=netGid
 
 // Übersicht: Welche Geräte gehören zum Konto, dazu Google Drive für die eigenen Alben (drive.js)
 function gerSheet(){let l=null,err='',tx='',busy=false;const zeit=t=>Date.now()-t<36e5?'Active now':'Last on '+fmt(t,{day:'numeric',month:'long'}),
-  draw=()=>{if(!s.el.isConnected)return;s.draw(`<p>You can use your account on several devices at the same time. Friends, chats, saved list and shared albums are the same everywhere.</p>
+  draw=()=>{if(!s.el.isConnected)return;s.draw(`<p>You can use your account on several devices, one at a time. When you open ${APPN} elsewhere, this device pauses. Friends, chats, your saved list and shared albums are the same everywhere.</p>
     <div class="f"><span>Your devices</span>${err?`<p class="small">${esc(err)}</p>`:!l?'<p class="small">One moment …</p>':`<div class="list">${l.map(g=>`<div class="li"><span>${esc(g.name||`Older version of ${APPN}`)}${g.k===gerId()?' · this device':''}<small class="small">${zeit(g.zuletzt)}</small></span></div>`).join('')}</div>`}<p class="small">When you sign in on another device, it appears here. Then open ${APPN} once on both, so your previous chats arrive too. A device that hasn’t been used for 30 days drops off the list.</p></div>
     ${typeof drHTML==='function'?drHTML(tx,busy):''}`)};
-  const los=async f=>{if(busy)return;busy=true;tx='';draw();const e=await f(t=>{tx=t;const p=$('#drtx',s.el);p?p.textContent=t:draw()});busy=false;tx=e||'';draw()};
-  const s=sheet('My devices','',{drv(){los(drVerbinden)},drj(){los(async sag=>await drLauf(true,sag)||'Everything is up to date')},async drx(){if(await confirmSheet('Disconnect Google Drive?',`Your albums stay on this device and in your Drive. But they won’t be synced any more, on any of your devices.`,'Disconnect'))los(drTrennen)}});
+  const los=async f=>{if(busy)return;busy=true;tx='';draw();const e=await f();busy=false;tx=e||'';draw()};
+  const s=sheet('My devices','',{drv(){los(drVerbinden)},drj(){los(async()=>await drLauf(true)||'Everything is up to date')},async drx(){if(await confirmSheet('Disconnect Google Drive?',`Your albums stay on this device and in your Drive. But they won’t be synced any more, on any of your devices.`,'Disconnect'))los(drTrennen)}});
   s.el.gerDraw=draw;draw();
   if(!supaOn()){err='Sign in and your devices will be listed here.';return draw()}sbRpc('geraete_da').then(r=>{if(r.ok)l=r.liste;else err=r.status===404?'The server can’t do this yet. Until then it’s best to use your account on one device only.':'The list couldn’t be loaded';draw()})}

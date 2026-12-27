@@ -1,0 +1,18 @@
+// Immer nur ein Gerät (Robin, 27.12.2026): Beim Öffnen fragt Globum die anderen eigenen Geräte, ob dort gerade jemand davorsitzt. Dann steht hier eine Pause-Seite mit einem Knopf, der hier weitermacht und dort Pause auslöst.
+// Abgemeldet wird niemand, sonst bräuchte jeder Wechsel Passwort und Code. Der Knopf geht immer, auch ohne Netz: niemand sperrt sich aus. Unter der Pause-Seite läuft die Übertragung weiter.
+// Reist als Ereignis „ich“ mit sz: 'frage', 'da' (Antwort) oder 'zu'. Ältere Versionen antworten nicht, dann bleibt alles wie vorher. Der Server braucht nichts Neues
+let einSeit=Date.now(),einFrag=0,einHid=0,einDa=false,einKonto='',einTun=false;
+const einGeht=()=>typeof S==='object'&&!!S?.intro&&!!gerN?.gz&&supaOn()&&!sperrDa()&&!$('.intro,#splash'),einRuf=(sz,ziel=null)=>gerSchick([],{sz,nm:vtName()},ziel).catch(()=>{});
+async function einFrage(){if(!einGeht())return;einFrag=Date.now();einDa=false;await einRuf('frage');for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,700));if(document.hidden||!einFrag)return;netPoll()}/* Niemand hat geantwortet: Die Pause ist vorbei */if(!einDa&&$('#ruhe'))einWeg()}
+function einEvent(d,t){/* Altes aus dem Briefkasten zählt nicht mehr */if(!(Math.abs(Date.now()-t)<45e3))return;const nm=String(d.nm||'').slice(0,40);
+  if(d.sz==='frage'){if(document.hidden||$('#ruhe')||!einGeht()||einSeit>t||/* beide zugleich geöffnet: genau eines antwortet */Date.now()-einFrag<8e3&&gerId()>d.ger)return;einRuf('da',d.ger)}
+  else if(d.sz==='da'){if(einFrag&&Date.now()-einFrag<2e4){einDa=true;einRuhe(nm,false)}}
+  else if(d.sz==='zu'&&einGeht()){einFrag=0;einRuhe(nm,true)}}
+// Musik, Filme und Kamera hören auf dieselbe Weise auf wie beim Verlassen der App
+function einStill(){einTun=true;try{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))}finally{delete document.hidden;einTun=false}$$('video,audio').forEach(v=>v.pause())}
+function einRuhe(nm,neu){if($('#ruhe'))return;document.activeElement?.blur?.();einStill();const el=document.createElement('div');el.id='ruhe';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Pause');
+  el.innerHTML=`<div><i aria-hidden="true">${I('<rect x="3" y="4" width="13" height="16" rx="2.5"/><rect x="13.5" y="9" width="7.5" height="12" rx="2" fill="var(--card)"/><path d="M8 16.500h3M16.500 18h1.500"/>')}</i><h1>${neu?`${APPN} ist jetzt auf einem anderen Gerät offen`:`${APPN} ist noch auf einem anderen Gerät offen`}</h1>${nm?`<b class="rgn">${esc(nm)}</b>`:''}<p>${neu?'Hier ist Pause. Was du auf diesem Gerät gemacht hast, wird noch übertragen, solange diese Seite offen ist.':'Damit überall dasselbe steht, läuft es immer nur auf einem Gerät. Darf es dort Pause machen?'}</p><button class="btn">${neu?'Hier weitermachen':'Ja, hier weitermachen'}</button><p class="small" role="status"><b class="drtx">${esc(drBusy?drStand.split('\n')[0]:'')}</b><span class="drt2"></span></p></div>`;
+  document.body.append(el);$('button',el).onclick=()=>{einWeg();einRuf('zu')};$('button',el).focus({preventScroll:true});edgeSoon?.();if(neu&&typeof drBald==='function')drBald(300)}
+function einWeg(){const el=$('#ruhe');if(!el)return;einFrag=0;einSeit=Date.now();el.id='';el.className='ruheweg';setTimeout(()=>el.remove(),260);einTun=true;document.dispatchEvent(new Event('visibilitychange'));einTun=false;edgeSoon?.();netPoll();drBald(1500)}
+setInterval(()=>{if(!einGeht()||einKonto===NETP().id||document.hidden)return;einKonto=NETP().id;einFrage()},500);
+document.addEventListener('visibilitychange',()=>{if(einTun)return;if(document.hidden){einHid=Date.now();return}if(einHid&&Date.now()-einHid>15e3){einSeit=Date.now();setTimeout(einFrage,300)}});

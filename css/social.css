@@ -741,3 +741,8 @@ html{touch-action:pan-x pan-y}
 .start,.tgo,.alb,.themes button:not(.on),.styles button:not(.on),.vopt button:not(.on){box-shadow:inset 0 0 0 1.25px var(--randh)}
 .big:not(.main),.sug{box-shadow:inset 0 0 0 1.25px var(--randh),0 1px 5px var(--shade)}
 .talkb:not(.nw){box-shadow:inset 0 0 0 1.5px var(--randh)}.einf .talkb:not(.nw){box-shadow:inset 0 0 0 2px var(--rand)}.ftabs{box-shadow:inset 0 0 0 1.5px var(--randh)}.round{box-shadow:inset 0 0 0 1.5px var(--randh),0 2px 10px var(--shade)}
+/* Pause: Globum ist auf einem anderen Gerät offen */
+#ruhe,.ruheweg{position:fixed;inset:0;z-index:9000;background:var(--paper);display:grid;place-items:center;overflow-y:auto;padding:28px 24px;box-sizing:border-box;animation:fade .25s}.ruheweg{opacity:0;transition:opacity .25s;pointer-events:none}
+#ruhe>div,.ruheweg>div{max-width:440px;width:100%;display:grid;gap:16px;justify-items:center;text-align:center}#ruhe i,.ruheweg i{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--rand)}#ruhe i svg,.ruheweg i svg{width:34px;height:34px}#ruhe h1,.ruheweg h1{font-size:26px;line-height:1.2;margin:0;text-wrap:balance}#ruhe p,.ruheweg p{margin:0}#ruhe .btn,.ruheweg .btn{width:100%;margin-top:8px}.rgn{padding:8px 16px;border-radius:999px;border:1.5px solid var(--rand)}
+.drt2{display:block;min-height:1.4em}
+.prz{display:grid;gap:4px;min-height:3.2em;align-content:start}.prort{margin:0;font-variant-numeric:tabular-nums}.ablage{overflow-wrap:anywhere;font-weight:600}
