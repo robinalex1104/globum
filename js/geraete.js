@@ -94,7 +94,7 @@ let gerFrag=false;function gerLeerFrage(){if(gerFrag)return;gerFrag=true;setTime
 
 // Gemeinsame Alben auf einem neuen Gerät: fremde gleich anlegen, bei eigenen warten die Bilder der anderen, bis das Album über Google Drive da ist (gw)
 function gerGalbum(e){const n=NETP(),d=e.daten||{},von=e.von,ich=n.id+'/';if(!d.alb)return false;n.gs||={};let a=netLocalAlb(d.alb);const fo=(d.fotos||[]).filter(f=>f?.id);
-  if(!a&&d.alb.startsWith(ich)){(n.gw||={})[d.alb]={fotos:fo,mit:d.mit||[]};return true}
+  if(!a&&d.alb.startsWith(ich)){const w=(n.gw||={})[d.alb]||={fotos:[],mit:[]};w.mit=d.mit||[];/* große Alben kommen in mehreren Teilen */for(const f of fo)if(!w.fotos.some(q=>q.id===f.id))w.fotos.push(f);return true}
   if(!a){a={id:d.alb,owner:von,...d.meta,photos:[],with:[{u:'me',st:'in'}],stays:[],people:[],places:d.meta?.places||[],title:d.meta?.title||'Album'};S.albums.push(a);n.albums=n.albums.filter(x=>x.id!==d.alb);gerNeu=1}
   const st=n.gs[d.alb]||={f:[],m:[]};
   if(d.neu)for(const f of fo)if(f.von===n.id&&f.id.startsWith(ich)&&!st.f.includes(f.id)){st.f.push(f.id);const id=f.id.slice(ich.length);if(owner(a)!=='me'&&!a.photos.some(p=>p.id===id)){const{von:_,...p}=f;a.photos.push(netBlob({...p,id,klein:1}))}}
