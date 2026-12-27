@@ -40,7 +40,7 @@ let TEAM=false,TEAMN=0,FEEDN=0,ROLLE='',NSV=0; // ROLLE: 'admin' = Robin, 'mod' 
 const adminDa=()=>typeof projektHTML==='function'&&(!!HUE()&&TEAM||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&localStorage.getItem('globum.dev')==='1');
 // Konten, die dieses Gerät kennen muss: Chats, Gemerkte, wer kommentiert oder gestempelt hat. Alle anderen findet nur die Suche
 function netKennt(){const x=X(),n=NETP(),l=new Set([...x.friends,...x.req,...x.sent,...(x.merk||[]),...(x.block||[]),...Object.keys(x.chats||{}),...Object.values(x.gr||{}).flatMap(g=>[...g.mit,...g.c.slice(-200).map(m=>m.by)]),netPeekU,...suchU,...(x.nx||[]).map(e=>e.by)]);for(const p of[...x.posts,...n.posts,...(n.mposts||[])]){l.add(p.by);for(const u in p.st||{})l.add(u);for(const c of p.cm||[])l.add(c[0])}for(const a of[...S.albums,...n.albums]){l.add(a.by);for(const w of a.with||[])l.add(w.u)}return[...l].filter(u=>/^k[0-9a-f]{8}-[0-9a-f-]{27}$/.test(u||'')).slice(0,1000)}
-async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{if(!await netHallo())return;if(await netFlush()===false)return;meldNach();fbNach();await netShared();await netMerk();const n=NETP(),r=await netCall(`post?id=${encodeURIComponent(n.id)}&nach=${n.seq}`);if(!r.ok)return;let ch=false;const vor=ROLLE+TEAMN+'|'+FEEDN;TEAM=r.team===true;ROLLE=TEAM?r.rolle||'admin':'';NSV=+r.v||0;TEAMN=+r.meldungen||0;FEEDN=+r.feedback||0;if(vor!==ROLLE+TEAMN+'|'+FEEDN)ch=true;netHinweis(r.hinweis);
+async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{if(!await netHallo())return;if(await netFlush()===false)return;meldNach();fbNach();await netShared();await netMerk();const n=NETP(),r=await netCall(`post?id=${encodeURIComponent(n.id)}&nach=${n.seq}`);if(!r.ok)return;gerVor(r);let ch=false;const vor=ROLLE+TEAMN+'|'+FEEDN;TEAM=r.team===true;ROLLE=TEAM?r.rolle||'admin':'';NSV=+r.v||0;TEAMN=+r.meldungen||0;FEEDN=+r.feedback||0;if(vor!==ROLLE+TEAMN+'|'+FEEDN)ch=true;netHinweis(r.hinweis);
   for(const[id,k]of Object.entries(r.konten||{}))if(id!==n.id&&JSON.stringify(n.users[id])!==JSON.stringify(k)){n.users[id]=k;netUser(id,k);ch=true}
   // Konten, die der Server nicht mehr zeigt (gelöscht oder haben mich blockiert), sind nicht mehr auffindbar
   for(const id in n.users)if(!(r.konten||{})[id]){delete n.users[id];if(USERS[id])USERS[id].gone=1;X().req=X().req.filter(u=>u!==id);X().sent=X().sent.filter(u=>u!==id);ch=true}
@@ -51,7 +51,7 @@ async function netPoll(){if(!S.netOn||netBusy||!NETP())return;netBusy=true;try{i
   const local=X().friends.filter(u=>!isNet(u)),now=[...local,...[...fr].filter(u=>USERS[u])];if(now.join()!==X().friends.join()){X().friends=now;ch=true}
   wegSammel(r.events);for(const e of r.events||[]){netEvent(e);n.seq=Math.max(n.seq,e.n);ch=true}
   if(netGruppen(r.gruppen))ch=true;netProfil();if(fenAuf())ch=true;if(albAuf())ch=true;
-  if(ch){save();netRedraw()}warnZeig();netAuf()}finally{netBusy=false}}
+  gerNach();if(ch){save();netRedraw()}warnZeig();netAuf()}finally{netBusy=false}}
 
 function netRedraw(){if(tab==='feed')drawFeed();if(tab==='freunde')drawFriends();if(tab==='profil')drawProfile();redrawScreens?.();$$('.scr.chat').forEach(e=>e.netDraw?.());drawNavAv();$$('.sheet').forEach(e=>e.netDraw?.())}
 

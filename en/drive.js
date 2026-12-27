@@ -1,0 +1,119 @@
+// Eigene Alben auf allen eigenen Geräten, über das eigene Google Drive (Robin, 27.12.2026). Am Globum-Server liegt davon nichts, nur der verschlüsselte Zugang (Server-Funktion „drive“).
+// Google erlaubt der App nur Dateien, die sie selbst angelegt hat (drive.file). Im Drive gibt es den Ordner „Globum“: je Album eine Datei album-….json, dazu die Bilder.
+// NETP().dr = {an, t: zuletzt, b:{Album:{p,s,m: Fingerabdrücke beim letzten Abgleich, rev, tot, aus}}}. Zusammengeführt wird zu dritt: letzter Stand, hier, Drive.
+// Gelöscht wird nur, was ausdrücklich als gelöscht vermerkt ist (weg). Fehlt im Drive einfach eine Datei, verschwindet hier nie etwas.
+// DRIVE_ID ist die öffentliche Kennung aus der Google Cloud. Solange sie leer ist, bleibt alles unsichtbar
+const DRIVE_ID='',DRZIEL='https://robinalex1104.github.io/globum/drive.html',DRTAKT=5*6e4;
+const drTest=()=>/^http:\/\/(127\.0\.0\.1|localhost):/.test(SUPA.url),drDa=()=>supaOn()&&!!gerN&&(!!DRIVE_ID||drTest())&&!EINF(),DRG=()=>drTest()?SUPA.url+'/gdrive':'https://www.googleapis.com',DR=()=>NETP()?.dr||{};
+let drTok=null,drBusy=false,drT=0,drNeu=null;
+class DrFehler extends Error{}
+async function drRuf(d){const t=await sbToken();if(!t)throw new DrFehler('Please sign in again');let r;try{r=await fetch(SUPA.url+'/functions/v1/drive',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(d)})}catch(e){throw new DrFehler('No connection')}
+  const j=await r.json().catch(()=>({}));if(r.status===404||r.status===410){const n=NETP();if(n?.dr)n.dr.an=0;save();const e=new DrFehler('Google Drive is no longer connected');e.weg=1;throw e}if(!r.ok)throw new DrFehler(j.fehler||'That didn’t work just now');return j}
+async function drZugang(){const n=NETP();if(drTok&&drTok.id===n.id&&drTok.bis>Date.now()+6e4)return drTok.t;const j=await drRuf({was:'zugang'});drTok={t:j.zugang,bis:Date.now()+(j.sek||3e3)*1e3,id:n.id};return drTok.t}
+async function drHol(weg,o={},mal=0){const t=await drZugang();let r;try{r=await fetch(/^https?:/.test(weg)?weg:DRG()+weg,{...o,headers:{...o.headers,authorization:'Bearer '+t}})}catch(e){if(mal<2){await new Promise(r=>setTimeout(r,1500));return drHol(weg,o,mal+1)}throw new DrFehler('No connection')}
+  if(r.ok)return r;if(r.status===401&&mal<1){drTok=null;return drHol(weg,o,mal+1)}const x=await r.text().catch(()=>'');if(/storageQuotaExceeded/.test(x))throw new DrFehler('Your Google Drive is full. Free up some space there and it will continue');
+  if((r.status===429||r.status>=500||/ateLimitExceeded/.test(x))&&mal<4){await new Promise(r=>setTimeout(r,1e3*2**mal));return drHol(weg,o,mal+1)}const e=new DrFehler('Google Drive isn’t responding properly right now');e.status=r.status;throw e}
+const drQ=s=>encodeURIComponent(s);
+async function drOrdner(){const l=(await(await drHol(`/drive/v3/files?q=${drQ("mimeType='application/vnd.google-apps.folder' and trashed=false and appProperties has { key='art' and value='globum' }")}&orderBy=createdTime&fields=files(id)`)).json()).files;if(l[0])return l[0].id;
+  return(await(await drHol('/drive/v3/files?fields=id',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Globum',mimeType:'application/vnd.google-apps.folder',appProperties:{art:'globum'}})})).json()).id}
+// Alles, was im Ordner liegt: {Schlüssel: Datei}. Doppelte Bilder sind gleich, doppelte Albumdateien werden zusammengeführt
+async function drListe(o){const f={},j={};let s='';do{const r=await(await drHol(`/drive/v3/files?q=${drQ(`'${o}' in parents and trashed=false`)}&pageSize=1000&orderBy=createdTime&fields=nextPageToken,files(id,appProperties,headRevisionId)${s?'&pageToken='+drQ(s):''}`)).json();for(const x of r.files||[]){const k=x.appProperties?.k,a=x.appProperties?.a;if(k)f[k]||=x;else if(a)(j[a]||=[]).push(x)}s=r.nextPageToken}while(s);return{f,j}}
+async function drLade(meta,blob,id=''){const weg='/upload/drive/v3/files'+(id?'/'+id:''),me=id?'PATCH':'POST';
+  if(blob.size<4e6){const g='globum'+uid(),b=new Blob([`--${g}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${g}\r\ncontent-type: ${blob.type||'application/octet-stream'}\r\n\r\n`,blob,`\r\n--${g}--`]);return(await drHol(`${weg}?uploadType=multipart&fields=id,headRevisionId`,{method:me,headers:{'content-type':'multipart/related; boundary='+g},body:b})).json()}
+  const r=await drHol(`${weg}?uploadType=resumable&fields=id,headRevisionId`,{method:me,headers:{'content-type':'application/json; charset=UTF-8','x-upload-content-type':blob.type},body:JSON.stringify(meta)}),z=r.headers.get('location');if(!z)throw new DrFehler('A video couldn’t be uploaded');return(await drHol(z,{method:'PUT',body:blob})).json()}
+const drMuell=id=>drHol('/drive/v3/files/'+id+'?fields=id',{method:'PATCH',headers:{'content-type':'application/json'},body:'{"trashed":true}'}).catch(e=>{if(e.status!==404)throw e});
+
+// Album zerlegen. Was nur für dieses Gerät gilt (Galerie-Kennung, Sicherungszeichen, Video aus dem Edit), bleibt hier
+const DRNUR=new Set(['tmp','gal','gid','sa','si','px']),drRein=p=>{const o={};for(const k in p)if(!DRNUR.has(k)&&p[k]!==undefined)o[k]=p[k];return o},DRNICHT=new Set(['photos','stays','film','siT','sfehl','with','id']);
+const drEigen=p=>mineP(p)&&!p.klein&&!p.src;
+function drTeile(a){const p={},s={},m={};for(const x of a.photos)if(drEigen(x))p[x.id]=drRein(x);for(const x of a.stays||[])if(x?.id)s[x.id]={...x,photos:(x.photos||[]).filter(q=>!q.src).map(drRein)};for(const k in a)if(!DRNICHT.has(k)&&a[k]!==undefined)m[k]=k==='own'&&a.own?drRein(a.own):a[k];
+  if(a.with?.length)m.mit=a.with.map(w=>({u:w.u,st:w.st}));const pe=(a.people||[]).map(person).filter(Boolean).map(q=>({id:q.id,name:q.name,col:q.col}));if(pe.length)m.leute=pe;return{p,s,m}}
+const drFing=t=>({p:gerFing(t.p),s:gerFing(t.s),m:gerFing(t.m)});
+// Welche Dateien gehören dazu? Videos haben zusätzlich -v
+const drKeys=(t,vor=0)=>[...new Set([...Object.values(t.p),...Object.values(t.s).flatMap(x=>x.photos||[]),...(t.m.own?[t.m.own]:[])].flatMap(p=>p?.id?isVid(p)?[p.id,p.id+'-v']:[p.id]:[]))];
+// Drei Stände zu einem. b = Fingerabdrücke vom letzten Mal, l = hier, r = Drive, w = Vermerke, was gelöscht wurde
+function drMisch(b,l,r,w){const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const L=k in l,R=k in r,B=b[k];if(L&&w[k]){if(B)continue;delete w[k]}if(L&&R)o[k]=gerHash(l[k])===B?r[k]:l[k];else if(L)o[k]=l[k];else if(B){w[k]=Date.now()}else if(!w[k])o[k]=r[k]}return o}
+async function drLies(x){const j=rein(await(await drHol(`/drive/v3/files/${x.id}?alt=media`)).json());const ob=q=>q&&typeof q==='object'&&!Array.isArray(q)?q:{};return j&&j.id?{id:j.id,p:ob(j.p),s:ob(j.s),m:ob(j.m),w:ob(j.w),tot:+j.tot||0,aus:j.aus?1:0,tt:+j.tt||0}:null}
+
+async function drAlbum(id,n,o,F,js,sag){const D=n.dr,b=(D.b||={})[id]||={p:{},s:{},m:{}},sig=()=>n===NETP()&&D.an;let R=null;
+  const wo=()=>{const a=S.albums.find(a=>a.id===id);if(a)return{a};const e=S.trash.find(e=>e.a.id===id);return e?{a:e.a,e}:{}},l0=wo();
+  const lokal=l0.a&&gerHash([drFing(drTeile(l0.a)),!!l0.e]);if(js.length===1&&js[0].headRevisionId===b.rev&&lokal===b.h&&!b.offen||js.length===1&&js[0].headRevisionId===b.rev&&!l0.a&&b.aus||js.length===1&&js[0].headRevisionId===b.tw&&!l0.a&&!b.h)return 0;
+  for(const x of js){const j=await drLies(x);if(!j)continue;if(!R)R=j;else{for(const t of['p','s','m'])R[t]={...j[t],...R[t]};R.w={...j.w,...R.w};if(j.tt>R.tt){R.tot=j.tot;R.aus=j.aus;R.tt=j.tt}}}
+  // Endgültig gelöscht: Vermerk bleibt, Bilder wandern im Drive in den Papierkorb
+  if(!l0.a){if(b.h||b.aus){if(!R||R.aus){b.aus=1;delete b.h;if(js.length===1)b.rev=js[0].headRevisionId;return 0}
+      const ks=drKeys(R);for(const k of ks)if(F[k]&&!drBraucht(k)){await drMuell(F[k].id);delete F[k]}const r=await drLade({name:js[0].name},new Blob([JSON.stringify({v:1,id,aus:1,tt:Date.now()})],{type:'application/json'}),js[0].id);D.b[id]={p:{},s:{},m:{},aus:1,rev:r.headRevisionId};return 1}
+    if(!R||R.aus||R.tot){if(js.length===1)b.tw=js[0].headRevisionId;return 0}}
+  // Woanders endgültig gelöscht: hier in den Papierkorb, nie sofort weg
+  if(R?.aus){if(!b.aus){b.aus=1;b.rev=js[0].headRevisionId;b.h=lokal;if(!l0.e){S.albums=S.albums.filter(q=>q!==l0.a);S.trash.push({a:l0.a,t:Date.now()});if(cur===l0.a)closeAlbum();b.h=gerHash([drFing(drTeile(l0.a)),true]);gerNeu=1}save();return 1}if(l0.e||lokal===b.h)return 0;R=null;b.p={};b.s={};b.m={};b.tot=0}
+  if(b.aus){delete b.aus;b.tot=0}
+  const lt=!!l0.e,rt=!!R?.tot;let tot=lt===!!b.tot&&R?rt:lt;
+  // Bilder holen, die es hier noch nicht gibt, und fehlende hochladen
+  if(R&&!tot){const l=l0.a?drTeile(l0.a):{p:{},s:{},m:{}},w={...R.w},will=drKeys({p:drMisch(b.p,l.p,R.p,w),s:drMisch(b.s,l.s,R.s,{...R.w}),m:drMisch(b.m,l.m,R.m,{})}).filter(k=>!urls[k]&&F[k]);await drReihe(will,async(k,i)=>{if(!sig())throw new DrFehler('Cancelled');sag(`Getting “${R.m.title||'Album'}”: ${i+1} of ${will.length}`);const d=await(await drHol(`/drive/v3/files/${F[k].id}?alt=media`)).blob();if(!SICHTYP.test(d.type))return;if(!await putBlob(k,d,1)){const e=new DrFehler('The storage on this device is full');throw e}})}
+  const hin=l0.a&&!lt?drKeys(drTeile(l0.a)).filter(k=>urls[k]&&!F[k]&&!LADE.weg.has(k)&&!l0.a.photos.some(p=>p.tmp&&k.startsWith(p.id))):[];
+  await drReihe(hin,async(k,i)=>{if(!sig())throw new DrFehler('Cancelled');sag(`Uploading “${l0.a.title}”: ${i+1} of ${hin.length}`);if(!urls[k])return;const d=await blobOf(urls[k]).catch(()=>null);if(!d)return;const v=k.endsWith('-v');F[k]=await drLade({name:`${k}.${datEnd(d,v)}`,parents:[o],appProperties:{k,alb:id.slice(0,100)}},d)});
+  if(!sig())return 0;
+  // Ab hier in einem Zug: zusammenführen, hier übernehmen, dann ins Drive schreiben
+  const l1=wo(),leer={p:{},s:{},m:{}},L=l1.a?drTeile(l1.a):leer,r=R||{...leer,w:{}},w={...r.w},da=p=>p?.id&&urls[p.id]&&(!isVid(p)||urls[p.id+'-v']),oben=p=>p?.id&&F[p.id]&&(!isVid(p)||F[p.id+'-v']);
+  if(!l1.a&&l0.a)return 1;
+  const P=drMisch(b.p,L.p,r.p,w),St=drMisch(b.s,L.s,r.s,w),M=drMisch(b.m,L.m,r.m,{});for(const k in b.m)if(!(k in L.m)&&(!(k in r.m)||gerHash(r.m[k])===b.m[k]))delete M[k];
+  let a=l1.a,neuA=0;const dazu=[];
+  if(!a&&!tot){if(!Object.values(P).some(da)&&Object.keys(P).length)return 0;neuA=1;a={id,photos:[],stays:[],people:[],places:[],title:'Album'};S.albums.push(a);const mit=(Array.isArray(r.m.mit)?r.m.mit:[]).filter(x=>gerU(x?.u));if(mit.length)a.with=mit;gerNeu=1}
+  if(!a)return 0;
+  if(R){const vor=gerHash(drFing(L)),alt=new Map(a.photos.map(p=>[p.id,p])),neu=[];for(const p of a.photos)if(!drEigen(p)&&!(P[p.id]&&da(P[p.id])))neu.push(p);const fort=[];
+    for(const k in P){const q=P[k],h=alt.get(k);if(h&&drEigen(h)){if(gerHash(q)!==gerHash(L.p[k])){for(const x in h)if(!DRNUR.has(x))delete h[x];Object.assign(h,q)}neu.push(h)}else if(da(q)){neu.push({...q});dazu.push(k)}}
+    for(const p of a.photos)if(!neu.includes(p)&&!P[p.id])fort.push(p);a.photos=neu;if(fort.length)dropBlobs(fort);
+    a.stays=[...(a.stays||[]).filter(x=>!x?.id),...Object.values(St).map(x=>({...x,photos:(x.photos||[]).filter(da)}))];
+    for(const k in M)if(k==='own'){if(da(M.own))a.own=M.own}else if(k==='leute'){for(const q of Array.isArray(M.leute)?M.leute:[])if(q?.id&&!person(q.id))S.people.push({id:q.id,name:String(q.name||'?').slice(0,60),col:/^#[0-9a-f]{3,8}$/i.test(q.col)?q.col:'#888'})}else if(k!=='mit'&&!DRNICHT.has(k)&&!/^(owner|by|__proto__|constructor|prototype)$/.test(k))a[k]=M[k];for(const k in L.m)if(!(k in M)&&k!=='leute'&&k!=='mit')delete a[k];
+    a.title=String(a.title||'Album').slice(0,60);if(!Array.isArray(a.places))a.places=[];if(!Array.isArray(a.people))a.people=[];sortPhotos(a);if(!a.photos.some(p=>p.id===a.cover))a.cover=a.photos[0]?.id;gerAlbumDa(a,dazu,neuA);
+    if(tot&&!l1.e){S.albums=S.albums.filter(q=>q!==a);S.trash.push({a,t:Date.now()});if(cur===a)closeAlbum()}if(!tot&&l1.e){S.trash=S.trash.filter(e=>e!==l1.e);S.albums.push(a)}
+    if(vor!==gerHash(drFing(drTeile(a)))||tot!==!!l1.e)gerNeu=1}
+  save();const T=drTeile(a),Pj={...P};let offen=0;for(const k in Pj)if(!oben(Pj[k])&&!(k in r.p)){delete Pj[k];offen=1}for(const k in Pj)if(!T.p[k])offen=F[k]?1:offen;
+  const jetzt={p:Pj,s:St,m:{...M,...(T.m.mit?{mit:T.m.mit}:{})},w,tot:tot?R?.tot||Date.now():0},gleich=R&&js.length===1&&gerHash([drFing(R),R.w,!!R.tot])===gerHash([drFing(jetzt),jetzt.w,!!tot]);let rev=js[0]?.headRevisionId;
+  if(!gleich){if(js[0]){const v=await(await drHol(`/drive/v3/files/${js[0].id}?fields=headRevisionId`)).json();if(v.headRevisionId!==rev)return 2}// Ein anderes Gerät war schneller: gleich noch einmal
+    const x=await drLade({name:`album-${id}.json`,...(js[0]?{}:{parents:[o],appProperties:{a:id}})},new Blob([JSON.stringify({v:1,id,...jetzt,tt:Date.now()})],{type:'application/json'}),js[0]?.id);rev=x.headRevisionId;for(const y of js.slice(1))await drMuell(y.id)}
+  const fT=drFing(T);for(const k in fT.p)if(!Pj[k])delete fT.p[k];D.b[id]={...fT,rev,h:gerHash([drFing(T),tot]),...(tot?{tot:1}:{}),...(offen?{offen:1}:{})};save();
+  for(const k in w)for(const x of[k,k+'-v'])if(F[x]&&!drBraucht(k)){await drMuell(F[x].id);delete F[x]}return gleich?0:1}
+// Steckt das Bild noch in irgendeinem Album, auch im Papierkorb?
+const drBraucht=k=>[...S.albums,...S.trash.map(e=>e.a)].some(a=>sichFotos(a).some(p=>p.id===k||p.id+'-v'===k));
+async function drReihe(l,f){let i=0;const lauf=async()=>{while(i<l.length){const j=i++;await f(l[j],j)}};await Promise.all([lauf(),lauf(),lauf()])}
+
+// Wunschziele und Heimatstadt: eine kleine Datei, sie gehen nie über den Globum-Server
+async function drRest(n,o,js){const b=(n.dr.b||={})._rest||={p:{}},stand=()=>{const l={};for(const w of S.wunsch||[])l['w'+w.t]=w;if(S.heim)l.heim=S.heim;return l};let R=null;if(js.length===1&&js[0].headRevisionId===b.rev&&gerHash(gerFing(stand()))===b.h)return 0;
+  for(const x of js){const j=await drLies(x);if(j)R=R?{p:{...j.p,...R.p},w:{...j.w,...R.w}}:j}const w={...R?.w},l=stand();if(!R&&!Object.keys(l).length)return 0;const P=drMisch(b.p,l,R?.p||{},w);if(P.heim===undefined&&R?.p.heim)P.heim=R.p.heim;delete w.heim;const gut=p=>p&&typeof p.n==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon);
+  const neu=Object.keys(P).filter(k=>/^w\d+$/.test(k)&&gut(P[k])).map(k=>P[k]);if(gerHash(neu.map(q=>q.t).sort())!==gerHash((S.wunsch||[]).map(q=>q.t).sort())){S.wunsch=neu;gerNeu=1;$$('#sheets>.back').forEach(e=>e.wunsch?.())}if(gut(P.heim))S.heim=P.heim;save();
+  let rev=js[0]?.headRevisionId;const T=stand();if(!R||js.length>1||gerHash([gerFing(R.p),R.w])!==gerHash([gerFing(P),w])){if(js[0]&&(await(await drHol(`/drive/v3/files/${js[0].id}?fields=headRevisionId`)).json()).headRevisionId!==rev)return 2;
+    rev=(await drLade({name:'globum.json',...(js[0]?{}:{parents:[o],appProperties:{a:'_rest'}})},new Blob([JSON.stringify({v:1,id:'_rest',p:P,w,tt:Date.now()})],{type:'application/json'}),js[0]?.id)).headRevisionId;for(const y of js.slice(1))await drMuell(y.id)}
+  n.dr.b._rest={p:gerFing(T),rev,h:gerHash(gerFing(T))};save();return 0}
+
+// Ein ganzer Abgleich. hand = angetippt, dann auch über das Mobilfunknetz. Gibt einen Fehlertext zurück, '' = erledigt
+async function drLauf(hand,sag=()=>{}){const n=NETP();if(!drDa()||!n?.dr?.an)return hand?'Google Drive isn’t connected':'';if(drBusy)return hand?'Syncing is already in progress':'';if(!hand&&(document.hidden||AUSFALL||navigator.connection?.type==='cellular'||navigator.connection?.saveData))return'';drBusy=true;
+  try{sag('Checking what’s new …');const o=await drOrdner();for(let runde=0;runde<3;runde++){const{f,j}=await drListe(o),ids=new Set([...Object.keys(j),...Object.keys(n.dr.b||{}),...sichAlben().map(a=>a.id),...S.trash.filter(e=>!e.a.owner&&n.dr.b?.[e.a.id]).map(e=>e.a.id)]);let noch=false;if(await drRest(n,o,j._rest||[])===2)noch=true;delete j._rest;ids.delete('_rest');
+      for(const id of ids){if(!/^[\w.-]{1,60}$/.test(id)||S.albums.some(a=>a.id===id&&(a.owner||a.id.startsWith('s-'))))continue;if(n!==NETP()||!n.dr?.an)return'';if(await drAlbum(id,n,o,f,j[id]||[],sag)===2)noch=true;if(gerNeu){gerNeu=0;computeSeen?.();routeKey='';refresh();drawFeed?.()}}if(!noch)break}
+    n.dr.t=Date.now();delete n.dr.err;save();return''}
+  catch(e){if(!(e instanceof DrFehler))console.error(e);const x=e instanceof DrFehler?e.message:'Syncing didn’t work';if(n.dr)n.dr.err=x;save();return x}finally{drBusy=false;drT=Date.now();$$('#sheets>.back').forEach(b=>b.gerDraw?.())}}
+setInterval(()=>{if(Date.now()-drT>DRTAKT)drStill()},3e4);
+// Ist Drive auf einem anderen Gerät verbunden worden, gilt das für das ganze Konto
+async function drStill(){if(!drDa()||document.hidden||!S.intro)return;const n=NETP();drT=Date.now();if(!n.dr?.an&&!n.dr?.weg&&gerN?.gz&&Date.now()-(n.drF||0)>36e5){n.drF=Date.now();try{await drZugang();n.dr={...n.dr,an:1};save()}catch(e){return}}if(n.dr?.an)drLauf()}
+
+// Verbinden: Die Anmeldung bei Google läuft immer im Browser. Zurück kommt nur ein einmaliger Code, der ohne den Schlüssel auf diesem Gerät (v) nichts nützt
+const drB64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),drZufall=n=>drB64(crypto.getRandomValues(new Uint8Array(n)));
+async function drVerbinden(){const v=drZufall(48),s=drZufall(18)+(window.GlobumHuelle?'.a':'.w');if(drTest())return drFertig('test',v);
+  localStorage.setItem('globum.drive',JSON.stringify({v,s,t:Date.now(),id:NETP().id}));const c=drB64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));await keepNow();
+  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:DRIVE_ID,redirect_uri:DRZIEL,response_type:'code',scope:'https://www.googleapis.com/auth/drive.file',access_type:'offline',prompt:'consent',state:s,code_challenge:c,code_challenge_method:'S256'});return window.GlobumHuelle?'Continue in your browser. You’ll come back here afterwards.':''}
+async function drFertig(code,v){try{await drRuf({was:'neu',code,v})}catch(e){return e.message}const n=NETP();n.dr={b:n.dr?.b||{},an:1};save();$$('#sheets>.back').forEach(b=>b.gerDraw?.());toast('Google Drive is connected',()=>gerSheet());drLauf(true,t=>{const p=$('#drtx');if(p)p.textContent=t});return''}
+// Zurück aus dem Browser: x = Teil hinter dem Fragezeichen
+async function drZurueck(x){const q=new URLSearchParams(x),m=JSON.parse(localStorage.getItem('globum.drive')||'null');localStorage.removeItem('globum.drive');if(!m||q.get('state')!==m.s||Date.now()-m.t>36e5)return;if(!q.get('code'))return toast('Google Drive wasn’t connected');
+  for(let i=0;i<40&&!(supaOn()&&NETP());i++)await new Promise(r=>setTimeout(r,500));if(NETP()?.id!==m.id)return toast('Google Drive wasn’t connected');const f=await drFertig(q.get('code'),m.v);if(f)toast(f,()=>gerSheet())}
+// Nach dem Anmelden, sobald kein anderes Fenster offen ist
+function drStart2(){let i=0;const t=setInterval(()=>{if(++i>40)clearInterval(t);if(!supaOn()||!S.intro||$('.intro,#splash')||$('#sheets>*')||$('.scr')||NSV<3||!gerN)return;clearInterval(t);drFrage()},1500)}
+function drStart(){const x=sessionStorage.getItem('globum.drivezurueck');if(x){sessionStorage.removeItem('globum.drivezurueck');drZurueck(x)}}
+async function drTrennen(){try{await drRuf({was:'aus'})}catch(e){if(!e.weg)return e.message}const n=NETP();drTok=null;n.dr={weg:1};save();return'Google Drive is disconnected'}
+// Konto zurücksetzen: Der Ordner wandert im Drive in den Papierkorb und der Zugang endet
+async function drLeer(){if(!drDa()||!DR().an)return;try{const o=await drOrdner();await drMuell(o)}catch(e){}try{await drRuf({was:'aus'})}catch(e){}drTok=null}
+
+const drHTML=(tx,busy)=>{if(!drDa())return drDa0();const d=DR();return`<div class="f"><span>Your albums on all devices</span>${d.an?`<p class="small">Connected to your Google Drive. ${d.t?`Last synced on ${fmt(d.t,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}.`:'Not synced yet.'} This happens by itself while ${APPN} is open, but not over mobile data.</p>`:`<p class="small">With your Google Drive, your private albums, dream destinations and home town are on every one of your devices too. ${APPN} creates its own folder there and can’t see any other files. The photos count towards your Google storage. Videos from “Edit” stay on the device you made them on.</p>`}
+  <p class="small" role="status"><b id="drtx">${esc(tx||(d.an&&d.err)||'')}</b></p>${d.an?`<button class="btn" data-do="drj" ${busy?'disabled':''}>Sync now</button><button class="btn ghost" data-do="drx" ${busy?'disabled':''}>Disconnect Google Drive</button>`:`<button class="btn" data-do="drv" ${busy?'disabled':''}>Connect Google Drive</button>`}</div>`},
+  drDa0=()=>`<p class="small">Your private albums and dream destinations still only exist on the device you created them on. Use a backup to take them with you.</p>`;
+// Einmal nach dem Anmelden anbieten
+async function drFrage(){const n=NETP();if(!drDa()||!n||n.dr||n.drFr||NSV<3)return;try{await drZugang();n.dr={b:{},an:1};save();return drLauf()}catch(e){if(!e.weg)return}if($('#sheets>*')||n!==NETP())return;n.drFr=1;save();const s=sheet('Albums on all devices',`<p>Connect your Google Drive and you’ll have your albums on every device you sign in on.</p><p class="small">${APPN} creates its own folder there and can’t see any other files. You’ll also find this later under Settings → My devices.</p>`,{async go(){s.close();const f=await drVerbinden();if(f)toast(f)}},'<button class="btn" data-do="go">Connect Google Drive</button>')}
+let drErst=null;const drWart=setInterval(()=>{if(typeof S!=='object'||!S)return;drErst??=!S.intro;if(!S.intro||$('#splash,.intro'))return;clearInterval(drWart);drStart();if(drErst)drStart2()},1200);

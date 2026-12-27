@@ -20,6 +20,8 @@ async function sbToken(){if(!sbSess)return null;if(Date.now()<sbSess.exp-60000)r
 // Nur eine echte Absage (400, 401, 403) meldet ab. Bei Störung oder zu vielen Anfragen bleibt die Anmeldung, der nächste Versuch kommt von selbst
 async function sbFrisch(){const alt=sbSess,r=await sbAuth('token?grant_type=refresh_token',{refresh_token:alt.rt});if(sbSess!==alt)return sbSess?.at||null;
   if(r.ok&&r.access_token){sbKeep(r);return sbSess.at}if([400,401,403].includes(r.status)){sbKeep(null);return null}return alt.at}
+// Kennt der Server mehrere Geräte schon? Sonst wie bisher, bis zum nächsten Start
+let gerKann=true;
 async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,status:401,fehler:'Please log in again'};
   if(AUSFALL)return{ok:false,status:0,fehler:'No connection'};
   try{const r=await fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(args||{})});
@@ -29,7 +31,7 @@ async function sbRpc(fn,args){const t=await sbToken();if(!t)return{ok:false,stat
 // Übersetzung der Test-Netz-Aufrufe
 async function supaCall(path,body){
   if(path==='hallo')return sbRpc('hallo',{name:body.name,handle:body.handle,bio:body.bio||'',offen:!!body.offen,geburt:/^\d{4}-\d\d-\d\d$/.test(X().me.born||'')?X().me.born:null});
-  if(path.startsWith('post?')){const a={nach:+new URLSearchParams(path.slice(5)).get('nach')||0},r=await sbRpc('abholen',{...a,dazu:netKennt()});return r.status===404?sbRpc('abholen',a):r}
+  if(path.startsWith('post?')){const a={nach:+new URLSearchParams(path.slice(5)).get('nach')||0},r0=gerKann?await sbRpc('abholen',{...a,dazu:netKennt(),geraet:gerId(),gname:vtName()}):{status:404};if(r0.status!==404)return r0;gerKann=false;const r=await sbRpc('abholen',{...a,dazu:netKennt()});return r.status===404?sbRpc('abholen',a):r}
   if(path==='tun')return sbRpc('tun',{typ:body.typ,an:body.an||null,daten:body.daten||{}});
   if(path==='gemerkt')return sbRpc('gemerkt',{ids:body.ids,ohne:body.ohne||[]});
   if(path==='zuruecksetzen')return sbRpc('zuruecksetzen');

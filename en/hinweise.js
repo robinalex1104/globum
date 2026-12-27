@@ -6,8 +6,8 @@
 const HW=()=>({aus:0,b:1,n:1,a:1,j:1,...(S.hinw||{})}),klH=()=>window.GlobumHuelle?.klingelAn?window.GlobumHuelle:null,klW=()=>!window.GlobumHuelle&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window,klKann=()=>!!klH()||klW(),klDarf=()=>klH()?klH().klingelErlaubt():klW()?{granted:'ja',denied:'nie'}[Notification.permission]||'nein':'',klFragen=()=>klH()?klH().klingelFragen():Notification.requestPermission().then(p=>{if(p==='granted')klFrei();else $$('.sheet').forEach(x=>x.hwDraw?.())}),klStumm=()=>[...(X().mute||[]),...(X().block||[]),...Object.entries(GR()).filter(([,g])=>g.stumm).map(([k])=>k)];
 let klAlt='',klBusy=false;
 async function klSync(){const h=klH();if(!h)return pwSync();if(klBusy)return;const w=HW(),n=NETP(),an=supaOn()&&n&&sbSess&&!w.aus&&(w.b||w.n||w.a)&&klDarf()==='ja';
-  if(!an){if(klAlt!=='aus'&&(S.netOn===false||w.aus||!(w.b||w.n||w.a)||klDarf()!=='ja')){klAlt='aus';h.klingelAus();if(n?.kl){delete n.kl;save();if(supaOn()&&NSV>=3)sbRpc('klingel_aus')}}return}
-  if(NSV<3)return;klBusy=true;try{if(!n.kl){const r=await sbRpc('klingel_neu');if(!r.ok||!r.schluessel)return;n.kl=r.schluessel;save()}
+  if(!an){if(klAlt!=='aus'&&(S.netOn===false||w.aus||!(w.b||w.n||w.a)||klDarf()!=='ja')){klAlt='aus';h.klingelAus();if(n?.kl){const g=n.klg?{geraet:gerId()}:{};delete n.kl;delete n.klg;save();if(supaOn()&&NSV>=3)sbRpc('klingel_aus',g)}}return}
+  if(NSV<3)return;klBusy=true;try{if(!n.kl){let r=await sbRpc('klingel_neu',{geraet:gerId()});const g=r.status!==404;if(!g)r=await sbRpc('klingel_neu');if(!r.ok||!r.schluessel)return;n.kl=r.schluessel;n.klg=g?1:0;save()}
     const j=JSON.stringify({url:SUPA.url,key:SUPA.key,s:n.kl,n:n.seq||0,b:!!w.b,m:!!w.n,a:!!w.a,stumm:klStumm(),l:SPRACHE});if(j!==klAlt){klAlt=j;h.klingelAn(j)}}finally{klBusy=false}}
 // Browser anmelden: Adresse und Auswahl an den Server, der Schlüssel zum Nachfragen für sw.js in den Speicher 'gpush'
 const PWK='./_klingel';let pwErr='',pwAlt='';
@@ -35,7 +35,7 @@ navigator.serviceWorker?.addEventListener('message',e=>{const d=e.data||{};if(ty
 // Wer Globum öffnet, sieht alles hier: Hinweise des Browsers wieder wegräumen
 const pwRaum=()=>{if(!document.hidden&&klW())navigator.serviceWorker.getRegistration().then(r=>r?.getNotifications?.()).then(l=>l?.forEach(n=>n.close())).catch(()=>{})};document.addEventListener('visibilitychange',pwRaum);setTimeout(pwRaum,3000);
 // Von einem Hinweis gekommen: gleich an die passende Stelle, sobald die Nachricht abgeholt ist
-window.klSpring=async()=>{if(!klH()?.klingelZiel&&!klZiel||$('.intro')||$('#splash'))return;const z=klH()?klH().klingelZiel():klZiel;if(!klH())klZiel='';if(!z)return;if(/^jahr\|/.test(z))return jahrSheet(z.slice(5));if(!supaOn())return;await netPoll();const k=z.split('|')[0];if($('#sheets>*'))return;if(GR()[k]||X().friends.includes(k)){if(!$('.scr.chat'))chatScreen(k)}else if(/^(anfrage|ja|einladung)$/.test(k)&&!$('.scr'))notesScreen()};
+window.klSpring=async()=>{if(!klH()?.klingelZiel&&!klZiel||$('.intro')||$('#splash'))return;const z=klH()?klH().klingelZiel():klZiel;if(!klH())klZiel='';if(!z)return;if(/^jahr\|/.test(z))return jahrSheet(z.slice(5));if(z.startsWith('drive:'))return drZurueck(z.slice(6));if(!supaOn())return;await netPoll();const k=z.split('|')[0];if($('#sheets>*'))return;if(GR()[k]||X().friends.includes(k)){if(!$('.scr.chat'))chatScreen(k)}else if(/^(anfrage|ja|einladung)$/.test(k)&&!$('.scr'))notesScreen()};
 (()=>{const alt=netPoll;netPoll=async()=>{await alt();klSync();klFrage();klSpring()};setTimeout(()=>{if(X()&&!supaOn())klSync()},4000)})();
 
 // Feedback: Jeder kann eine Idee, einen Fehler oder ein Lob schicken. Ohne Netz geht es später raus

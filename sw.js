@@ -12,7 +12,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await 
 async function merke(c,h,s){const alt=async u=>await(await c.match(u))?.text()||'',vor=await alt('./')+await alt('./en.html'),l=[...new Set(liste(h))],neu=[];for(const u of l)if(!await c.match(u))neu.push(u);await Promise.all(neu.map(u=>c.add(u)));await c.put(s,new Response(h,{headers:{'content-type':'text/html; charset=utf-8'}}));
   // Die Dateien der vorigen Fassung bleiben noch liegen, vielleicht lädt gerade eine Seite damit
   const soll=new Set([...l,...liste(vor)].map(u=>new URL(u,self.registration.scope).href));for(const r of await c.keys())if(/\.(js|css)\?v=/.test(r.url)&&!soll.has(r.url))await c.delete(r)}
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||r.headers.has('range')||/\/(status\.json|sw\.js)$/.test(u.pathname)||/^\/(api|auth|rest)\//.test(u.pathname))return;
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||r.headers.has('range')||/\/(status\.json|sw\.js)$/.test(u.pathname)||/^\/(api|auth|rest)\//.test(u.pathname)||/\/drive\.html$/.test(u.pathname))return;
   if(r.mode==='navigate'){const s=/\/en\.html$/.test(u.pathname)?'./en.html':'./',netz=fetch(s,{cache:'no-cache'});
     e.waitUntil(netz.then(async a=>{if(a.status!==200)return;const k=a.clone();await merke(await caches.open(N),await k.text(),s)}).catch(()=>{}));
     e.respondWith((async()=>{const alt=await(await caches.open(N)).match(s);if(!alt)return netz;return Promise.race([netz.then(a=>a.status<500?a.clone():alt).catch(()=>alt),new Promise(ok=>setTimeout(()=>ok(alt),WARTE))])})());return}
