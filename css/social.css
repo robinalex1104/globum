@@ -715,3 +715,4 @@ html{touch-action:pan-x pan-y}
 /* Kalender: Übergang Monat und Jahr, ausgeblendete Geburtstage */
 .kfen{position:relative}.kzoom{position:absolute;left:0;right:0;pointer-events:none}.kunt button[data-geb]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.ktip{text-align:center;margin-top:10px}.kaus{display:block;width:100%;min-height:48px;margin-top:16px;padding:10px 16px;border-radius:16px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--soft);font-weight:600;font-size:15px}.kein{color:var(--pen);font-size:15px;flex:none}
 .jsfe:has(>:nth-child(4):last-child){max-width:calc(var(--fw)*2 + 40px)}
+.jszu{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;margin:-2px auto -8px;color:#fff;font-size:14.5px;font-weight:600}.jszu svg{width:26px;height:26px;margin-bottom:-4px;animation:jshoch 1.6s ease-in-out infinite}
