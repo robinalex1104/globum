@@ -15,7 +15,8 @@ function edge(){if(!window.GlobumHuelle?.farben)return;const o=edgeCol(1),u=edge
 function edgeSoon(){if(!window.GlobumHuelle?.farben)return;requestAnimationFrame(edge);clearTimeout(edgeT);edgeT=setTimeout(()=>{edge();edgeT=setTimeout(edge,600)},330)}
 new MutationObserver(edgeSoon).observe($('#sheets'),{childList:true});for(const i of['#album','#show'])new MutationObserver(edgeSoon).observe($(i),{attributes:true,childList:true});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>requestAnimationFrame(syncBar));
-function applyMode(){const r=document.documentElement;S.mode==='system'?r.removeAttribute('data-mode'):r.dataset.mode=S.mode;applyTheme();requestAnimationFrame(syncBar);recolor();drawWorld();if(tab==='profil')drawProfile();if(tab==='freunde')drawFriends()}
+const modusMerk=()=>{const m=S.mode==='light'||S.mode==='dark'?S.mode:'system';try{localStorage.setItem('globum.modus',m)}catch(e){}try{window.GlobumHuelle?.modus?.(m)}catch(e){}};
+function applyMode(){modusMerk();const r=document.documentElement;S.mode==='system'?r.removeAttribute('data-mode'):r.dataset.mode=S.mode;applyTheme();requestAnimationFrame(syncBar);recolor();drawWorld();if(tab==='profil')drawProfile();if(tab==='freunde')drawFriends()}
 const TABS=['feed','freunde','profil','karte','alben'];
 // Fehler nur auf dem Gerät merken, zum Nachsehen (localStorage globum.fehler, die letzten 8)
 function fehlerMerk(e){console.error(e);try{const l=JSON.parse(localStorage['globum.fehler']||'[]');l.push([new Date().toISOString(),String(e?.message||e).slice(0,200),String(e?.stack||'').slice(0,500)]);localStorage['globum.fehler']=JSON.stringify(l.slice(-8))}catch(x){}}
@@ -80,7 +81,7 @@ addEventListener('resize',()=>{const w=innerWidth!==winW;winH=w?innerHeight:Math
 const themeObs=new MutationObserver(()=>{recolor();drawWorld()});themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{recolor();drawWorld()});
 if('serviceWorker'in navigator&&(location.hostname.endsWith('github.io')||localStorage.getItem('globum.sw')==='1'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(OHNE_BEISPIELE)navigator.storage?.persist?.().catch(()=>{});
-(async()=>{await loadState();emptyTrash();ladeRest();netInit();applyTheme();if(S.mode!=='system')document.documentElement.dataset.mode=S.mode;showTab('feed');drawNavAv();edgeSoon();
+(async()=>{await loadState();emptyTrash();ladeRest();netInit();applyTheme();if(S.mode!=='system')document.documentElement.dataset.mode=S.mode;else document.documentElement.removeAttribute('data-mode');modusMerk();showTab('feed');drawNavAv();edgeSoon();
   try{await loadGeo();computeSeen();initMap();showTab(tab);armBack();appReady();if($('#splash .slow'))endSplash();if(!$('#splash')&&!S.intro&&!$('.intro'))intro();setTimeout(legalCheck,5200);S.albums.forEach(settle);if(tab==='karte')setTimeout(here,60);await loadMore();maps.forEach(m=>m.lakes.addData(LAKES));drawLabels(map);await loadRegions();computeSeen();recolor();loadOrt()}catch(e){console.error(e);const w=$('#mapwait');if(w)w.textContent='The map couldn’t be loaded. Please reload.'}})();
 // „Neues Album“ macht sich beim Runterscrollen klein und beim Hochscrollen wieder groß
 {const v=$('#v-alben');let y=0;v.addEventListener('scroll',()=>{const n=v.scrollTop;if(Math.abs(n-y)<8)return;$('#fab').classList.toggle('sml',n>y&&n>30);y=n},{passive:true});$('#nav').addEventListener('click',()=>$('#fab').classList.remove('sml'))}
