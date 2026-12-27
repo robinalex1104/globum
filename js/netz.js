@@ -104,7 +104,7 @@ function netFotoIn(f){const p={...f,by:f.von};delete p.von;return netBlob(p)}
 async function netShared(){const n=NETP();n.gs||={};
   for(const a of S.albums){const mine=owner(a)==='me',netMem=(a.with||[]).filter(w=>isNet(w.u));if(!(mine&&(netMem.length||n.gs[netGid(a.id)]))&&!isNet(owner(a)))continue;
     const gid=netAid(a),st=n.gs[gid]||={f:[],m:[]};
-    const cv=cover(a),meta=mine?{title:a.title,places:a.places,from:a.from,to:a.to,style:a.style,...(a.ev?{ev:a.ev,wo:a.wo||''}:{}),cover:cv?netFid(cv):''}:undefined;
+    const cv=cover({...a,aus:null}),meta=mine?{title:a.title,places:a.places,from:a.from,to:a.to,style:a.style,...(a.ev?{ev:a.ev,wo:a.wo||''}:{}),cover:cv?netFid(cv):''}:undefined;
     const own=a.photos.filter(p=>mineP(p)&&(NSV>=3||!isVid(p)));
     for(const p of own){const fid=netFid(p);if(st.f.includes(fid))continue;const d=await netThumb(p);if(!p.src&&!d){st.f.push(fid);continue}
       const r=await netTun('gfoto',null,{alb:gid,meta,foto:{id:fid,...(d?{}:{src:p.src}),t:p.t,...(evBild(p)?{}:{lat:p.lat,lon:p.lon}),cap:p.cap||'',land:p.land,...(p.ar?{ar:p.ar}:{}),...(isVid(p)?{video:1,dur:Math.round(Math.min(p.dur||5,FILMSEK))}:{}),...(d?{d}:{})}});if(!r?.ok||r.later)return;st.f.push(fid);if(isVid(p)&&!p.src)aufDazu({a:'film',alb:a.id,p:p.id,id:fid,ort:gid});save()}

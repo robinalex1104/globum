@@ -51,7 +51,7 @@ let sprungAn=false;function jahrSprung(y,seite,knopf,fertig){if(sprungAn)return;
     if(s<DA)return requestAnimationFrame(mal);
     auf();setTimeout(()=>{seite.style.cssText=alt;knopf.style.visibility='';sprungAn=false;wachBleib('sprung',false);el.style.opacity=0;setTimeout(()=>el.remove(),420)},600)};requestAnimationFrame(mal)}
 // Einmal im Jahr: Eintrag in der Post und Hinweis. Wer erst im Januar wieder hereinschaut, bekommt ihn dann
-function jahrMelde(jetzt=new Date){if(!S.intro||$('.intro,#splash'))return;const y=jahrOben(jetzt);
+function jahrMelde(jetzt=new Date){if(!S.intro||$('.intro,#splash'))return;vorMelde(jetzt);const y=jahrOben(jetzt);
   if(y&&!S.jahre?.[y]?.post){jahrMerk(y).post=Date.now();(X().nx||=[]).push({id:'jahr-'+y,by:'me',k:'jahr',y,t:Date.now()});save();if(tab==='feed')drawFeed();toast(`Your ${y} is here. Go to your year in review`,()=>jahrSheet(y))}
   jahrPlan(jetzt)}
 // Android meldet sich am 25. Dezember um 10 Uhr auch dann, wenn die App zu ist. Dafür braucht es keinen Server

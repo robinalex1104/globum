@@ -41,19 +41,21 @@ const album=id=>S.albums.find(a=>a.id===id)||forEyes(FR.find(a=>a.id===id)),pers
 const D=t=>new Date(t),dayKey=t=>{const d=D(t);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const fmt=(t,o)=>D(t).toLocaleDateString('en-GB',o);
 const kt=p=>p.o??+D(p.t); // Sortierschlüssel: Aufnahmezeit, außer man hat das Bild verschoben
-const sortPhotos=a=>a.photos.sort((x,y)=>kt(x)-kt(y));
+// Was man bei sich ausgeblendet hat (a.aus, siehe ausblenden.js). Anzeigen immer über sehB oder sortPhotos, Übertragung und Sicherung über a.photos
+const istAus=(a,p)=>!!p.by&&p.by!=='me'&&!!a.aus?.includes(p.id),sehB=a=>a.aus?.length?a.photos.filter(p=>!istAus(a,p)):a.photos;
+const sortPhotos=a=>{a.photos.sort((x,y)=>kt(x)-kt(y));return sehB(a)};
 const span=a=>{const p=a.photos,f=a.from||(p[0]&&dayKey(kt(p[0]))),t=a.to||(p.length&&dayKey(kt(p[p.length-1])))||f;return f?[f+'T12:00',t+'T12:00']:null};
 const year=a=>{const s=span(a);return s?D(s[0]).getFullYear():0};
 function dates(a){const s=span(a);if(!s)return a.plan?'Date still open':'No date';const[f,t]=s,long={day:'numeric',month:'long',year:'numeric'};if(a.live)return'Since '+fmt(f,long);if(dayKey(f)===dayKey(t))return fmt(f,long);
   const same=D(f).getFullYear()===D(t).getFullYear(),sm=same&&D(f).getMonth()===D(t).getMonth();return(sm?D(f).getDate():fmt(f,same?{day:'numeric',month:'long'}:long))+' to '+fmt(t,long)}
 const ar=p=>p.ar||(p.land?1.5:.75);
-const cover=a=>a.own||a.photos.find(p=>p.id===a.cover)||a.photos[0]||a.stays.flatMap(s=>s.photos)[0];
+const cover=a=>a.own||sehB(a).find(p=>p.id===a.cover)||sehB(a)[0]||a.stays.flatMap(s=>s.photos)[0];
 const pos=a=>a.fy!=null?`object-position:${a.fx}% ${a.fy}%`:'';
 const covImg=(a,cls='',x='')=>{const c=cover(a);return c?`<img class="${cls}" src="${url(c)}" alt="" style="${pos(a)}" ${x}>`:`<span class="${cls} nocov">${IC.photo}</span>`};
 
 // Web-Version für Freunde (github.io): ohne erfundene Freunde, Beispielreisen, Fensterplätze und Mitteilungen. Zum Testen am PC: localStorage globum.leer = 1
 const OHNE_BEISPIELE=location.hostname.endsWith('github.io')||localStorage.getItem('globum.leer')==='1';
 function leerStart(){if(firstRun){S.albums=[];S.ticks={c:{},r:{}};S.sug=[];S.dots=[]}const x=S.social,netz=u=>/^k/.test(u);
-  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>S.albums.some(a=>a.id===id));x.nx=(x.nx||[]).filter(n=>n.k==='jahr'||netz(n.by));
+  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>S.albums.some(a=>a.id===id));x.nx=(x.nx||[]).filter(n=>n.k==='jahr'||n.k==='vorjahr'||netz(n.by));
   if(firstRun)x.posts=[];S.albums=S.albums.filter(a=>!a.id.startsWith('s-'));
   for(const u in USERS)if(!USERS[u].net)delete USERS[u];FR=[];FPOSTS.length=0;FNOTES.length=0;for(const u in FSTORIES)delete FSTORIES[u]}

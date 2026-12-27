@@ -18,7 +18,7 @@ function pdfPlan(v,t,W,H,G,vor){let best=null;for(let n=1;n<=Math.min(4,v.length
   return best}
 async function pdfBauen(a,{form='a4',nur=false},on,ab){const[,W,H,wp,hp]=PDFF[form],P=pdfNeu(a.title,wp,hp),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),T='"Schibsted Grotesk"',X='Figtree, sans-serif',B=W-2*PDFR;
   await Promise.all([document.fonts.load(`700 90px ${T}`),document.fonts.load('500 40px Figtree')]).catch(()=>{});
-  const l=[...a.photos].sort((x,y)=>kt(x)-kt(y)).filter(p=>!nur||p.fav),bild=async p=>{const b=await(await fetch(url(p))).blob();return createImageBitmap(b,{resizeWidth:1654,resizeQuality:'high'})},
+  const l=[...sehB(a)].sort((x,y)=>kt(x)-kt(y)).filter(p=>!nur||p.fav),bild=async p=>{const b=await(await fetch(url(p))).blob();return createImageBitmap(b,{resizeWidth:1654,resizeQuality:'high'})},
     leer=()=>{g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textAlign='left';g.textBaseline='alphabetic';g.letterSpacing='0px'},fertig=async()=>P.seite(pdfJpg(c),W,H),
     zeilen=(t,b,max)=>{const o=[];let z='';for(let w of String(t).split(/\s+/)){while(g.measureText(w).width>b){let k=w.length;while(k>1&&g.measureText(w.slice(0,k)).width>b)k--;if(z){o.push(z);z=''}o.push(w.slice(0,k));w=w.slice(k)}const n=z?z+' '+w:w;if(g.measureText(n).width>b){o.push(z);z=w}else z=n}if(z)o.push(z);if(o.length>max){o.length=max;o[max-1]=o[max-1].replace(/.{0,2}$/,'')+' …'}return o};
   // Titelseite

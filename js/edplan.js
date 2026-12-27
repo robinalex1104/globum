@@ -41,7 +41,7 @@ function edPlan(k,sek){if(sek>45&&k!=='jahr'){const v=edPlan(k,45),T=n=>v.teile.
 // Bilder mit eigenen Worten (a.edit.w = {Bild: Text}) müssen wie Favoriten vorkommen, stehen allein und so lange, dass man sie lesen kann
 let edW={};const edMuss=p=>p.fav||!!edW[p.id],edLang=p=>isVid(p)||!!edW[p.id];
 function edWahl(l,n,mix){if(l.length<=n)return[...l];const fv=l.filter(edMuss);if(fv.length){if(fv.length>=n)return Array.from({length:n},(_,i)=>fv[Math.floor(i*fv.length/n)]);const s=new Set([...fv,...edWahl(l.filter(p=>!edMuss(p)),n-fv.length,mix)]);return l.filter(p=>s.has(p))}const o=[];for(let i=0;i<n;i++){const g=l.slice(Math.floor(i*l.length/n),Math.max(Math.floor(i*l.length/n)+1,Math.floor((i+1)*l.length/n))),s=g.map(p=>[(p.sharp||5)/10+(p.cap?.4:0)+(isVid(p)?.7:0)+((passHash(p.id+mix)%100)/100)*(mix?1.4:.2),p]).sort((x,y)=>y[0]-x[0]);o.push(s[0][1])}return o}
-const edZeit=a=>a.photos.filter(p=>url(p)).sort((x,y)=>kt(x)-kt(y)||+D(x.t)-+D(y.t));
+const edZeit=a=>sehB(a).filter(p=>url(p)).sort((x,y)=>kt(x)-kt(y)||+D(x.t)-+D(y.t));
 // Fast gleiche Aufnahmen (gleiche Farben, ähnlicher Fingerabdruck aus media.js, kurz hintereinander) stehen nie zusammen in einem Schnitt
 const edGleich=(a,b)=>{const dt=Math.abs(+D(a.t)-+D(b.t));if(!a.h||!b.h||!a.mean||!b.mean)return dt<45e3;const c=Math.max(...a.mean.map((v,i)=>Math.abs(v-b.mean[i]))),h=hamming(a.h,b.h);return dt<72e5?h<=100&&c<25:h<=70&&c<15},edNeu=(p,l)=>!l.some(q=>q!==p&&edGleich(p,q));
 // Verteilt Bilder auf Schnitte, immer vorwärts. Zu wenige Bilder: dasselbe Bild bleibt etwas länger und zeigt einen anderen Ausschnitt (det)
