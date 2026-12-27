@@ -34,3 +34,6 @@
 #splash .sname p{color:#1f3a5c}
 @media(prefers-reduced-motion:reduce){.mill,.sp-clouds{animation:none}}
 .sp-view{stroke:none} /* die App gibt allen SVG sonst einen Umriss */
+
+/* Quer und auf breiten Schirmen bleibt es ein schmales Fenster in der Mitte (Robin, 27.12.2026) */
+@media(min-aspect-ratio:7/10){.sp-win{left:0;right:0;margin-inline:auto;width:calc((100vh - 2*max(3.2vh,22px))*.62)}#splash .sname .wm{max-width:calc(100vh*.4);height:auto;max-height:88px;width:calc(100vh*.4)}}

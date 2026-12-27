@@ -716,3 +716,13 @@ html{touch-action:pan-x pan-y}
 .kfen{position:relative}.kzoom{position:absolute;left:0;right:0;pointer-events:none}.kunt button[data-geb]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.ktip{text-align:center;margin-top:10px}.kaus{display:block;width:100%;min-height:48px;margin-top:16px;padding:10px 16px;border-radius:16px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--soft);font-weight:600;font-size:15px}.kein{color:var(--pen);font-size:15px;flex:none}
 .jsfe:has(>:nth-child(4):last-child){max-width:calc(var(--fw)*2 + 40px)}
 .jszu{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;margin:-2px auto -8px;color:#fff;font-size:14.5px;font-weight:600}.jszu svg{width:26px;height:26px;margin-bottom:-4px;animation:jshoch 1.6s ease-in-out infinite}
+
+/* Beitrag mit allen Kommentaren darunter */
+.kseite .talk,.kseite .do>[data-act^="comments|"]{display:none}.kmt{max-width:640px;margin:0 auto;padding:6px 20px 30px}.kmt h3{font-size:20px;margin:0 0 14px}.kfuss{padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}.kfuss .cft{max-width:612px;margin:auto;display:grid;gap:8px}
+.intro.sofort{animation:none}
+/* Fotohaufen über die ganze Breite, egal wie schmal der Text darüber ist */
+.jsp>div>.jswf{width:calc(100cqw + 60px);margin-left:calc(50% - 50cqw - 30px);margin-right:calc(50% - 50cqw - 30px)}
+.jsflug .js-km>div:first-child{opacity:0}
+/* Jahresfilm im Querformat */
+.edfest.quer .pausz,.jsfilm.quer>.pausz{width:100%;height:100%;border-radius:0}
+@media(min-aspect-ratio:8/5){.jsfilm.quer>video,.edfest.quer .edst canvas{object-fit:cover}}

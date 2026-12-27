@@ -12,12 +12,12 @@
 /* Feed: links Beiträge, rechts die Seitenspalte */
 #v-feed:has(>.frand):not([hidden]){display:grid;grid-template-columns:minmax(0,760px) 380px;column-gap:40px;justify-content:center;grid-template-rows:auto auto auto auto 1fr;align-content:start}
 #v-feed:has(>.frand)>*{grid-column:1;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-feed:has(>.frand)>.uhead{grid-column:1/-1;padding-left:18px;padding-right:0}
-#v-feed>.frand{display:grid;gap:26px;align-content:start;grid-column:2;grid-row:2/span 5;padding:10px 0 110px;position:sticky;top:0;align-self:start}
+#v-feed>.frand{display:grid;gap:26px;align-content:start;grid-column:2;grid-row:2/span 5;padding:10px 0 110px}
 .frand h3{font-size:17px;margin:0 0 10px}.frand .where{margin:0;border-radius:22px;overflow:hidden}.frand .fr{display:flex;align-items:center;gap:12px;padding:0}.frand .fgo{min-height:62px}.frand .fgo b{display:block}.frand .fgo small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft)}.frand .frcov{width:50px;height:50px;border-radius:14px;object-fit:cover;flex:none}
 /* Freunde: links die Liste, rechts Karte und Chat */
 #v-freunde:not([hidden]){display:grid;grid-template-columns:440px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start}
 #v-freunde>*{grid-column:1;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-freunde>.uhead{padding:16px 14px 10px 24px}#v-freunde>.anfw{padding:0 14px 0 24px;margin-bottom:14px}#v-freunde>.fwrap{padding:0 14px 110px 24px}
-#v-freunde>.frr{grid-column:2;grid-row:1/span 3;padding:20px 20px 110px;position:sticky;top:0;align-self:start}.frr .where{max-width:none;margin:0;border-radius:26px;overflow:hidden}.frr .wcap{max-width:none;padding-left:6px}
+#v-freunde>.frr{grid-column:2;grid-row:1/span 3;padding:20px 20px 110px}.frr .where{max-width:none;margin:0;border-radius:26px;overflow:hidden}.frr .wcap{max-width:none;padding-left:6px}
 .fzul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;padding-top:6px}.fzul button{text-align:left}.fzul .pic{position:relative;display:block;height:150px;border-radius:20px;overflow:hidden;background:var(--line);margin-bottom:9px}.fzul .pic>img:first-child,.fzul .pic>.nocov{width:100%;height:100%;object-fit:cover;display:block}.fzul .pic .av{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border:2.5px solid #fff}.fzul b,.fzul small{display:block}.fzul b{font:700 16px/1.2 var(--title)}.fzul small{color:var(--soft)}
 /* Chats und Post als Seitenfenster, bei Freunden liegt der Chat fest rechts */
 .scr.chat,.scr.postl{left:auto;width:520px;box-shadow:-18px 0 60px rgba(8,9,13,.35)}.scr.chat{overflow:visible}.scr.chat::before,.scr.postl::before{content:"";position:absolute;top:-20vh;bottom:-20vh;right:100%;width:100vw;background:rgba(8,9,13,.5)}
@@ -27,8 +27,16 @@ body:not(.einf)[data-tab=freunde] .scr.chat{left:440px;width:auto;box-shadow:non
 #nav{transition:translate .28s cubic-bezier(.2,.8,.3,1)}body:not(.einf)[data-tab=freunde]:has(#sheets>.scr.chat) #nav{translate:calc(220px - 50vw) 0}
 /* Pass: links die Karte, rechts die Reiter */
 #v-profil:not([hidden]),.scr>.sin:has(>.pass){display:grid;grid-template-columns:480px minmax(0,680px);column-gap:36px;justify-content:center;align-content:start;grid-template-rows:auto auto 1fr}
-#v-profil>.uhead{grid-column:1/-1;width:100%;box-sizing:border-box;padding:16px 0 10px}#v-profil>.pass{grid-column:1;grid-row:2/span 2;width:100%;margin:4px 0 110px;position:sticky;top:16px;align-self:start}#v-profil>:is(.words,#pbody){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-profil>.words{padding-top:8px;min-height:72px;overflow:visible}#v-profil>#pbody>*{max-width:none}
-.scr>.sin:has(>.pass)>.pass{grid-column:1;grid-row:1/span 3;width:100%;margin:4px 0 40px;position:sticky;top:4px;align-self:start}.scr>.sin:has(>.pass)>:not(.pass){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}.scr:has(>.sin>.pass)>.shead{max-width:1196px}
+#v-profil>.uhead{grid-column:1/-1;width:100%;box-sizing:border-box;padding:16px 0 10px}#v-profil>.pass{grid-column:1;grid-row:2/span 2;width:100%;margin:0}#v-profil>:is(.words,#pbody){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-profil>.words{padding-top:8px;min-height:72px;overflow:visible}#v-profil>#pbody>*{max-width:none}
+.scr>.sin:has(>.pass)>.pass{grid-column:1;grid-row:1/span 3;width:100%;margin:0}.scr>.sin:has(>.pass)>:not(.pass){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}.scr:has(>.sin>.pass)>.shead{max-width:1196px}
+/* Jede Hälfte rollt für sich, die andere bleibt stehen (Robin, 27.12.2026): Kopfzeile fest oben, die Seitenspalte ist genau so hoch wie der freie Platz (--kopf = Höhe der Kopfzeile) */
+#v-feed:has(>.frand),#v-profil{--kopf:76px}#v-feed:has(>.frand)>.uhead,#v-profil>.uhead{position:sticky;top:0;z-index:4;height:76px;box-sizing:border-box;background:var(--paper)}
+#v-feed>.frand,#v-freunde>.frr,#v-profil>.pass,.scr>.sin:has(>.pass)>.pass{position:sticky;top:var(--kopf,0px);align-self:start;height:calc(100dvh - var(--kopf,0px));box-sizing:border-box;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+#v-feed>.frand::-webkit-scrollbar,#v-freunde>.frr::-webkit-scrollbar,.pass::-webkit-scrollbar{display:none}
+#v-feed>.frand::after,#v-freunde>.frr::after{content:"";height:1px}
+#v-profil>.pass{height:auto;max-height:calc(100dvh - var(--kopf) - 104px)}.scr>.sin:has(>.pass)>.pass{top:4px;margin:4px 0;height:auto;max-height:calc(100dvh - 92px)}
+/* Fremdes Profil, von dem man nichts sehen darf: alles zusammen in der Mitte, keine leere Hälfte */
+.scr>.sin.nurpass{display:block}.scr>.sin.nurpass>.pass{position:relative;top:0;max-width:640px;max-height:none;margin:max(10px,calc(50dvh - 380px)) auto 0}.scr>.sin.nurpass>.empty{max-width:640px;margin:0 auto;padding:34px 20px}.scr:has(>.sin.nurpass)>.shead{max-width:660px}
 /* Alben: Kopf in einer Zeile, Bilder füllen die Breite */
 #top:not([hidden]){max-width:none;display:flex;align-items:center;gap:14px;padding:14px 28px 10px;flex-wrap:wrap}#top #artw{width:300px;margin:0;flex:none}#top .bar{flex:1;max-width:460px}#top .chips{margin:0;padding:0}#top #hits{flex-basis:100%;max-width:760px}
 #grid,.einf #grid{max-width:none;padding:96px 28px 110px}

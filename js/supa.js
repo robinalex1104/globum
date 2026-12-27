@@ -37,7 +37,8 @@ async function supaCall(path,body){
   if(path==='zuruecksetzen')return sbRpc('zuruecksetzen');
   if(path==='weg'){const r=await sbRpc('weg');if(r.ok)sbKeep(null);return r}
   return{ok:false,status:404,fehler:'Gibt es nicht'}}
-(()=>{const old=netCall;netCall=async(path,body)=>{if(!supaOn())return old(path,body);const r=await supaCall(path,body);netOffline(r.status===0&&!r.zu);if(r.status===401&&!sbSess)supaLost();return r}})();
+// Ein einzelner Fehler des Servers ist noch keine Störung: Einem neuen Gerät stellt er viel zusammen und bricht dabei auch mal ab. Erst nach dem vierten hintereinander kommt der Hinweis
+let sbKap=0;(()=>{const old=netCall;netCall=async(path,body)=>{if(!supaOn())return old(path,body);const r=await supaCall(path,body);sbKap=r.kaputt?sbKap+1:0;if(!r.kaputt||sbKap>3)netOffline(r.status===0&&!r.zu);if(r.status===401&&!sbSess)supaLost();return r}})();
 (()=>{const roh=netCall;netCall=async(path,body)=>{const r=await roh(path,body);return path==='gemerkt'||path.startsWith('post?')?rein(r):r}})();
 // Beim Wechsel zwischen Test-Netz und Server: Konten, Freunde und Beiträge des alten Netzes vergessen
 function netForget(){const n=X().net;for(const u in USERS)if(USERS[u].net)USERS[u].gone=1;const keep=u=>!isNet(u);X().friends=X().friends.filter(keep);X().req=X().req.filter(keep);X().sent=X().sent.filter(keep);
