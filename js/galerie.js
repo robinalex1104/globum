@@ -12,7 +12,8 @@ async function readFiles(files,step){files=[...files];const out=Array(files.leng
   await pool(files,files.some(f=>!f.gal)?3:5,async(f,k)=>{try{out[k]=f.gal?await readGal(f):await readOne(f)}catch(e){bad++}step?.(++done,files.length)});
   if(bad)toast(`${bad} ${bad>1?'Dateien konnten':'Datei konnte'} nicht gelesen werden`);return out.filter(Boolean)}
 async function readOne(f){if(/^video\//.test(f.type)||/\.(mp4|mov|webm|m4v)$/i.test(f.name))return readVideo(f);
-  const x=await exifOf(f),{c,b}=await kleiner(f),p={id:uid(),...x,cap:'',land:c.width>=c.height,ar:+(c.width/c.height).toFixed(3),px:c.width*c.height};await putBlob(p.id,b);await hashOf(p,c);return p}
+  // Gerade mit der eigenen Kamera aufgenommen: schon klein genug, kein Standort, nichts zu lesen. So ist es sofort da
+  const k=f.kam,x=k?{t:Date.now(),lat:null,lon:null}:await exifOf(f),{c,b}=k?{c:k,b:f}:await kleiner(f),p={id:uid(),...x,cap:'',land:c.width>=c.height,ar:+(c.width/c.height).toFixed(3),px:c.width*c.height};const sp=putBlob(p.id,b);if(!k)await sp;await hashOf(p,c);return p}
 // Auf höchstens 1600 Pixel verkleinern
 async function kleiner(f){const bm=await createImageBitmap(f),k=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));if(!b)throw Error('bild');return{c,b}}
 async function galDaten(id){const r=await fetch('/galerie/bild/'+id);if(!r.ok)throw Error('bild');const buf=await r.arrayBuffer(),n=new DataView(buf).getUint32(0);return{x:JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),b:new Blob([new Uint8Array(buf,4+n)],{type:'image/jpeg'})}}
