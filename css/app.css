@@ -1,5 +1,6 @@
 :root{color-scheme:light dark;
 --paper:light-dark(#f4eee2,#1b1f2b);--card:light-dark(#fffcf5,#272d3d);--ink:light-dark(#22303f,#f3ecdf);--soft:light-dark(#615f59,#b5b0a5);--line:light-dark(#dfd5c2,#3a4154);--sea:light-dark(#b9d3cf,#12161f);--land:light-dark(#f8f1e2,#2f3647);--border:light-dark(#d0c3a8,#49526a);--seen:light-dark(#e9b864,#b08545);--pen:light-dark(#23476f,#a9c5ec);--onpen:light-dark(#fff,#14171c);--pin:light-dark(#c23a55,#f27d90);--onpin:light-dark(#fff,#14171c);
+--rand:light-dark(color-mix(in srgb,var(--line) 78%,var(--ink)),var(--line));--randh:light-dark(color-mix(in srgb,var(--line) 78%,var(--ink)),transparent);
 --print:var(--card);--shade:rgba(20,20,28,.2);
 --title:"Schibsted Grotesk",Figtree,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -55,7 +56,7 @@ input::placeholder{color:var(--soft)}
 #peek .btn{width:100%;margin-top:14px}
 .x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border-radius:14px;background:var(--pen);color:var(--onpen);font-weight:700}
-.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.warn{background:none;color:var(--pin);box-shadow:inset 0 0 0 1.5px currentColor}.btn:disabled{opacity:.45}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rand,var(--line))}.btn.warn{background:none;color:var(--pin);box-shadow:inset 0 0 0 1.5px currentColor}.btn:disabled{opacity:.45}
 .faces{display:flex;align-items:center}.face{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;border:2px solid var(--card);margin-left:-7px;flex:none}.face:first-child{margin-left:0}
 /* Alben */
 #grid{padding:128px 16px 110px;max-width:1100px;margin:auto}
@@ -71,13 +72,13 @@ input::placeholder{color:var(--soft)}
 .sheet .in{overflow:hidden auto;padding:6px 22px 24px;display:grid;gap:18px;align-content:start;grid-auto-rows:max-content;overscroll-behavior:contain}
 .sheet footer{padding:12px 22px 18px;border-top:1px solid var(--line);display:flex;gap:10px}.sheet footer .btn{flex:1}
 .f{display:grid;gap:6px}.f>span,legend{font-weight:600;font-size:15px}
-.f input,.f textarea,.inp{width:100%;min-height:48px;padding:10px 14px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);font-size:16px}
+.f input,.f textarea,.inp{width:100%;min-height:48px;padding:10px 14px;border-radius:13px;border:1.5px solid var(--rand,var(--line));background:var(--card);font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:15px}.tag.plain{padding-left:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:99px;background:var(--card);border:1.5px solid var(--rand,var(--line));font-weight:600;font-size:15px}.tag.plain{padding-left:14px}
 .tag.on{background:var(--pen);border-color:var(--pen);color:var(--onpen)}.tag.add{border-style:dashed;color:var(--pen);padding:0 16px}.tag svg{width:16px;height:16px;stroke-width:2.4}
 .list{display:grid;background:var(--card);border-radius:16px;overflow:hidden}.list>*{border-bottom:1px solid var(--line)}.list>*:last-child{border:0}
 .li{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px;text-align:left}.li span{flex:1}.li small{display:block}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:14px;padding:4px;border:1.5px solid var(--line)}.seg button{min-height:44px;border-radius:10px;font-weight:600}.seg .on{background:var(--pen);color:var(--onpen)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:14px;padding:4px;border:1.5px solid var(--rand,var(--line))}.seg button{min-height:44px;border-radius:10px;font-weight:600}.seg .on{background:var(--pen);color:var(--onpen)}
 .big{display:flex;gap:16px;align-items:center;text-align:left;width:100%;padding:18px;border-radius:18px;background:var(--card);box-shadow:0 1px 5px var(--shade);cursor:pointer}.big svg{width:34px;height:34px;color:var(--pen)}.big b{display:block;font:700 19px/1.2 var(--title)}
 .big.main{background:var(--pen);color:var(--onpen)}.big.main svg,.big.main small{color:inherit}.big small{color:var(--soft);font-size:14px}
 .big:focus-within{outline:3px solid var(--pin)}.vh{position:absolute;width:1px;height:1px;opacity:0}
@@ -114,7 +115,7 @@ input::placeholder{color:var(--soft)}
 .wcard{position:absolute;left:12px;right:12px;bottom:14px;max-width:520px;margin:auto;background:var(--card);border-radius:22px;padding:14px 16px 16px;box-shadow:0 10px 34px var(--shade);z-index:1000;display:grid;gap:12px;animation:up .2s}.wh{display:flex;align-items:center;gap:12px}.wh i{font-style:normal;font-size:30px}.wh span{flex:1}.wh b{display:block;font:700 21px/1.15 var(--title)}.wh small{font-size:14px;color:var(--soft)}.reg{background:var(--paper);border-radius:14px;font-weight:600}
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:14px}.themes button{text-align:left;border-radius:18px;overflow:hidden;background:var(--card);outline:3px solid transparent;outline-offset:-3px}.themes svg{width:100%;height:auto;display:block}.themes b{display:block;padding:10px 14px 12px}.themes .on{outline-color:var(--pin)}
 .tpick{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border-radius:16px;padding:10px 14px 10px 10px}.tpick>svg:first-child{width:86px;height:60px;border-radius:10px}.tpick span{flex:1}.tpick b{display:block}.tpick small{display:block}
-input[type=color]{width:54px;height:40px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}input[type=color]::-webkit-color-swatch{border:2px solid var(--line);border-radius:12px}input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]{width:54px;height:40px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}input[type=color]::-webkit-color-swatch{border:2px solid var(--rand,var(--line));border-radius:12px}input[type=color]::-webkit-color-swatch-wrapper{padding:0}
 .stopn{transform:translate(-50%,-50%)}
 .li .ck svg{color:inherit}.ck.on{color:var(--onpin)}
 
