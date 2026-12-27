@@ -5,7 +5,7 @@ let map,routes,active=null;const maps=[];
 // Farbe besuchter Länder, bei k>0 Richtung Landfarbe abgeschwächt (k von 0 bis 1)
 const rgbOf=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
 function seenTint(k=0,n='--seen'){const a=cssv(n);if(!k)return a;const x=rgbOf(a),y=rgbOf(cssv('--land')),t=k*.62;return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')})`}
-function styleFn(sc=seenC,k=0){const a=seenTint(k),b=cssv('--land'),c=cssv('--border');const z=seenTint(k,'--pin');return f=>({fillColor:sc[f.properties.k]==='z'?z:sc[f.properties.k]?a:b,fillOpacity:1,color:c,weight:.8})}
+function styleFn(sc=seenC,k=0){const a=seenTint(k),b=cssv('--land'),c=cssv('--border');/* sc: 1 = besucht, 'b' = besucht, aber gerade nicht gemeint, [Farben] = mit diesen Personen */const bl=pfTon(a,b,.72),pf=v=>pfStreif(v.map(c=>pfTon(c,b,k*.5)));return f=>({fillColor:Array.isArray(sc[f.properties.k])?pf(sc[f.properties.k]):sc[f.properties.k]==='b'?bl:sc[f.properties.k]?a:b,fillOpacity:1,color:c,weight:.8})}
 const icon=(html,size=[0,0],anchor)=>L.divIcon({className:'',html,iconSize:size,iconAnchor:anchor||[size[0]/2,size[1]/2]});
 function baseMap(el,opt={}){const m=L.map(el,{zoomControl:false,attributionControl:false,minZoom:opt.minZoom??2,maxZoom:12,zoomSnap:0,zoomDelta:1,wheelPxPerZoomLevel:90,maxBounds:[[-72,-200],[86,200]],maxBoundsViscosity:.8,preferCanvas:true,renderer:L.canvas({padding:.6})});{const r=m.remove;/* Schließen mitten im Zoomen: nachlaufende Bewegungen dürfen ins Leere gehen */m.remove=function(){if(!m._mapPane)return m;m.stop();r.call(m);m._getMapPanePos=()=>L.point(0,0);m._onZoomTransitionEnd=m._onPanTransitionEnd=m._onPanTransitionStep=()=>{};return m}};
   m.land=L.geoJSON(WORLD,{style:styleFn(),interactive:false}).addTo(m);m.lakes=L.geoJSON(LAKES,{style:()=>({fillColor:cssv('--sea'),fillOpacity:1,stroke:false}),interactive:false}).addTo(m);
@@ -41,7 +41,7 @@ function recolor(){for(const m of maps){m.land.setStyle(styleFn(m.sc,m._near));f
 function anchor(a){if(!a.places.length)return null;const n=a.places.map(p=>a.photos.filter(f=>f.lat!=null&&nearest(a,f)===p).length);return a.places[n.indexOf(Math.max(...n))]}
 const nearest=(a,f)=>a.places.reduce((b,p)=>!b||km(f,p)<km(f,b)?p:b,null);
 let boxes=[],routeKey='';
-function drawPins(){if(!map)return;const z=map.getZoom(),groups=[];map.quiet=!!active;
+function drawPins(){if(!map)return;kartFarb();const z=map.getZoom(),groups=[];map.quiet=!!active;
   for(const a of(S.lines||S.nurW)&&!active?[]:filtered()){const p=anchor(a);if(!p||active&&a.id!==active)continue;const pt=map.project([p.lat,p.lon],z),g=groups.find(g=>g.pt.distanceTo(pt)<74);g?g.a.push(a):groups.push({pt,p,a:[a]})}
   const want=new Map(groups.map(g=>[g.a.map(a=>a.id).join(),g]));
   for(const[k,m]of pinMarks)if(!want.has(k)){m.remove();pinMarks.delete(k)}
@@ -49,7 +49,7 @@ function drawPins(){if(!map)return;const z=map.getZoom(),groups=[];map.quiet=!!a
     const w=name?Math.min(150,a.title.length*7.4)/2+6:34;boxes.push([[g.p.lat,g.p.lon],-Math.max(w,34),-34,Math.max(w,34),name?(a.title.length>19?68:52):36]);
     let m=pinMarks.get(k);if(!m){m=L.marker([g.p.lat,g.p.lon],{riseOnHover:true});m.html=html;m.setIcon(icon(html,[58,58])).addTo(map);m.on('click',()=>m.g.a.length===1?select(m.g.a[0].id):openStack(m.g));pinMarks.set(k,m)}else{m.setLatLng([g.p.lat,g.p.lon]);if(m.html!==html){m.html=html;const e=m.getElement();if(e){e.innerHTML=html;e.firstChild.style.animation='none'}m.options.icon.options.html=html}}m.g=g;m.getElement()?.setAttribute('aria-label',n>1?n+' Alben':a.title)}
   // Wege als Strichellinie entlang der Fotos, besuchte Orte als Punkte
-  const show=active?[album(active)]:S.nurW?[]:S.lines||z>=3.2?filtered():[],pin=cssv('--pin'),rk=[active,active?z.toFixed(2):'',pin,S.lines,!!S.nurW,z>=3.2,(S.dots||[]).length,WU().map(p=>p.t+(wunschDa(p)?'x':'')).join(),X().saved.join(),...show.map(a=>a.id+a.places.map(p=>p.n)+a.photos.length),...groups.map(g=>g.a.length+g.p.n)].join();
+  const show=active?[album(active)]:S.nurW?[]:S.lines||z>=3.2?filtered():[],pin=kartPin(),rk=[active,active?z.toFixed(2):'',pin,S.lines,!!S.nurW,z>=3.2,(S.dots||[]).length,WU().map(p=>p.t+(wunschDa(p)?'x':'')).join(),X().saved.join(),...show.map(a=>a.id+a.places.map(p=>p.n)+a.photos.length),...groups.map(g=>g.a.length+g.p.n)].join();
   if(rk!==routeKey){routeKey=rk;routes.clearLayers();const own=groups.map(g=>g.p);
    for(const a of show){const on=active===a.id,tr=trackOf(a);if(tr.length>1){const l=smooth(tr);L.polyline(l,{color:cssv('--card'),weight:on?7:5,opacity:.75,interactive:false,smoothFactor:.6}).addTo(routes);L.polyline(l,{color:pin,weight:on?4:3,dashArray:on?'9 8':'7 7',lineCap:'butt',interactive:false,smoothFactor:.6}).addTo(routes);}
     if(!on){for(const p of a.places)if(!own.includes(p))dot(p,()=>select(a.id));continue}

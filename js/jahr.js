@@ -2,6 +2,8 @@
 // jahrAlbum(y) ist ein gedachtes Album (Kennung jahr-2026), es steht nie in S.albums. Was dazu gemerkt wird, liegt in S.jahre[y] = {edit, film, post}
 const JAHRMIN=5,JAHRAB=25,JAHRBIS=8,JAHRMAX=520;
 const jahrVon=p=>D(p.t).getFullYear(),jahrReisen=y=>S.albums.filter(a=>!a.by&&!upc(a)).map(a=>[a,a.photos.filter(p=>!p.by&&url(p)&&jahrVon(p)===y)]).filter(([,l])=>l.length).sort((x,z)=>kt(x[1][0])-kt(z[1][0]));
+// „Kirnitzschtal 2026“ → Name und Jahreszahl getrennt, sie steht im Rückblick in einer eigenen Zeile (Robin, 27.12.2026)
+const jahrTeil=t=>{const m=/^(.*[^\s,\-–|(])[\s,\-–|(]+((?:19|20)\d\d)\)?$/.exec(t||'');return m?[m[1],m[2]]:[t,'']},jahrTitel=t=>{const[n,j]=jahrTeil(t);return esc(n)+(j?`<i class="jsj">${j}</i>`:'')};
 const jahrZahl=y=>jahrReisen(y).reduce((n,[,l])=>n+l.length,0);
 // Ab dem 25. Dezember ist das laufende Jahr reif, frühere immer
 const jahrReif=(y,t=new Date)=>(y<t.getFullYear()||y===t.getFullYear()&&t.getMonth()===11&&t.getDate()>=JAHRAB)&&jahrZahl(y)>=JAHRMIN;

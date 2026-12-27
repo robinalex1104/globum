@@ -687,3 +687,17 @@ html{touch-action:pan-x pan-y}
 .buch .leaf{box-shadow:0 10px 30px rgba(8,9,13,.22)}.buch .dl .leaf{border-radius:8px 2px 2px 8px}.buch .dl .leaf::after{background:linear-gradient(270deg,rgba(8,9,13,.2),rgba(8,9,13,.04) 3%,transparent 8%)}.buch .dl .no{right:auto;left:20px}
 .zusl{display:flex;align-items:center;gap:8px;text-align:left}.zusl i{flex:none;width:13px;height:13px;border-radius:50%;background:var(--pin)}button.zusl{width:100%;min-height:44px;color:var(--ink);font:inherit;font-weight:600}.bm .wtop .zusl{display:flex;margin-top:4px;color:var(--ink);font-weight:600}.bpin.zus>:is(img,.av,.nocov){border-color:var(--pin)}
 .ausg>button{padding:0;border:0}.ausg .auz{display:none;position:absolute;inset:0;place-items:center;color:#fff;background:rgba(12,15,24,.62)}.ausg .auz svg{width:30px;height:30px}.ausg [aria-pressed=true] .auz{display:grid}.ausg [aria-pressed=true] img{filter:grayscale(1)}.ausn{font-weight:700;margin:0}
+
+/* Farbe je Person (farben.js) */
+.pfr,.face{border:2.5px solid var(--pf,var(--card));box-sizing:border-box}.who .face{border:2.5px solid var(--pf)}.bpin>.pfr,.where .pfr,.av.pa.pfr{border-color:var(--pf)}.bpin.zus>:is(img,.av,.nocov){border-color:var(--zus,var(--pin))}
+.who button{display:flex;align-items:center;gap:9px;min-height:44px;font:inherit;font-weight:600;color:inherit;text-align:left}
+.kg .pfr{border:0;box-shadow:0 0 0 2.5px var(--pf)}.kunt .faces{flex:none}
+.farbz{color:var(--soft)!important;font-weight:500!important}.farbz svg{width:18px;height:18px;margin-left:-2px;color:var(--soft)}
+.pfp{display:inline-flex;gap:3px}.pfp i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.pin img,.pin .nopic{border-color:var(--kpf,#fff)}.pin.fav img,.pin.fav .nopic{border-color:var(--kpf,var(--fav))}
+.pfk{display:flex;align-items:center;gap:14px}.pfk>:first-child{width:58px;height:58px;border-radius:50%;border-width:4px;font-size:22px;flex:none;margin:0}.pfw{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;justify-items:center;margin-top:6px}.pfw button{width:46px;height:46px;border-radius:50%;background:var(--pf);color:var(--pfo);display:grid;place-items:center}.pfw [aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 5.5px var(--ink)}.pfw svg{width:22px;height:22px;stroke-width:3}
+/* Rückblick: Jahreszahl in eigener Zeile, Länder je Person */
+.jsj{display:block;font-style:normal;font-size:.62em;opacity:.9;margin-top:.12em}
+.jsm :is(img,.face){border:0;box-shadow:0 0 0 4px var(--pf,rgba(255,255,255,.85))}
+.jswer{display:grid;width:100%;margin-top:6px}.jswer>div{grid-area:1/1;display:grid;justify-items:center;align-content:start;opacity:0;transition:opacity .45s}.jswer>.an{opacity:1}.jswer :is(img,.face){width:74px!important;height:74px!important;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:30px;margin:0 0 8px;border:0;box-shadow:0 0 0 4px var(--pf)}.jswer p{min-height:2.5em}
+.jsl i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pf);margin-right:7px}.js-wer .jsl button.an{background:var(--pf);color:#fff}.js-wer .jsl .an i{background:#fff}

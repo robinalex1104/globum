@@ -11,6 +11,7 @@ function gerKarte(){const x=X(),n=NETP(),o={},m=x.me;o.me={name:m.name,handle:m.
   for(const p in GERL)for(const i of x[GERL[p]]||[])if(typeof i==='string'&&(!/^(f|mk|bl|mu|se)$/.test(p)||gerU(i)))o[p+'|'+i]=1;for(const p in GERM)for(const i in x[GERM[p]]||{})o[p+'|'+i]=1;
   for(const u of x.req||[])if(gerU(u))o['rq|'+u]=1;for(const i of x.inv||[])if(gerU(i.u))o['in|'+i.alb]=1;
   for(const[k,l]of[...Object.entries(x.chats),...Object.entries(x.gr||{}).map(([k,g])=>[k,g.c])]){if(!gerK(k))continue;for(const q of l){if(q.sys)continue;const w=k+'|'+q.t+'|'+(q.me?'me':q.by||k);if(q.me){const{me,t,rk,um,...r}=q;o['m|'+k+'|'+q.t]=r}if(q.rk?.me)o['r|'+w]=q.rk.me;if(q.um?.me)o['u|'+w]=q.um.me}}
+  for(const u in x.frf||{})if(gerU(u)&&!x.frf[u].a)o['fb|'+u]=x.frf[u].c;
   for(const k in x.gel||{})if(gerK(k))o['ge|'+k]=x.gel[k];for(const[k,g]of Object.entries(x.gr||{}))if(grNetz(k)&&g.stumm)o['gs|'+k]=1;for(const k in x.hg||{})if(gerK(k))o['hg|'+k]=x.hg[k];
   for(const p in x.comm)for(const c of x.comm[p])o['cm|'+p+'|'+c.t]={x:c.x,...(c.re?{re:c.re}:{})};for(const p in x.react)if(x.react[p])o['st|'+p]=x.react[p];
   for(const p of x.posts){const{st,cm,id,...r}=p;o['po|'+id]=r}for(const i in n.gp||{})if(!o['po|'+i]){const{st,cm,id,...r}=n.gp[i];o['po|'+i]=r}
@@ -60,6 +61,7 @@ function gerSetz(k,v,voll){const x=X(),n=NETP(),p=String(k).split('|'),a=p[0],i=
   if(NURWEG.has(a)){if(!weg)return;if(a==='rq')x.req=x.req.filter(u=>u!==i);if(a==='in')x.inv=(x.inv||[]).filter(q=>q.alb!==i);if(a==='ga'){const al=S.albums.find(q=>q.id===i&&isNet(owner(q)));if(al){delete n.gs?.[i];S.albums=S.albums.filter(q=>q!==al);netGoneAlb(al)}}return}
   if(a==='me'){if(!v)return;const m=x.me;if(!voll)for(const q of['name','handle','bio'])if(typeof v[q]==='string'&&(v[q]||q==='bio'))m[q]=v[q].slice(0,q==='bio'?100:60);if(!voll){m.open=!!v.open;netMeKey=JSON.stringify([m.name,m.handle,m.bio,!!m.open]);n.handle=m.handle}if(v.hT)m.hT=v.hT;if(!voll||!m.shade)m.shade=v.shade&&typeof v.shade==='object'&&Array.isArray(v.shade.s)?v.shade:m.shade;return}
   if(a==='av'){if(!voll)n.avHol=Date.now()+12e3;return}
+  if(a==='fb'){const f=x.frf||={};if(!weg&&PFK.includes(v)&&gerU(i)&&!(voll&&f[i]&&!f[i].a)){f[i]={c:v};gerNeu=1}return}
   if(a==='ge'){(x.gel||={})[i]=Math.max(x.gel[i]||0,+v||0);return}
   if(a==='gs'){const g=grp(i);if(g)g.stumm=!weg;return}
   if(a==='hg'){if(weg){if(!voll){hgWeg(i);chatNeu(i)}}else if(!voll||!x.hg?.[i])hgNimm(i,v);return}
