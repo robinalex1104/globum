@@ -7,12 +7,20 @@
 const DRALLE=false;
 const DRIVE_ID='829405081489-6nqormugjfrqcot00kiluhrbm7ru4ah0.apps.googleusercontent.com',DRZIEL='https://robinalex1104.github.io/globum/drive.html',DRTAKT=5*6e4;
 const drTest=()=>/^http:\/\/(127\.0\.0\.1|localhost):/.test(SUPA.url),drDa=()=>supaOn()&&!!gerN&&(!!DRIVE_ID&&(DRALLE||ROLLE==='admin')||drTest())&&!EINF(),DRG=()=>drTest()?SUPA.url+'/gdrive':'https://www.googleapis.com',DR=()=>NETP()?.dr||{};
-let drTok=null,drBusy=false,drFlinkN=0,drFlinkId='',drTeilT=0,drKette=Promise.resolve(),drT=0,drNeu=null,drStand='',drNoch=false,drGab=false,drSagT=0;
+let drTok=null,drBusy=false,drFlinkN=0,drFlinkId='',drTeilT=0,drKette=Promise.resolve(),drT=0,drNeu=null,drStand='',drNoch=false,drGab=false,drSagT=0,drSagW=0,drSagF='';
 class DrFehler extends Error{}
 async function drRuf(d){const t=await sbToken();if(!t)throw new DrFehler('Please sign in again');let r;try{r=await fetch(SUPA.url+'/functions/v1/drive',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(d)})}catch(e){throw new DrFehler('No connection')}
   const j=await r.json().catch(()=>({}));if(r.status===404||r.status===410){const n=NETP();if(n?.dr)n.dr.an=0;save();const e=new DrFehler('Google Drive is no longer connected');e.weg=1;throw e}if(!r.ok)throw new DrFehler(j.fehler||'That didn’t work just now');return j}
 async function drZugang(){const n=NETP();if(drTok&&drTok.id===n.id&&drTok.bis>Date.now()+6e4)return drTok.t;const j=await drRuf({was:'zugang'});drTok={t:j.zugang,bis:Date.now()+(j.sek||3e3)*1e3,id:n.id};return drTok.t}
-async function drHol(weg,o={},mal=0){const t=await drZugang();let r;try{r=await fetch(/^https?:/.test(weg)?weg:DRG()+weg,{...o,headers:{...o.headers,authorization:'Bearer '+t}})}catch(e){if(mal<2){await new Promise(r=>setTimeout(r,1500));return drHol(weg,o,mal+1)}throw new DrFehler('No connection')}
+// Der Browser schickt alles an Google durch eine einzige Verbindung, und die ist auf vielen Leitungen langsam (gemessen 27.12.2026: 0,4 statt 1,45 MB je Sekunde). In der App lädt deshalb Android große Dateien hoch, jede über eine eigene Verbindung (Hochlader.java).
+// Kleines geht weiter direkt und muss so auch nie hinter den großen Dateien warten
+const drHochW=new Map,drEig=()=>!!window.GlobumHuelle?.hochNeu,drBreit=()=>drEig()?4:2;let drHochN=0;
+window.drHochDa=(id,st,tx,ort)=>{const f=drHochW.get(id);drHochW.delete(id);f?.(st,tx,ort)};
+async function drNetz(url,o){const h=window.GlobumHuelle,b=o.body;if(!drEig()||!(b instanceof Blob)||b.size<2e5||!/^(POST|PUT)$/.test(o.method))return fetch(url,o);
+  const id='h'+Date.now().toString(36)+drHochN++;if(!h.hochNeu(id,b.size))return fetch(url,o);
+  for(let i=0;i<b.size;i+=9e5){const t=await new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=()=>no(Error('lesen'));r.readAsDataURL(b.slice(i,i+9e5))}).catch(()=>'');if(!t||!h.hochTeil(id,t)){h.hochWeg(id);return fetch(url,o)}}
+  return new Promise((ok,no)=>{drHochW.set(id,(st,tx,ort)=>st>=200&&st<600?ok(new Response(st===204||st===304?null:tx,{status:st,headers:ort?{location:ort}:{}})):no(Error('weg')));h.hochLos(id,url,o.method,JSON.stringify(o.headers||{}))})}
+async function drHol(weg,o={},mal=0){const t=await drZugang();let r;try{r=await drNetz(/^https?:/.test(weg)?weg:DRG()+weg,{...o,headers:{...o.headers,authorization:'Bearer '+t}})}catch(e){if(mal<2){await new Promise(r=>setTimeout(r,1500));return drHol(weg,o,mal+1)}throw new DrFehler('No connection')}
   if(r.ok)return r;if(r.status===401&&mal<1){drTok=null;return drHol(weg,o,mal+1)}const x=await r.text().catch(()=>'');if(/storageQuotaExceeded/.test(x))throw new DrFehler('Your Google Drive is full. Free up some space there and it will continue');
   if((r.status===429||r.status>=500||/ateLimitExceeded/.test(x))&&mal<4){await new Promise(r=>setTimeout(r,1e3*2**mal));return drHol(weg,o,mal+1)}const e=new DrFehler('Google Drive isn’t responding properly right now');e.status=r.status;throw e}
 const drQ=s=>encodeURIComponent(s);
@@ -36,7 +44,7 @@ async function drLade1(meta,blob,id){const weg='/upload/drive/v3/files'+(id?'/'+
 const drMuell=id=>drHol('/drive/v3/files/'+id+'?fields=id',{method:'PATCH',headers:{'content-type':'application/json'},body:'{"trashed":true}'}).catch(e=>{if(e.status!==404)throw e});
 
 // Album zerlegen. Was nur für dieses Gerät gilt (Galerie-Kennung, Sicherungszeichen, Video aus dem Edit), bleibt hier
-const DRNUR=new Set(['tmp','gal','gid','sa','si','px']),drRein=p=>{const o={};for(const k in p)if(!DRNUR.has(k)&&p[k]!==undefined)o[k]=p[k];return o},DRNICHT=new Set(['photos','stays','film','siT','sfehl','with','id']);
+const DRNUR=new Set(['tmp','gal','gid','sa','si','px']),drRein=p=>{const o={};for(const k in p)if(!DRNUR.has(k)&&p[k]!==undefined)o[k]=p[k];return o},DRNICHT=new Set(['photos','stays','film','siT','sfehl','with','id','kto']);
 const drEigen=p=>mineP(p)&&!p.klein&&!p.src;
 function drTeile(a){const p={},s={},m={};for(const x of a.photos)if(drEigen(x))p[x.id]=drRein(x);for(const x of a.stays||[])if(x?.id)s[x.id]={...x,photos:(x.photos||[]).filter(q=>!q.src).map(drRein)};for(const k in a)if(!DRNICHT.has(k)&&a[k]!==undefined)m[k]=k==='own'&&a.own?drRein(a.own):a[k];
   if(a.with?.length)m.mit=a.with.map(w=>({u:w.u,st:w.st}));const pe=(a.people||[]).map(person).filter(Boolean).map(q=>({id:q.id,name:q.name,col:q.col}));if(pe.length)m.leute=pe;return{p,s,m}}
@@ -44,21 +52,24 @@ const drFing=t=>({p:gerFing(t.p),s:gerFing(t.s),m:gerFing(t.m)});
 // Welche Dateien gehören dazu? Videos haben zusätzlich -v
 const drKeys=(t,vor=0)=>[...new Set([...Object.values(t.p),...Object.values(t.s).flatMap(x=>x.photos||[]),...(t.m.own?[t.m.own]:[])].flatMap(p=>p?.id?isVid(p)?[p.id,p.id+'-v']:[p.id]:[]))];
 // Drei Stände zu einem. b = Fingerabdrücke vom letzten Mal, l = hier, r = Drive, w = Vermerke, was gelöscht wurde
-function drMisch(b,l,r,w){const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const L=k in l,R=k in r,B=b[k];if(L&&w[k]){if(B)continue;delete w[k]}if(L&&R)o[k]=gerHash(l[k])===B?r[k]:l[k];else if(L)o[k]=l[k];else if(B){w[k]=Date.now()}else if(!w[k])o[k]=r[k]}return o}
-async function drLies(x){const j=rein(await(await drHol(`/drive/v3/files/${x.id}?alt=media`)).json());const ob=q=>q&&typeof q==='object'&&!Array.isArray(q)?q:{};return j&&j.id?{id:j.id,p:ob(j.p),s:ob(j.s),m:ob(j.m),w:ob(j.w),tot:+j.tot||0,aus:j.aus?1:0,tt:+j.tt||0}:null}
+function drMisch(b,l,r,w,s={}){const o={};for(const k in b)if(!(k in l)&&!(k in r))w[k]||=Date.now();for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const L=k in l,R=k in r,B=b[k];if(L&&w[k]){if(B||s[k])continue;delete w[k]}if(L&&R)o[k]=gerHash(l[k])===B?r[k]:l[k];else if(L)o[k]=l[k];else if(B){w[k]=Date.now()}else if(!w[k])o[k]=r[k]}return o}
+async function drLies(x){const j=rein(await(await drHol(`/drive/v3/files/${x.id}?alt=media`)).json());const ob=q=>q&&typeof q==='object'&&!Array.isArray(q)?q:{};return j&&j.id?{id:j.id,p:ob(j.p),s:ob(j.s),m:ob(j.m),w:ob(j.w),tot:+j.tot||0,z:Array.isArray(j.z)?j.z.filter(x=>typeof x==='string').slice(-40):null,aus:j.aus?1:0,tt:+j.tt||0}:null}
 
+// Schreiben zwei Geräte im selben Augenblick, überschreibt das zweite das erste, Google verhindert das nicht (gefunden 27.12.2026). Deshalb steht in jeder Datei, welche Fassungen darin stecken (z).
+// Fehlt die eigene, ging sie verloren: Dann zählt wieder der Stand von davor (vor), und die eigene Änderung gilt noch als neu
+const drVerlor=(b,R)=>{if(b.z&&b.vor&&R?.z&&!R.z.includes(b.z)){b.schon={...b.p,...b.schon};Object.assign(b,b.vor)}},drMarke=()=>drZufall(5);
 // Zwei getrennte Wege, damit eine kleine Änderung nie auf große Dateien wartet (Robin, 27.12.2026): drAlbum gleicht nur Texte, Reihenfolge und Gelöschtes ab und dauert Sekunden, drTrans bewegt Bilder und Videos und ändert nichts am Album
 async function drAlbum(id,n,o,F,js,flink){const D=n.dr,b=(D.b||={})[id]||={p:{},s:{},m:{}},sig=()=>n===NETP()&&D.an;let R=null;
   const wo=()=>{const a=S.albums.find(a=>a.id===id);if(a)return{a};const e=S.trash.find(e=>e.a.id===id);return e?{a:e.a,e}:{}},l0=wo();
   const lokal=l0.a&&gerHash([drFing(drTeile(l0.a)),!!l0.e]);if(js.length===1&&js[0].headRevisionId===b.rev&&lokal===b.h&&(!b.offen||flink&&flink!==id)||js.length===1&&js[0].headRevisionId===b.rev&&!l0.a&&b.aus||js.length===1&&js[0].headRevisionId===b.tw&&!l0.a&&!b.h)return 0;
-  for(const x of js){const j=await drLies(x);if(!j)continue;if(!R)R=j;else{for(const t of['p','s','m'])R[t]={...j[t],...R[t]};R.w={...j.w,...R.w};if(j.tt>R.tt){R.tot=j.tot;R.aus=j.aus;R.tt=j.tt}}}
+  for(const x of js){const j=await drLies(x);if(!j)continue;if(!R)R=j;else{for(const t of['p','s','m'])R[t]={...j[t],...R[t]};R.w={...j.w,...R.w};R.z=[...(j.z||[]),...(R.z||[])];if(j.tt>R.tt){R.tot=j.tot;R.aus=j.aus;R.tt=j.tt}}}
   // Endgültig gelöscht: Vermerk bleibt, Bilder wandern im Drive in den Papierkorb
   if(!l0.a){if(b.h||b.aus){if(!R||R.aus){b.aus=1;delete b.h;if(js.length===1)b.rev=js[0].headRevisionId;return 0}
       const ks=drKeys(R);await drRaus(ks.filter(k=>!drBraucht(k.replace(/-v$/,''))),F,o);const r=await drLade({name:js[0].name},new Blob([JSON.stringify({v:1,id,aus:1,tt:Date.now()})],{type:'application/json'}),js[0].id);D.b[id]={p:{},s:{},m:{},aus:1,rev:r.headRevisionId};return 1}
     if(!R||R.aus||R.tot){if(js.length===1)b.tw=js[0].headRevisionId;return 0}}
   // Woanders endgültig gelöscht: hier in den Papierkorb, nie sofort weg
   if(R?.aus){if(!b.aus){b.aus=1;b.rev=js[0].headRevisionId;b.h=lokal;if(!l0.e){S.albums=S.albums.filter(q=>q!==l0.a);S.trash.push({a:l0.a,t:Date.now()});if(cur===l0.a)closeAlbum();b.h=gerHash([drFing(drTeile(l0.a)),true]);gerNeu=1}save();return 1}if(l0.e||lokal===b.h)return 0;R=null;b.p={};b.s={};b.m={};b.tot=0}
-  if(b.aus){delete b.aus;b.tot=0}
+  if(b.aus){delete b.aus;b.tot=0}drVerlor(b,R);
   const lt=!!l0.e,rt=!!R?.tot;let tot=lt===!!b.tot&&R?rt:lt;
   // Ein neues Album kommt erst ins Drive, wenn auch Bilder davon dort sind
   if(!R&&l0.a&&!lt){const l=Object.values(drTeile(l0.a).p);if(l.length&&!l.some(p=>F[p.id]&&(!isVid(p)||F[p.id+'-v'])))return 0}
@@ -66,7 +77,7 @@ async function drAlbum(id,n,o,F,js,flink){const D=n.dr,b=(D.b||={})[id]||={p:{},
   // Ab hier in einem Zug: zusammenführen, hier übernehmen, dann ins Drive schreiben
   const l1=wo(),leer={p:{},s:{},m:{}},L=l1.a?drTeile(l1.a):leer,r=R||{...leer,w:{}},w={...r.w},da=p=>p?.id&&urls[p.id]&&(!isVid(p)||urls[p.id+'-v']),oben=p=>p?.id&&F[p.id]&&(!isVid(p)||F[p.id+'-v']);
   if(!l1.a&&l0.a)return 1;
-  const P=drMisch(b.p,L.p,r.p,w),St=drMisch(b.s,L.s,r.s,w),M=drMisch(b.m,L.m,r.m,{});for(const k in b.m)if(!(k in L.m)&&(!(k in r.m)||gerHash(r.m[k])===b.m[k]))delete M[k];
+  const P=drMisch(b.p,L.p,r.p,w,b.schon),St=drMisch(b.s,L.s,r.s,w),M=drMisch(b.m,L.m,r.m,{});for(const k in b.m)if(!(k in L.m)&&(!(k in r.m)||gerHash(r.m[k])===b.m[k]))delete M[k];
   let a=l1.a,neuA=0;const dazu=[];
   if(!a&&!tot){if(!Object.values(P).some(da)&&Object.keys(P).length)return 0;neuA=1;a={id,photos:[],stays:[],people:[],places:[],title:'Album'};S.albums.push(a);const mit=(Array.isArray(r.m.mit)?r.m.mit:[]).filter(x=>gerU(x?.u));if(mit.length)a.with=mit;gerNeu=1}
   if(!a)return 0;
@@ -79,22 +90,22 @@ async function drAlbum(id,n,o,F,js,flink){const D=n.dr,b=(D.b||={})[id]||={p:{},
     if(tot&&!l1.e){S.albums=S.albums.filter(q=>q!==a);S.trash.push({a,t:Date.now()});if(cur===a)closeAlbum()}if(!tot&&l1.e){S.trash=S.trash.filter(e=>e!==l1.e);S.albums.push(a)}
     if(vor!==gerHash(drFing(drTeile(a)))||tot!==!!l1.e)gerNeu=1}
   save();const T=drTeile(a),Pj={...P};let offen=0;for(const k in Pj)if(!oben(Pj[k])&&!(k in r.p)){delete Pj[k];offen=1}for(const k in Pj)if(!T.p[k])offen=F[k]?1:offen;/* Liegt etwas nur hier oder nur im Drive, holt drTrans es nach */if(!tot&&!offen&&drKeys({p:P,s:St,m:M}).some(k=>!urls[k]!==!F[k]))offen=1;
-  const jetzt={p:Pj,s:St,m:{...M,...(T.m.mit?{mit:T.m.mit}:{})},w,tot:tot?R?.tot||Date.now():0},gleich=R&&js.length===1&&gerHash([drFing(R),R.w,!!R.tot])===gerHash([drFing(jetzt),jetzt.w,!!tot]);let rev=js[0]?.headRevisionId;
-  if(!gleich){if(js[0]){const v=await(await drHol(`/drive/v3/files/${js[0].id}?fields=headRevisionId`)).json();if(v.headRevisionId!==rev)return 2}// Ein anderes Gerät war schneller: gleich noch einmal
-    const x=await drLade({name:`album-${id}.json`,...(js[0]?{}:{parents:[o],appProperties:{a:id}})},new Blob([JSON.stringify({v:1,id,...jetzt,tt:Date.now()})],{type:'application/json'}),js[0]?.id);rev=x.headRevisionId;for(const y of js.slice(1))await drMuell(y.id)}
-  const fT=drFing(T);for(const k in fT.p)if(!Pj[k])delete fT.p[k];D.b[id]={...fT,rev,h:gerHash([drFing(T),tot]),...(tot?{tot:1}:{}),...(offen?{offen:1}:{})};save();
+  const jetzt={p:Pj,s:St,m:{...M,...(T.m.mit?{mit:T.m.mit}:{})},w,tot:tot?R?.tot||Date.now():0},gleich=R&&js.length===1&&gerHash([drFing(R),R.w,!!R.tot])===gerHash([drFing(jetzt),jetzt.w,!!tot]);let rev=js[0]?.headRevisionId,mk={};
+  if(!gleich){const z=drMarke();const v=drFing(r);/* Was hier noch gar nicht angekommen ist, darf später nicht als gelöscht gelten */for(const k in v.p)if(!b.p[k]&&!T.p[k])delete v.p[k];mk={z,vor:{...v,tot:R?.tot?1:0}};if(js[0]){const v=await(await drHol(`/drive/v3/files/${js[0].id}?fields=headRevisionId`)).json();if(v.headRevisionId!==rev){/* Ein anderes Gerät war schneller: gleich noch einmal. Der gelesene Stand ist hier aber schon übernommen, ab ihm zählt, was sich jetzt noch ändert */if(R&&D.b[id]===b){Object.assign(b,mk.vor);delete b.z;delete b.vor;delete b.schon}return 2}}
+    const x=await drLade({name:`album-${id}.json`,...(js[0]?{}:{parents:[o],appProperties:{a:id}})},new Blob([JSON.stringify({v:1,id,...jetzt,z:[...(R?.z||[]),z].slice(-40),tt:Date.now()})],{type:'application/json'}),js[0]?.id);rev=x.headRevisionId;for(const y of js.slice(1))await drMuell(y.id)}
+  const fT=drFing(T);for(const k in fT.p)if(!Pj[k])delete fT.p[k];D.b[id]={...fT,rev,h:gerHash([drFing(T),tot]),...(tot?{tot:1}:{}),...(offen?{offen:1}:{}),...mk};save();
   await drRaus(Object.keys(w).filter(k=>!drBraucht(k)).flatMap(k=>[k,k+'-v']),F,o);return gleich?0:1}
 async function drTrans(id,n,o,F,js,sag,nurBild){const D=n.dr,b=D.b?.[id]||{p:{},s:{},m:{}},sig=()=>n===NETP()&&D.an,e=S.trash.find(e=>e.a.id===id),l0={a:S.albums.find(a=>a.id===id)},lt=!!e;let was=0,R=null;if(b.aus&&!l0.a)return 0;
   if(l0.a&&!b.offen&&js.length===1&&js[0].headRevisionId===b.rev&&gerHash([drFing(drTeile(l0.a)),false])===b.h)return 0;
   if(js[0])R=await drLies(js[0]);
-  if(R&&!R.aus&&!R.tot&&!lt){const l=l0.a?drTeile(l0.a):{p:{},s:{},m:{}},w={...R.w},will=drKeys({p:drMisch(b.p,l.p,R.p,w),s:drMisch(b.s,l.s,R.s,{...R.w}),m:drMisch(b.m,l.m,R.m,{})}).filter(k=>!urls[k]&&F[k]&&!(nurBild&&k.endsWith('-v')));will.length&&(was=1);let ok=0;const los=[...new Set(will.map(k=>F[k].pk?F[k]:k))],sagN=()=>sag(`Getting “${R.m.title||'Album'}”: ${ok} of ${will.length}`),rein1=async(k,d)=>{if(SICHTYP.test(d.type)&&!await putBlob(k,d,1))throw new DrFehler('The storage on this device is full');ok++;sagN()};if(los.length)sagN();
+  if(R&&!R.aus&&!R.tot&&!lt){const l=l0.a?drTeile(l0.a):{p:{},s:{},m:{}},w={...R.w},will=drKeys({p:drMisch(b.p,l.p,R.p,w,b.schon),s:drMisch(b.s,l.s,R.s,{...R.w}),m:drMisch(b.m,l.m,R.m,{})}).filter(k=>!urls[k]&&F[k]&&!(nurBild&&k.endsWith('-v')));will.length&&(was=1);let ok=0;const los=[...new Set(will.map(k=>F[k].pk?F[k]:k))],sagN=()=>sag(`Getting “${R.m.title||'Album'}”: ${ok} of ${will.length}`),rein1=async(k,d)=>{if(SICHTYP.test(d.type)&&!await putBlob(k,d,1))throw new DrFehler('The storage on this device is full');ok++;sagN()};if(los.length)sagN();
     await drReihe(los,async x=>{await drPlatz();if(!sig())throw new DrFehler('Cancelled');if(!x.pk)return rein1(x,await(await drHol(`/drive/v3/files/${F[x].id}?alt=media`)).blob());const m=await drPakHol(x.id);for(const k of will)if(F[k]===x&&m.has(k)){const d=m.get(k);await rein1(k,new Blob([await d.arrayBuffer()],{type:d.type}))}})}
   let gross=0;const hin0=l0.a&&!lt?drKeys(drTeile(l0.a)).filter(k=>urls[k]&&!F[k]&&!LADE.weg.has(k)&&!l0.a.photos.some(p=>p.tmp&&k.startsWith(p.id))):[],hin=nurBild?hin0.filter(k=>!k.endsWith('-v')):hin0;if(hin.length)was=1;
   // Erst die Bilder in Paketen, dann Videos und Einzelnes
   let fertig=0,mb=0;const t0=Date.now(),sagH=(n,g=0)=>{fertig+=n;mb+=g/1e6;const s=(Date.now()-t0)/1e3;sag(`Uploading “${l0.a.title}”: ${fertig} of ${hin.length}\n${[mb?`${fmtZ(mb/Math.max(.1,s))} MB per second`:'',gross?`${Math.round(gross/1e6)} MB video`:''].filter(Boolean).join(' · ')}`)},einzeln=async(k,d)=>{const v=k.endsWith('-v');if(d.size>8e6){gross=d.size;sagH(0)}F[k]=await drLade({name:`${k}.${datEnd(d,v)}`,parents:[o],appProperties:{k,alb:id.slice(0,100)}},d);if(gross===d.size)gross=0;sagH(1,d.size)},hole=k=>urls[k]?blobOf(urls[k]).catch(()=>null):null;if(hin.length)sagH(0);
   const klein=hin.filter(drPGut),allein=hin.filter(k=>!drPGut(k)),pakete=[];if(klein.length<3)allein.unshift(...klein);else for(let i=0;i<klein.length;i+=DRPAK)pakete.push(klein.slice(i,i+DRPAK));
-  await drReihe(pakete,async ks=>{let l=[],g=0;const weg=async()=>{if(!l.length)return;await drPlatz();if(!sig())throw new DrFehler('Cancelled');const q=l;l=[];g=0;const x=await drPakHoch(q,o);for(const k of x.pk)F[k]=x;/* Große Alben kommen drüben nach und nach an, nicht erst am Schluss */if(Date.now()-drTeilT>3e4){drTeilT=Date.now();drFlinkId=id;drFlink()}sagH(q.length,q.reduce((s,x)=>s+x[1].size,0))};for(const k of ks){const d=await hole(k);if(!d)continue;if(l.length&&g+d.size>DRPGR)await weg();l.push([k,d]);g+=d.size}await weg()},2);
-  await drReihe(allein,async k=>{/* Ist inzwischen Neues da, gehen dessen Bilder den übrigen Videos vor: Der nächste Lauf macht hier weiter */if(!nurBild&&drNoch)return;await drPlatz();if(!sig())throw new DrFehler('Cancelled');const d=await hole(k);if(d)await einzeln(k,d)},2);
+  await drReihe(pakete,async ks=>{let l=[],g=0;const weg=async()=>{if(!l.length)return;await drPlatz();if(!sig())throw new DrFehler('Cancelled');const q=l;l=[];g=0;const x=await drPakHoch(q,o);for(const k of x.pk)F[k]=x;/* Große Alben kommen drüben nach und nach an, nicht erst am Schluss */if(Date.now()-drTeilT>3e4){drTeilT=Date.now();drFlinkId=id;drFlink()}sagH(q.length,q.reduce((s,x)=>s+x[1].size,0))};for(const k of ks){const d=await hole(k);if(!d)continue;if(l.length&&g+d.size>DRPGR)await weg();l.push([k,d]);g+=d.size}await weg()},drBreit());
+  await drReihe(allein,async k=>{/* Ist inzwischen Neues da, gehen dessen Bilder den übrigen Videos vor: Der nächste Lauf macht hier weiter */if(!nurBild&&drNoch)return;await drPlatz();if(!sig())throw new DrFehler('Cancelled');const d=await hole(k);if(d)await einzeln(k,d)},drBreit());
   return was}
 // Neue Pakete warten, solange eine kleine Änderung unterwegs ist
 const drPlatz=async()=>{while(drFlinkN)await new Promise(r=>setTimeout(r,200))};
@@ -103,18 +114,19 @@ const drBraucht=k=>[...S.albums,...S.trash.map(e=>e.a)].some(a=>sichFotos(a).som
 async function drReihe(l,f,n=3){let i=0;const lauf=async()=>{while(i<l.length){const j=i++;await f(l[j],j)}};await Promise.all(Array.from({length:n},lauf))}
 
 // Wunschziele und Heimatstadt: eine kleine Datei, sie gehen nie über den Globum-Server
-const drRestL=()=>{const l={};for(const w of S.wunsch||[])l['w'+w.t]=w;if(S.heim)l.heim=S.heim;return l};
+// Was zu einem anderen Konto auf diesem Gerät gehört (kto, gesetzt in supaStart), kommt nie ins Drive
+const drRestL=()=>{const l={};for(const w of S.wunsch||[])if(!w.kto)l['w'+w.t]=w;if(S.heim)l.heim=S.heim;return l};
 async function drRest(n,o,js){const b=(n.dr.b||={})._rest||={p:{}},stand=drRestL;let R=null;if(js.length===1&&js[0].headRevisionId===b.rev&&gerHash(gerFing(stand()))===b.h)return 0;
-  for(const x of js){const j=await drLies(x);if(j)R=R?{p:{...j.p,...R.p},w:{...j.w,...R.w}}:j}const w={...R?.w},l=stand();if(!R&&!Object.keys(l).length)return 0;const P=drMisch(b.p,l,R?.p||{},w);if(P.heim===undefined&&R?.p.heim)P.heim=R.p.heim;delete w.heim;const gut=p=>p&&typeof p.n==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon);
-  const neu=Object.keys(P).filter(k=>/^w\d+$/.test(k)&&gut(P[k])).map(k=>P[k]);if(gerHash(neu.map(q=>q.t).sort())!==gerHash((S.wunsch||[]).map(q=>q.t).sort())){S.wunsch=neu;gerNeu=1;$$('#sheets>.back').forEach(e=>e.wunsch?.())}if(gut(P.heim))S.heim=P.heim;save();
-  let rev=js[0]?.headRevisionId;const T=stand();if(!R||js.length>1||gerHash([gerFing(R.p),R.w])!==gerHash([gerFing(P),w])){if(js[0]&&(await(await drHol(`/drive/v3/files/${js[0].id}?fields=headRevisionId`)).json()).headRevisionId!==rev)return 2;
-    rev=(await drLade({name:'globum.json',...(js[0]?{}:{parents:[o],appProperties:{a:'_rest'}})},new Blob([JSON.stringify({v:1,id:'_rest',p:P,w,tt:Date.now()})],{type:'application/json'}),js[0]?.id)).headRevisionId;for(const y of js.slice(1))await drMuell(y.id)}
-  n.dr.b._rest={p:gerFing(T),rev,h:gerHash(gerFing(T))};save();return 0}
+  for(const x of js){const j=await drLies(x);if(j)R=R?{p:{...j.p,...R.p},w:{...j.w,...R.w},z:[...(j.z||[]),...(R.z||[])]}:j}drVerlor(b,R);const w={...R?.w},l=stand();if(!R&&!Object.keys(l).length)return 0;const P=drMisch(b.p,l,R?.p||{},w);if(P.heim===undefined&&R?.p.heim)P.heim=R.p.heim;delete w.heim;const gut=p=>p&&typeof p.n==='string'&&Number.isFinite(p.lat)&&Number.isFinite(p.lon);
+  const neu=Object.keys(P).filter(k=>/^w\d+$/.test(k)&&gut(P[k])).map(k=>P[k]);if(gerHash(neu.map(q=>q.t).sort())!==gerHash((S.wunsch||[]).filter(q=>!q.kto).map(q=>q.t).sort())){S.wunsch=[...neu,...(S.wunsch||[]).filter(q=>q.kto)];gerNeu=1;$$('#sheets>.back').forEach(e=>e.wunsch?.())}if(gut(P.heim))S.heim=P.heim;save();
+  let rev=js[0]?.headRevisionId,mk={};const T=stand();if(!R||js.length>1||gerHash([gerFing(R.p),R.w])!==gerHash([gerFing(P),w])){if(js[0]&&(await(await drHol(`/drive/v3/files/${js[0].id}?fields=headRevisionId`)).json()).headRevisionId!==rev){b.p=gerFing(R.p);delete b.z;delete b.vor;delete b.schon;return 2}const z=drMarke();mk={z,vor:{p:gerFing(R?.p||{})}};
+    rev=(await drLade({name:'globum.json',...(js[0]?{}:{parents:[o],appProperties:{a:'_rest'}})},new Blob([JSON.stringify({v:1,id:'_rest',p:P,w,z:[...(R?.z||[]),z].slice(-40),tt:Date.now()})],{type:'application/json'}),js[0]?.id)).headRevisionId;for(const y of js.slice(1))await drMuell(y.id)}
+  n.dr.b._rest={p:gerFing(T),rev,h:gerHash(gerFing(T)),...mk};save();return 0}
 
 // Zusammengeführt wird immer nur an einer Stelle zugleich, sonst arbeitet jemand mit einem veralteten Stand
 const drAllein=f=>{const p=drKette.then(f);drKette=p.catch(()=>{});return p},drNeuDa=()=>{if(gerNeu){gerNeu=0;computeSeen?.();routeKey='';refresh();drawFeed?.()}};
 // Alle Alben ohne Bilder und Videos
-async function drAlle(n,o,flink){let r;for(let i=0;i<4;i++){const{f,j}=await drListe(o);let noch=await drRest(n,o,j._rest||[])===2;const ids=[...new Set([...Object.keys(j),...Object.keys(n.dr.b||{}),...sichAlben().map(a=>a.id),...S.trash.filter(e=>!e.a.owner&&n.dr.b?.[e.a.id]).map(e=>e.a.id)])].filter(id=>id!=='_rest'&&/^[\w.-]{1,60}$/.test(id)&&!S.albums.some(a=>a.id===id&&(a.owner||a.id.startsWith('s-'))));r={f,j,ids};
+async function drAlle(n,o,flink){let r;for(let i=0;i<4;i++){const{f,j}=await drListe(o);let noch=await drRest(n,o,j._rest||[])===2;const ids=[...new Set([...Object.keys(j),...Object.keys(n.dr.b||{}),...sichAlben().map(a=>a.id),...S.trash.filter(e=>!e.a.owner&&n.dr.b?.[e.a.id]).map(e=>e.a.id)])].filter(id=>id!=='_rest'&&/^[\w.-]{1,60}$/.test(id)&&![...S.albums,...S.trash.map(e=>e.a)].some(a=>a.id===id&&(a.owner||a.kto||a.id.startsWith('s-'))));r={f,j,ids};
     for(const id of ids){if(n!==NETP()||!n.dr?.an)return{f,j,ids:[]};if(await drAlbum(id,n,o,f,j[id]||[],flink)===2)noch=true;drNeuDa()}if(!noch)break}return r}
 // Während große Dateien laufen: kleine Änderungen sofort dazwischen
 async function drFlink(){if(drFlinkN)return void(drFlinkN=2);const n=NETP();drFlinkN=1;try{for(;;){const o=await drOrdner();const id=drFlinkId||'-';drFlinkId='';await drAllein(()=>drAlle(n,o,id));drSag(1);if(drFlinkN<2)break;drFlinkN=1}}catch(e){if(!(e instanceof DrFehler))console.error(e);drNoch=true}finally{drFlinkN=0}}
@@ -124,17 +136,17 @@ async function drLauf(hand){const sag=drZeig;const n=NETP();if(!drDa()||!n?.dr?.
       // Erst die Bilder aller Alben, damit sie schnell überall da sind, danach die Videos
       for(const nurBild of[true,false])for(const id of l.ids){if(!nurBild&&drNoch)break;if(n!==NETP()||!n.dr?.an)return'';if(!await drTrans(id,n,o,l.f,l.j[id]||[],sag,nurBild))continue;
         await drAllein(async()=>{for(let i=0;i<3;i++){const x=await drListe(o);l.f=x.f;l.j=x.j;if(await drAlbum(id,n,o,x.f,x.j[id]||[])!==2)break}drNeuDa()})}
-    n.dr.t=Date.now();delete n.dr.err;save();return''}
+    n.dr.t=Date.now();delete n.dr.err;save();/* Alles gleich: Kommt derselbe Stand später wieder, ist er neu */if(!drAnders())drVers='';return''}
   catch(e){if(!(e instanceof DrFehler))console.error(e);const x=e instanceof DrFehler?e.message:'Syncing didn’t work';if(n.dr)n.dr.err=x;save();return x}finally{drBusy=false;drZeig('');drT=Date.now();drSag(1);if(drNoch)drBald(300);$$('#sheets>.back').forEach(b=>b.gerDraw?.())}}
 setInterval(()=>{if(Date.now()-drT>DRTAKT)drStill()},3e4);
 // Der Stand bleibt gemerkt, damit „Meine Geräte“ ihn auch nach dem Schließen und Öffnen zeigt. Nach dem Zeilenumbruch steht das Tempo (Robin, 27.12.2026)
 function drZeig(t){drStand=t;const[a,b='']=t.split('\n');for(const e of $$('.drtx'))e.textContent=a;for(const e of $$('.drt2'))e.textContent=b}
 // Sofort statt alle fünf Minuten (Robin, 27.12.2026): Wer etwas ins Drive gelegt hat, sagt den anderen eigenen Geräten Bescheid (Ereignis „ich“ mit dr:1), die holen es gleich
-function drSag(ende){if(!drGab||!gerN?.gz||!ende&&Date.now()-drSagT<15e3)return;drGab=false;drSagT=Date.now();gerSchick([],{dr:1}).catch(()=>{})}
+function drSag(ende){if(!drGab||!gerN?.gz||!ende&&Date.now()-drSagT<15e3)return;drGab=false;drSagT=Date.now();/* Nicht angekommen: noch einmal, sonst merkt es das andere Gerät erst nach fünf Minuten */gerSchick([],{dr:1}).catch(()=>0).then(r=>{if(r===true)return;drSagF=(r&&(r.status||r.fehler))||'x';drGab=true;clearTimeout(drSagW);drSagW=setTimeout(()=>drSag(1),8e3)})}
 let drBaldT=0;function drBald(ms=800){clearTimeout(drBaldT);drBaldT=setTimeout(()=>{if(drBusy){drNoch=true;drFlink()}else drStill()},ms)}
 // Was ist hier anders als beim letzten Abgleich? '' = nichts
-function drAnders(){const b=NETP().dr.b||{},da=new Set;let s='';for(const[a,tot]of[...sichAlben().map(a=>[a,false]),...S.trash.filter(e=>!e.a.owner).map(e=>[e.a,true])]){da.add(a.id);if(a.owner||a.id.startsWith('s-')||tot&&!b[a.id])continue;const h=gerHash([drFing(drTeile(a)),tot]);if(h!==b[a.id]?.h)s+=a.id+h}
-  for(const id in b)if(id!=='_rest'&&b[id].h&&!b[id].aus&&!da.has(id))s+='-'+id;const r=drRestL(),h=gerHash(gerFing(r));if(b._rest?h!==b._rest.h:Object.keys(r).length)s+='_'+h;return s}
+function drAnders(){const b=NETP().dr.b||{},da=new Set;let s='';for(const[a,tot]of[...sichAlben().map(a=>[a,false]),...S.trash.filter(e=>!e.a.owner).map(e=>[e.a,true])]){da.add(a.id);if(a.owner||a.kto||a.id.startsWith('s-')||tot&&!b[a.id])continue;const h=gerHash([drFing(drTeile(a)),tot]);if(h!==b[a.id]?.h)s+=a.id+h}
+  for(const id in b)if(id!=='_rest'&&b[id].h&&!b[id].aus&&!da.has(id))s+='-'+id;const r=drRestL(),h=gerHash(gerFing(r));if(b._rest?.h?h!==b._rest.h:Object.keys(r).length)s+='_'+h;return s}
 // Alle 4 Sekunden nachsehen, aber nur, wenn etwas gespeichert wurde. Los geht es, sobald sich zwischen zwei Blicken nichts mehr ändert. Derselbe Stand wird höchstens alle fünf Minuten neu versucht
 let drSt0=-1,drSig='',drVers='',drVersT=0;
 setInterval(()=>{if(typeof S!=='object'||!S||document.hidden||!S.intro||!NETP()?.dr?.an||!drDa()||LADE.aktiv||LADE.q.length||$('#sheets>.jsch')||STAND===drSt0&&!drSig)return;drSt0=STAND;const s=drAnders();if(s!==drSig){drSig=s;return}if(!s)return;drSig='';if(s===drVers&&Date.now()-drVersT<DRTAKT)return;drVers=s;drVersT=Date.now();if(drBusy){drNoch=true;if(!AUSFALL)drFlink()}else drLauf()},4e3);

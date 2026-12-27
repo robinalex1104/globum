@@ -49,7 +49,7 @@ async function sichHol(fs,sag){const lies=async f=>{const z=await JSZip.loadAsyn
   for(const a of dazu){const g=a.sfehl.filter(gut);erg+=g.length;a.sfehl=a.sfehl.filter(p=>!gut(p));if(!a.sfehl.length)delete a.sfehl;for(const p of g){p.si=1;if(!a.photos.some(q=>q.id===p.id))a.photos.push(p)}sortPhotos(a);a.cover||=a.photos[0]?.id}
   for(const a of neu){const lk=[...a.photos,...(a.sfehl||[])].filter(p=>p?.id&&!gut(p));a.photos=[...a.photos,...(a.sfehl||[])].filter(gut);fehlt+=lk.length;if(lk.length)a.sfehl=lk;else delete a.sfehl;for(const p of a.photos){delete p.tmp;p.si=1}if(a.own){if(gut(a.own))a.own.si=1;else delete a.own}if(a.film&&!(gut(a.film)&&urls[a.film.id+'-v'])){dropBlobs([a.film]);delete a.film}a.stays=(a.stays||[]).filter(x=>x&&typeof x==='object');for(const x of a.stays){x.photos=(x.photos||[]).filter(gut);x.photos.forEach(p=>p.si=1)}a.people=Array.isArray(a.people)?a.people:[];a.title=nameFrei(String(a.title||'Album'));
     // Gemeinsame Alben kommen als eigene, private Kopie zurück
-    delete a.with;delete a.by;a.siT=jung[0].t;S.albums.push(a)}
+    delete a.with;delete a.by;delete a.kto;a.siT=jung[0].t;S.albums.push(a)}
   for(const y of jfilm){const x=J[y];if(x.film&&!(gut(x.film)&&urls[x.film.id+'-v'])){dropBlobs([x.film]);delete x.film}(S.jahre||={})[y]=x}
   for(const p of jung.flatMap(j=>rein(j.people||[])))if(p?.id&&!person(p.id))S.people.push({id:p.id,name:String(p.name||'?').slice(0,60),col:/^#[0-9a-f]{3,8}$/i.test(p.col)?p.col:'#888'});
   if(neu.length||erg)holErg={n:neu.length,b:neu.reduce((x,a)=>x+a.photos.length,0)+erg,teil:voll||fehlt>0,ev:!!neu.length&&neu.every(a=>a.ev)};

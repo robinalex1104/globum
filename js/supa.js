@@ -68,7 +68,7 @@ function supaSheet(){if(!supaReady())return toast('Noch keine Server-Adresse ein
   draw()}
 
 // Nach erfolgreicher Anmeldung am Server: Sitzung merken und das Netz starten
-function supaStart(r){sbKeep(r);if(X().net?.id!=='k'+sbSess.uid){netForget();X().net={id:'k'+sbSess.uid,seq:0,albums:[],posts:[],users:{}}}S.netOn=true;S.netMode='supa';save();netInit()}
+function supaStart(r){sbKeep(r);if(X().net?.id!=='k'+sbSess.uid){/* Alben und Wunschziele bleiben auf dem Gerät, gehören aber dem Konto davor. Ins Google Drive des anderen kommen sie nie (27.12.2026) */const alt=X().net?.id,ich='k'+sbSess.uid;for(const a of[...S.albums,...(S.trash||[]).map(e=>e.a),...(S.wunsch||[])]){if(a.kto===ich)delete a.kto;else if(alt&&!a.kto&&!a.owner)a.kto=alt}netForget();X().net={id:'k'+sbSess.uid,seq:0,albums:[],posts:[],users:{}}}S.netOn=true;S.netMode='supa';save();netInit()}
 // Adresse des Kontos, wie der Server sie kennt. null = keine Verbindung
 async function sbMail(){const mail=X().me.email,t=await sbToken();if(t)try{const r=await fetch(SUPA.url+'/auth/v1/user',{headers:{apikey:SUPA.key,authorization:'Bearer '+t}});if(r.ok)return(await r.json()).email||mail}catch(e){return null}return mail}
 // Neue Sitzung desselben Kontos übernehmen

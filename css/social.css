@@ -232,6 +232,7 @@ svg.mrz{display:block;width:calc(100% - 36px);height:auto;margin:16px 18px 4px;p
 @keyframes hcin{from{opacity:0;transform:translateY(-8px)}}
 #herecard .hci{flex:none;color:var(--pin);display:grid;place-items:center}#herecard .hci svg{width:21px;height:21px}#herecard b{flex:1;min-width:0;font:700 15.5px/1.2 var(--title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#herecard .hcb{flex:none;min-height:48px;padding:0 6px;font-weight:700;font-size:15px;color:var(--pin);white-space:nowrap}#herecard .x{position:static;flex:none}
 @media(prefers-reduced-motion:reduce){#herecard{animation:none}}
+#app:has(#hits:not([hidden])) #herecard{display:none}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px}
 .gbtn svg{width:20px;height:20px}
 .gor{display:flex;align-items:center;gap:10px;margin:14px 0 -2px;font-size:13px;color:var(--soft)}
