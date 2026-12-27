@@ -59,7 +59,7 @@ function landView(lat,lon,an){const f=locate(WORLD,lat,lon),b=f&&(FOCUS[f.proper
   map[an&&!calm.matches?'flyToBounds':'fitBounds'](g,o)}
 function homeView(an){if(!map)return;S.home?landView(S.home.lat,S.home.lon,an):here()}
 // Startansicht der Karte: das ganze Land der Heimat
-function kartStart(){if(S.home)return landView(S.home.lat,S.home.lon);const n=Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').pop().replace('_',' '),c=CITIES.find(c=>c.n===n);landView(c?.lat??50,c?.lon??10)}
+function kartStart(){if(!active&&!$('#peek').hidden)spotOff();if(S.home)return landView(S.home.lat,S.home.lon);const n=Intl.DateTimeFormat().resolvedOptions().timeZone?.split('/').pop().replace('_',' '),c=CITIES.find(c=>c.n===n);landView(c?.lat??50,c?.lon??10)}
 async function here(tap){if(!map)return;if(active)select(null);hereCard('');moved=false;const go=(lat,lon,z,an)=>an?map.flyTo([lat,lon],z,{duration:.8}):map.setView([lat,lon],z,{animate:false});
   if(S.home&&tap)go(S.home.lat,S.home.lon,9,true);else if(!tap)kartStart();markMe();
   const stop=()=>moved=true;map.once('dragstart',stop);try{const c=await locateMe(),k0=S.home&&locate(WORLD,S.home.lat,S.home.lon);S.home={lat:c.latitude,lon:c.longitude,live:1};save();markMe();if(!moved&&!active&&tab==='karte'){if(tap)go(c.latitude,c.longitude,9,true);else if(!k0||k0!==locate(WORLD,c.latitude,c.longitude))landView(c.latitude,c.longitude,true)}}
