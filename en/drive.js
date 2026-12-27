@@ -3,8 +3,10 @@
 // NETP().dr = {an, t: zuletzt, b:{Album:{p,s,m: Fingerabdrücke beim letzten Abgleich, rev, tot, aus}}}. Zusammengeführt wird zu dritt: letzter Stand, hier, Drive.
 // Gelöscht wird nur, was ausdrücklich als gelöscht vermerkt ist (weg). Fehlt im Drive einfach eine Datei, verschwindet hier nie etwas.
 // DRIVE_ID ist die öffentliche Kennung aus der Google Cloud. Solange sie leer ist, bleibt alles unsichtbar
-const DRIVE_ID='',DRZIEL='https://robinalex1104.github.io/globum/drive.html',DRTAKT=5*6e4;
-const drTest=()=>/^http:\/\/(127\.0\.0\.1|localhost):/.test(SUPA.url),drDa=()=>supaOn()&&!!gerN&&(!!DRIVE_ID||drTest())&&!EINF(),DRG=()=>drTest()?SUPA.url+'/gdrive':'https://www.googleapis.com',DR=()=>NETP()?.dr||{};
+// Bis Google die App für alle freigibt, sieht nur das Admin-Konto Google Drive. Danach DRALLE auf true
+const DRALLE=false;
+const DRIVE_ID='829405081489-6nqormugjfrqcot00kiluhrbm7ru4ah0.apps.googleusercontent.com',DRZIEL='https://robinalex1104.github.io/globum/drive.html',DRTAKT=5*6e4;
+const drTest=()=>/^http:\/\/(127\.0\.0\.1|localhost):/.test(SUPA.url),drDa=()=>supaOn()&&!!gerN&&(!!DRIVE_ID&&(DRALLE||ROLLE==='admin')||drTest())&&!EINF(),DRG=()=>drTest()?SUPA.url+'/gdrive':'https://www.googleapis.com',DR=()=>NETP()?.dr||{};
 let drTok=null,drBusy=false,drT=0,drNeu=null;
 class DrFehler extends Error{}
 async function drRuf(d){const t=await sbToken();if(!t)throw new DrFehler('Please sign in again');let r;try{r=await fetch(SUPA.url+'/functions/v1/drive',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(d)})}catch(e){throw new DrFehler('No connection')}
