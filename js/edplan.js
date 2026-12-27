@@ -136,7 +136,8 @@ function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2){edW=a.edit?.w||{};sortPhot
   // Jahresfilm: Beim ersten Bild steht, aus welchem Album es kommt. Events haben keinen Punkt auf der Kugel und sind nur so zu erkennen
   // Liegen Bilder ohne Ort (Events) vor der ersten Reise, kommt der Anflug erst direkt vor dieser Reise
   if(a.halte&&a.evo){const f=sz.findIndex(s=>s.typ==='anflug'),z=f<0?-1:sz.findIndex((s,i)=>i>f&&s.typ==='bild'&&a.evo.get(s.p?.[0]?.id)===a.halte[0].o.n),e=sz.findIndex(s=>s.typ==='fahrt');if(z>f+1&&(e<0||z<e)){const[x]=sz.splice(f,1),d=x.b-x.a;for(let i=f;i<z-1;i++){sz[i].a-=d;sz[i].b-=d}x.b=sz[z-1].a;x.a=x.b-d;x.tr='irisZu';sz.splice(z-1,0,x);sz[z].tr='iris'}
-    let v='';for(const s of sz)if(s.typ==='bild'&&s.p?.length){const n=a.evo.get(s.p[0].id)||'';if(n&&(n!==v||s.ort)){s.ort=n;s.dat=s.p[0].t}if(s.mu&&JFM[s.mu]?.voll)s.nam=n;v=n}}
+    // Der Name steht nur bei den ersten Bildern einer Reise (Robin, 27.12.2026: auf jedem Bild störte er), mindestens drei Bilder und gut zwei Sekunden lang, dann blendet er aus
+    let v='',nr=0,ab=0,lz=null;for(const s of sz)if(s.typ==='bild'&&s.p?.length){const n=a.evo.get(s.p[0].id)||'';if(n!==v){nr=0;ab=s.a;lz=null}const da=n&&(nr<3||(s.a-ab)*tb<2.1);if(n&&n!==v){s.ort=n;s.dat=s.p[0].t}else if(!da)delete s.ort;else if(s.ort)s.ort=n;if(da&&s.mu&&JFM[s.mu]?.voll){s.nam=n;if(lz)delete lz.namE;s.namE=1;lz=s}nr++;v=n}}
   edWortPlatz(sz,l);if(!a.jahr)edVideoZeit(sz,tb,tp);if(V.art!=='tisch'&&!a.jahr)edStapel(sz,tb,tp,V.art==='warm');return{sz,st}}
 // ---- Landschaft: Umrisse einmal ausdünnen (nah an der Route fein, weit weg grob), dann in jedem Bild neu durch die Kamera rechnen ----
 const edVek=(lon,lat)=>{const l=lon*Math.PI/180,b=lat*Math.PI/180,c=Math.cos(b);return[c*Math.sin(l),Math.sin(b),c*Math.cos(l)]};

@@ -5,7 +5,7 @@
 const gerId=()=>{const n=NETP();return n.ger||=(uid()+uid()).slice(0,24)},gerHash=v=>{const s=JSON.stringify(v);let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)+s.length};
 const gerU=u=>/^k[0-9a-f-]{36}$/.test(u||''),gerK=k=>gerU(k)||grNetz(k);
 // Listen, in denen nur Kennungen stehen. NURDAZU: hier wird nie etwas gelöscht. NURWEG: hier zählt nur, dass etwas verschwindet
-const GERL={f:'fav',mk:'merk',bl:'block',mu:'mute',sa:'saved',se:'sent',le:'read',xc:'crm',xs:'srm'},GERM={cl:'clike',sl:'slike',ss:'seen'},NURDAZU=new Set(['le','ss','ge','xc','xs']),NURWEG=new Set(['rq','in','ga']);
+const GERL={f:'fav',mk:'merk',bl:'block',mu:'mute',sa:'saved',se:'sent',le:'read',xc:'crm',xs:'srm'},GERM={cl:'clike',sl:'slike',ss:'seen',gx:'gebx'},NURDAZU=new Set(['le','ss','ge','xc','xs']),NURWEG=new Set(['rq','in','ga']);
 let gerN=null; // {gz: wie viele andere Geräte es gibt}
 function gerKarte(){const x=X(),n=NETP(),o={},m=x.me;o.me={name:m.name,handle:m.handle,bio:m.bio||'',open:m.open?1:0,hT:m.hT||0,shade:m.shade||null};o.av=m.av?.id||'';
   for(const p in GERL)for(const i of x[GERL[p]]||[])if(typeof i==='string'&&(!/^(f|mk|bl|mu|se)$/.test(p)||gerU(i)))o[p+'|'+i]=1;for(const p in GERM)for(const i in x[GERM[p]]||{})o[p+'|'+i]=1;
