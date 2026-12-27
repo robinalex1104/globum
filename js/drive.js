@@ -7,7 +7,7 @@
 const DRALLE=false;
 const DRIVE_ID='829405081489-6nqormugjfrqcot00kiluhrbm7ru4ah0.apps.googleusercontent.com',DRZIEL='https://robinalex1104.github.io/globum/drive.html',DRTAKT=5*6e4;
 const drTest=()=>/^http:\/\/(127\.0\.0\.1|localhost):/.test(SUPA.url),drDa=()=>supaOn()&&!!gerN&&(!!DRIVE_ID&&(DRALLE||ROLLE==='admin')||drTest())&&!EINF(),DRG=()=>drTest()?SUPA.url+'/gdrive':'https://www.googleapis.com',DR=()=>NETP()?.dr||{};
-let drTok=null,drBusy=false,drT=0,drNeu=null;
+let drTok=null,drBusy=false,drSpaeter=false,drT=0,drNeu=null;
 class DrFehler extends Error{}
 async function drRuf(d){const t=await sbToken();if(!t)throw new DrFehler('Bitte melde dich neu an');let r;try{r=await fetch(SUPA.url+'/functions/v1/drive',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(d)})}catch(e){throw new DrFehler('Keine Verbindung')}
   const j=await r.json().catch(()=>({}));if(r.status===404||r.status===410){const n=NETP();if(n?.dr)n.dr.an=0;save();const e=new DrFehler('Google Drive ist nicht mehr verbunden');e.weg=1;throw e}if(!r.ok)throw new DrFehler(j.fehler||'Das hat gerade nicht geklappt');return j}
@@ -19,7 +19,16 @@ const drQ=s=>encodeURIComponent(s);
 async function drOrdner(){const l=(await(await drHol(`/drive/v3/files?q=${drQ("mimeType='application/vnd.google-apps.folder' and trashed=false and appProperties has { key='art' and value='globum' }")}&orderBy=createdTime&fields=files(id)`)).json()).files;if(l[0])return l[0].id;
   return(await(await drHol('/drive/v3/files?fields=id',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Globum',mimeType:'application/vnd.google-apps.folder',appProperties:{art:'globum'}})})).json()).id}
 // Alles, was im Ordner liegt: {Schlüssel: Datei}. Doppelte Bilder sind gleich, doppelte Albumdateien werden zusammengeführt
-async function drListe(o){const f={},j={};let s='';do{const r=await(await drHol(`/drive/v3/files?q=${drQ(`'${o}' in parents and trashed=false`)}&pageSize=1000&orderBy=createdTime&fields=nextPageToken,files(id,appProperties,headRevisionId)${s?'&pageToken='+drQ(s):''}`)).json();for(const x of r.files||[]){const k=x.appProperties?.k,a=x.appProperties?.a;if(k)f[k]||=x;else if(a)(j[a]||=[]).push(x)}s=r.nextPageToken}while(s);return{f,j}}
+async function drListe(o){const f={},j={},pk=[];let s='';do{const r=await(await drHol(`/drive/v3/files?q=${drQ(`'${o}' in parents and trashed=false`)}&pageSize=1000&orderBy=createdTime&fields=nextPageToken,files(id,appProperties,headRevisionId)${s?'&pageToken='+drQ(s):''}`)).json();for(const x of r.files||[]){const q=x.appProperties||{},k=q.k,a=q.a;if(k)f[k]||=x;else if(a)(j[a]||=[]).push(x);else if(q.pk)pk.push(x)}s=r.nextPageToken}while(s);for(const x of pk){const ks=drPKeys(x.appProperties),d={id:x.id,pk:ks};for(const k of ks)f[k]||=d}return{f,j}}
+// Viele Bilder reisen als Paket: Google nimmt nur wenige Dateien je Sekunde an, egal wie klein (Robin, 27.12.2026: „super langsam“). Ein Paket ist: 10 Ziffern Länge, Liste [[Kennung, Größe, Art]], dann die Bilder hintereinander.
+// Welche Bilder darin sind, steht zusätzlich in den Eigenschaften der Datei (pk, k0, k1 …, je höchstens 124 Zeichen), so reicht das Auflisten. Ein Paket wird nie geändert, nur durch ein neues ersetzt
+const fmtZ=x=>x.toLocaleString('de-DE',{maximumFractionDigits:1,minimumFractionDigits:1});
+const DRPAK=24,DRPGR=16e6,drPKeys=q=>{const l=[];for(let i=0;q['k'+i];i++)l.push(...q['k'+i].split(','));return l},drPGut=k=>/^[\w-]{1,60}$/.test(k)&&!k.endsWith('-v');
+async function drPakHoch(l,o){const pr={pk:'1'};let i=0,z='';for(const[k]of l){if(z&&z.length+k.length+1>110){pr['k'+i++]=z;z=''}z+=(z?',':'')+k}pr['k'+i]=z;const kopf=new TextEncoder().encode(JSON.stringify(l.map(([k,b])=>[k,b.size,b.type]))),x=await drLade({name:`bilder-${uid()}.globum`,parents:[o],appProperties:pr},new Blob([String(kopf.length).padStart(10,'0'),kopf,...l.map(x=>x[1])],{type:'application/octet-stream'}));return{id:x.id,pk:l.map(x=>x[0])}}
+async function drPakHol(id){const d=await(await drHol(`/drive/v3/files/${id}?alt=media`)).blob(),n=+await d.slice(0,10).text(),l=JSON.parse(await d.slice(10,10+n).text()),o=new Map;let p=10+n;for(const[k,g,t]of l){o.set(k,d.slice(p,p+g,t));p+=g}if(p!==d.size)throw new DrFehler('Ein Bilderpaket ist beschädigt');return o}
+// Bilder aus dem Drive nehmen. Aus einem Paket fallen nur die gelöschten heraus: erst das neue Paket, dann das alte weg
+async function drRaus(ks,F,o){const pak=new Map;for(const k of new Set(ks)){const x=F[k];if(!x)continue;if(x.pk)pak.set(x,[...(pak.get(x)||[]),k]);else{await drMuell(x.id);delete F[k]}}
+  for(const[x,weg]of pak){const rest=x.pk.filter(k=>!weg.includes(k)&&F[k]===x);if(rest.length){const m=await drPakHol(x.id),n=await drPakHoch(rest.filter(k=>m.has(k)).map(k=>[k,m.get(k)]),o);for(const k of n.pk)F[k]=n}await drMuell(x.id);for(const k of weg)delete F[k]}}
 async function drLade(meta,blob,id=''){const weg='/upload/drive/v3/files'+(id?'/'+id:''),me=id?'PATCH':'POST';
   if(blob.size<4e6){const g='globum'+uid(),b=new Blob([`--${g}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${g}\r\ncontent-type: ${blob.type||'application/octet-stream'}\r\n\r\n`,blob,`\r\n--${g}--`]);return(await drHol(`${weg}?uploadType=multipart&fields=id,headRevisionId`,{method:me,headers:{'content-type':'multipart/related; boundary='+g},body:b})).json()}
   const r=await drHol(`${weg}?uploadType=resumable&fields=id,headRevisionId`,{method:me,headers:{'content-type':'application/json; charset=UTF-8','x-upload-content-type':blob.type},body:JSON.stringify(meta)}),z=r.headers.get('location');if(!z)throw new DrFehler('Ein Video ließ sich nicht hochladen');return(await drHol(z,{method:'PUT',body:blob})).json()}
@@ -37,22 +46,27 @@ const drKeys=(t,vor=0)=>[...new Set([...Object.values(t.p),...Object.values(t.s)
 function drMisch(b,l,r,w){const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const L=k in l,R=k in r,B=b[k];if(L&&w[k]){if(B)continue;delete w[k]}if(L&&R)o[k]=gerHash(l[k])===B?r[k]:l[k];else if(L)o[k]=l[k];else if(B){w[k]=Date.now()}else if(!w[k])o[k]=r[k]}return o}
 async function drLies(x){const j=rein(await(await drHol(`/drive/v3/files/${x.id}?alt=media`)).json());const ob=q=>q&&typeof q==='object'&&!Array.isArray(q)?q:{};return j&&j.id?{id:j.id,p:ob(j.p),s:ob(j.s),m:ob(j.m),w:ob(j.w),tot:+j.tot||0,aus:j.aus?1:0,tt:+j.tt||0}:null}
 
-async function drAlbum(id,n,o,F,js,sag){const D=n.dr,b=(D.b||={})[id]||={p:{},s:{},m:{}},sig=()=>n===NETP()&&D.an;let R=null;
+async function drAlbum(id,n,o,F,js,sag,nurBild){const D=n.dr,b=(D.b||={})[id]||={p:{},s:{},m:{}},sig=()=>n===NETP()&&D.an;let R=null;
   const wo=()=>{const a=S.albums.find(a=>a.id===id);if(a)return{a};const e=S.trash.find(e=>e.a.id===id);return e?{a:e.a,e}:{}},l0=wo();
   const lokal=l0.a&&gerHash([drFing(drTeile(l0.a)),!!l0.e]);if(js.length===1&&js[0].headRevisionId===b.rev&&lokal===b.h&&!b.offen||js.length===1&&js[0].headRevisionId===b.rev&&!l0.a&&b.aus||js.length===1&&js[0].headRevisionId===b.tw&&!l0.a&&!b.h)return 0;
   for(const x of js){const j=await drLies(x);if(!j)continue;if(!R)R=j;else{for(const t of['p','s','m'])R[t]={...j[t],...R[t]};R.w={...j.w,...R.w};if(j.tt>R.tt){R.tot=j.tot;R.aus=j.aus;R.tt=j.tt}}}
   // Endgültig gelöscht: Vermerk bleibt, Bilder wandern im Drive in den Papierkorb
   if(!l0.a){if(b.h||b.aus){if(!R||R.aus){b.aus=1;delete b.h;if(js.length===1)b.rev=js[0].headRevisionId;return 0}
-      const ks=drKeys(R);for(const k of ks)if(F[k]&&!drBraucht(k)){await drMuell(F[k].id);delete F[k]}const r=await drLade({name:js[0].name},new Blob([JSON.stringify({v:1,id,aus:1,tt:Date.now()})],{type:'application/json'}),js[0].id);D.b[id]={p:{},s:{},m:{},aus:1,rev:r.headRevisionId};return 1}
+      const ks=drKeys(R);await drRaus(ks.filter(k=>!drBraucht(k.replace(/-v$/,''))),F,o);const r=await drLade({name:js[0].name},new Blob([JSON.stringify({v:1,id,aus:1,tt:Date.now()})],{type:'application/json'}),js[0].id);D.b[id]={p:{},s:{},m:{},aus:1,rev:r.headRevisionId};return 1}
     if(!R||R.aus||R.tot){if(js.length===1)b.tw=js[0].headRevisionId;return 0}}
   // Woanders endgültig gelöscht: hier in den Papierkorb, nie sofort weg
   if(R?.aus){if(!b.aus){b.aus=1;b.rev=js[0].headRevisionId;b.h=lokal;if(!l0.e){S.albums=S.albums.filter(q=>q!==l0.a);S.trash.push({a:l0.a,t:Date.now()});if(cur===l0.a)closeAlbum();b.h=gerHash([drFing(drTeile(l0.a)),true]);gerNeu=1}save();return 1}if(l0.e||lokal===b.h)return 0;R=null;b.p={};b.s={};b.m={};b.tot=0}
   if(b.aus){delete b.aus;b.tot=0}
   const lt=!!l0.e,rt=!!R?.tot;let tot=lt===!!b.tot&&R?rt:lt;
   // Bilder holen, die es hier noch nicht gibt, und fehlende hochladen
-  if(R&&!tot){const l=l0.a?drTeile(l0.a):{p:{},s:{},m:{}},w={...R.w},will=drKeys({p:drMisch(b.p,l.p,R.p,w),s:drMisch(b.s,l.s,R.s,{...R.w}),m:drMisch(b.m,l.m,R.m,{})}).filter(k=>!urls[k]&&F[k]);await drReihe(will,async(k,i)=>{if(!sig())throw new DrFehler('Abgebrochen');sag(`Holt „${R.m.title||'Album'}“: ${i+1} von ${will.length}`);const d=await(await drHol(`/drive/v3/files/${F[k].id}?alt=media`)).blob();if(!SICHTYP.test(d.type))return;if(!await putBlob(k,d,1)){const e=new DrFehler('Der Speicher auf diesem Gerät ist voll');throw e}})}
-  const hin=l0.a&&!lt?drKeys(drTeile(l0.a)).filter(k=>urls[k]&&!F[k]&&!LADE.weg.has(k)&&!l0.a.photos.some(p=>p.tmp&&k.startsWith(p.id))):[];
-  await drReihe(hin,async(k,i)=>{if(!sig())throw new DrFehler('Abgebrochen');sag(`Lädt „${l0.a.title}“ hoch: ${i+1} von ${hin.length}`);if(!urls[k])return;const d=await blobOf(urls[k]).catch(()=>null);if(!d)return;const v=k.endsWith('-v');F[k]=await drLade({name:`${k}.${datEnd(d,v)}`,parents:[o],appProperties:{k,alb:id.slice(0,100)}},d)});
+  if(R&&!tot){const l=l0.a?drTeile(l0.a):{p:{},s:{},m:{}},w={...R.w},will=drKeys({p:drMisch(b.p,l.p,R.p,w),s:drMisch(b.s,l.s,R.s,{...R.w}),m:drMisch(b.m,l.m,R.m,{})}).filter(k=>!urls[k]&&F[k]);let ok=0;const los=[...new Set(will.map(k=>F[k].pk?F[k]:k))],sagN=()=>sag(`Holt „${R.m.title||'Album'}“: ${ok} von ${will.length}`),rein1=async(k,d)=>{if(SICHTYP.test(d.type)&&!await putBlob(k,d,1))throw new DrFehler('Der Speicher auf diesem Gerät ist voll');ok++;sagN()};if(los.length)sagN();
+    await drReihe(los,async x=>{if(!sig())throw new DrFehler('Abgebrochen');if(!x.pk)return rein1(x,await(await drHol(`/drive/v3/files/${F[x].id}?alt=media`)).blob());const m=await drPakHol(x.id);for(const k of will)if(F[k]===x&&m.has(k)){const d=m.get(k);await rein1(k,new Blob([await d.arrayBuffer()],{type:d.type}))}})}
+  let gross=0;const hin0=l0.a&&!lt?drKeys(drTeile(l0.a)).filter(k=>urls[k]&&!F[k]&&!LADE.weg.has(k)&&!l0.a.photos.some(p=>p.tmp&&k.startsWith(p.id))):[],hin=nurBild?hin0.filter(k=>!k.endsWith('-v')):hin0;if(hin.length<hin0.length)drSpaeter=true;
+  // Erst die Bilder in Paketen, dann Videos und Einzelnes
+  let fertig=0,mb=0;const t0=Date.now(),sagH=(n,g=0)=>{fertig+=n;mb+=g/1e6;const s=(Date.now()-t0)/1e3;sag(`Lädt „${l0.a.title}“ hoch: ${fertig} von ${hin.length}${mb?` · ${fmtZ(mb/Math.max(.1,s))} MB je Sekunde`:''}${gross?` · Video mit ${Math.round(gross/1e6)} MB`:''}`)},einzeln=async(k,d)=>{const v=k.endsWith('-v');if(d.size>8e6){gross=d.size;sagH(0)}F[k]=await drLade({name:`${k}.${datEnd(d,v)}`,parents:[o],appProperties:{k,alb:id.slice(0,100)}},d);if(gross===d.size)gross=0;sagH(1,d.size)},hole=k=>urls[k]?blobOf(urls[k]).catch(()=>null):null;if(hin.length)sagH(0);
+  const klein=hin.filter(drPGut),allein=hin.filter(k=>!drPGut(k)),pakete=[];if(klein.length<3)allein.unshift(...klein);else for(let i=0;i<klein.length;i+=DRPAK)pakete.push(klein.slice(i,i+DRPAK));
+  await drReihe(pakete,async ks=>{let l=[],g=0;const weg=async()=>{if(!l.length)return;if(!sig())throw new DrFehler('Abgebrochen');const q=l;l=[];g=0;const x=await drPakHoch(q,o);for(const k of x.pk)F[k]=x;sagH(q.length,q.reduce((s,x)=>s+x[1].size,0))};for(const k of ks){const d=await hole(k);if(!d)continue;if(l.length&&g+d.size>DRPGR)await weg();l.push([k,d]);g+=d.size}await weg()});
+  await drReihe(allein,async k=>{if(!sig())throw new DrFehler('Abgebrochen');const d=await hole(k);if(d)await einzeln(k,d)},2);
   if(!sig())return 0;
   // Ab hier in einem Zug: zusammenführen, hier übernehmen, dann ins Drive schreiben
   const l1=wo(),leer={p:{},s:{},m:{}},L=l1.a?drTeile(l1.a):leer,r=R||{...leer,w:{}},w={...r.w},da=p=>p?.id&&urls[p.id]&&(!isVid(p)||urls[p.id+'-v']),oben=p=>p?.id&&F[p.id]&&(!isVid(p)||F[p.id+'-v']);
@@ -74,10 +88,10 @@ async function drAlbum(id,n,o,F,js,sag){const D=n.dr,b=(D.b||={})[id]||={p:{},s:
   if(!gleich){if(js[0]){const v=await(await drHol(`/drive/v3/files/${js[0].id}?fields=headRevisionId`)).json();if(v.headRevisionId!==rev)return 2}// Ein anderes Gerät war schneller: gleich noch einmal
     const x=await drLade({name:`album-${id}.json`,...(js[0]?{}:{parents:[o],appProperties:{a:id}})},new Blob([JSON.stringify({v:1,id,...jetzt,tt:Date.now()})],{type:'application/json'}),js[0]?.id);rev=x.headRevisionId;for(const y of js.slice(1))await drMuell(y.id)}
   const fT=drFing(T);for(const k in fT.p)if(!Pj[k])delete fT.p[k];D.b[id]={...fT,rev,h:gerHash([drFing(T),tot]),...(tot?{tot:1}:{}),...(offen?{offen:1}:{})};save();
-  for(const k in w)for(const x of[k,k+'-v'])if(F[x]&&!drBraucht(k)){await drMuell(F[x].id);delete F[x]}return gleich?0:1}
+  await drRaus(Object.keys(w).filter(k=>!drBraucht(k)).flatMap(k=>[k,k+'-v']),F,o);return gleich?0:1}
 // Steckt das Bild noch in irgendeinem Album, auch im Papierkorb?
 const drBraucht=k=>[...S.albums,...S.trash.map(e=>e.a)].some(a=>sichFotos(a).some(p=>p.id===k||p.id+'-v'===k));
-async function drReihe(l,f){let i=0;const lauf=async()=>{while(i<l.length){const j=i++;await f(l[j],j)}};await Promise.all([lauf(),lauf(),lauf()])}
+async function drReihe(l,f,n=3){let i=0;const lauf=async()=>{while(i<l.length){const j=i++;await f(l[j],j)}};await Promise.all(Array.from({length:n},lauf))}
 
 // Wunschziele und Heimatstadt: eine kleine Datei, sie gehen nie über den Globum-Server
 async function drRest(n,o,js){const b=(n.dr.b||={})._rest||={p:{}},stand=()=>{const l={};for(const w of S.wunsch||[])l['w'+w.t]=w;if(S.heim)l.heim=S.heim;return l};let R=null;if(js.length===1&&js[0].headRevisionId===b.rev&&gerHash(gerFing(stand()))===b.h)return 0;
@@ -89,8 +103,9 @@ async function drRest(n,o,js){const b=(n.dr.b||={})._rest||={p:{}},stand=()=>{co
 
 // Ein ganzer Abgleich. hand = angetippt, dann auch über das Mobilfunknetz. Gibt einen Fehlertext zurück, '' = erledigt
 async function drLauf(hand,sag=()=>{}){const n=NETP();if(!drDa()||!n?.dr?.an)return hand?'Google Drive ist nicht verbunden':'';if(drBusy)return hand?'Der Abgleich läuft schon':'';if(!hand&&(document.hidden||AUSFALL||navigator.connection?.type==='cellular'||navigator.connection?.saveData))return'';drBusy=true;
-  try{sag('Schaut nach, was neu ist …');const o=await drOrdner();for(let runde=0;runde<3;runde++){const{f,j}=await drListe(o),ids=new Set([...Object.keys(j),...Object.keys(n.dr.b||{}),...sichAlben().map(a=>a.id),...S.trash.filter(e=>!e.a.owner&&n.dr.b?.[e.a.id]).map(e=>e.a.id)]);let noch=false;if(await drRest(n,o,j._rest||[])===2)noch=true;delete j._rest;ids.delete('_rest');
-      for(const id of ids){if(!/^[\w.-]{1,60}$/.test(id)||S.albums.some(a=>a.id===id&&(a.owner||a.id.startsWith('s-'))))continue;if(n!==NETP()||!n.dr?.an)return'';if(await drAlbum(id,n,o,f,j[id]||[],sag)===2)noch=true;if(gerNeu){gerNeu=0;computeSeen?.();routeKey='';refresh();drawFeed?.()}}if(!noch)break}
+  try{sag('Schaut nach, was neu ist …');const o=await drOrdner();for(let runde=0;runde<4;runde++){// Erste Runde: die Bilder aller Alben, damit sie schnell überall da sind. Videos danach
+      drSpaeter=false;const{f,j}=await drListe(o),ids=new Set([...Object.keys(j),...Object.keys(n.dr.b||{}),...sichAlben().map(a=>a.id),...S.trash.filter(e=>!e.a.owner&&n.dr.b?.[e.a.id]).map(e=>e.a.id)]);let noch=false;if(await drRest(n,o,j._rest||[])===2)noch=true;delete j._rest;ids.delete('_rest');
+      for(const id of ids){if(!/^[\w.-]{1,60}$/.test(id)||S.albums.some(a=>a.id===id&&(a.owner||a.id.startsWith('s-'))))continue;if(n!==NETP()||!n.dr?.an)return'';if(await drAlbum(id,n,o,f,j[id]||[],sag,!runde)===2)noch=true;if(gerNeu){gerNeu=0;computeSeen?.();routeKey='';refresh();drawFeed?.()}}if(!noch&&!drSpaeter)break}
     n.dr.t=Date.now();delete n.dr.err;save();return''}
   catch(e){if(!(e instanceof DrFehler))console.error(e);const x=e instanceof DrFehler?e.message:'Der Abgleich hat nicht geklappt';if(n.dr)n.dr.err=x;save();return x}finally{drBusy=false;drT=Date.now();$$('#sheets>.back').forEach(b=>b.gerDraw?.())}}
 setInterval(()=>{if(Date.now()-drT>DRTAKT)drStill()},3e4);
