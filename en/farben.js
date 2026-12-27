@@ -16,7 +16,7 @@ const pfAlb=ids=>S.albums.filter(a=>!a.by&&a.photos.length&&!upc(a)&&ids.every(i
 let kfAlt='';function kartFarb(){if(!map?.land)return;const P=S.nurW?[]:F.people.filter(i=>person(i)||pfNetz(i)),fs=P.map(pFarbe),l=P.length?pfAlb(P).filter(a=>!F.years.length||F.years.includes(year(a))):[],k=P.length?[fs,F.years,l.map(a=>a.id+a.photos.length+a.places.length)].join('|'):'';if(k===kfAlt)return;kfAlt=k;
   if(P.length){const da=new Set(l.flatMap(a=>[...landsOf(a)]));map.sc={...Object.fromEntries(Object.keys(seenC).filter(k=>seenC[k]).map(k=>[k,'b'])),...Object.fromEntries([...da].map(k=>[k,fs]))}}else map.sc=undefined;
   const e=map.getContainer();if(fs.length){e.style.setProperty('--pin',fs[0]);e.style.setProperty('--onpin',onCol(fs[0]));e.style.setProperty('--kpf',fs[0])}else for(const n of['--pin','--onpin','--kpf'])e.style.removeProperty(n);
-  map.land.setStyle(styleFn(map.sc,map._near));for(const x in map.hd)map.hd[x].setStyle(styleFn(map.sc,map._near))}
+  map.land.setStyle(styleFn(map.sc));for(const x in map.hd)map.hd[x].setStyle(styleFn(map.sc))}
 const kartPin=()=>!S.nurW&&F.people.length&&!active?pFarbe(F.people[0])||cssv('--pin'):cssv('--pin');
 function farbSheet(id){const n=pfNetz(id)?first(id):person(id)?.name;if(!n)return;const bild=()=>pfNetz(id)?avaF(id,'pfg'):face(person(id));
   const draw=()=>{const c=pFarbe(id);s.draw(`<div class="pfk">${bild()}<p>This is how you spot ${esc(n)} on maps, in albums, in the calendar and in your year in review. Only you can see it.</p></div><div class="pfw" role="group" aria-label="Colour">${PFF.map(([h,t])=>`<button data-do="f|${h}" style="--pf:${h};--pfo:${onCol(h)}" aria-pressed="${h===c}" aria-label="${t}">${h===c?IC.ok:''}</button>`).join('')}</div>`)};
