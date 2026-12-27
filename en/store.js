@@ -31,7 +31,8 @@ async function loadState(){buildFR();
 // Stand von vorher übernehmen: eigene Alben bleiben, Beispielalben werden durch die neuen ersetzt
 function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a=>a.id.startsWith('s-'));S.albums=[...(had?f.albums:[]),...S.albums.filter(a=>!a.id.startsWith('s-'))];
   for(const a of S.albums)a.style={tagebuch:'magazin',polaroid:'buch',sommer:'ton'}[a.style]||a.style;for(const a of S.albums)for(const p of a.photos){delete p.h;delete p.mean}S.sug=had?f.sug:[];S.theme||='papier';S.v=2;save()}
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Saving didn’t work')}},150)}
+// Zählt jede Änderung: So weiß wischen.js, ob ein vorbereiteter Reiter noch stimmt
+let STAND=0;let saveT;function save(){STAND++;clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Saving didn’t work')}},150)}
 // Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)
 function keepNow(){clearTimeout(saveT);return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
 async function putBlob(id,blob,still){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){if(!still)toast('Storage full: the photo only stays until you close the app. Make space',speicherSheet);return false}return true}

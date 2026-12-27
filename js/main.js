@@ -17,8 +17,18 @@ new MutationObserver(edgeSoon).observe($('#sheets'),{childList:true});for(const 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>requestAnimationFrame(syncBar));
 function applyMode(){const r=document.documentElement;S.mode==='system'?r.removeAttribute('data-mode'):r.dataset.mode=S.mode;applyTheme();requestAnimationFrame(syncBar);recolor();drawWorld();if(tab==='profil')drawProfile();if(tab==='freunde')drawFriends()}
 const TABS=['feed','freunde','profil','karte','alben'];
-function showTab(t){if(t!==tab){hinwAuf=false;chatsZu()}tab=t;document.body.dataset.tab=t;for(const v of TABS)$('#v-'+v).hidden=v!==t;$$('#nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const k=t==='karte'||t==='alben';$('#top').hidden=!k;$('#top').classList.toggle('solid',t==='alben');$('#fab').hidden=!k||(t==='karte'&&!!active);evSchalter();drawChips();drawHits();if(t!=='feed')clearInterval(diaT);
-  if(t==='karte'&&map){map.invalidateSize({pan:false});if(!map.seen){map.seen=1;map.setView([50,10],6,{animate:false})}drawPins()}if(t==='alben')drawGrid();if(t==='feed')drawFeed();if(t==='freunde')drawFriends();if(t==='profil')drawProfile();$('#nav').dataset.on=TABS.indexOf(t)}
+// Fehler nur auf dem Gerät merken, zum Nachsehen (localStorage globum.fehler, die letzten 8)
+function fehlerMerk(e){console.error(e);try{const l=JSON.parse(localStorage['globum.fehler']||'[]');l.push([new Date().toISOString(),String(e?.message||e).slice(0,200),String(e?.stack||'').slice(0,500)]);localStorage['globum.fehler']=JSON.stringify(l.slice(-8))}catch(x){}}
+addEventListener('error',e=>e.error&&fehlerMerk(e.error));addEventListener('unhandledrejection',e=>e.reason?.stack&&fehlerMerk(e.reason));
+// Neu zeichnen nur, wenn sich wirklich etwas geändert hat. Sonst lädt der Browser alle Bilder neu, und es ruckelt
+function malNeu(el,h){if(el._h===h&&el._k===el.firstChild&&el._k)return false;el.innerHTML=h;el._h=h;el._k=el.firstChild;return true}
+// fertig = der Reiter ist schon gezeichnet (wischen.js)
+function showTab(t,fertig){if(t!==tab){hinwAuf=false;chatsZu()}tab=t;document.body.dataset.tab=t;for(const v of TABS){const e=$('#v-'+v);e.hidden=v!==t;if(v!==t)e.style.animation=''}navZeig(t);kopfZeig(t);if(t!=='feed')clearInterval(diaT);if(!fertig)reiterMal(t);else if(t==='feed')wirePosts($('#v-feed'))}
+// Kopf (Suche, Filter) und Knopf unten rechts, wie sie zu einem Reiter gehören
+function kopfZeig(t){const w=tab,k=t==='karte'||t==='alben';tab=t;try{$('#top').hidden=!k;$('#top').classList.toggle('solid',t==='alben');$('#fab').hidden=!k||(t==='karte'&&!!active);if(k){evSchalter();drawChips();drawHits()}}catch(e){fehlerMerk(e)}tab=w}
+function navZeig(t){$$('#nav button').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#nav').dataset.on=TABS.indexOf(t)}
+// Inhalt eines Reiters. Ein Fehler darin darf den Wechsel nie auf halbem Weg stehen lassen (Tablet, 27.12.2026: Balken falsch, Rand leer)
+function reiterMal(t){try{if(t==='karte'&&map){map.invalidateSize({pan:false});if(!map.seen){map.seen=1;map.setView([50,10],6,{animate:false})}drawPins()}if(t==='alben')drawGrid();if(t==='feed')drawFeed();if(t==='freunde')drawFriends();if(t==='profil')drawProfile()}catch(e){fehlerMerk(e)}}
 function refresh(){computeSeen();drawChips();drawHits();drawGrid();recolor();if(active&&!album(active)){active=null;$('#peek').hidden=true}if(active)select(active,false);if(tab==='profil')drawProfile();$('#fab').hidden=!['karte','alben'].includes(tab)||(tab==='karte'&&!!active)}
 // Notizen fürs Projekt, sichtbar in den Einstellungen
 function settings(t0){let t=t0==='projekt'||t0==='hinw'?t0:'allg';const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button class="${S[k]===v?'on':''}" data-do="set|${k}|${v}" aria-pressed="${S[k]===v}">${l}</button>`).join('')}</div>`,li=(d,i,n,x='',c='')=>`<button class="li ${c}" data-do="${d}">${i}<span>${n}${x?`<small class="small">${x}</small>`:''}</span>${IC.next}</button>`;
@@ -49,9 +59,10 @@ const ACT={hinwauf:b=>hinwKlapp(b),heim:()=>heimSheet(),sichern:()=>sicherSheet(
   cont(x){openC[x]=1;lq='';$('#lq').value='';drawCList();const d=$(`#ll [data-c="${x}"]`);d.scrollIntoView({behavior:'smooth',block:'start'})},country:countrySheet};
 // Sanft nach oben. Eigene Bewegung, weil das eingebaute sanfte Scrollen in der Android-App hängen bleibt. Berühren hält an
 function glideTop(v){const y=v.scrollTop;if(!y||calm.matches){v.scrollTop=0;return}const t0=performance.now(),d=Math.min(700,320+y/12);let go=true;const halt=()=>go=false;v.addEventListener('pointerdown',halt,{once:true});const step=t=>{if(!go)return;const k=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-k,3);v.scrollTop=y*(1-e);k<1?requestAnimationFrame(step):v.removeEventListener('pointerdown',halt)};requestAnimationFrame(step)}
+function reiter(t,fertig){fq='';lq='';ptab='posts';feedMode='f';if(aview!=='alle'){aview='alle';drawPins?.()}showTab(t,fertig);$('#v-'+t).scrollTop=0;edgeSoon();if(t==='karte')here()}
 document.addEventListener('click',e=>{const y=e.target.closest('[data-eye]');if(y){const p=y.parentNode.querySelector('input'),on=p.type==='password';p.type=on?'text':'password';y.setAttribute('aria-pressed',on);y.setAttribute('aria-label',on?'Passwort verbergen':'Passwort zeigen');return}
   // body trägt selbst data-tab (für die Stile): Ein Tipp ins Leere ist kein Reiterwechsel, sonst springt alles zurück (27.12.2026)
-  const b=e.target.closest('[data-act],[data-tab]');if(!b||b===document.body)return;if(b.dataset.tab){const t=b.dataset.tab,v=$('#v-'+t);if(active)select(null);if(t===tab&&b.closest('#nav')){if(t==='karte')return homeView(true);return glideTop(v)}fq='';lq='';ptab='posts';feedMode='f';if(aview!=='alle'){aview='alle';drawPins?.()}showTab(t);v.scrollTop=0;edgeSoon();if(t==='karte')here();return}const[f,...a]=b.dataset.act.split('|');ACT[f]?.(...a,b)});
+  const b=e.target.closest('[data-act],[data-tab]');if(!b||b===document.body)return;if(b.dataset.tab){const t=b.dataset.tab,v=$('#v-'+t);if(active)select(null);if(t===tab&&b.closest('#nav')){if(t==='karte')return homeView(true);return glideTop(v)}reiter(t);return}const[f,...a]=b.dataset.act.split('|');ACT[f]?.(...a,b)});
 document.addEventListener('input',e=>{if(e.target.id==='q'){F.q=e.target.value;if(active)select(null);refilter()}if(e.target.id==='fq'){fq=e.target.value;drawFList()}if(e.target.id==='lq'){lq=e.target.value;drawCList()}});
 document.addEventListener('change',async e=>{const a=album(e.target.dataset?.up);if(a)await addToAlbum(a,e.target.files)});
 // Schriftgröße des Handys messen: Text im Dokument wächst mit, auf der Zeichenfläche nicht
@@ -63,7 +74,9 @@ addEventListener('keydown',e=>{if(show){if(e.key==='Escape')show.close();if(e.ke
   const top=$('#sheets').lastElementChild;if(e.key==='Escape'){backOne();return}if(cur&&!top&&$('.book')){if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)}});
 // Die Tastatur ändert nur die Höhe. Dann nichts neu zeichnen, sonst verschwindet das Suchfeld und die Tastatur klappt wieder zu
 let winW=innerWidth,winH=innerHeight;
-addEventListener('resize',()=>{const w=innerWidth!==winW;winH=w?innerHeight:Math.max(winH,innerHeight);document.body.classList.toggle('kb',innerHeight<winH-140);edgeSoon();if(!w)return;winW=innerWidth;drawWorld();if(tab==='profil')paintTrips($('.pmap canvas'),'me');if(tab==='freunde')drawFriends()});
+addEventListener('resize',()=>{const w=innerWidth!==winW;winH=w?innerHeight:Math.max(winH,innerHeight);document.body.classList.toggle('kb',innerHeight<winH-140);edgeSoon();if(!w)return;winW=innerWidth;
+  // Beim Drehen zuerst nur die neue Aufteilung zeigen. Die kleinen Karten werden kurz danach scharf nachgemalt
+  clearTimeout(drehT);drehT=setTimeout(()=>{drawWorld();if(tab==='profil')paintTrips($('.pmap canvas'),'me');if(tab==='freunde'||tab==='feed')for(const c of $$(`#v-${tab} .where canvas`))if(WORLD.length)paintWorld(c,{})},260)});let drehT;
 const themeObs=new MutationObserver(()=>{recolor();drawWorld()});themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{recolor();drawWorld()});
 if('serviceWorker'in navigator&&(location.hostname.endsWith('github.io')||localStorage.getItem('globum.sw')==='1'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(OHNE_BEISPIELE)navigator.storage?.persist?.().catch(()=>{});
