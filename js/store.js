@@ -59,9 +59,14 @@ const cover=a=>a.own||sehB(a).find(p=>p.id===a.cover)||sehB(a)[0]||a.stays.flatM
 const pos=a=>a.fy!=null?`object-position:${a.fx}% ${a.fy}%`:'';
 const covImg=(a,cls='',x='')=>{const c=cover(a);return c?`<img class="${cls}" src="${url(c)}" alt="" style="${pos(a)}" ${x}>`:`<span class="${cls} nocov">${IC.photo}</span>`};
 
-// Web-Version für Freunde (github.io): ohne erfundene Freunde, Beispielreisen, Fensterplätze und Mitteilungen. Zum Testen am PC: localStorage globum.leer = 1
-const OHNE_BEISPIELE=location.hostname.endsWith('github.io')||localStorage.getItem('globum.leer')==='1';
-function leerStart(){if(firstRun){S.albums=[];S.ticks={c:{},r:{}};S.sug=[];S.dots=[]}const x=S.social,netz=u=>/^k/.test(u);
-  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>S.albums.some(a=>a.id===id));x.nx=(x.nx||[]).filter(n=>n.k==='jahr'||n.k==='vorjahr'||netz(n.by));
-  if(firstRun)x.posts=[];S.albums=S.albums.filter(a=>!a.id.startsWith('s-'));
-  for(const u in USERS)if(!USERS[u].net)delete USERS[u];FR=[];FPOSTS.length=0;FNOTES.length=0;for(const u in FSTORIES)delete FSTORIES[u]}
+// Ohne erfundene Freunde, Beispielreisen, Fensterplätze und Mitteilungen: immer in der Web-Version (github.io), in der App nach „Beispiele entfernen“ (beiWeg in neustart.js).
+// localStorage globum.leer = 1 gilt für das ganze Gerät, auch für andere Konten darauf: leerStart räumt bei jedem Start auf
+const OHNE_BEISPIELE=location.hostname.endsWith('github.io')||localStorage.getItem('globum.leer')==='1',istBspU=u=>/^(p[1-5]|u[1-3])$/.test(u),istBspA=id=>/^[sf]-/.test(id);
+// Eigenes und alles von echten Freunden bleibt. Beispielpersonen, die jemand in eigenen Alben markiert hat, bleiben dort als Namen stehen
+function leerStart(){if(firstRun){S.albums=[];S.ticks={c:{},r:{}};S.sug=[];S.dots=[];S.social.posts=[]}const x=S.social,netz=u=>/^k/.test(u),ohne=l=>(l||[]).filter(u=>!istBspU(u));
+  x.friends=x.friends.filter(netz);x.req=x.req.filter(netz);x.sent=x.sent.filter(netz);x.inv=(x.inv||[]).filter(i=>netz(i.u));for(const u in x.chats)if(!netz(u))delete x.chats[u];x.saved=(x.saved||[]).filter(id=>!istBspA(id));x.nx=(x.nx||[]).filter(n=>n.k==='jahr'||n.k==='vorjahr'||netz(n.by));
+  for(const k of['fav','merk','mute','block'])if(x[k])x[k]=ohne(x[k]);if(x.rep)x.rep=x.rep.filter(r=>!istBspU(r.u));for(const k of['frf','reqT','gebx'])for(const u in x[k]||{})if(istBspU(u))delete x[k][u];
+  for(const k in x.gr||{}){const g=x.gr[k],n=(g.mit||[]).length;g.mit=ohne(g.mit);if(g.mit.length<n&&!g.mit.some(netz)&&!/^k.*\//.test(k))delete x.gr[k]}
+  S.albums=S.albums.filter(a=>!istBspA(a.id));S.trash=(S.trash||[]).filter(e=>!istBspA(e.a.id));S.sug=[];for(const a of S.albums)if(a.with?.some(w=>istBspU(w.u)))a.with=a.with.filter(w=>!istBspU(w.u));
+  for(const k in SAMPLE_TICKS.c)delete S.ticks?.c?.[k];for(const k in SAMPLE_TICKS.r)delete S.ticks?.r?.[k];const da=new Set([...S.albums,...S.trash.map(e=>e.a)].flatMap(a=>a.people||[]));S.people=(S.people||[]).filter(p=>!istBspU(p.id)||da.has(p.id));
+  for(const u in USERS)if(!USERS[u].net)delete USERS[u];FR=FR.filter(a=>!istBspA(a.id));for(const l of[FPOSTS,FNOTES])for(let i=l.length;i--;)if(istBspA(l[i].alb))l.splice(i,1);for(const u in FSTORIES)if(istBspU(u))delete FSTORIES[u]}
