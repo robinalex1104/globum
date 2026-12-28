@@ -8,7 +8,7 @@ const SBKEY='globum.sb';
 const supaReady=()=>!!(SUPA.url&&SUPA.key);
 const supaOn=()=>supaReady()&&S.netOn&&S.netMode==='supa';
 let sbSess=(()=>{try{return JSON.parse(localStorage.getItem(SBKEY)||'null')}catch(e){return null}})();
-function sbKeep(s){sbSess=s?{at:s.access_token,rt:s.refresh_token,exp:Date.now()+(s.expires_in||3600)*1000,uid:s.user?.id||sbSess?.uid}:null;s?localStorage.setItem(SBKEY,JSON.stringify(sbSess)):localStorage.removeItem(SBKEY)}
+function sbKeep(s){sbSess=s?{at:s.access_token,rt:s.refresh_token,exp:Date.now()+(s.expires_in||3600)*1000,uid:s.user?.id||sbSess?.uid}:null;if(fremdTab())return;s?localStorage.setItem(SBKEY,JSON.stringify(sbSess)):localStorage.removeItem(SBKEY)}
 
 async function sbAuth(path,body){if(AUSFALL)return{ok:false,status:0};
   try{const r=await fetch(SUPA.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json',...(sbSess&&path==='logout'?{authorization:'Bearer '+sbSess.at}:{})},body:JSON.stringify(body||{})});

@@ -32,9 +32,12 @@ async function loadState(){buildFR();
 function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a=>a.id.startsWith('s-'));S.albums=[...(had?f.albums:[]),...S.albums.filter(a=>!a.id.startsWith('s-'))];
   for(const a of S.albums)a.style={tagebuch:'magazin',polaroid:'buch',sommer:'ton'}[a.style]||a.style;for(const a of S.albums)for(const p of a.photos){delete p.h;delete p.mean}S.sug=had?f.sug:[];S.theme||='papier';S.v=2;save()}
 // Zählt jede Änderung: So weiß wischen.js, ob ein vorbereiteter Reiter noch stimmt
-let STAND=0;let saveT;function save(){STAND++;clearTimeout(saveT);saveT=setTimeout(()=>{try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Saving didn’t work')}},150)}
+// Zwei Tabs im selben Browser: Wechselt einer das Konto (wechsel.js), darf der andere nichts mehr speichern, sonst überschriebe er das neue Konto. Endet die Kennung mit „-“, läuft der Wechsel noch
+const TABK='globum.tab',tabNr=()=>{try{return localStorage.getItem(TABK)||''}catch(e){return''}},TABN=tabNr(),fremdTab=()=>tabNr()!==TABN,tabNeu=()=>{if(fremdTab()&&!tabNr().endsWith('-'))location.reload()};
+addEventListener('storage',e=>{if(e.key===TABK)tabNeu()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)tabNeu()});
+let STAND=0;let saveT;function save(){STAND++;clearTimeout(saveT);saveT=setTimeout(()=>{if(fremdTab())return;try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Saving didn’t work')}},150)}
 // Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)
-function keepNow(){clearTimeout(saveT);return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
+function keepNow(){clearTimeout(saveT);if(fremdTab())return Promise.resolve();return new Promise(r=>{try{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(S,'state');t.oncomplete=t.onerror=()=>r()}catch(e){r()}})}
 async function putBlob(id,blob,still){urls[id]=URL.createObjectURL(blob);if(db)try{await req(db.transaction('blobs','readwrite').objectStore('blobs').put(blob,id))}catch(e){if(!still)toast('Storage full: the photo only stays until you close the app. Make space',speicherSheet);return false}return true}
 function dropBlobs(photos){for(const p of photos)if(p.tmp)LADE.weg.add(p.id);for(const p of photos)if(!p.src&&!parkIds.has(String(p.id).replace(/-v$/,'')))for(const k of[p.id,p.id+'-v'])if(urls[k]){URL.revokeObjectURL(urls[k]);delete urls[k];try{db?.transaction('blobs','readwrite').objectStore('blobs').delete(k)}catch(e){}}}
 const album=id=>S.albums.find(a=>a.id===id)||forEyes(FR.find(a=>a.id===id)),person=id=>S.people.find(p=>p.id===id);
