@@ -15,8 +15,18 @@ const TIPPS=()=>[
 // Alle, die gerade passen. Weggetipptes kommt nicht wieder, Erledigtes verschwindet von selbst
 const tippL=()=>EINF()||!S.intro?[]:TIPPS().filter(x=>!S.tipp?.x?.[x[0]]).map(x=>[x,x[1]()]).filter(([,z])=>z),tippS=()=>(S.tipp||={},S.tipp.x||={},S.tipp.g||={},S.tipp),
   tippNeu=()=>{for(const e of [$('.frand'),...document.getElementsByClassName('postl')])e?.redraw?.()},tippFrisch=()=>tippL().some(([x])=>!S.tipp?.g?.[x[0]]);
-function tippHTML(){const l=tippL(),s=tippS();if(l.some(([x])=>!s.g[x[0]])){for(const[x]of l)s.g[x[0]]=1;save()}
-  return`<div class="nl tippl">${l.map(([[k,,t,u,ic],z])=>`<div class="sug hkart"><button data-act="tipp|${k}">${ic}<span><b>${t(z)}</b><small>${u}</small></span></button><button class="x" data-act="tippx|${k}" aria-label="Hide tip">${IC.x}</button></div>`).join('')||'<div class="empty"><h2>No tips right now</h2><p>New ones appear by themselves.</p></div>'}</div>`}
+// Erste Schritte (Robin, 28.12.2026): nur für neu registrierte Konten (S.start setzt intro in plus.js), stehen oben in den Tipps (in der einfachen Ansicht ohne Tipps in der Post), am Reiter blinkt ein Ausrufezeichen, bis alle drei erledigt oder übersprungen sind.
+// S.start = {1,2,3: erledigt, bleibt so, auch wenn das Album wieder weg ist}. Beispiele zählen nicht
+const START=[['Start with your first album','Pick photos, place and date are filled in for you',()=>sichAlben().length,()=>{tippAlben();createSheet()}],
+  ['Add your first friends','Search for them or send them a link',()=>X().friends.some(u=>!istBspU(u)),()=>freundeHin()],
+  ['Share your first trip','Your friends will see it in their feed',()=>X().posts.some(p=>!istBspA(p.alb||'')),()=>sichAlben().length?newPost():toast('Create your first album first')]];
+let startFertig=0; // gerade geschafft: „Alles geschafft“ bleibt stehen, bis man es wegtippt oder die App neu startet
+function startOben(){const s=S.start;if(!s)return'';let neu=0;START.forEach(([,,da],i)=>{if(!s[i+1]&&da()){s[i+1]=1;neu=1}});const n=START.filter((_,i)=>s[i+1]).length;if(!s.g)s.g=neu=1;if(neu){if(n===3){delete S.start;startFertig=1}save()}return n}
+function startHTML(){const n=startOben(),alle=startFertig===1&&!S.start;if(!S.start&&!alle)return'';const z=alle?3:n;
+  return`<section class="estart" aria-label="Your first steps"><header><h3>${alle?'All done':'Your first steps'}</h3>${alle?`<button class="x" data-act="startx|1" aria-label="Close">${IC.x}</button>`:'<button class="estx" data-act="startx|1">Skip</button>'}</header><div class="estb" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${z}" aria-label="${z} of 3 done"><span>${[1,2,3].map(i=>`<i class="${i<=z?'on':''}"></i>`).join('')}</span><b>${z} of 3</b></div>${START.map(([t,u],i)=>{const da=alle||S.start[i+1];return`<button class="estz ${da?'da':''}" data-act="startgo|${i}"${da?' disabled':''}><i>${da?IC.ok:i+1}</i><span><b>${t}</b><small>${da?'Done':u}</small></span>${da?'':IC.next}</button>`}).join('')}</section>`}
+Object.assign(PLACT,{startgo(i){START[i][3]()},startx(_,b){delete S.start;startFertig=0;save();foldAway(b.closest('.estart'),tippNeu)}});
+function tippHTML(){const l=tippL(),s=tippS();if(l.some(([x])=>!s.g[x[0]])){for(const[x]of l)s.g[x[0]]=1;save()}const st=startHTML();
+  return`${st}<div class="nl tippl">${l.map(([[k,,t,u,ic],z])=>`<div class="sug hkart"><button data-act="tipp|${k}">${ic}<span><b>${t(z)}</b><small>${u}</small></span></button><button class="x" data-act="tippx|${k}" aria-label="Hide tip">${IC.x}</button></div>`).join('')||(st?'':'<div class="empty"><h2>No tips right now</h2><p>New ones appear by themselves.</p></div>')}</div>`}
 // Was bei den Alben passiert, braucht den Reiter Alben: erst die Post schließen, dann hin
 const tippAlben=()=>{for(const e of[...document.getElementsByClassName('postl')])e.closeMe();reiter('alben')};
 Object.assign(PLACT,{tipp(k){const g=tippL().find(([x])=>x[0]===k);if(!g)return tippNeu();g[0][5](g[1])},tippx(k,b){tippS().x[k]=1;save();foldAway(b.closest('.hkart'),tippNeu)}});
