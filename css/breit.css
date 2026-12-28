@@ -8,6 +8,19 @@
 #grid .covers{display:flex;flex-wrap:wrap;gap:24px 16px}#grid .covers button{flex:1 1 230px;min-width:0}#grid .covers .pic,#grid .lead .pic{aspect-ratio:auto;height:290px;min-height:0;width:100%}#grid .covers .lead{flex:2 1 460px;max-width:none}#grid .lead b{font-size:20px}
 .postl .sin>*{max-width:640px;margin-left:auto;margin-right:auto}
 }
+/* Tablet-Punkte 16, 18, 19 (Robin, 28.12.2026): Albumseite füllt den Platz, Fenster größer (eine Spalte), „Bilder ordnen“ über die ganze Breite */
+@media(min-width:700px){
+.pg{width:min(100%,calc((100dvh - 150px)*.68),900px)}
+.sheet:not(:has(>.in>p:only-child)){max-width:720px}.sheet{max-height:95%}.einst .sheet{height:min(95%,1060px)}
+.oin{max-width:none;padding-inline:28px}.ogrid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+}
+/* Punkt 17, nur hochkant: Spalte breiter, Schrift etwas größer */
+@media(min-width:700px) and (max-width:999px){
+.uhead,.cabin,.line,.fkopf,.where,.anfw,.fwrap,.words,.trips{max-width:772px}.pass{max-width:744px}
+.postl>.shead,.scr:has(>.sin>.line)>.shead{max-width:760px}.postl .sin>*,.postl .nl,.postl .pfil{max-width:744px}.postl .estart{max-width:716px}.postl>.ptabs{max-width:744px!important}
+.post .txt{font-size:18.5px}.post .talk p{font-size:17px}.facts,.do button{font-size:16px}.mile b{font-size:17.5px}.mile small,.field small{font-size:15px}.start b{font-size:19px}.start small{font-size:15.5px}
+.nt p{font-size:17px}.nt small{font-size:15px}.cms p,.cms .cn{font-size:17px}.cms .ca button{font-size:15px}.sug.hkart b,.estz b{font-size:17.5px}.sug small,.estz small{font-size:15px}
+}
 @media(min-width:1500px){#grid#grid .jzs{--sp:5}#grid#grid .jz.jz.jz:not([data-n="1"],[data-n="2"],[data-n="3"],[data-n="4"]){--n:5}}
 @media(min-width:1000px){
 .uhead{max-width:1220px;padding-left:28px;padding-right:28px}
