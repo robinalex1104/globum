@@ -7,7 +7,7 @@ const TIPPS=()=>[
   ['wunsch',()=>!WU().length&&sichAlben().length>1,()=>'Where else would you like to go?','Collect dream destinations on your map',IC.flag,()=>wunschSheet()],
   ['event',()=>new Date().getMonth()===11&&sichAlben().length>0&&!S.albums.some(a=>a.ev),()=>'Christmas fits in here too','Collect celebrations under “Events”',IC.cal,()=>evSetz(1)],
   ['qr',()=>supaOn()&&!X().friends.length&&sichAlben().length>0,()=>'Add friends in seconds','Just show them your code',IC2.qr,()=>qrSheet()],
-  ['auto',()=>autoKann()&&!autoAn()&&tippAlb(20),()=>'Never think about backups again','Globum puts new photos into a folder by itself',IC.down,()=>autoSheet()],
+  ['auto',()=>autoKann()&&!autoAn()&&!(drDa()&&DR().an)&&tippAlb(20),()=>'Never think about backups again','Globum puts new photos into a folder by itself',IC.down,()=>autoSheet()],
   ['crew',()=>X().friends.length&&tippAlb(5,a=>!a.ev&&!a.with?.length),a=>`Were you there together? “${esc(a.title)}”`,'Let friends add their photos',IC.addp,a=>{openAlbum(a.id);crewSheet(a.id)}],
   ['um',()=>Object.entries(X().gr||{}).find(([k,g])=>!g.weg&&!g.c.some(umVon)),()=>'Can’t agree?','Just take a vote in your group',IC.order,([k])=>{chatScreen(k);umNeu(k,()=>chatNeu(k))}],
   ['pdf',()=>tippAlb(20),a=>`“${esc(a.title)}” as a present`,'Turn it into a PDF to print',IC.book2||IC.photo,a=>pdfSheet(a)],
