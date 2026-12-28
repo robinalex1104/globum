@@ -74,6 +74,6 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('.suchx'),f=b?.
 // Hinweise über den Alben: einer steht als Karte da, ab zwei klappt eine schmale Zeile sie auf
 let hinwAuf=false;
 function hinwZeile(){const sk=sichCard(),l=[['Entwurf',draftCard()],[sk.includes('hinwx|heim')?'Home-Bildschirm':'Sicherung',sk],['Automatische Sicherung',autoCard()],['Galerie',evAn?'':sugCard()]].filter(x=>x[1]);
-  if(!l.length)return tippCard();if(l.length<2){hinwAuf=false;return l.map(x=>x[1]).join('')}
+  if(!l.length)return'';if(l.length<2){hinwAuf=false;return l.map(x=>x[1]).join('')}
   return`<div class="hinwg${hinwAuf?' auf':''}"><button class="hinwz" data-act="hinwauf" aria-expanded="${hinwAuf}"><b>${l.length} Hinweise</b><small>${l.map(x=>x[0]).join(', ')}</small>${IC.next}</button><div class="hinwb"${hinwAuf?'':' inert'}><div>${l.map(x=>x[1]).join('')}</div></div></div>`}
 function hinwKlapp(b){hinwAuf=!hinwAuf;const g=b.closest('.hinwg');g.classList.toggle('auf',hinwAuf);b.setAttribute('aria-expanded',hinwAuf);$('.hinwb',g).inert=!hinwAuf}
