@@ -2,6 +2,8 @@
 .frand,.fzul{display:none}
 /* Ab Tablet, auch hochkant: Alben füllen die Zeile, der Kopf ist so breit wie die Alben */
 @media(min-width:700px){
+/* Bilder auswählen: viele kleine Kacheln wie in einer Galerie, nicht vier riesige (Robin, 28.12.2026) */
+.ggrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:4px}.gin{padding-inline:22px}.gin header{padding-inline:4px 0}.gtop{padding-inline:14px 22px}.ghint{padding-inline:4px}.gbar{display:flex;justify-content:center}.gbar .btn{width:min(100%,420px)}
 #top:not([hidden]){max-width:none}#artw{max-width:none}
 #grid .covers{display:flex;flex-wrap:wrap;gap:24px 16px}#grid .covers button{flex:1 1 230px;min-width:0}#grid .covers .pic,#grid .lead .pic{aspect-ratio:auto;height:290px;min-height:0;width:100%}#grid .covers .lead{flex:2 1 460px;max-width:none}#grid .lead b{font-size:20px}
 .postl .sin>*{max-width:640px;margin-left:auto;margin-right:auto}

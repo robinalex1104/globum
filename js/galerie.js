@@ -50,6 +50,8 @@ function galerie({multi,video}){return new Promise(res=>{let all=null,from=0,sho
     el.addEventListener('touchmove',e=>{if(!dr)return;const p=e.touches[0];dr.x=p.clientX;dr.y=p.clientY;if(!dr.go){if(Math.hypot(dr.x-dr.x0,dr.y-dr.y0)>10){clearTimeout(dr.tm);dr=null}return}e.preventDefault();const t=tileAt(dr.x,dr.y);if(t)span(+t.dataset.i)},{passive:false});
     const up=()=>{if(!dr)return;if(dr.go)setTimeout(()=>eat=false,450);clearTimeout(dr.tm);$$('.gt.grab',el).forEach(x=>x.classList.remove('grab'));dr=null};el.addEventListener('touchend',up);el.addEventListener('touchcancel',up);
     el.addEventListener('contextmenu',e=>{if(e.target.closest('.gt'))e.preventDefault()});el.addEventListener('click',e=>{if(eat&&e.target.closest('.gt')){eat=false;e.stopPropagation()}},true)}
+  // Kein Vorschaubild da: leere Kachel statt kaputtem Bildzeichen
+  el.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true},true);
   el.addEventListener('scroll',e=>{const b=e.target;if(b.className==='gin'&&b.scrollTop+b.clientHeight*2.5>b.scrollHeight&&shown<all.length)more()},true);
   el.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){from=shown=+e.target.value;const b=$('.gin',el);b.innerHTML='';b.scrollTop=0;more()}});
   el.onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g,t=e.target.closest('.gt');if(g==='x')return end(null);if(g==='sys')return end('system');if(g==='ask'){if(asked>1)return GlobumHuelle.appEinstellungen();asked++;all=null;return GlobumHuelle.galerieFragen()}if(g==='ok')return end([...sel].sort((a,b)=>a-b).map(i=>all[i]));
