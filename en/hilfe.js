@@ -18,6 +18,7 @@ const HILFE=()=>[
   ['voll','The storage is full',IC.bin,['See what takes up space on your device.','Empty the bin and delete finished edits you’ve already shared.','Back up old albums as a file. After that you can delete them from the device.'],['View storage',()=>speicherSheet()]],
   ...(!hilfApp()?[['heim','Add to the home screen',IC.phone||IC.down,null,['',()=>heimSheet()]]]:[])]],
  ['Friends',[
+  ['pname','Change your name, username or passport photo',IC.pen,['Open your <b>passport</b> and tap <b>Edit passport</b>.','You can change your name as often as you like. Your username is unique and can be changed every 30 days.','Tap your picture to change or remove it. Without a picture, your initial is shown there.'],['Edit passport',()=>editMe()]],
   ['freunde','Find and invite friends',IC.addp,['Open the <b>Friends</b> tab at the bottom.','The search finds everyone who’s already here, by name or username.',`If someone doesn’t have ${APPN} yet, send them a link via <b>Invite</b>.`],['Invite friends',()=>freundeHin()]],
   ['qr','Add friends with a code',IC2.qr,['Open the <b>Friends</b> tab at the bottom and tap the code icon at the top.','Let the other person scan your code, in '+APPN+' or with their phone’s camera.','Then accept the request.'],['Show my code',()=>qrSheet()]],
   ['zus','Fill an album together',IC.crew||IC.addp,['Open your album and tap the three dots.','Under <b>Share and invite</b>, choose <b>Invite to join in</b>.','Your friends add their own photos. Everyone can only delete their own.']],
