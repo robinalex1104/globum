@@ -21,12 +21,11 @@
 .post .txt{font-size:18.5px}.post .talk p{font-size:17px}.facts,.do button{font-size:16px}.mile b{font-size:17.5px}.mile small,.field small{font-size:15px}.start b{font-size:19px}.start small{font-size:15.5px}
 .nt p{font-size:17px}.nt small{font-size:15px}.cms p,.cms .cn{font-size:17px}.cms .ca button{font-size:15px}.sug.hkart b,.estz b{font-size:17.5px}.sug small,.estz small{font-size:15px}
 }
-@media(min-width:1500px){#grid#grid .jzs{--sp:5}#grid#grid .jz.jz.jz:not([data-n="1"],[data-n="2"],[data-n="3"],[data-n="4"]){--n:5}}
+@media(min-width:1500px){#grid#grid .jzs{--sp:5}#grid#grid .jz.jz.jz{--n:5}}
 @media(min-width:1000px){
 .uhead{max-width:1220px;padding-left:28px;padding-right:28px}
-/* Alben: alle Titelbilder gleich groß (Robin, 28.12.2026). Wenige Alben eines Jahres stehen neben dem nächsten Jahr, damit rechts nichts leer bleibt */
+/* Alben: alle Titelbilder gleich groß (Robin, 28.12.2026). Jedes Jahr hat seine eigene Zeile, nie zwei Jahre nebeneinander */
 .jzs{--sp:4;display:grid;grid-template-columns:repeat(var(--sp),minmax(0,1fr));gap:0 18px;clip-path:inset(0 -40px -40px)}#grid .jz.jz.jz{grid-column:span var(--n);--n:4;min-width:0;margin:-1px 0 0;padding:4px 0 34px;border-top:1px solid var(--line)}#grid .jz>h2{margin:22px 0 14px;min-height:54px;display:flex;align-items:center}
-#grid .jz.jz.jz[data-n="1"]{--n:1}#grid .jz.jz.jz[data-n="2"]{--n:2}#grid .jz.jz.jz[data-n="3"]{--n:3}
 #grid .jz>.covers{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px 18px}#grid .covers button,#grid .covers .lead{max-width:none;grid-column:auto}#grid .covers .pic,#grid .lead .pic{height:auto;aspect-ratio:1}#grid .lead b{font-size:inherit}
 /* Feed: links Beiträge, rechts die Seitenspalte */
 #v-feed:has(>.frand):not([hidden]){display:grid;grid-template-columns:minmax(0,750px) 406px;column-gap:32px;justify-content:center;grid-template-rows:auto auto auto auto 1fr;align-content:start}
