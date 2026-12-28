@@ -75,3 +75,15 @@ body:not(.einf)[data-tab=freunde] .scr.chat{left:440px;width:auto;box-shadow:non
 /* Anmeldung: links ein Reisebild, rechts das Formular */
 .intro{padding-left:calc(46vw + 22px)}.intro::before{content:"";position:fixed;left:18px;top:18px;bottom:18px;width:calc(46vw - 36px);border-radius:32px;background:url(../img/v08.jpg) 70% center/cover}
 }
+/* Karte auf dem Tablet quer: Album als Fenster von rechts (Robin, 28.12.2026), .kpan setzt select() in map.js. .kraus = Abbild, das beim Schließen hinausgleitet */
+#v-karte:has(.kpan,.kraus){overflow:hidden}
+#peek.kpan:not([hidden]),.kraus{position:absolute;left:auto;right:14px;top:14px;bottom:14px;width:390px;max-width:none;margin:0;padding:0;z-index:26;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;background:var(--card);box-shadow:0 14px 44px var(--shade);animation:kpan .36s cubic-bezier(.2,.8,.3,1)}
+.kraus{animation:kraus .28s cubic-bezier(.5,0,.8,.4) forwards;pointer-events:none}
+@keyframes kpan{from{transform:translateX(calc(100% + 20px))}}@keyframes kraus{to{transform:translateX(calc(100% + 20px))}}
+@media(max-width:1230px){#peek.kpan:not([hidden]),.kraus{bottom:92px}}@media(prefers-reduced-motion:reduce){#peek.kpan:not([hidden]),.kraus{animation-duration:.01s}}
+:is(#peek.kpan,.kraus)>.x{position:absolute;right:12px;top:12px;z-index:2;background:rgba(12,14,20,.55);color:#fff;border-radius:50%}
+.ksin{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}.ksin::-webkit-scrollbar{display:none}
+.ksin .kscov{display:block;width:100%;height:250px;object-fit:cover}.ksin .kscov.nocov{display:grid;place-items:center;background:var(--line)}
+.kstx{padding:18px 20px 16px;display:grid;gap:4px}.kstx p{margin:0;color:var(--soft);font-size:16px;line-height:1.35}:is(#peek.kpan,.kraus) .kstx h2{font-size:25px;line-height:1.15;padding:0;margin:0 0 3px;overflow-wrap:anywhere}.kstx .faces{margin-top:8px}.kstx .live{justify-self:start}.kstx .ksort{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ksgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 20px 18px}.ksgr button{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--line);padding:0}.ksgr img{width:100%;height:100%;object-fit:cover;display:block}.ksgr .ksmehr{font:700 19px/1 var(--title);color:var(--ink)}
+.ksfuss{flex:none;display:flex;gap:10px;padding:14px 20px 18px;border-top:1px solid var(--line)}:is(#peek.kpan,.kraus) .ksfuss .btn{flex:1;margin:0;width:auto}
