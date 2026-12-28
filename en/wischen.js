@@ -1,5 +1,5 @@
-// Zwischen den Reitern unten wischen (Robin, 26.12.2026): nach links zum nächsten, nach rechts zum vorigen, an den Enden ist Schluss.
-// Der neue Reiter liegt direkt neben dem alten und kommt mit dem Finger herein (Robin, 27.12.2026), nie ein leerer Schirm dazwischen.
+// Zwischen den Reitern unten wischen (Team, 26.12.2026): nach links zum nächsten, nach rechts zum vorigen, an den Enden ist Schluss.
+// Der neue Reiter liegt direkt neben dem alten und kommt mit dem Finger herein (Team, 27.12.2026), nie ein leerer Schirm dazwischen.
 // Damit das ohne Ruckeln geht, werden die Nachbarn vorher in einer ruhigen Sekunde gezeichnet (vorbau).
 // Was selbst zur Seite rollt (Fensterplatz, Kalender, Bilderreihen) behält sein Wischen. Auf der Karte verschiebt Wischen die Karte, dort geht es über der Leiste unten und dem Suchfeld
 (()=>{const app=$('#app');let g=null,ende=null,beruehrt=0;

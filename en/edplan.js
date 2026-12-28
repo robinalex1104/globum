@@ -89,7 +89,7 @@ const edFavFehlt=(a,sz)=>{const da=new Set(sz.flatMap(s=>s.p||[]));return edZeit
 function edStapel(sz,tb,tp,ruhig){const quer=p=>ar(p)>1.05,lang=[6,4.6,2.6][tp]*(ruhig?1.45:1);for(let i=0;i<sz.length;i++){const s=sz[i];if(s.typ!=='bild'||s.p?.length!==1||edW[s.p[0].id])continue;let u=[...s.p],gut=0,ziel=u;for(let j=i+1;j<sz.length;j++){const n=sz[j];if(n.typ!=='bild'||n.ort||n.erst||n.p?.length!==1||edW[n.p[0].id]||(n.b-s.a)*tb>lang||!edNeu(n.p[0],u))break;u=[...new Set([...u,...n.p])];if(u.length>(s.nr%3?3:2)||u.length===3&&!u.every(quer))break;if(u.length>1&&u.some(quer)){gut=j-i;ziel=u}}
     if(gut){s.b=sz[i+gut].b;s.p=ziel;s.det=0;sz.splice(i+1,gut)}}}
 // Halte der Reise in zeitlicher Folge: aufeinanderfolgende Bilder am selben Ort gehören zusammen
-// Jahresfilm: Reise für Reise. Überschneiden sich zwei Alben, läuft erst das eine ganz, dann das andere, jedes für sich nach Datum (Robin, 28.12.2026)
+// Jahresfilm: Reise für Reise. Überschneiden sich zwei Alben, läuft erst das eine ganz, dann das andere, jedes für sich nach Datum (Team, 28.12.2026)
 const edJeAlbum=(a,l)=>{const m=new Map;for(const p of l){const n=a.evo?.get(p.id)||'';m.has(n)?m.get(n).push(p):m.set(n,[p])}return[...m.values()].flat()};
 function edStopps(a,l){if(a.halte)return a.halte.map(h=>({o:h.o,ph:edJeAlbum(a,l.filter(p=>h.ids.has(p.id))),vor:[]})).filter(s=>s.ph.length);const pl=a.places;if(!pl.length||!WORLD.length||!l.length)return[];const hier=p=>p.lat!=null&&!a.evo?.has(p.id),mit=l.filter(hier);
   if(!mit.length)return pl.map((o,i)=>({o,vag:1,vor:[],ph:l.slice(Math.floor(i*l.length/pl.length),Math.floor((i+1)*l.length/pl.length))})).filter(s=>s.ph.length);
@@ -138,7 +138,7 @@ function edSzenen(a,k,plan,mix,tour=EDV[k].tour,tp=2){edW=a.edit?.w||{};sortPhot
   // Jahresfilm: Beim ersten Bild steht, aus welchem Album es kommt. Events haben keinen Punkt auf der Kugel und sind nur so zu erkennen
   // Liegen Bilder ohne Ort (Events) vor der ersten Reise, kommt der Anflug erst direkt vor dieser Reise
   if(a.halte&&a.evo){const f=sz.findIndex(s=>s.typ==='anflug'),z=f<0?-1:sz.findIndex((s,i)=>i>f&&s.typ==='bild'&&a.evo.get(s.p?.[0]?.id)===a.halte[0].o.n),e=sz.findIndex(s=>s.typ==='fahrt');if(z>f+1&&(e<0||z<e)){const[x]=sz.splice(f,1),d=x.b-x.a;for(let i=f;i<z-1;i++){sz[i].a-=d;sz[i].b-=d}x.b=sz[z-1].a;x.a=x.b-d;x.tr='irisZu';sz.splice(z-1,0,x);sz[z].tr='iris'}
-    // Der Name steht nur bei den ersten Bildern einer Reise (Robin, 27.12.2026: auf jedem Bild störte er), mindestens drei Bilder und gut zwei Sekunden lang, dann blendet er aus
+    // Der Name steht nur bei den ersten Bildern einer Reise (Team, 27.12.2026: auf jedem Bild störte er), mindestens drei Bilder und gut zwei Sekunden lang, dann blendet er aus
     let v='',nr=0,ab=0,lz=null;for(const s of sz)if(s.typ==='bild'&&s.p?.length){const n=a.evo.get(s.p[0].id)||'';if(n!==v){nr=0;ab=s.a;lz=null}const da=n&&(nr<3||(s.a-ab)*tb<2.1);if(n&&n!==v){s.ort=n;s.dat=s.p[0].t}else if(!da)delete s.ort;else if(s.ort)s.ort=n;if(da&&s.mu&&JFM[s.mu]?.voll){s.nam=n;if(lz)delete lz.namE;s.namE=1;lz=s}nr++;v=n}}
   edWortPlatz(sz,l);if(!a.jahr)edVideoZeit(sz,tb,tp);if(V.art!=='tisch'&&!a.jahr)edStapel(sz,tb,tp,V.art==='warm');return{sz,st}}
 // ---- Landschaft: Umrisse einmal ausdünnen (nah an der Route fein, weit weg grob), dann in jedem Bild neu durch die Kamera rechnen ----

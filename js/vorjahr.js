@@ -1,4 +1,4 @@
-// „Heute vor einem Jahr“ in der Post (Robin, 27.12.2026): höchstens ein Eintrag am Tag und nur, wenn heute vor einem oder mehreren Jahren eine Reise begann oder ein Favorit entstand.
+// „Heute vor einem Jahr“ in der Post (Team, 27.12.2026): höchstens ein Eintrag am Tag und nur, wenn heute vor einem oder mehreren Jahren eine Reise begann oder ein Favorit entstand.
 // Der Reisebeginn führt ins Album, ein Favorit direkt zum Bild. Alles entsteht auf dem Gerät. Abschalten: Einstellungen, Benachrichtigungen (HW().v)
 function vorFund(jetzt=new Date){const h=dayKey(+jetzt),tag=h.slice(5),y0=+h.slice(0,4),l=[];for(const a of S.albums){if(a.by||a.arch||upc(a)||!a.photos.length)continue;
   const s=span(a)?.[0]?.slice(0,10);if(s?.slice(5)===tag&&+s.slice(0,4)<y0)l.push({alb:a.id,j:y0-+s.slice(0,4),r:0});

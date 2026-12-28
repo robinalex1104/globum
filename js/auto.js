@@ -1,4 +1,4 @@
-// Automatische Sicherung (Robin, 25.12.2026). Einmal einen Ordner wählen, danach legt Globum Neues höchstens einmal am Tag von selbst dort ab, solange die App offen ist und nichts anderes läuft.
+// Automatische Sicherung (Team, 25.12.2026). Einmal einen Ordner wählen, danach legt Globum Neues höchstens einmal am Tag von selbst dort ab, solange die App offen ist und nichts anderes läuft.
 // Im Browser über den Ordner-Zugriff von Chrome (Handy ab Version 132, Computer), der Verweis liegt in der Datenbank unter 'sichdir'. In der Android-App immer Downloads/Globum. Auf dem iPhone gibt es das nicht.
 // S.auto = {an, t: letzte Sicherung, tx: Fingerabdruck der Texte, name: Ordner, feh}. p.sa = Bild steckt im Ordner (p.si gilt für alle Sicherungen)
 const AUTOTAG=20*36e5,AUTOTEIL=5e8,autoKann=()=>window.GlobumHuelle?!!HDAT()?.sichernNeu:typeof showDirectoryPicker==='function',autoAn=()=>!!S.auto?.an;

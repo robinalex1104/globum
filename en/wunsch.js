@@ -1,4 +1,4 @@
-// Wunschziele (Robin, 25.12.2026): Orte, an die man noch möchte. S.wunsch = [{n,lat,lon,k,area,t}], bleibt auf dem Gerät und steckt in der Sicherung
+// Wunschziele (Team, 25.12.2026): Orte, an die man noch möchte. S.wunsch = [{n,lat,lon,k,area,t}], bleibt auf dem Gerät und steckt in der Sicherung
 const WU=()=>S.wunsch||=[],wunschVon=p=>WU().find(q=>q.n===p.n&&km(q,p)<2);
 // Geschafft = Album mit Bildern in der Nähe, bei ganzen Ländern: Land besucht
 const wunschDa=p=>istLand(p)?!!seenC[p.k]:S.albums.some(a=>!a.ev&&!upc(a)&&a.photos.length&&a.places.some(q=>km(q,p)<30));

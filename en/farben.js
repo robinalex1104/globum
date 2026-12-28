@@ -1,7 +1,7 @@
-// Jede Person hat eine Farbe (Robin, 27.12.2026): Karten, Alben, Kalender und Jahresrückblick zeigen sie überall gleich. Nur für einen selbst, Freunde erfahren nichts davon.
+// Jede Person hat eine Farbe (Team, 27.12.2026): Karten, Alben, Kalender und Jahresrückblick zeigen sie überall gleich. Nur für einen selbst, Freunde erfahren nichts davon.
 // Bis man selbst wählt, vergibt Globum eine, die noch niemand hat. X().frf[Kennung] = {c: Farbe, a: 1 wenn von Globum vergeben}. Wer nicht in Globum ist, trägt seine Farbe in S.people (p.col)
 const PFF=[['#4a72f5','Blue'],['#f2762e','Orange'],['#2fa65a','Green'],['#ee5ba8','Pink'],['#17b3a6','Turquoise'],['#8e5cf0','Purple'],['#e5484d','Red'],['#38a9f0','Sky blue'],['#9bc53d','Lime'],['#c08cf5','Lilac'],['#ff8f7a','Coral'],['#b07a4f','Brown']],PFK=PFF.map(f=>f[0]);
-// Eigene Farbe vom Farbkreis (Robin, 28.12.2026). Bei Personen ohne Konto steht dann p.eig dabei, ältere Zufallsfarben zählen nicht als gewählt
+// Eigene Farbe vom Farbkreis (Team, 28.12.2026). Bei Personen ohne Konto steht dann p.eig dabei, ältere Zufallsfarben zählen nicht als gewählt
 const pfOk=c=>/^#[0-9a-f]{6}$/i.test(c||''),pfHex=(h,s,v)=>'#'+[5,3,1].map(n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')}).join(''),pfHsv=c=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),v=Math.max(r,g,b),d=v-Math.min(r,g,b);return[d?((v===r?(g-b)/d:v===g?2+(b-r)/d:4+(r-g)/d)*60+360)%360:0,v?d/v:0,v]};
 const pfNetz=id=>!!USERS[id]&&!USERS[id].gone;
 function pFarbe(id){if(!id||id==='me')return'';const f=X().frf||={},p=person(id);if(pfOk(f[id]?.c))return f[id].c;if(!pfNetz(id)&&(PFK.includes(p?.col)||p?.eig&&pfOk(p.col)))return p.col;

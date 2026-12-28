@@ -4,7 +4,7 @@ const IC={unsh:I('<path d="M4.500 4.500l15 15M9.900 5.700A10 10 0 0 1 12 5.500c6
 let toastT;const PWEYE=`<button type="button" class="pweye" data-eye aria-label="Passwort zeigen" aria-pressed="false">${IC.eye}</button>`;
 // tun: Was beim Antippen passiert. Solche Meldungen bleiben länger stehen und zeigen einen Pfeil
 function toast(m,tun){const t=$('#toast'),k=typeof tun==='function';t.textContent=m;t.classList.toggle('tipp',k);t.tabIndex=k?0:-1;if(k){t.insertAdjacentHTML('beforeend',IC.next);t.setAttribute('role','button')}else t.setAttribute('role','status');t.onclick=()=>{t.classList.remove('on');t.onclick=null;if(k)tun()};t.classList.add('on');toastWisch(t);clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove('on');t.onclick=null},k?5000:2300)}
-// Meldungen lassen sich nach oben oder zur Seite wegwischen (Robin, 28.12.2026). Solange der Finger darauf liegt, bleibt sie stehen
+// Meldungen lassen sich nach oben oder zur Seite wegwischen (Team, 28.12.2026). Solange der Finger darauf liegt, bleibt sie stehen
 function toastWisch(t){t.style.transform=t.style.transition=t.style.opacity='';if(t._w)return;t._w=1;let w=null;const zu=()=>{t.classList.remove('on');t.onclick=null};
   t.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
   t.addEventListener('pointerdown',e=>{if(!t.classList.contains('on'))return;w={x:e.clientX,y:e.clientY,t:performance.now(),an:0,m:t.textContent};t._zog=0;clearTimeout(toastT);try{t.setPointerCapture(e.pointerId)}catch(e){}});
@@ -37,7 +37,7 @@ const faces=a=>{const p=a.people.map(person).filter(Boolean);return p.length?`<d
 // Filter
 const F={q:'',people:[],years:[]};
 let aview='alle';
-// Ansicht der großen Karte, ein Knopf schaltet reihum (Robin, 25.12.2026). Alle drei Namen liegen übereinander, so bleibt er immer gleich breit
+// Ansicht der großen Karte, ein Knopf schaltet reihum (Team, 25.12.2026). Alle drei Namen liegen übereinander, so bleibt er immer gleich breit
 const KARTN=[['Alben','photo'],['Nur Orte','way'],['Wunschziele','flag']],kartArt=()=>S.nurW?2:S.lines?1:0;
 function filtered(ev=tab==='alben'&&evAn){const q=fold(F.q.trim());return S.albums.filter(a=>!!a.ev===ev&&!a.arch===(aview!=='archiv')&&suchPasst(a,q)&&F.people.every(p=>a.people.includes(p))&&(!F.years.length||F.years.includes(year(a)))).sort((x,y)=>D(span(y)?.[0]||0)-D(span(x)?.[0]||0))}
 const fAlben=()=>S.albums.filter(a=>tab!=='alben'||!!a.ev===!!evAn);

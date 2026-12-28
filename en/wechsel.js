@@ -1,4 +1,4 @@
-// Bei anderem Konto anmelden: mehrere Konten auf einem Gerät, Wechsel ohne Passwort. Für alle, in der App und im Browser (Robin, 28.12.2026).
+// Bei anderem Konto anmelden: mehrere Konten auf einem Gerät, Wechsel ohne Passwort. Für alle, in der App und im Browser (Team, 28.12.2026).
 // Jedes Konto behält seine eigenen Alben, Chats und seine Anmeldung. Das offene Konto liegt wie immer unter 'state', die anderen unter 'park' (PARK in store.js).
 // Nach dem Wechsel lädt die App neu. So bleibt nichts vom vorigen Konto im Speicher hängen
 const wechselDa=()=>PARK.length>0||supaOn()&&!!ichUid();
@@ -21,7 +21,7 @@ async function kontoWechsel(ziel,ohne){if(wechselt)return'Just a moment longer';
   try{sessionStorage.setItem('globum.flott','1')}catch(e){}neuLaden();return''}
 // Leerer Stand für ein Konto, das es auf diesem Gerät noch nicht gibt. Darstellung und Bedienung bleiben, Inhalte nicht
 function neuerStand(me,net){const s=leererStand();for(const w of['heim','heimF','home','hinw','hinwX','hinwF'])delete s[w];delete s.regVon;s.social={me,friends:[],req:[],sent:[],posts:[],react:{},comm:{},saved:[],seen:{},stories:[],read:[],inv:[],nx:[],chats:{},...(net?{net}:{})};return s}
-// Neu registrieren, ohne das offene Konto zu verlieren (Robin, 28.12.2026): Es wird geparkt, danach beginnen die ersten Schritte. S.regVon = Konto, zu dem „Zurück“ führt
+// Neu registrieren, ohne das offene Konto zu verlieren (Team, 28.12.2026): Es wird geparkt, danach beginnen die ersten Schritte. S.regVon = Konto, zu dem „Zurück“ führt
 const wechselReg=()=>kontoWechsel({uid:'',S:Object.assign(neuerStand(MENEU()),{intro:0,netOn:false,netMode:'supa',einfach:0,regVon:ichUid()}),sess:null});
 const regZHTML=()=>{const p=S.regVon&&parkVon(S.regVon);return p?`<button type="button" class="pwlost regz" data-i="zalt">Back to @${esc(p.handle)}</button>`:''};
 // Ist am Server schon ein Konto entstanden, bleibt auch das angefangene auf dem Gerät

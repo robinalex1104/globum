@@ -2,7 +2,7 @@
 // jahrAlbum(y) ist ein gedachtes Album (Kennung jahr-2026), es steht nie in S.albums. Was dazu gemerkt wird, liegt in S.jahre[y] = {edit, film, post}
 const JAHRMIN=5,JAHRAB=25,JAHRBIS=8,JAHRMAX=520;
 const jahrVon=p=>D(p.t).getFullYear(),jahrReisen=y=>S.albums.filter(a=>!a.by&&!upc(a)).map(a=>[a,a.photos.filter(p=>!p.by&&url(p)&&jahrVon(p)===y)]).filter(([,l])=>l.length).sort((x,z)=>kt(x[1][0])-kt(z[1][0]));
-// „Kirnitzschtal 2026“ → Name und Jahreszahl getrennt, sie steht im Rückblick in einer eigenen Zeile (Robin, 27.12.2026)
+// „Kirnitzschtal 2026“ → Name und Jahreszahl getrennt, sie steht im Rückblick in einer eigenen Zeile (Team, 27.12.2026)
 const jahrTeil=t=>{const m=/^(.*[^\s,\-–|(])[\s,\-–|(]+((?:19|20)\d\d)\)?$/.exec(t||'');return m?[m[1],m[2]]:[t,'']},jahrTitel=t=>{const[n,j]=jahrTeil(t);return esc(n)+(j?`<i class="jsj">${j}</i>`:'')};
 const jahrZahl=y=>jahrReisen(y).reduce((n,[,l])=>n+l.length,0);
 // Ab dem 25. Dezember ist das laufende Jahr reif, frühere immer
@@ -26,8 +26,8 @@ const jahrKnopf=(y,fu)=>`<button class="rueck${fu?' funkel':y==jahrOben()?'':' a
 // Der Rückblick, der gerade aktuell ist: zwei Wochen lang, vom 25. Dezember bis zum 8. Januar. So lange steht er in der Post ganz oben, auch wenn er schon gelesen ist
 function jahrOben(jetzt=new Date){const jan=jetzt.getMonth()===0&&jetzt.getDate()<=JAHRBIS,y=jetzt.getFullYear()-(jan?1:0);return(jan||jetzt.getMonth()===11)&&jahrReif(y,jetzt)?y:0}
 const jahrObenHTML=y=>`<section class="nobn ${X().read.includes('jahr-'+y)?'':'nw'}"><p><b>Your ${y} is here</b> Until 8 January, your year in review stays at the very top here.</p>${jahrKnopf(y,1)}</section>`;
-// Der Sprung vom Knopf in der Post (Robins Wunsch): Alles bebt, dann bricht der Hyperraum aus dem Knopf heraus und breitet sich nach außen aus, bis nur noch der Knopf darin schwebt. Zum Schluss geht es in den Knopf hinein, es wird schwarz und der Rückblick beginnt
-// Nichts wird durchsichtig (Robin: sonst scheint der Feed durch). Wo der Hyperraum ist, deckt er ganz, die Post sieht man nur noch um ihn herum. Aufgeräumt wird erst, wenn der Rückblick fertig darunter liegt
+// Der Sprung vom Knopf in der Post (des Teams Wunsch): Alles bebt, dann bricht der Hyperraum aus dem Knopf heraus und breitet sich nach außen aus, bis nur noch der Knopf darin schwebt. Zum Schluss geht es in den Knopf hinein, es wird schwarz und der Rückblick beginnt
+// Nichts wird durchsichtig (Team: sonst scheint der Feed durch). Wo der Hyperraum ist, deckt er ganz, die Post sieht man nur noch um ihn herum. Aufgeräumt wird erst, wenn der Rückblick fertig darunter liegt
 let sprungAn=false;function jahrSprung(y,seite,knopf,fertig){if(sprungAn)return;const auf=()=>{fertig?.();jahrSheet(y)};if(calm.matches||!knopf)return auf();if(!S.heimF&&!jahrHeim())return heimFrage(()=>jahrSprung(y,seite,knopf,fertig));
   sprungAn=true;wachBleib('sprung',true);const DA=3300,r=knopf.getBoundingClientRect(),W=innerWidth,H=innerHeight,q=Math.min(1.25,devicePixelRatio||1),x0=r.left+r.width/2,y0=r.top+r.height/2,el=document.createElement('div'),c=document.createElement('canvas'),k=document.createElement('div'),z=document.createElement('i');
   el.className='sprung';el.setAttribute('aria-hidden','true');c.width=W*q;c.height=H*q;k.className='nobn sprk';k.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;k.append(knopf.cloneNode(true));el.append(c,k,z);document.body.append(el);const kn=k.firstChild,g=c.getContext('2d');g.scale(q,q);g.lineCap='round';

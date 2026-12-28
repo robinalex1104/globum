@@ -1,4 +1,4 @@
-// Abstimmen in Gruppen (Robin, 25.12.2026). Die Abstimmung ist eine normale Nachricht mit re="um:1" (eine Antwort) oder "um:n" (mehrere): erste Zeile die Frage, danach „• Antwort“.
+// Abstimmen in Gruppen (Team, 25.12.2026). Die Abstimmung ist eine normale Nachricht mit re="um:1" (eine Antwort) oder "um:n" (mehrere): erste Zeile die Frage, danach „• Antwort“.
 // Eine Stimme reist wie eine Reaktion (rk:…) mit x="-um:0,2". Ältere Fassungen zeigen die Frage als Text und übergehen Stimmen still, der Server braucht nichts Neues. m.um = {Person: [Nummern]}
 const UMAX=6,umVon=m=>{if(!/^um:[1n]$/.test(m.re||''))return null;const l=String(m.x||'').split('\n'),a=l.slice(1).filter(z=>z.startsWith('• ')).map(z=>z.slice(2)).slice(0,UMAX);return a.length>1?{f:l[0].replace(/^.{1,20}?: /,''),a,n:m.re==='um:n'}:null},
   umLies=(x,u)=>[...new Set(String(x).slice(4).split(',').filter(z=>/^\d$/.test(z)).map(Number))].filter(i=>i<u.a.length).slice(0,u.n?UMAX:1),

@@ -1,16 +1,16 @@
 // Jahresfilm: Schnittmuster im Takt. Jedes Muster dauert höchstens 4 Schläge, nie kommt zweimal hintereinander dasselbe.
-// Idee von Robin (24.12.2026): Name steht fest in der Mitte, dahinter schnelle Bildfolgen; dazu Reihen, 2x3-Feld, Collage, Farbkarten.
-// Felder, Collagen und besonders drei Bilder untereinander kommen nur ab und zu (höchstens jedes neunte, Dreier jedes fünfundzwanzigste Muster), Robins Wunsch vom 24.12.2026: wie im TikTok ein Bild nach dem anderen
+// Idee von Team (24.12.2026): Name steht fest in der Mitte, dahinter schnelle Bildfolgen; dazu Reihen, 2x3-Feld, Collage, Farbkarten.
+// Felder, Collagen und besonders drei Bilder untereinander kommen nur ab und zu (höchstens jedes neunte, Dreier jedes fünfundzwanzigste Muster), des Teams Wunsch vom 24.12.2026: wie im TikTok ein Bild nach dem anderen
 // zt = Zeitpunkte in Schlägen, zu denen das nächste Bild einschlägt. Bilder laufen auch hier nur vorwärts.
 // Die kürzesten Abstände (Viertelschlag) kommen nur zu zweit hintereinander vor, damit nichts flackert; mit „Bewegung reduzieren“ gar nicht
 const JFM={
-  // Salven sind der Hauptteil: ein Bild nach dem anderen, schirmfüllend. Jeder Einschlag ist ein neues Bild, nie derselbe Moment in einem anderen Ausschnitt (Robin, 26.12.2026)
+  // Salven sind der Hauptteil: ein Bild nach dem anderen, schirmfüllend. Jeder Einschlag ist ein neues Bild, nie derselbe Moment in einem anderen Ausschnitt (Team, 26.12.2026)
   serie:{n:8,zt:[0,.5,1,1.5,2,2.5,3,3.5],voll:1},salve:{n:7,zt:[0,.5,1,1.5,2,2.5,2.75],voll:1},salveb:{n:7,zt:[0,.5,.75,1.5,2,2.5,3],voll:1},salvec:{n:7,zt:[0,1,1.5,2,2.5,2.75,3.5],voll:1},
   sechs:{n:6,zt:[0,.5,1,2,2.5,3],voll:1},sechsb:{n:6,zt:[0,1,1.5,2,3,3.5],voll:1},sechsc:{n:6,zt:[0,.5,1,1.5,2,3],voll:1},stufe:{n:5,zt:[0,1,1.5,2,3],voll:1},fuenf:{n:5,zt:[0,.5,1,2,3],voll:1},fuenfb:{n:5,zt:[0,1,2,2.5,3],voll:1},
   schlag:{n:4,zt:[0,1,2,3],voll:1},vier:{n:4,zt:[0,.5,1,2],voll:1},drei:{n:3,zt:[0,1,2],voll:1},dreib:{n:3,zt:[0,.5,2],voll:1},paar:{n:2,zt:[0,2],voll:1},
   salve2:{n:4,zt:[0,.5,1,1.5],kurz:1,voll:1},drei2:{n:3,zt:[0,.5,1],kurz:1,voll:1},schlag2:{n:2,zt:[0,1],kurz:1,voll:1},
   feld:{n:6,zt:[0,.5,1,1.5,2,2.5],raster:1},feld2:{n:6,zt:[0,.25,.5,.75,1,1.25],kurz:1,raster:1},
-  // Felder zeigen immer verschiedene Fotos. Ein einzelnes Foto stückweise aufzudecken wollte Robin nicht
+  // Felder zeigen immer verschiedene Fotos. Ein einzelnes Foto stückweise aufzudecken wollte Team nicht
   feld4:{n:4,zt:[0,.5,1,2],raster:1},feld42:{n:4,zt:[0,.5,1,1.5],kurz:1,raster:1},
   reihen:{n:3,zt:[0,1,2],raster:1,quer:1},reihen2:{n:3,zt:[0,.5,1],kurz:1,raster:1,quer:1},
   wechsel:{n:6,zt:[0,.5,1,2,2.5,3],raster:1,quer:1},
@@ -41,7 +41,7 @@ const JFF=[['#ffcf5a','#0b1830'],['#d9583d','#1a0d26'],['#2f9c8c','#07191d'],['#
   JFC=[[[.5,.2,560,400,-.05],[.27,.52,400,500,.07],[.75,.5,400,460,-.06],[.33,.84,480,380,-.04],[.74,.82,400,480,.06]],[[.3,.22,430,520,-.06],[.76,.2,420,440,.07],[.5,.5,600,420,.03],[.26,.82,420,480,.06],[.74,.8,440,460,-.05]]];
 function jfMaler({g,W,H,klemm,raus,sanft,ueber,fuell,flaeche,rund,text,voll,quer,GRO}){const GR='#050b18',
   grund=(m,t)=>{fuell(m,0,0,W,H,1.12+.02*t);flaeche(0,0,W,H,'rgba(4,8,20,.74)')},
-  // Bilder pulsieren nicht: kein Aufblitzen, kein Einschlagen mit Größensprung, nur harter Schnitt auf den Takt und eine ruhige, gleichmäßige Fahrt (Robin, 24.12.2026: Pulsieren sieht billig aus)
+  // Bilder pulsieren nicht: kein Aufblitzen, kein Einschlagen mit Größensprung, nur harter Schnitt auf den Takt und eine ruhige, gleichmäßige Fahrt (Team, 24.12.2026: Pulsieren sieht billig aus)
   zelle=(m,x,y,w,h,t,p={})=>{if(t<0)return;const e=raus(t/.36);g.save();g.translate(x+w/2+(p.vx||0)*(1-e),y+h/2+(p.vy||0)*(1-e));if(p.r)g.rotate(p.r);if(p.rand){g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=34;flaeche(-w/2-p.rand,-h/2-p.rand,w+2*p.rand,h+2*p.rand,'#f6f1e6');g.shadowColor='transparent'}g.beginPath();g.rect(-w/2,-h/2,w,h);g.clip();fuell(m,-w/2,-h/2,w,h,1.04+.012*t);g.restore()},
   AUS=[[1,.5,.44],[1.5,.2,.3],[1.5,.8,.62],[1.22,.5,.5]];
   return(s,b,f,d,m,zp)=>{const t=b-s.a,n=m.length,k=s.mu,zt=JFM[k]?.voll?(s.zt||[0]).slice(0,n):s.zt||[0];if(!n||!m[0])return;flaeche(0,0,W,H,GR);const M=i=>m[Math.min(n-1,i)];
@@ -67,7 +67,7 @@ function jfMaler({g,W,H,klemm,raus,sanft,ueber,fuell,flaeche,rund,text,voll,quer
     zeig(i,z)}}
 
 // ---- Doppelte Bilder ----
-// Im Film kommt jeder Moment nur einmal vor (Robin, 26.12.2026): dasselbe Bild in zwei Alben, Serienaufnahmen und doppelte Videos fallen weg. Es bleibt das Bild mit Text oder Stern, sonst das schärfste.
+// Im Film kommt jeder Moment nur einmal vor (Team, 26.12.2026): dasselbe Bild in zwei Alben, Serienaufnahmen und doppelte Videos fallen weg. Es bleibt das Bild mit Text oder Stern, sonst das schärfste.
 // Die Alben selbst ändern sich dadurch nicht. Videos werden über ihr Standbild verglichen (vh, vm)
 const jfPruef=p=>isVid(p)?p.vh==null:p.h==null;
 async function jahrVergleich(l,n,f){const o=l.filter(jfPruef);let i=0;await pool(o,n,async p=>{if(!jfPruef(p))return void i++;if(isVid(p)){try{p.vh=await hashOf({id:p.id},await(await fetch(url(p))).blob())||''}catch(e){p.vh=''}}else await hashOf(p);f?.(.8*++i/o.length)});if(o.length)save();

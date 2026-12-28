@@ -34,7 +34,7 @@ async function packen({titel,quellen,name,ende,max,alleDa,ordner=''}){const h=HD
         try{await mitBalken('Wird gespeichert',9e9,async on=>{for(const[i,f]of fertig.entries()){const w=await(await d.getFileHandle(f.name,{create:true})).createWritable();await w.write(f);await w.close();da.add(i);on((i+1)/fertig.length)}});liste();pruef();toast(`Gespeichert im Ordner „${d.name}“`)}catch(e){console.error(e);toast('Sichern hat nicht geklappt')}}},'<button class="btn ghost" data-do="close">Abbrechen</button>');
   let gemeldet=false;const pruef=()=>{if(!gemeldet&&gut&&(h||fertig.length&&da.size===fertig.length)){gemeldet=true;alleDa?.()}};
   const zeig=was=>{const x=Math.min(100,Math.floor(100*(h?.3*pack+.7*sich:pack))),e=$('.przahl',s.el);if(!e)return;e.textContent=x+' %';$('.pbar i',s.el).style.width=x+'%';$('.pbar',s.el).setAttribute('aria-valuenow',x);const w=$('.prwas',s.el);if(was&&w.textContent!==was)w.textContent=was},
-    // Zweite Zeile: was schon in den Downloads liegt. Die Zahl darüber bleibt dabei stehen (Robin, 27.12.2026)
+    // Zweite Zeile: was schon in den Downloads liegt. Die Zahl darüber bleibt dabei stehen (Team, 27.12.2026)
     ort=t=>{const e=$('.prort',s.el);if(e&&e.textContent!==t)e.textContent=t},ablage=ordner?`Downloads/Globum/${ordner}`:'Downloads/Globum',
     lade=f=>{const l=document.createElement('a'),u=URL.createObjectURL(f);l.href=u;l.download=f.name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),18e5)},
     fehltTx=()=>fehlt?`<p class="small">${fehlt===1?'Eine Datei ließ':fehlt+' Dateien ließen'} sich nicht laden und ${fehlt===1?'fehlt':'fehlen'} darin.</p>`:'',

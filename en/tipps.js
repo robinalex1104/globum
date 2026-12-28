@@ -1,4 +1,4 @@
-// Tipps stehen in der Post in einem eigenen Reiter (Robin, 28.12.2026, vorher einzeln über den Alben). Antippen führt hin.
+// Tipps stehen in der Post in einem eigenen Reiter (Team, 28.12.2026, vorher einzeln über den Alben). Antippen führt hin.
 // S.tipp = {x: weggetippt, g: schon gesehen, sonst Punkt am Reiter}
 const tippAlb=(n,f=()=>true)=>sichAlben().filter(a=>!a.arch&&a.photos.length>=n&&f(a)).sort((a,b)=>D(span(b)?.[0]||0)-D(span(a)?.[0]||0))[0];
 const TIPPS=()=>[
@@ -15,7 +15,7 @@ const TIPPS=()=>[
 // Alle, die gerade passen. Weggetipptes kommt nicht wieder, Erledigtes verschwindet von selbst
 const tippL=()=>EINF()||!S.intro?[]:TIPPS().filter(x=>!S.tipp?.x?.[x[0]]).map(x=>[x,x[1]()]).filter(([,z])=>z),tippS=()=>(S.tipp||={},S.tipp.x||={},S.tipp.g||={},S.tipp),
   tippNeu=()=>{for(const e of [$('.frand'),...document.getElementsByClassName('postl')])e?.redraw?.()},tippFrisch=()=>tippL().some(([x])=>!S.tipp?.g?.[x[0]]);
-// Erste Schritte (Robin, 28.12.2026): nur für neu registrierte Konten (S.start setzt intro in plus.js), stehen oben in den Tipps (in der einfachen Ansicht ohne Tipps in der Post), am Reiter blinkt ein Ausrufezeichen, bis alle drei erledigt oder übersprungen sind.
+// Erste Schritte (Team, 28.12.2026): nur für neu registrierte Konten (S.start setzt intro in plus.js), stehen oben in den Tipps (in der einfachen Ansicht ohne Tipps in der Post), am Reiter blinkt ein Ausrufezeichen, bis alle drei erledigt oder übersprungen sind.
 // S.start = {1,2,3: erledigt, bleibt so, auch wenn das Album wieder weg ist}. Beispiele zählen nicht
 const START=[['Start with your first album','Pick photos, place and date are filled in for you',()=>sichAlben().length,()=>{tippAlben();createSheet()}],
   ['Add your first friends','Search for them or send them a link',()=>X().friends.some(u=>!istBspU(u)),()=>freundeHin()],

@@ -1,4 +1,4 @@
-// Immer nur ein Gerät (Robin, 27.12.2026): Beim Öffnen fragt Globum die anderen eigenen Geräte, ob dort gerade jemand davorsitzt. Dann steht hier eine Pause-Seite mit einem Knopf, der hier weitermacht und dort Pause auslöst.
+// Immer nur ein Gerät (Team, 27.12.2026): Beim Öffnen fragt Globum die anderen eigenen Geräte, ob dort gerade jemand davorsitzt. Dann steht hier eine Pause-Seite mit einem Knopf, der hier weitermacht und dort Pause auslöst.
 // Abgemeldet wird niemand, sonst bräuchte jeder Wechsel Passwort und Code. Der Knopf geht immer, auch ohne Netz: niemand sperrt sich aus. Unter der Pause-Seite läuft die Übertragung weiter.
 // Reist als Ereignis „ich“ mit sz: 'frage', 'da' (Antwort) oder 'zu'. Ältere Versionen antworten nicht, dann bleibt alles wie vorher. Der Server braucht nichts Neues
 let einSeit=Date.now(),einFrag=0,einHid=0,einDa=false,einKonto='',einTun=false;

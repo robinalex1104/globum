@@ -1,10 +1,10 @@
-// Quer auf dem Tablet und am PC (ab 1000 px Breite, Robin, 26.12.2026): Die Ränder sollen nicht leer sein.
+// Quer auf dem Tablet und am PC (ab 1000 px Breite, Team, 26.12.2026): Die Ränder sollen nicht leer sein.
 // Aussehen in css/breit.css, dort steht dieselbe Grenze. Nur die Breite zählt: Die Tastatur ändert die Höhe und darf nichts umbauen
 const BREIT=()=>innerWidth>=1000,FLINKS=440;
 // Breite der Freundekarte: rechts neben der Liste
 const wBreite=()=>BREIT()?($('#v-freunde')?.clientWidth||innerWidth)-FLINKS-49:Math.min(680,innerWidth);
 const fZuletzt=()=>X().friends.map(u=>[u,lastOf(u)]).filter(x=>x[1]);
-// Seitenspalte im Feed: die Post, darunter was als Nächstes kommt. Karte und Nachrichten standen hier kurz, die gibt es aber schon bei „Freunde“ (Robin, 27.12.2026).
+// Seitenspalte im Feed: die Post, darunter was als Nächstes kommt. Karte und Nachrichten standen hier kurz, die gibt es aber schon bei „Freunde“ (Team, 27.12.2026).
 // Die Spalte bleibt immer dieselbe, auch wenn der Feed neu gezeichnet wird: So bleiben Reiter und Rollstand erhalten
 let postRechts=null;
 function feedRand(el){const war=$('.frand',el);if(!BREIT()||EINF()){war?.remove();return}

@@ -1,11 +1,11 @@
-// Eigene Alben auf allen eigenen Geräten, über das eigene Google Drive (Robin, 27.12.2026). Am Globum-Server liegt davon nichts, nur der verschlüsselte Zugang (Server-Funktion „drive“).
+// Eigene Alben auf allen eigenen Geräten, über das eigene Google Drive (Team, 27.12.2026). Am Globum-Server liegt davon nichts, nur der verschlüsselte Zugang (Server-Funktion „drive“).
 // Google erlaubt der App nur Dateien, die sie selbst angelegt hat (drive.file). Im Drive gibt es den Ordner „Globum“: je Album eine Datei album-….json, dazu die Bilder.
 // NETP().dr = {an, t: zuletzt, b:{Album:{p,s,m: Fingerabdrücke beim letzten Abgleich, rev, tot, aus}}}. Zusammengeführt wird zu dritt: letzter Stand, hier, Drive.
 // Gelöscht wird nur, was ausdrücklich als gelöscht vermerkt ist (weg). Fehlt im Drive einfach eine Datei, verschwindet hier nie etwas.
 // DRIVE_ID ist die öffentliche Kennung aus der Google Cloud. Solange sie leer ist, bleibt alles unsichtbar
 // Bis Google die App für alle freigibt, sieht nur das Admin-Konto Google Drive. Danach DRALLE auf true
 const DRALLE=false;
-const DRIVE_ID='829405081489-6nqormugjfrqcot00kiluhrbm7ru4ah0.apps.googleusercontent.com',DRZIEL='https://robinalex1104.github.io/globum/drive.html',DRTAKT=5*6e4;
+const DRIVE_ID='829405081489-6nqormugjfrqcot00kiluhrbm7ru4ah0.apps.googleusercontent.com',DRZIEL='https://globum-app.github.io/drive.html',DRTAKT=5*6e4;
 const drTest=()=>/^http:\/\/(127\.0\.0\.1|localhost):/.test(SUPA.url),drDa=()=>supaOn()&&!!gerN&&(!!DRIVE_ID&&(DRALLE||ROLLE==='admin')||drTest())&&!EINF(),DRG=()=>drTest()?SUPA.url+'/gdrive':'https://www.googleapis.com',DR=()=>NETP()?.dr||{};
 let drTok=null,drBusy=false,drFlinkN=0,drFlinkId='',drTeilT=0,drKette=Promise.resolve(),drT=0,drNeu=null,drStand='',drNoch=false,drGab=false,drSagT=0,drSagW=0,drSagF='';
 class DrFehler extends Error{}
@@ -29,7 +29,7 @@ async function drOrdner1(){const l=(await(await drHol(`/drive/v3/files?q=${drQ("
   return(await(await drHol('/drive/v3/files?fields=id',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Globum',mimeType:'application/vnd.google-apps.folder',appProperties:{art:'globum'}})})).json()).id}
 // Alles, was im Ordner liegt: {Schlüssel: Datei}. Doppelte Bilder sind gleich, doppelte Albumdateien werden zusammengeführt
 async function drListe(o){const f={},j={},pk=[];let s='';do{const r=await(await drHol(`/drive/v3/files?q=${drQ(`'${o}' in parents and trashed=false`)}&pageSize=1000&orderBy=createdTime&fields=nextPageToken,files(id,appProperties,headRevisionId)${s?'&pageToken='+drQ(s):''}`)).json();for(const x of r.files||[]){const q=x.appProperties||{},k=q.k,a=q.a;if(k)f[k]||=x;else if(a)(j[a]||=[]).push(x);else if(q.pk)pk.push(x)}s=r.nextPageToken}while(s);for(const x of pk){const ks=drPKeys(x.appProperties),d={id:x.id,pk:ks};for(const k of ks)f[k]||=d}return{f,j}}
-// Viele Bilder reisen als Paket: Google nimmt nur wenige Dateien je Sekunde an, egal wie klein (Robin, 27.12.2026: „super langsam“). Ein Paket ist: 10 Ziffern Länge, Liste [[Kennung, Größe, Art]], dann die Bilder hintereinander.
+// Viele Bilder reisen als Paket: Google nimmt nur wenige Dateien je Sekunde an, egal wie klein (Team, 27.12.2026: „super langsam“). Ein Paket ist: 10 Ziffern Länge, Liste [[Kennung, Größe, Art]], dann die Bilder hintereinander.
 // Welche Bilder darin sind, steht zusätzlich in den Eigenschaften der Datei (pk, k0, k1 …, je höchstens 124 Zeichen), so reicht das Auflisten. Ein Paket wird nie geändert, nur durch ein neues ersetzt
 const fmtZ=x=>x.toLocaleString('de-DE',{maximumFractionDigits:1,minimumFractionDigits:1});
 const DRPAK=24,DRPGR=8e6,drPKeys=q=>{const l=[];for(let i=0;q['k'+i];i++)l.push(...q['k'+i].split(','));return l},drPGut=k=>/^[\w-]{1,60}$/.test(k)&&!k.endsWith('-v');
@@ -59,7 +59,7 @@ async function drLies(x){const j=rein(await(await drHol(`/drive/v3/files/${x.id}
 // Schreiben zwei Geräte im selben Augenblick, überschreibt das zweite das erste, Google verhindert das nicht (gefunden 27.12.2026). Deshalb steht in jeder Datei, welche Fassungen darin stecken (z).
 // Fehlt die eigene, ging sie verloren: Dann zählt wieder der Stand von davor (vor), und die eigene Änderung gilt noch als neu
 const drVerlor=(b,R)=>{if(b.z&&b.vor&&R?.z&&!R.z.includes(b.z)){b.schon={...b.p,...b.schon};Object.assign(b,b.vor)}},drMarke=()=>drZufall(5);
-// Zwei getrennte Wege, damit eine kleine Änderung nie auf große Dateien wartet (Robin, 27.12.2026): drAlbum gleicht nur Texte, Reihenfolge und Gelöschtes ab und dauert Sekunden, drTrans bewegt Bilder und Videos und ändert nichts am Album
+// Zwei getrennte Wege, damit eine kleine Änderung nie auf große Dateien wartet (Team, 27.12.2026): drAlbum gleicht nur Texte, Reihenfolge und Gelöschtes ab und dauert Sekunden, drTrans bewegt Bilder und Videos und ändert nichts am Album
 async function drAlbum(id,n,o,F,js,flink){const D=n.dr,b=(D.b||={})[id]||={p:{},s:{},m:{}},sig=()=>n===NETP()&&D.an;let R=null;
   const wo=()=>{const a=S.albums.find(a=>a.id===id);if(a)return{a};const e=S.trash.find(e=>e.a.id===id);return e?{a:e.a,e}:{}},l0=wo();
   const lokal=l0.a&&gerHash([drFing(drTeile(l0.a)),!!l0.e]);if(js.length===1&&js[0].headRevisionId===b.rev&&lokal===b.h&&(!b.offen||flink&&flink!==id)||js.length===1&&js[0].headRevisionId===b.rev&&!l0.a&&b.aus||js.length===1&&js[0].headRevisionId===b.tw&&!l0.a&&!b.h)return 0;
@@ -143,20 +143,20 @@ async function drLauf(hand){const sag=drZeig,vor=drVor;if(vor)hand=true;const n=
     n.dr.t=Date.now();delete n.dr.err;save();/* Alles gleich: Kommt derselbe Stand später wieder, ist er neu */if(!drAnders())drVers='';return''}
   catch(e){if(!(e instanceof DrFehler))console.error(e);const x=e instanceof DrFehler?e.message:'Der Abgleich hat nicht geklappt';if(n.dr)n.dr.err=x;drVor='';save();return x}finally{drBusy=false;drHoch='';drZeig('');drT=Date.now();drSag(1);if(drNoch)drBald(300);$$('#sheets>.back').forEach(b=>b.gerDraw?.())}}
 setInterval(()=>{if(Date.now()-drT>DRTAKT)drStill()},3e4);
-// Der Stand bleibt gemerkt, damit „Meine Geräte“ ihn auch nach dem Schließen und Öffnen zeigt. Nach dem Zeilenumbruch steht das Tempo (Robin, 27.12.2026)
+// Der Stand bleibt gemerkt, damit „Meine Geräte“ ihn auch nach dem Schließen und Öffnen zeigt. Nach dem Zeilenumbruch steht das Tempo (Team, 27.12.2026)
 function drZeig(t){drStand=t;const[a,b='']=t.split('\n');for(const e of $$('.drtx'))e.textContent=a;for(const e of $$('.drt2'))e.textContent=b;drWolken()}
-// Kleine Wolke am Titelbild (Robin, 28.12.2026): Pfeil = noch nicht ganz im Drive, Ring = lädt gerade hoch, Häkchen = alles dort. b.p enthält nur Bilder, die wirklich im Drive liegen, b.hoch heißt, dass sonst noch etwas fehlt (Video, Titelbild, Unterkunft)
+// Kleine Wolke am Titelbild (Team, 28.12.2026): Pfeil = noch nicht ganz im Drive, Ring = lädt gerade hoch, Häkchen = alles dort. b.p enthält nur Bilder, die wirklich im Drive liegen, b.hoch heißt, dass sonst noch etwas fehlt (Video, Titelbild, Unterkunft)
 let drHoch='',drVor='';const drMobil=()=>navigator.connection?.type==='cellular'||!!navigator.connection?.saveData;
 const WOLKE='<path d="M7 18.500a4.300 4.300 0 0 1-.500-8.570A5.600 5.600 0 0 1 17.300 9.200a4.700 4.700 0 0 1-.300 9.300z"/>',WOLKB={lauf:[I(WOLKE+'<path d="M12 16v-4.800M9.900 13l2.100-2.100 2.100 2.100"/>'),'Lädt gerade zu Google Drive hoch'],fehlt:[I(WOLKE+'<path d="M12 16v-4.800M9.900 13l2.100-2.100 2.100 2.100"/>'),'Noch nicht ganz in Google Drive. Antippen lädt das Album hoch'],da:[I(WOLKE+'<path d="m9.400 13.600 1.900 1.900 3.500-3.700"/>'),'In Google Drive']};
 function drWolkeArt(a){if(!a||!drDa()||!DR().an||a.owner||a.kto||a.id.startsWith('s-'))return'';const l=a.photos.filter(drEigen);if(!l.length)return'';if(drHoch===a.id||drVor===a.id)return'lauf';const b=DR().b?.[a.id];return b?.h&&!b.aus&&!b.hoch&&b.p&&l.every(p=>b.p[p.id])?'da':'fehlt'}
 function drWolken(){if(typeof S!=='object'||!S)return;for(const e of $$('#grid .wolke')){const k=drWolkeArt(S.albums.find(a=>a.id===e.dataset.w));if(e._k===k)continue;e._k=k;e.hidden=!k;e.className='wolke '+k;if(k==='da')delete e.dataset.act;else e.dataset.act='wolke|'+e.dataset.w;if(k){e.innerHTML=WOLKB[k][0];e.setAttribute('role',k==='fehlt'?'button':'img');e.setAttribute('aria-label',WOLKB[k][1])}}}
 // Nach dem Start weiß die App erst nach der ersten Antwort vom Server, ob Drive da ist
 setInterval(()=>{if(!document.hidden&&typeof tab!=='undefined'&&tab==='alben'&&!cur)drWolken()},2e3);
-// Auf die Wolke getippt (Robin, 28.12.2026): das Album kommt sofort dran, vor allen anderen
+// Auf die Wolke getippt (Team, 28.12.2026): das Album kommt sofort dran, vor allen anderen
 Object.assign(PLACT,{async wolke(id){const a=S.albums.find(a=>a.id===id),k=drWolkeArt(a);if(k==='lauf')return toast(drHoch===id&&drStand?drStand.split('\n')[0]:'Kommt gleich dran',()=>gerSheet());if(k!=='fehlt')return;
   if(drMobil()&&!await confirmSheet('Über mobile Daten hochladen?',`Du bist gerade nicht im WLAN. „${a.title}“ kann viel Datenvolumen verbrauchen.`,'Hochladen'))return;
   drVor=id;drWolken();if(drBusy){drNoch=true;return toast('Kommt gleich dran')}toast('Das Album wird hochgeladen');const f=await drLauf(true);if(f){drWolken();toast(f,()=>gerSheet())}}});
-// Sofort statt alle fünf Minuten (Robin, 27.12.2026): Wer etwas ins Drive gelegt hat, sagt den anderen eigenen Geräten Bescheid (Ereignis „ich“ mit dr:1), die holen es gleich
+// Sofort statt alle fünf Minuten (Team, 27.12.2026): Wer etwas ins Drive gelegt hat, sagt den anderen eigenen Geräten Bescheid (Ereignis „ich“ mit dr:1), die holen es gleich
 function drSag(ende){if(!drGab||!gerN?.gz||!ende&&Date.now()-drSagT<15e3)return;drGab=false;drSagT=Date.now();/* Nicht angekommen: noch einmal, sonst merkt es das andere Gerät erst nach fünf Minuten */gerSchick([],{dr:1}).catch(()=>0).then(r=>{if(r===true)return;drSagF=(r&&(r.status||r.fehler))||'x';drGab=true;clearTimeout(drSagW);drSagW=setTimeout(()=>drSag(1),8e3)})}
 let drBaldT=0;function drBald(ms=800){clearTimeout(drBaldT);drBaldT=setTimeout(()=>{if(drBusy){drNoch=true;drFlink()}else drStill()},ms)}
 // Was ist hier anders als beim letzten Abgleich? '' = nichts
@@ -182,7 +182,7 @@ async function drZurueck(x){const q=new URLSearchParams(x),m=JSON.parse(localSto
 function drStart2(){let i=0;const t=setInterval(()=>{if(++i>40)clearInterval(t);if(!supaOn()||!S.intro||$('.intro,#splash')||$('#sheets>*')||$('.scr')||NSV<3||!gerN)return;clearInterval(t);drFrage()},1500)}
 function drStart(){const x=sessionStorage.getItem('globum.drivezurueck');if(x){sessionStorage.removeItem('globum.drivezurueck');drZurueck(x)}}
 async function drTrennen(){try{await drRuf({was:'aus'})}catch(e){if(!e.weg)return e.message}const n=NETP();drTok=null;n.dr={weg:1};save();drWolken();drWegSag();return'Google Drive ist getrennt'}
-// Trennen gilt für das ganze Konto (Robin, 28.12.2026): Die anderen eigenen Geräte bekommen Bescheid (dr:2) und fragen dann beim Server nach, statt der Nachricht blind zu glauben
+// Trennen gilt für das ganze Konto (Team, 28.12.2026): Die anderen eigenen Geräte bekommen Bescheid (dr:2) und fragen dann beim Server nach, statt der Nachricht blind zu glauben
 function drWegSag(i=0){gerSchick([],{dr:2}).catch(()=>0).then(r=>{if(r!==true&&i<5&&!NETP()?.dr?.an)setTimeout(()=>drWegSag(i+1),8e3)})}
 // Stimmt „verbunden“ noch? Bei Störungen bleibt der Stand, nur eine klare Absage vom Server (drRuf) trennt. Auch umgekehrt: Anderswo neu verbunden gilt hier wieder
 async function drPruef(){const n=NETP();if(!drDa()||!n?.dr)return;const war=!!n.dr.an;drTok=null;try{await drZugang();if(n===NETP()&&n.dr&&!n.dr.an){n.dr={b:n.dr.b||{},an:1};save();drBald()}}catch(e){if(e.weg&&n===NETP()){n.dr={b:n.dr?.b||{},weg:1};save();if(war&&!$$('#sheets>.back').some(b=>b.gerDraw))toast('Google Drive ist getrennt',()=>gerSheet())}}drWolken();
@@ -190,7 +190,7 @@ async function drPruef(){const n=NETP();if(!drDa()||!n?.dr)return;const war=!!n.
 // Konto zurücksetzen: Der Ordner wandert im Drive in den Papierkorb und der Zugang endet
 async function drLeer(){if(!drDa()||!DR().an)return;try{const o=await drOrdner();await drMuell(o)}catch(e){}try{await drRuf({was:'aus'})}catch(e){}drTok=null}
 
-// Stand auf einen Blick und der Weg zum Ordner bei Google (Robin, 28.12.2026). „Aktuell“ heißt: hier fehlt nichts im Drive, und nachgesehen wurde vor höchstens 15 Minuten
+// Stand auf einen Blick und der Weg zum Ordner bei Google (Team, 28.12.2026). „Aktuell“ heißt: hier fehlt nichts im Drive, und nachgesehen wurde vor höchstens 15 Minuten
 const drUhr=t=>{const T=x=>new Date(x).toDateString(),u=uhr(t),d=new Date;if(T(t)===T(d))return`Zuletzt aktualisiert heute um ${u} Uhr`;d.setDate(d.getDate()-1);return T(t)===T(d)?`Zuletzt aktualisiert gestern um ${u} Uhr`:`Zuletzt aktualisiert am ${fmt(t,{day:'numeric',month:'long',year:'numeric'})} um ${u} Uhr`},
   drAktuell=()=>{const d=DR();return drBusy?['lauf','Wird gerade aktualisiert']:d.err?['weg','Letzter Versuch hat nicht geklappt']:!d.t?['weg','Noch nicht aktualisiert']:drAnders()||sichAlben().some(a=>/fehlt|lauf/.test(drWolkeArt(a)))?['weg','Noch nicht alles in Google Drive']:Date.now()-d.t>9e5?['alt','Seit einer Weile nicht nachgesehen']:['da','Alles ist aktuell']},
   drStandHTML=()=>{const d=DR(),[k,t]=drAktuell();return`<div class="list drsl"><div class="li drs ${k}" role="status">${k==='da'?IC.ok:WOLKB_}<span>${t}<small class="small">${d.t?drUhr(d.t):'Tippe auf „Jetzt abgleichen“'}</small></span></div><a class="li" href="https://drive.google.com/drive/${/^[\w-]+$/.test(d.o||'')?'folders/'+d.o:'my-drive'}" target="_blank" rel="noopener noreferrer">${IC.box}<span>Speicherort ansehen<small class="small">Öffnet den Ordner „Globum“ in deinem Google Drive</small></span>${IC.next}</a></div>`},WOLKB_=I(WOLKE);

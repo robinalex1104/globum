@@ -1,4 +1,4 @@
-// Vertraute Geräte: Den Code gibt es nur beim Registrieren und beim allerersten Anmelden auf einem Gerät, danach reicht dort das Passwort (Robin, 28.12.2026). Vorher war es ein Schalter für 90 Tage.
+// Vertraute Geräte: Den Code gibt es nur beim Registrieren und beim allerersten Anmelden auf einem Gerät, danach reicht dort das Passwort (Team, 28.12.2026). Vorher war es ein Schalter für 90 Tage.
 // Der Schlüssel liegt je Konto in localStorage 'globum.vt', der Server kennt nur seinen Fingerabdruck (geraete in schema.sql). Ein neues Passwort macht alle ungültig
 const VTKEY='globum.vt',vtAlle=()=>{try{return JSON.parse(localStorage.getItem(VTKEY)||'{}')||{}}catch(e){return{}}},vtSetz=(u,k)=>{const a=vtAlle();if(k)a[u]=k;else delete a[u];try{localStorage.setItem(VTKEY,JSON.stringify(a))}catch(e){}};
 const vtFeld='<p class="small">Den Code brauchst du nur beim ersten Anmelden auf diesem Gerät, danach reicht dein Passwort. Gehört das Gerät nicht dir, entferne es später in den Einstellungen unter „Vertraute Geräte“.</p>';

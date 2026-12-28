@@ -113,7 +113,7 @@ function edMaler(o){const{g,cv,a,bm}=o,W=o.W||EDW,H=o.H||EDH,Q=W>H,KL=Math.min(W
   const einblick=(s,b,d,i)=>klemm((b-s.a-.15-(i-1)*Math.min(d>=2?.75:.25,d*.22))/(o.tp<2?.8:.5));
   // Ein Querformat allein: hochkant bliebe nur ein schmaler Streifen übrig. Deshalb Schwenk über die ganze Breite, Überblick plus Nahaufnahme oder ganz auf weichem Grund
   const RANDF={hart:'#ff4f6d',warm:'#ffe9c9',nacht:'#ff8a3d',fenster:'#e9edf2',vhs:'#28f0ff',form:'#fff',polaroid:'#fffdf7',zeitung:'#f1ece0',film:'#0a0806',dia:'#fff3da',welle:'#dffcff',kaleido:'#ff8ae0',marke:'#fffdf7',tafel:'#101316',wuerfel:'#fff'};
-  // Im Jahresfilm nie: zweimal dasselbe Bild übereinander fand Robin langweilig, dort füllt jedes Bild den Schirm (26.12.2026)
+  // Im Jahresfilm nie: zweimal dasselbe Bild übereinander fand Team langweilig, dort füllt jedes Bild den Schirm (26.12.2026)
   const querVoll=(s,m,f,b,z)=>{const d=s.b-s.a,sek=d*o.tb,nr=s.nr||0,t=b-s.a,film=isVid(s.p?.[0]);if(s.typ!=='bild'||sek<.95)return false;const rf=RANDF[V().art]||'#fff',ru=o.tp<2?1.3:1;
     if(!film&&sek>=1.3&&((m.fk?.eng??0)<.72||s.det)){const k=Math.max(W/m.w,H/m.h),weg=m.w*k-W,q=Math.min(.5,sek*300/weg/2),mi=klemm(m.fk?(m.fk.x*m.w*k-W/2)/weg:.5,q,1-q),u=mix(mi-q,mi+q,(nr+(s.det||0))%2?1-f:f);schwenk(m,0,0,W,H,z,u);return true}
     const e=sanft((t-Math.min(.5,d*.12))/(.7*ru));

@@ -1,4 +1,4 @@
-// Geführter Umzug (Robin, 25.12.2026), Knopf unter der Anleitung „Auf ein neues Handy umziehen“. S.umz = {r:'alt'|'neu', t: Beginn, ok:{Schritt:1}}
+// Geführter Umzug (Team, 25.12.2026), Knopf unter der Anleitung „Auf ein neues Handy umziehen“. S.umz = {r:'alt'|'neu', t: Beginn, ok:{Schritt:1}}
 // Was die App selbst erkennt, hakt sie selbst ab: angemeldet, gesichert, eingespielt
 // Nur auf der alten Web-Adresse, sobald es die neue gibt
 const adrCard=()=>ALTHIER?`<div class="sug hkart"><button data-act="adrneu">${IC.down}<span><b>Globum hat eine neue Adresse</b><small>So nimmst du deine Alben mit</small></span></button></div>`:'';

@@ -1,6 +1,6 @@
 // Kamera: Passfoto und Fensterplatz direkt aufnehmen. Beim Passfoto fragt passBild erst: aufnehmen, aussuchen oder aus einem Album?
 // Eigener Kamerabildschirm statt der Kamera-App des Handys: Viele Kamera-Apps spiegeln Selfies beim Speichern, das lässt sich von außen nicht abstellen.
-// Die Innenkamera verhält sich wie ein Spiegel (vorn), und genau so wird auch gespeichert: Nach dem Auslösen dreht sich nichts mehr um (Robin, 27.12.2026)
+// Die Innenkamera verhält sich wie ein Spiegel (vorn), und genau so wird auch gespeichert: Nach dem Auslösen dreht sich nichts mehr um (Team, 27.12.2026)
 const KAMDA=()=>!!navigator.mediaDevices?.getUserMedia||matchMedia('(pointer:coarse)').matches,KAMMAX=30;
 IC.kam=I('<path d="M4 8h3.500L9 5.500h6L16.500 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/>');
 IC.kamw=I('<path d="M4.500 10a7.800 7.800 0 0 1 14-2.500M19.500 14a7.800 7.800 0 0 1-14 2.500M19 3.500v4.200h-4.200M5 20.500v-4.200h4.200"/>');
@@ -13,7 +13,7 @@ function kamera(art='bild',seite='environment'){if(!navigator.mediaDevices?.getU
   const v=$('video',el),aus=s=>s?.getTracks().forEach(t=>t.stop()),fertig=f=>{if(zu)return;zu=true;n++;spAus?.();clearInterval(uhr);document.removeEventListener('visibilitychange',sicht2);if(mr&&mr.state!=='inactive'){mr.onstop=null;try{mr.stop()}catch(e){}}v.srcObject=null;aus(st);aus(ton);
     // Das eingefrorene Bild bleibt stehen, bis das Fenster dahinter fertig ist (f.weg), sonst sieht man es kurz klein und dann wachsen
     if(f&&steh){f.weg=()=>el.remove();setTimeout(f.weg,3000)}else el.remove();res(f)};
-  // Standbild über der Vorschau: beim Auslösen friert das Bild sofort ein, beim Wechsel der Kamera steht das letzte weich da, bis die neue läuft. Das Video selbst ist unsichtbar, bis Bilder kommen, sonst zeigt Android dort einen grauen Platzhalter (Robin, 27.12.2026)
+  // Standbild über der Vorschau: beim Auslösen friert das Bild sofort ein, beim Wechsel der Kamera steht das letzte weich da, bis die neue läuft. Das Video selbst ist unsichtbar, bis Bilder kommen, sonst zeigt Android dort einen grauen Platzhalter (Team, 27.12.2026)
   let steh=null,vorn=false;const halt=art=>{if(!st||!v.videoWidth)return null;const k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';if(vorn){g.translate(c.width,0);g.scale(-1,1)}g.drawImage(v,0,0,c.width,c.height);c.className='kams '+art;steh?.remove();steh=c;v.after(c);return c};
   v.addEventListener('playing',()=>{if(gefroren)return;el.classList.add('da');const c=steh;steh=null;if(c)setTimeout(()=>c.remove(),60)});let gefroren=false;
   const steu=()=>{el.classList.toggle('vid',modus==='video');el.classList.toggle('rec',!!mr);$$('.seg button',el).forEach(b=>{const on=b.dataset.k===modus;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('.kamk',el).setAttribute('aria-label',modus==='foto'?'Foto aufnehmen':mr?'Aufnahme beenden':'Video aufnehmen');$('.kamk',el).disabled=!st;if(!mr)$('b',el).textContent=''};

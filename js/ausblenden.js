@@ -1,4 +1,4 @@
-// Fremde Bilder in gemeinsamen Alben ausblenden (Robin, 27.12.2026): Jeder darf es, wer das Album angelegt hat und wer beigetreten ist.
+// Fremde Bilder in gemeinsamen Alben ausblenden (Team, 27.12.2026): Jeder darf es, wer das Album angelegt hat und wer beigetreten ist.
 // Nur für einen selbst: a.aus = Kennungen der Bilder, geht nie über den Globum-Server. Die Bilder bleiben im Album, nur sehB (store.js) lässt sie weg
 const fremdB=a=>a.by?[]:a.photos.filter(p=>p.by&&p.by!=='me'),ausN=a=>fremdB(a).filter(p=>istAus(a,p)).length;
 function ausSetz(a,p,an){const l=(a.aus||[]).filter(i=>i!==p.id);if(an)l.push(p.id);if(l.length)a.aus=l;else delete a.aus;save()}

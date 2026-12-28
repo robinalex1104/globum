@@ -2,12 +2,12 @@
 let map,routes,active=null;const maps=[];
 // Eine schon geschlossene Karte nicht noch einmal zeichnen
 {const r=L.Canvas.prototype._redraw;L.Canvas.include({_redraw(){if(this._ctx)r.call(this)}})}
-// Farbe besuchter Länder: in jeder Zoomstufe gleich kräftig (Robin, 27.12.2026)
+// Farbe besuchter Länder: in jeder Zoomstufe gleich kräftig (Team, 27.12.2026)
 const rgbOf=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
 function seenTint(k=0,n='--seen'){const a=cssv(n);if(!k)return a;const x=rgbOf(a),y=rgbOf(cssv('--land')),t=k*.62;return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')})`}
 function styleFn(sc=seenC,k=0){const a=seenTint(k),b=cssv('--land'),c=cssv('--border');/* sc: 1 = besucht, 'b' = besucht, aber gerade nicht gemeint, [Farben] = mit diesen Personen */const bl=pfTon(a,b,.72),pf=v=>pfStreif(v.map(c=>pfTon(c,b,k*.5)));return f=>({fillColor:Array.isArray(sc[f.properties.k])?pf(sc[f.properties.k]):sc[f.properties.k]==='b'?bl:sc[f.properties.k]?a:b,fillOpacity:1,color:c,weight:.8})}
 const icon=(html,size=[0,0],anchor)=>L.divIcon({className:'',html,iconSize:size,iconAnchor:anchor||[size[0]/2,size[1]/2]});
-// Grobe Karte unter der genauen: füllt beim Herausfahren und Schieben sofort alles, was die genaue noch nicht gemalt hat (Robin, 27.12.2026)
+// Grobe Karte unter der genauen: füllt beim Herausfahren und Schieben sofort alles, was die genaue noch nicht gemalt hat (Team, 27.12.2026)
 let GRL=null;const grLand=()=>{if(GRL&&GRL.n===LAKES.length)return GRL;const bau=F=>F.map(f=>{const g=f.geometry,p=new Path2D,b=[1e9,1e9,-1e9,-1e9];for(const po of g.type==='Polygon'?[g.coordinates]:g.coordinates)for(const ri of po){let lx=1e9,ly=1e9;ri.forEach(([lo,la],i)=>{const s=Math.sin(Math.max(-85.0511,Math.min(85.0511,la))*Math.PI/180),x=(lo+180)/360*256,y=(.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256;/* Punkte, die man grob nicht unterscheidet, weglassen */if(i&&i<ri.length-1&&Math.abs(x-lx)+Math.abs(y-ly)<.03)return;i?p.lineTo(x,y):p.moveTo(x,y);lx=x;ly=y;b[0]=Math.min(b[0],x);b[1]=Math.min(b[1],y);b[2]=Math.max(b[2],x);b[3]=Math.max(b[3],y)});p.closePath()}return{f,p,b}});return GRL={n:LAKES.length,land:bau(WORLD),seen:bau(LAKES)}};
 function untergrund(m){const c=document.createElement('canvas');c.className='kgrund';m.getContainer().prepend(c);let g=null,voll=false;const R=m.options.renderer;
   const mal=(ce,z)=>{if(!m._loaded||!m._mapPane||!R._center)return;const s=m.getSize(),o=m.project(ce,z).subtract(s.divideBy(2)),k=m.getZoomScale(z,R._zoom),h=s.multiplyBy((.5+R.options.padding)*k),q=m.project(R._center,z).subtract(o),x0=q.x-h.x,y0=q.y-h.y,x1=q.x+h.x,y1=q.y+h.y;
@@ -43,7 +43,7 @@ function drawLabels(m){if(!m?._loaded||!m._mapPane)return;const z=m.getZoom(),b=
   for(const[k,l]of m.labs)if(!want.has(k)){l.remove();m.labs.delete(k)}
   for(const[k,[lat,lon,t,cls]]of want)if(!m.labs.has(k))m.labs.set(k,L.marker([lat,lon],{pane:'lab',interactive:false,keyboard:false,icon:icon(`<span class="lab ${cls}">${esc(t)}</span>`)}).addTo(m))}
 let pinMarks=new Map;
-// Angetippter Orts- oder Ländername auf der großen Karte (Robin, 25.12.2026): 22 Pixel nach oben und unten Spielraum, der nächste gewinnt
+// Angetippter Orts- oder Ländername auf der großen Karte (Team, 25.12.2026): 22 Pixel nach oben und unten Spielraum, der nächste gewinnt
 function labelAt(q){let best=null,bd=22;for(const[lat,lon,x0,x1,o]of map.lbox||[]){const p=map.latLngToContainerPoint([lat,lon]),d=Math.abs(q.y-p.y);if(q.x>=p.x+x0&&q.x<=p.x+x1&&d<bd){bd=d;best=o}}return best}
 // Fahne für Wunschziele und „Will ich hin“: Mast mit Kugel, wehendes Tuch. Der Fuß steht genau auf dem Ort
 const FAHNE='<svg viewBox="0 0 40 46" aria-hidden="true"><ellipse cx="9" cy="42.5" rx="6" ry="2.2" class="fs"/><path class="fr" d="M9 42V5M10 7.5c5-3.200 9.500 2.600 14.500.8 3.500-1.200 6.500-2 11.500-.9l-4.200 6.400 3.400 7.200c-4.800-.9-7.600 0-10.700 1-5 1.600-9.500-3.600-14.500-.6z"/><path class="ft" d="M10 7.500c5-3.200 9.500 2.600 14.500.8 3.500-1.200 6.500-2 11.500-.9l-4.200 6.400 3.400 7.200c-4.800-.9-7.600 0-10.700 1-5 1.600-9.500-3.600-14.500-.6z"/><path class="fw" d="M17 7.300c2.600 1 5 2 7.500 1v14c-2.800.8-5 0-7.500-1.100z"/><path class="fm" d="M9 42V5"/><circle class="fk" cx="9" cy="4.500" r="2.600"/></svg>',fahneIcon=neu=>icon(`<div class="wish${neu?' neu':''}">${FAHNE}</div>`,[40,46],[9,42]);
@@ -72,7 +72,7 @@ function drawPins(){if(!map)return;kartFarb();const z=map.getZoom(),groups=[];ma
 function openStack(g){const b=L.latLngBounds(g.a.map(a=>{const p=anchor(a);return[p.lat,p.lon]})),z=map.getBoundsZoom(b,false,[130,130]);
   if(b.getNorthEast().equals(b.getSouthWest())||z>9){const s=sheet(g.p.n,`<div class="list">${g.a.map(a=>`<button class="li" data-do="o|${a.id}">${covImg(a,'sq')}<span><b>${esc(a.title)}</b><small class="small">${esc(dates(a))}</small></span></button>`).join('')}</div>`,{o(i){s.close();select(i)}})}
   else map.flyToBounds(b,{padding:[90,130],maxZoom:Math.max(Math.min(z,7.5),map.getZoom()+1.2),duration:.7})}
-// Tablet quer: Das angetippte Album kommt als Fenster von rechts herein, die Karte bleibt daneben groß (Robin, 28.12.2026). Handy, hochkant und PC ohne Berührung: kleine Karte unten
+// Tablet quer: Das angetippte Album kommt als Fenster von rechts herein, die Karte bleibt daneben groß (Team, 28.12.2026). Handy, hochkant und PC ohne Berührung: kleine Karte unten
 const KQUER=matchMedia('(min-width:1000px) and (orientation:landscape) and (pointer:coarse)');
 KQUER.addEventListener('change',()=>{if(active)select(active,false)});
 // Beim Schließen gleitet ein Abbild nach rechts hinaus, die Karte selbst ist sofort wieder frei
@@ -97,10 +97,10 @@ const dot=(p,f)=>L.marker([p.lat,p.lon],{keyboard:false,icon:icon('<div class="c
 const dotLabels=()=>{if(active||!map)return[];const z=map.getZoom();if(z<(S.lines?3:5.2))return[];const own=new Set(boxes.map(b=>b[0].join())),o=[],seen=new Set;for(const p of S.nurW?WU().filter(p=>!wunschDa(p)):[...filtered().flatMap(a=>a.places),...(S.dots||[])]){const k=p.n;if(seen.has(k)||own.has([p.lat,p.lon].join()))continue;seen.add(k);o.push(['p'+k,p.lat,p.lon,k,'s v',k.length*7.8+14,22,1,p])}const pt=o.map(x=>map.latLngToContainerPoint([x[1],x[2]]));return o.filter((x,i)=>!pt.some((q,j)=>j!==i&&q.x>pt[i].x+4&&q.x<pt[i].x+x[5]+6&&Math.abs(q.y-pt[i].y)<15))};
 // Gesuchter Ort: hinfliegen und Karte mit Aktionen zeigen
 let spot=null;
-// Beim Schließen fährt die Karte dorthin zurück, wo man vor dem Antippen war (Robin, 27.12.2026), auch über mehrere angetippte Orte hinweg
+// Beim Schließen fährt die Karte dorthin zurück, wo man vor dem Antippen war (Team, 27.12.2026), auch über mehrere angetippte Orte hinweg
 let spotVon=null;const spotZur=()=>{const v=spotVon;spotVon=null;if(v&&map&&tab==='karte')map.flyTo(v.c,v.z,{duration:1})};
 // tipp = Name auf der Karte angetippt: nie herauszoomen
-// Eigene Punkte lassen sich nicht mehr setzen (Robin, 25.12.2026), alte nur noch entfernen
+// Eigene Punkte lassen sich nicht mehr setzen (Team, 25.12.2026), alte nur noch entfernen
 function placeCard(p,fly,tipp){if(active)select(null);spot?.remove();spot=null;const k=$('#peek'),had=(S.dots||[]).some(q=>q.n===p.n&&km(q,p)<2),wz=!!wunschVon(p),da=!wz&&wunschDa(p);if(!had&&!wz)spot=L.marker([p.lat,p.lon],{interactive:false,keyboard:false,icon:icon('<div class="spot"></div>',[26,26])}).addTo(map);
   if(fly){const zz=p.sight?11:istLand(p)?5:p.area?7:p.pop>3e5||p.z<5?8:9.5,hin=tipp?Math.max(zz,map.getZoom()):zz;spotVon||={c:map.getCenter(),z:map.getZoom()};map.flyTo([p.lat,p.lon],hin,{duration:1.2})}hereCard('');$('#fab').hidden=true;k.hidden=false;k.classList.remove('kpan');k.innerHTML=`<button class="x" data-p="x" aria-label="Close">${IC.x}</button><h2>${esc(p.n)}</h2><p class="small">${esc(placeSub(p))}</p>${da?`<p class="cwas"><i class="ck on">${IC.ok}</i><b>You’ve been here</b></p>`:`<button class="btn wzb${wz?' ghost':''}" data-p="wz">${wz?IC.x+'No longer a dream destination':IC.flag+'Add as a dream destination'}</button>`}<div class="${had?'two':''}">${had?'<button class="btn ghost" data-p="dot">Remove dot</button>':''}<button class="btn ghost" data-p="new">Create album</button></div>`;
   k.onclick=e=>{const a=e.target.closest('[data-p]')?.dataset.p;if(!a)return;e.stopPropagation();if(a==='dot'){S.dots=S.dots.filter(q=>!(q.n===p.n&&km(q,p)<2));save();computeSeen();toast('Dot removed')}if(a==='wz')wz?wunschWeg(p):wunschNeu(p);spotOff(1);if(a==='dot')recolor();if(a==='new')createSheet({n:p.n,lat:p.lat,lon:p.lon,k:p.k})}}

@@ -2,13 +2,13 @@
 .frand,.fzul{display:none}
 /* Ab Tablet, auch hochkant: Alben füllen die Zeile, der Kopf ist so breit wie die Alben */
 @media(min-width:700px){
-/* Bilder auswählen: viele kleine Kacheln wie in einer Galerie, nicht vier riesige (Robin, 28.12.2026) */
+/* Bilder auswählen: viele kleine Kacheln wie in einer Galerie, nicht vier riesige (Team, 28.12.2026) */
 .ggrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:4px}.gin{padding-inline:22px}.gin header{padding-inline:4px 0}.gtop{padding-inline:14px 22px}.ghint{padding-inline:4px}.gbar{display:flex;justify-content:center}.gbar .btn{width:min(100%,420px)}
 #top:not([hidden]){max-width:none}#artw{max-width:none}
 #grid .covers{display:flex;flex-wrap:wrap;gap:24px 16px}#grid .covers button{flex:1 1 230px;min-width:0}#grid .covers .pic,#grid .lead .pic{aspect-ratio:auto;height:290px;min-height:0;width:100%}#grid .covers .lead{flex:2 1 460px;max-width:none}#grid .lead b{font-size:20px}
 .postl .sin>*{max-width:640px;margin-left:auto;margin-right:auto}
 }
-/* Tablet-Punkte 16, 18, 19 (Robin, 28.12.2026): Albumseite füllt den Platz, Fenster größer (eine Spalte), „Bilder ordnen“ über die ganze Breite */
+/* Tablet-Punkte 16, 18, 19 (Team, 28.12.2026): Albumseite füllt den Platz, Fenster größer (eine Spalte), „Bilder ordnen“ über die ganze Breite */
 @media(min-width:700px){
 .pg{width:min(100%,calc((100dvh - 150px)*.68),900px)}
 .sheet:not(:has(>.in>p:only-child)){max-width:720px}.sheet{max-height:95%}.einst .sheet{height:min(95%,1060px)}
@@ -24,7 +24,7 @@
 @media(min-width:1500px){#grid#grid .jzs{--sp:5}#grid#grid .jz.jz.jz{--n:5}}
 @media(min-width:1000px){
 .uhead{max-width:1220px;padding-left:28px;padding-right:28px}
-/* Alben: alle Titelbilder gleich groß (Robin, 28.12.2026). Jedes Jahr hat seine eigene Zeile, nie zwei Jahre nebeneinander */
+/* Alben: alle Titelbilder gleich groß (Team, 28.12.2026). Jedes Jahr hat seine eigene Zeile, nie zwei Jahre nebeneinander */
 .jzs{--sp:4;display:grid;grid-template-columns:repeat(var(--sp),minmax(0,1fr));gap:0 18px;clip-path:inset(0 -40px -40px)}#grid .jz.jz.jz{grid-column:span var(--n);--n:4;min-width:0;margin:-1px 0 0;padding:4px 0 34px;border-top:1px solid var(--line)}#grid .jz>h2{margin:22px 0 14px;min-height:54px;display:flex;align-items:center}
 #grid .jz>.covers{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:22px 18px}#grid .covers button,#grid .covers .lead{max-width:none;grid-column:auto}#grid .covers .pic,#grid .lead .pic{height:auto;aspect-ratio:1}#grid .lead b{font-size:inherit}
 /* Feed: links Beiträge, rechts die Seitenspalte */
@@ -33,7 +33,7 @@
 /* Als Spalte, nicht als Raster: Chrome 114 drückt die Reiter im Raster auf 14 Pixel zusammen */#v-feed>.frand{display:flex;flex-direction:column;grid-column:2;grid-row:2/span 5;padding:0 0 110px 32px;border-left:1px solid var(--line)}.frand>*{flex:none}
 .frand h3{font-size:17px;margin:0 0 10px}#v-feed:has(>.frand)>.uhead [data-act=notes]{display:none}
 .frand>.shead{padding:0;margin:0;min-height:44px}.frand>.shead h2{font:600 17px/1.3 var(--title)}.frand>.sin{overflow:visible;margin-top:8px}.frand .nobn{margin:0 0 10px}.frand .nl{padding:0;max-width:none}.frand .nt{padding:12px 0}.frand .nt.nw::before{left:-11px}.frand>section:last-child{margin-top:26px}.frand>.ptabs{max-width:none!important;margin:0!important;padding:0 0 4px!important;gap:18px;min-height:40px}.frand>.ptabs button{font-size:16.5px}.frand>.ptabs.pt4{gap:11px;padding:0 0 4px!important}.frand>.ptabs.pt4 button{font-size:15px}
-/* Mit den Reitern Post, Meldungen, Feedback keine Überschrift „Post“ mehr darüber (Robin, 27.12.2026), „Alle als gelesen“ rutscht darunter und klappt sanft weg */
+/* Mit den Reitern Post, Meldungen, Feedback keine Überschrift „Post“ mehr darüber (Team, 27.12.2026), „Alle als gelesen“ rutscht darunter und klappt sanft weg */
 .frand:has(>.ptabs)>.shead{order:1;transition:min-height .28s}.frand:has(>.ptabs)>.shead h2{display:none}.frand:has(>.ptabs)>.shead:not(:has(.allread)){min-height:0}.frand:has(>.ptabs)>:is(.sin,section){order:2}.frand>.ptabs{margin-top:6px!important}.frand:has([data-pt]:not([data-pt=post])[aria-selected=true])>section:last-child,.frand>section:empty{display:none}.frand .fr{display:flex;align-items:center;gap:12px;padding:0}.frand .fgo{min-height:62px}.frand .fgo b{display:block}.frand .fgo small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;color:var(--soft)}.frand .frcov{width:50px;height:50px;border-radius:14px;object-fit:cover;flex:none}
 /* Freunde: links die Liste, rechts Karte und Chat */
 #v-freunde:not([hidden]){display:grid;grid-template-columns:440px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start}
@@ -50,9 +50,9 @@ body:not(.einf)[data-tab=freunde] .scr.chat{left:440px;width:auto;box-shadow:non
 #v-profil:not([hidden]),.scr>.sin:has(>.pass){display:grid;grid-template-columns:470px minmax(0,680px);column-gap:60px;justify-content:center;align-content:start;grid-template-rows:auto auto 1fr}
 #v-profil>.uhead{grid-column:1/-1;width:100%;box-sizing:border-box;padding:16px 0 10px}#v-profil>.pass{grid-column:1;grid-row:2/span 2;width:100%;margin:0}#v-profil>:is(.words,#pbody){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}#v-profil>.words{padding-top:8px;min-height:72px;overflow:visible}#v-profil>#pbody>*{max-width:none}
 .scr>.sin:has(>.pass)>.pass{grid-column:1;grid-row:1/span 3;width:100%;margin:0}.scr>.sin:has(>.pass)>:not(.pass){grid-column:2;width:100%;max-width:none;margin:0;box-sizing:border-box}.scr:has(>.sin>.pass)>.shead{max-width:1196px}
-/* Feine Linie zwischen links und rechts wie in Feed und Freunde (Robin, 27.12.2026), bleibt beim Rollen stehen */
+/* Feine Linie zwischen links und rechts wie in Feed und Freunde (Team, 27.12.2026), bleibt beim Rollen stehen */
 #v-profil::before,.scr>.sin:has(>.pass):not(.nurpass)::before{content:"";grid-column:1;justify-self:end;grid-row:2/span 2;align-self:start;position:sticky;top:var(--kopf,0px);height:calc(100dvh - 76px);width:1px;margin:0 -30px calc(76px - 100dvh) 0;background:var(--line);pointer-events:none}.scr>.sin:has(>.pass):not(.nurpass)::before{grid-row:1/span 3}
-/* Jede Hälfte rollt für sich, die andere bleibt stehen (Robin, 27.12.2026): Kopfzeile fest oben, die Seitenspalte ist genau so hoch wie der freie Platz (--kopf = Höhe der Kopfzeile) */
+/* Jede Hälfte rollt für sich, die andere bleibt stehen (Team, 27.12.2026): Kopfzeile fest oben, die Seitenspalte ist genau so hoch wie der freie Platz (--kopf = Höhe der Kopfzeile) */
 #v-feed:has(>.frand),#v-profil{--kopf:76px}#v-feed:has(>.frand)>.uhead,#v-profil>.uhead{position:sticky;top:0;z-index:4;height:76px;box-sizing:border-box;background:var(--paper)}
 #v-feed>.frand,#v-freunde>.frr,#v-profil>.pass,.scr>.sin:has(>.pass)>.pass{position:sticky;top:var(--kopf,0px);align-self:start;height:calc(100dvh - var(--kopf,0px));box-sizing:border-box;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
 #v-feed>.frand::-webkit-scrollbar,#v-freunde>.frr::-webkit-scrollbar,.pass::-webkit-scrollbar{display:none}
@@ -62,11 +62,11 @@ body:not(.einf)[data-tab=freunde] .scr.chat{left:440px;width:auto;box-shadow:non
 .scr>.sin.nurpass{display:block}.scr>.sin.nurpass>.pass{position:relative;top:0;max-width:640px;max-height:none;margin:max(10px,calc(50dvh - 380px)) auto 0}.scr>.sin.nurpass>.empty{max-width:640px;margin:0 auto;padding:34px 20px}.scr:has(>.sin.nurpass)>.shead{max-width:660px}
 /* Alben: Kopf in einer Zeile, Bilder füllen die Breite */
 #top:not([hidden]){max-width:none;display:flex;align-items:center;gap:14px;padding:14px 28px 10px;flex-wrap:wrap}#top #artw{width:300px;margin:0;flex:none}#top .bar{flex:1;max-width:460px}#top .chips{margin:-7px -4px;padding:7px 4px}#top #hits{flex-basis:100%;max-width:760px}
-/* Karte: Filter unter der Suche (Robin, 27.12.2026) */
+/* Karte: Filter unter der Suche (Team, 27.12.2026) */
 #top:not([hidden]):has(.kchips){flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:10px}#top:has(.kchips) .bar{flex:none;width:460px}#app:has(#hits:not([hidden])) #herecard{display:none}#top:has(.kchips) #hits{width:460px;margin-top:0;flex:none}
 #grid,.einf #grid{max-width:none;padding:96px 28px 110px}
 /* Album: weiche Farben des Titelbilds hinter dem Buch, Bilder beim Scrollen größer */
-/* Reiter „Edit“ quer: füllt die Breite (Robin, 28.12.2026) */
+/* Reiter „Edit“ quer: füllt die Breite (Team, 28.12.2026) */
 @media(orientation:landscape){.full.edit:not(.edfest):not(.edbig){grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,560px);column-gap:24px;padding-right:48px;box-sizing:border-box}.full.edit:not(.edfest):not(.edbig)>.tb{grid-column:1/-1;margin-right:-48px}.full.edit:not(.edfest):not(.edbig)>.edst{grid-area:2/1}.full.edit:not(.edfest):not(.edbig)>.edbar{grid-area:3/1;justify-self:center;width:calc((100dvh - 112px)*.5625 - 36px);margin:12px 0 26px}.full.edit:not(.edfest):not(.edbig)>.edc{grid-area:2/2/4/3;margin:0;align-self:center;max-width:none;max-height:100%;gap:12px;padding-block:8px 24px}.full.edit:not(.edfest):not(.edbig)>.edc:has(.edv){height:100%;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto}.full.edit:not(.edfest):not(.edbig) .edv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:2px;overflow:hidden auto;overscroll-behavior:contain;align-content:start}
 #album .filmw{max-width:1180px;padding:6px 28px 24px}#album .filmb.leer{width:100%;height:calc(100dvh - 130px);min-height:0}#album .filmb.leer>div{justify-self:start;text-align:left;max-width:560px;padding:44px 48px}#album .filmb.leer h2{font-size:46px}#album .filmb.leer p{font-size:19px}#album .filmb.leer .btn{justify-self:start;padding-inline:30px}
 #album .filmw:has(.filmk){grid-template-columns:auto minmax(0,440px);column-gap:64px;row-gap:18px;justify-content:center;align-content:center;justify-items:start;text-align:left;grid-template-rows:1fr auto auto auto 1fr}#album .filmw:has(.filmk)>*{grid-column:2}#album .filmw:has(.filmk)>.filmb{grid-column:1;grid-row:1/-1;width:auto;height:calc(100dvh - 104px)}#album .filmw>.filmi{grid-row:2;font-size:19px}#album .filmw>.filmk{grid-row:3}#album .filmw>.filmk~.small{grid-row:4}#album .filmk .btn{min-height:58px}}
@@ -75,7 +75,7 @@ body:not(.einf)[data-tab=freunde] .scr.chat{left:440px;width:auto;box-shadow:non
 /* Anmeldung: links ein Reisebild, rechts das Formular */
 .intro{padding-left:calc(46vw + 22px)}.intro::before{content:"";position:fixed;left:18px;top:18px;bottom:18px;width:calc(46vw - 36px);border-radius:32px;background:url(../img/v08.jpg) 70% center/cover}
 }
-/* Karte auf dem Tablet quer: Album als Fenster von rechts (Robin, 28.12.2026), .kpan setzt select() in map.js. .kraus = Abbild, das beim Schließen hinausgleitet */
+/* Karte auf dem Tablet quer: Album als Fenster von rechts (Team, 28.12.2026), .kpan setzt select() in map.js. .kraus = Abbild, das beim Schließen hinausgleitet */
 #v-karte:has(.kpan,.kraus){overflow:hidden}
 #peek.kpan:not([hidden]),.kraus{position:absolute;left:auto;right:14px;top:14px;bottom:14px;width:390px;max-width:none;margin:0;padding:0;z-index:26;display:flex;flex-direction:column;overflow:hidden;border-radius:26px;background:var(--card);box-shadow:0 14px 44px var(--shade);animation:kpan .36s cubic-bezier(.2,.8,.3,1)}
 .kraus{animation:kraus .28s cubic-bezier(.5,0,.8,.4) forwards;pointer-events:none}

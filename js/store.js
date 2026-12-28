@@ -4,7 +4,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 let S,db=null,firstRun=false;const urls={};
 // Andere Konten auf diesem Gerät (wechsel.js). parkIds = alles, was dort vorkommt. Solche Bilder löscht dropBlobs nie
-// Listen von Konten stehen immer alphabetisch nach Name, dann Benutzername (Robin, 28.12.2026)
+// Listen von Konten stehen immer alphabetisch nach Name, dann Benutzername (Team, 28.12.2026)
 const nachName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''),'de',{sensitivity:'base'})||String(a.handle||'').localeCompare(String(b.handle||''),'de');
 let PARK=[],parkIds=new Set;const idsIn=x=>(JSON.stringify(x)?.match(/"[\w.:\/-]{3,140}"/g)||[]).map(i=>i.slice(1,-1)),parkNeu=()=>{parkIds=new Set(idsIn(PARK.map(p=>p.S)))},parkSichern=()=>req(db.transaction('kv','readwrite').objectStore('kv').put(PARK,'park'));
 const freshState=()=>({v:3,lines:false,dots:[],social:freshSocial(),mode:'system',theme:'papier',view:'book',

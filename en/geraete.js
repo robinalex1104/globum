@@ -1,4 +1,4 @@
-// Mehrere Geräte je Konto (Robin, 27.12.2026). Der Server stellt jedem Gerät einzeln zu (briefger in schema.sql).
+// Mehrere Geräte je Konto (Team, 27.12.2026). Der Server stellt jedem Gerät einzeln zu (briefger in schema.sql).
 // Was man selbst tut (schreiben, merken, lesen, Beiträge), erfahren die anderen eigenen Geräte über Ereignisse der Art „ich“: Liste von [Schlüssel, Wert], Wert null = weg.
 // gerKarte() macht aus dem Stand eine flache Liste. Verglichen wird mit der letzten Fassung (NETP().gk, nur Fingerabdrücke), Unterschiede warten in NETP().gq.
 // Neue Dinge in X(), die auf allen Geräten gleich sein sollen, in gerKarte UND gerSetz eintragen. Eigene Alben, Wunschziele und Heimatstadt laufen nicht hierüber, sie gehen nie über den Server, sondern über drive.js
@@ -59,7 +59,7 @@ function gerSetz(k,v,voll){const x=X(),n=NETP(),p=String(k).split('|'),a=p[0],i=
   if(GERL[a]){const l=x[GERL[a]]||=[],da=l.includes(i);if(weg&&da)x[GERL[a]]=l.filter(q=>q!==i);if(!weg&&!da&&i&&!(a==='f'&&l.length>=10))l.push(i);return}
   if(GERM[a]){const o=x[GERM[a]]||={};weg?delete o[i]:o[i]=1;return}
   if(NURWEG.has(a)){if(!weg)return;if(a==='rq')x.req=x.req.filter(u=>u!==i);if(a==='in')x.inv=(x.inv||[]).filter(q=>q.alb!==i);if(a==='ga'){const al=S.albums.find(q=>q.id===i&&isNet(owner(q)));if(al){delete n.gs?.[i];S.albums=S.albums.filter(q=>q!==al);netGoneAlb(al)}}return}
-  if(a==='me'){if(!v)return;const m=x.me;if(!voll)for(const q of['name','handle','bio'])if(typeof v[q]==='string'&&(v[q]||q==='bio'))m[q]=v[q].slice(0,q==='bio'?100:60);if(!voll){m.open=!!v.open;/* Einmal neu melden: Dieses Gerät kann dem Server beim Öffnen noch den alten Namen geschickt haben */netMeKey='';n.handle=m.handle}if(v.hT)m.hT=v.hT;/* Das Rollo reist als ein Text: rein() verwirft alles, was tiefer als neun Ebenen liegt (Robins Tablet, 27.12.2026) */if((!voll||!m.shade)&&typeof v.shade==='string')try{m.shade=rolloRein(JSON.parse(v.shade))||m.shade}catch(e){}return}
+  if(a==='me'){if(!v)return;const m=x.me;if(!voll)for(const q of['name','handle','bio'])if(typeof v[q]==='string'&&(v[q]||q==='bio'))m[q]=v[q].slice(0,q==='bio'?100:60);if(!voll){m.open=!!v.open;/* Einmal neu melden: Dieses Gerät kann dem Server beim Öffnen noch den alten Namen geschickt haben */netMeKey='';n.handle=m.handle}if(v.hT)m.hT=v.hT;/* Das Rollo reist als ein Text: rein() verwirft alles, was tiefer als neun Ebenen liegt (des Teams Tablet, 27.12.2026) */if((!voll||!m.shade)&&typeof v.shade==='string')try{m.shade=rolloRein(JSON.parse(v.shade))||m.shade}catch(e){}return}
   if(a==='av'){if(!voll)n.avHol=Date.now()+12e3;return}
   if(a==='fb'){const f=x.frf||={};if(!weg&&pfOk(v)&&gerU(i)&&!(voll&&f[i]&&!f[i].a)){f[i]={c:v};gerNeu=1}return}
   if(a==='ge'){(x.gel||={})[i]=Math.max(x.gel[i]||0,+v||0);return}

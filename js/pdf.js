@@ -1,4 +1,4 @@
-// Album als PDF (Robin, 25.12.2026): zum Ausdrucken und Verschenken. Ohne Bibliothek: Jede Seite wird gemalt und als Bild ins PDF gelegt, 200 Punkte je Zoll
+// Album als PDF (Team, 25.12.2026): zum Ausdrucken und Verschenken. Ohne Bibliothek: Jede Seite wird gemalt und als Bild ins PDF gelegt, 200 Punkte je Zoll
 // Bilder werden nie beschnitten. Von Videos kommt das Standbild hinein
 function pdfNeu(titel,wPt,hPt){const T=[],pos=[];let gr=0,n=2;const enc=new TextEncoder,put=x=>{const b=typeof x==='string'?enc.encode(x):x;T.push(b);gr+=b.size??b.length},obj=(i,...x)=>{pos[i]=gr;put(`${i} 0 obj\n`);x.forEach(put);put('\nendobj\n')},seiten=[];
   put('%PDF-1.4\n%\u00e2\u00e3\n');const hex=[...('\ufeff'+titel)].flatMap(c=>c.length>1?[c.charCodeAt(0),c.charCodeAt(1)]:[c.charCodeAt(0)]).map(c=>c.toString(16).padStart(4,'0')).join('');
