@@ -27,6 +27,6 @@ function nullSheet(){let err='',busy=false;const p=(t,l)=>`<div class="f"><span>
 async function beiNeu(an){if(LADE.aktiv||LADE.q.length)return toast('Gerade werden noch Bilder geladen. Versuch es gleich noch einmal');
   try{an?localStorage.removeItem('globum.leer'):localStorage.setItem('globum.leer','1')}catch(e){return toast('Das hat nicht geklappt')}
   if(an){const f=freshState(),x=X(),g=f.social;S.albums.push(...f.albums.filter(a=>!album(a.id)));S.people.push(...f.people.filter(p=>!person(p.id)));S.sug=f.sug;x.friends=[...g.friends,...x.friends.filter(u=>!istBspU(u))];x.req=[...new Set([...x.req,...g.req])];x.inv=[...(x.inv||[]),...g.inv];x.chats={...g.chats,...x.chats};x.saved=[...new Set([...x.saved,...g.saved])]}
-  save();await keepNow();try{sessionStorage.setItem('globum.flott','1')}catch(e){}location.reload()}
+  save();await keepNow();try{sessionStorage.setItem('globum.flott','1')}catch(e){}neuLaden()}
 async function beiWeg(){if(await confirmSheet('Alle Beispiele entfernen?','Beispielfreunde, Beispielalben, ihre Chats, Beiträge, Fensterplätze, Anfragen und Kontakte verschwinden von diesem Gerät. Deine eigenen Alben und deine echten Freunde bleiben. Die App startet kurz neu.','Entfernen'))beiNeu(false)}
 async function beiHer(){if(await confirmSheet('Beispiele zurückholen?','Beispielfreunde und Beispielalben kommen so zurück wie am Anfang. An deinen eigenen Alben und echten Freunden ändert sich nichts. Die App startet kurz neu.','Zurückholen'))beiNeu(true)}

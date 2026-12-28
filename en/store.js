@@ -35,7 +35,7 @@ function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a
   for(const a of S.albums)a.style={tagebuch:'magazin',polaroid:'buch',sommer:'ton'}[a.style]||a.style;for(const a of S.albums)for(const p of a.photos){delete p.h;delete p.mean}S.sug=had?f.sug:[];S.theme||='papier';S.v=2;save()}
 // Zählt jede Änderung: So weiß wischen.js, ob ein vorbereiteter Reiter noch stimmt
 // Zwei Tabs im selben Browser: Wechselt einer das Konto (wechsel.js), darf der andere nichts mehr speichern, sonst überschriebe er das neue Konto. Endet die Kennung mit „-“, läuft der Wechsel noch
-const TABK='globum.tab',tabNr=()=>{try{return localStorage.getItem(TABK)||''}catch(e){return''}},TABN=tabNr(),fremdTab=()=>tabNr()!==TABN,tabNeu=()=>{if(fremdTab()&&!tabNr().endsWith('-'))location.reload()};
+const TABK='globum.tab',tabNr=()=>{try{return localStorage.getItem(TABK)||''}catch(e){return''}},TABN=tabNr(),fremdTab=()=>tabNr()!==TABN,tabNeu=()=>{if(fremdTab()&&!tabNr().endsWith('-'))neuLaden()};
 addEventListener('storage',e=>{if(e.key===TABK)tabNeu()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)tabNeu()});
 let STAND=0;let saveT;function save(){STAND++;clearTimeout(saveT);saveT=setTimeout(()=>{if(fremdTab())return;try{db?.transaction('kv','readwrite').objectStore('kv').put(S,'state')}catch(e){toast('Saving didn’t work')}},150)}
 // Sofort speichern und warten, bis es sicher auf dem Gerät liegt (vor einem Neustart der App)

@@ -31,7 +31,7 @@ async function sbPwSetzen(at,pw){try{const r=await fetch(SUPA.url+'/auth/v1/user
 // Zweiter Schritt nach dem Passwort, beim Anmelden (otp) und beim Ändern des Passworts (recover): Code an die Adresse des Kontos.
 // Ergebnis: {r: neue Sitzung} oder {err}. Die Sitzung, die nur mit Passwort entstand, wird vorher beendet und nie gespeichert
 async function mailCode(mail,weg,titel,knopf,satz,los,vt){const neu=()=>sbAuth(weg,weg==='otp'?{email:mail,create_user:false}:{email:mail}),v=await neu(),eben=v.status===429&&/after \d+ sec/i.test(v.msg||'');if(!v.ok&&!eben)return{err:mailFehler(v)};los?.();let r=null;
-  await codeSheet({titel,text:`<p>${eben?`The last code sent to <b>${esc(mail)}</b> is still valid. Enter it here.`:satz||`To be safe, ${APPN} has sent a code to <b>${esc(mail)}</b>.`}</p>`,unten:vt?vtFeld:'',knopf,neu,async pruefe(c,s){const merk=$('#vtja',s.el)?.checked;const x=await sbAuth('verify',{type:weg==='otp'?'email':'recovery',email:mail,token:c});if(!x.ok||!x.access_token)return codeFehler(x);r=x;if(merk&&!await vtNeu(x))toast('The device couldn’t be remembered. You’ll get a code again next time');return''}});return r?{r}:{zu:1,err:'You can’t continue without the code from the e-mail'}}
+  await codeSheet({titel,text:`<p>${eben?`The last code sent to <b>${esc(mail)}</b> is still valid. Enter it here.`:satz||`To be safe, ${APPN} has sent a code to <b>${esc(mail)}</b>.`}</p>`,unten:vt?vtFeld:'',knopf,neu,async pruefe(c,s){const x=await sbAuth('verify',{type:weg==='otp'?'email':'recovery',email:mail,token:c});if(!x.ok||!x.access_token)return codeFehler(x);r=x;if(vt)await vtNeu(x);return''}});return r?{r}:{zu:1,err:'You can’t continue without the code from the e-mail'}}
 const sbEnde=at=>fetch(SUPA.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SUPA.key,authorization:'Bearer '+at}}).catch(()=>{});
 async function anmeldeCode(r,mail){const an=await mailAn();if(an===false||an&&await vtDa(r))return{r};await sbEnde(r.access_token);return an===null?{err:MAILWEG}:mailCode(mail,'otp','Enter code','Log in','',null,1)}
 
@@ -52,7 +52,7 @@ async function pwVergessen(vor,fertig){const an=await mailAn();if(an===null)retu
   s.el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mvm'){e.preventDefault();$('[data-do=go]',s.el).click()}});setTimeout(()=>$('#mvm',s.el)?.focus(),350)}
 // In den Einstellungen, wenn man das bisherige Passwort nicht mehr weiß
 async function pwVergessenHier(){const an=await mailAn();if(!an)return toast(an===null?MAILWEG:'E-mails can’t be sent right now');const mail=await sbMail();if(!mail)return toast(MAILWEG);
-  const z=await pwMitCode(mail,async(pw,sitz)=>{sbNimm(sitz);X().me.pwh=await pwHash(pw);save();pwMerken(mail,pw);toast('Your password has been changed')});if(z.err)toast(z.zu?'Your password stays as it was':z.err)}
+  const z=await pwMitCode(mail,async(pw,sitz)=>{sbNimm(sitz);await vtNeu(sitz);X().me.pwh=await pwHash(pw);save();pwMerken(mail,pw);toast('Your password has been changed')});if(z.err)toast(z.zu?'Your password stays as it was':z.err)}
 
 // Zustimmung der Eltern: Ein Elternteil bekommt den Code und gibt ihn ein. Der Server merkt sich Adresse und Zeitpunkt (Tabelle eltern).
 async function elternFragen(){const st=await sbRpc('eltern_stand');if(st.ok&&st.ja)return true;if(st.status===0){toast(MAILWEG);return false}

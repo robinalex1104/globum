@@ -18,7 +18,7 @@ async function kontoWechsel(ziel,ohne){if(wechselt)return'Just a moment longer';
   try{await new Promise((ok,no)=>{const t=db.transaction('kv','readwrite'),k=t.objectStore('kv');k.put(neu,'park');k.put(ziel.S,'state');t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)})}catch(e){tabSetz(TABN);return zurueck('The storage is full. Nothing was changed')}
   // Ab hier darf das alte Konto nichts mehr schreiben
   save=()=>{};keepNow=async()=>{};sbKeep=()=>{};ziel.sess?localStorage.setItem(SBKEY,JSON.stringify(ziel.sess)):localStorage.removeItem(SBKEY);tabSetz(tab);
-  try{sessionStorage.setItem('globum.flott','1')}catch(e){}location.reload();return''}
+  try{sessionStorage.setItem('globum.flott','1')}catch(e){}neuLaden();return''}
 // Leerer Stand für ein Konto, das es auf diesem Gerät noch nicht gibt. Darstellung und Bedienung bleiben, Inhalte nicht
 function neuerStand(me,net){const s=leererStand();for(const w of['heim','heimF','home','hinw','hinwX','hinwF'])delete s[w];delete s.regVon;s.social={me,friends:[],req:[],sent:[],posts:[],react:{},comm:{},saved:[],seen:{},stories:[],read:[],inv:[],nx:[],chats:{},...(net?{net}:{})};return s}
 // Neu registrieren, ohne das offene Konto zu verlieren (Robin, 28.12.2026): Es wird geparkt, danach beginnen die ersten Schritte. S.regVon = Konto, zu dem „Zurück“ führt

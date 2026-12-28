@@ -89,7 +89,9 @@ const edFavFehlt=(a,sz)=>{const da=new Set(sz.flatMap(s=>s.p||[]));return edZeit
 function edStapel(sz,tb,tp,ruhig){const quer=p=>ar(p)>1.05,lang=[6,4.6,2.6][tp]*(ruhig?1.45:1);for(let i=0;i<sz.length;i++){const s=sz[i];if(s.typ!=='bild'||s.p?.length!==1||edW[s.p[0].id])continue;let u=[...s.p],gut=0,ziel=u;for(let j=i+1;j<sz.length;j++){const n=sz[j];if(n.typ!=='bild'||n.ort||n.erst||n.p?.length!==1||edW[n.p[0].id]||(n.b-s.a)*tb>lang||!edNeu(n.p[0],u))break;u=[...new Set([...u,...n.p])];if(u.length>(s.nr%3?3:2)||u.length===3&&!u.every(quer))break;if(u.length>1&&u.some(quer)){gut=j-i;ziel=u}}
     if(gut){s.b=sz[i+gut].b;s.p=ziel;s.det=0;sz.splice(i+1,gut)}}}
 // Halte der Reise in zeitlicher Folge: aufeinanderfolgende Bilder am selben Ort gehören zusammen
-function edStopps(a,l){if(a.halte)return a.halte.map(h=>({o:h.o,ph:l.filter(p=>h.ids.has(p.id)),vor:[]})).filter(s=>s.ph.length);const pl=a.places;if(!pl.length||!WORLD.length||!l.length)return[];const hier=p=>p.lat!=null&&!a.evo?.has(p.id),mit=l.filter(hier);
+// Jahresfilm: Reise für Reise. Überschneiden sich zwei Alben, läuft erst das eine ganz, dann das andere, jedes für sich nach Datum (Robin, 28.12.2026)
+const edJeAlbum=(a,l)=>{const m=new Map;for(const p of l){const n=a.evo?.get(p.id)||'';m.has(n)?m.get(n).push(p):m.set(n,[p])}return[...m.values()].flat()};
+function edStopps(a,l){if(a.halte)return a.halte.map(h=>({o:h.o,ph:edJeAlbum(a,l.filter(p=>h.ids.has(p.id))),vor:[]})).filter(s=>s.ph.length);const pl=a.places;if(!pl.length||!WORLD.length||!l.length)return[];const hier=p=>p.lat!=null&&!a.evo?.has(p.id),mit=l.filter(hier);
   if(!mit.length)return pl.map((o,i)=>({o,vag:1,vor:[],ph:l.slice(Math.floor(i*l.length/pl.length),Math.floor((i+1)*l.length/pl.length))})).filter(s=>s.ph.length);
   let o=nearest(a,mit[0]);const g=[];for(const p of l){if(hier(p))o=nearest(a,p);const z=g.at(-1);if(z&&z.o===o)z.ph.push(p);else g.push({o,ph:[p],vor:[]})}return g}
 // Höchstens n Halte: Anfang, Ende, dann jede Station mindestens einmal, dann die bilderreichsten. Was dazwischen liegt, erscheint während der Fahrt

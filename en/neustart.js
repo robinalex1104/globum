@@ -27,6 +27,6 @@ function nullSheet(){let err='',busy=false;const p=(t,l)=>`<div class="f"><span>
 async function beiNeu(an){if(LADE.aktiv||LADE.q.length)return toast('Photos are still loading. Try again in a moment');
   try{an?localStorage.removeItem('globum.leer'):localStorage.setItem('globum.leer','1')}catch(e){return toast('That didn’t work')}
   if(an){const f=freshState(),x=X(),g=f.social;S.albums.push(...f.albums.filter(a=>!album(a.id)));S.people.push(...f.people.filter(p=>!person(p.id)));S.sug=f.sug;x.friends=[...g.friends,...x.friends.filter(u=>!istBspU(u))];x.req=[...new Set([...x.req,...g.req])];x.inv=[...(x.inv||[]),...g.inv];x.chats={...g.chats,...x.chats};x.saved=[...new Set([...x.saved,...g.saved])]}
-  save();await keepNow();try{sessionStorage.setItem('globum.flott','1')}catch(e){}location.reload()}
+  save();await keepNow();try{sessionStorage.setItem('globum.flott','1')}catch(e){}neuLaden()}
 async function beiWeg(){if(await confirmSheet('Remove all examples?','Example friends, example albums, their chats, posts, window seats, requests and contacts disappear from this device. Your own albums and your real friends stay. The app restarts briefly.','Remove'))beiNeu(false)}
 async function beiHer(){if(await confirmSheet('Bring back the examples?','Example friends and example albums come back as they were at the start. Nothing changes in your own albums or with your real friends. The app restarts briefly.','Restore'))beiNeu(true)}
