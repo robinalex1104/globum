@@ -54,7 +54,7 @@ let sprungAn=false;function jahrSprung(y,seite,knopf,fertig){if(sprungAn)return;
     auf();setTimeout(()=>{seite.style.cssText=alt;knopf.style.visibility='';sprungAn=false;wachBleib('sprung',false);el.style.opacity=0;setTimeout(()=>el.remove(),420)},600)};requestAnimationFrame(mal)}
 // Einmal im Jahr: Eintrag in der Post und Hinweis. Wer erst im Januar wieder hereinschaut, bekommt ihn dann
 function jahrMelde(jetzt=new Date){if(!S.intro||$('.intro,#splash'))return;vorMelde(jetzt);const y=jahrOben(jetzt);
-  if(y&&!S.jahre?.[y]?.post){jahrMerk(y).post=Date.now();(X().nx||=[]).push({id:'jahr-'+y,by:'me',k:'jahr',y,t:Date.now()});save();if(tab==='feed')drawFeed();toast(`Dein Jahr ${y} ist da. Zum Rückblick`,()=>jahrSheet(y))}
+  if(y&&!S.jahre?.[y]?.post){jahrMerk(y).post=Date.now();(X().nx||=[]).push({id:'jahr-'+y,by:'me',k:'jahr',y,t:Date.now()});save();if(tab==='feed')drawFeed();if(!$('.jsch'))toast(`Dein Jahr ${y} ist da. Zum Rückblick`,()=>jahrSheet(y))}
   jahrPlan(jetzt)}
 // Android meldet sich am 25. Dezember um 10 Uhr auch dann, wenn die App zu ist. Dafür braucht es keinen Server
 let jahrAlt='';function jahrPlan(jetzt=new Date){const h=klH();if(!h?.jahrMelden)return;const y=jetzt.getFullYear(),wann=+new Date(y,11,JAHRAB,10),an=!HW().aus&&HW().j&&jahrZahl(y)>=JAHRMIN&&!S.jahre?.[y]?.post&&+jetzt<wann,k=an?String(wann):'aus';if(k===jahrAlt)return;jahrAlt=k;an?h.jahrMelden(wann,`Dein Jahr ${y} ist da`,'Schau dir deine Reisen noch einmal an',`jahr|${y}`):h.jahrAus()}
