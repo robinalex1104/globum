@@ -121,5 +121,5 @@ function gerSheet(){let l=null,err='',tx='',busy=false;const zeit=t=>Date.now()-
     ${typeof drHTML==='function'?drHTML(tx,busy):''}`)};
   const los=async f=>{if(busy)return;busy=true;tx='';draw();const e=await f();busy=false;tx=e||'';draw()};
   const s=sheet('My devices','',{drv(){los(drVerbinden)},drj(){los(async()=>await drLauf(true)||'Everything is up to date')},async drx(){if(await confirmSheet('Disconnect Google Drive?',`Your albums stay on this device and in your Drive. But they won’t be synced any more, on any of your devices.`,'Disconnect'))los(drTrennen)}});
-  s.el.gerDraw=draw;draw();if(supaOn()&&!drBusy)drPruef();
+  s.el.gerDraw=draw;draw();if(supaOn()&&!drBusy)drPruef().then(()=>{const d=DR();/* ältere Verbindungen kennen ihren Ordner noch nicht */if(d.an&&d.t&&!d.o&&!drBusy)drOrdner().then(draw,()=>{})});
   if(!supaOn()){err='Sign in and your devices will be listed here.';return draw()}sbRpc('geraete_da').then(r=>{if(r.ok)l=r.liste;else err=r.status===404?'The server can’t do this yet. Until then it’s best to use your account on one device only.':'The list couldn’t be loaded';draw()})}

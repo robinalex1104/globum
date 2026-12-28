@@ -121,5 +121,5 @@ function gerSheet(){let l=null,err='',tx='',busy=false;const zeit=t=>Date.now()-
     ${typeof drHTML==='function'?drHTML(tx,busy):''}`)};
   const los=async f=>{if(busy)return;busy=true;tx='';draw();const e=await f();busy=false;tx=e||'';draw()};
   const s=sheet('Meine Geräte','',{drv(){los(drVerbinden)},drj(){los(async()=>await drLauf(true)||'Alles ist auf dem gleichen Stand')},async drx(){if(await confirmSheet('Google Drive trennen?',`Deine Alben bleiben auf diesem Gerät und in deinem Drive liegen. Sie werden aber nicht mehr abgeglichen, auf keinem deiner Geräte.`,'Trennen'))los(drTrennen)}});
-  s.el.gerDraw=draw;draw();if(supaOn()&&!drBusy)drPruef();
+  s.el.gerDraw=draw;draw();if(supaOn()&&!drBusy)drPruef().then(()=>{const d=DR();/* ältere Verbindungen kennen ihren Ordner noch nicht */if(d.an&&d.t&&!d.o&&!drBusy)drOrdner().then(draw,()=>{})});
   if(!supaOn()){err='Melde dich an, dann stehen hier deine Geräte.';return draw()}sbRpc('geraete_da').then(r=>{if(r.ok)l=r.liste;else err=r.status===404?'Der Server kann das noch nicht. Bis dahin nutzt du dein Konto am besten nur auf einem Gerät.':'Die Liste ließ sich nicht laden';draw()})}
