@@ -17,5 +17,113 @@ v13.jpg  https://stocksnap.io/photo/lake-mountains-ZJCT5H4VXR  Foto: Sam Jotham 
 v14.jpg  https://stocksnap.io/photo/sea-ocean-T6W4P0LDDK  Foto: John O'Nolan
 v15.jpg  https://stocksnap.io/photo/lake-mountains-XX0FZY0UPY  Foto: eberhard grossgasteiger
 
-Die übrigen Bilder (Beispielreisen und erfundene Freunde) sind nur in der Testversion für Android. Ihre Herkunft ist nicht einzeln belegt,
-deshalb kommen sie nicht in die Web-Version und müssen vor einer Veröffentlichung ersetzt werden.
+Beispielreisen und erfundene Freunde (nur in der Testversion für Android, nicht in der Web-Version)
+Alle unter CC0 1.0, geholt am 28.12.2026 von Wikimedia Commons (Sammlung „Images from Unsplash“, dort als CC0 geprüft und eingetragen). Zugeschnitten und verkleinert.
+ice1.mp4, sgp1.mp4 und tex4.mp4 sind langsame Fahrten über das gleichnamige Foto, selbst erzeugt.
+
+av1.jpg  https://commons.wikimedia.org/wiki/File:Lisbon,_Portugal_(Unsplash_Rwz-jGQ1Tsk).jpg  Foto: Dmitrij Paskevic zeak
+av2.jpg  https://commons.wikimedia.org/wiki/File:Camera_on_old_orange_book_(Unsplash).jpg  Foto: Michael Mroczek mroczekm
+av3.jpg  https://commons.wikimedia.org/wiki/File:Sunflower_in_pink_(Unsplash).jpg  Foto: Matheus Gonçalves matheushenriq
+av4.jpg  https://commons.wikimedia.org/wiki/File:Hiking_Boots_(Unsplash).jpg  Foto: Joshua Reddekopp joshuaryanphoto
+av5.jpg  https://commons.wikimedia.org/wiki/File:Nazar%C3%A9,_Portugal_(Unsplash_JHh1HsQckpE).jpg  Foto: Victor Carvalho spacingnix
+av6.jpg  https://commons.wikimedia.org/wiki/File:DJ_Workstation_(Unsplash).jpg  Foto: Stelios Kazazis kazste
+av7.jpg  https://commons.wikimedia.org/wiki/File:Letchworth_Garden_City,_United_Kingdom_(Unsplash_VWfRT1QTFEE).jpg  Foto: Clem Onojeghuo clemono2
+av8.jpg  https://commons.wikimedia.org/wiki/File:Hamburg_puppy_(Unsplash).jpg  Foto: Eddy Lackmann eddyray
+ba1.jpg  https://commons.wikimedia.org/wiki/File:Bali,_Indonesia_(Unsplash_LCch3_Ge2_o).jpg  Foto: Tangguh Alexander xwaywarx
+ba2.jpg  https://commons.wikimedia.org/wiki/File:Jellyfish_(Unsplash).jpg  Foto: Kanyon Bollinger kanyonb38
+ba3.jpg  https://commons.wikimedia.org/wiki/File:Bali,_Indonesia_(Unsplash_4DNaLXQlDg).jpg  Foto: Tomas Jasovsky tomasjasovsky
+bcn1.jpg  https://commons.wikimedia.org/wiki/File:Casa_Mila,_Barcelona,_Spain_(Unsplash).jpg  Foto: Alexandre Perotto perotto
+bcn2.jpg  https://commons.wikimedia.org/wiki/File:Barcelona,_Spain_(Unsplash_oH66az_yug).jpg  Foto: Roman Kraft romankraft
+bcn3.jpg  https://commons.wikimedia.org/wiki/File:Gothic_Quarter,_Barcelona,_Spain_(Unsplash_t575xUOFyd8).jpg  Foto: Biel Morro bielmb
+bcn4.jpg  https://commons.wikimedia.org/wiki/File:Cocktail_orange_drink_(Unsplash).jpg  Foto: Adam Jaime arobj
+ber1.jpg  https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_D4QSLz4W7as).jpg  Foto: Artem Sapegin sapegin
+ber2.jpg  https://commons.wikimedia.org/wiki/File:Blue_sky_with_FERNSEHTURM_(Unsplash_HVUIDheY7_E).jpg  Foto: Wouter de Koster eyesofwouter
+ber3.jpg  https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_ZSh_LigA14k).jpg  Foto: Shayne House shaynehouse
+ber4.jpg  https://commons.wikimedia.org/wiki/File:Fleamarket_at_Mauerpark,_Berlin,_Germany_(Unsplash_llTMRNKHMFk).jpg  Foto: Marc Mueller seven11nash
+ber5.jpg  https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_lip7yLyMZP0).jpg  Foto: Ross Sokolovski ross_sokolovski
+ber6.jpg  https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_3l5lyyczAB8).jpg  Foto: Martina Jacobi martinajacobi
+bln1.jpg  https://commons.wikimedia.org/wiki/File:Prenzlauer_Berg,_Berlin,_Germany_(Unsplash).jpg  Foto: Flo Karr flo_karr
+bln2.jpg  https://commons.wikimedia.org/wiki/File:Friedrichstra%C3%9Fe,_Berlin,_Germany_(Unsplash).jpg  Foto: LoboStudio Hamburg lobostudiohamburg
+bln3.jpg  https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_7nbP_kHaaGo).jpg  Foto: Camilla Bundgaard camil
+bln4.jpg  https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_aJZmJeam9O0).jpg  Foto: Samuel Zeller samuelzeller
+bln5.jpg  https://commons.wikimedia.org/wiki/File:Berlin_building_(Unsplash).jpg  Foto: Grant Lemons grantlemons
+bo1.jpg  https://commons.wikimedia.org/wiki/File:11_Beacon_St,_Boston,_United_States_(Unsplash).jpg  Foto: Matthew Landers mlanders87
+bo2.jpg  https://commons.wikimedia.org/wiki/File:Boston,_United_States_(Unsplash_MEcxLZ8ENV8).jpg  Foto: Valentino Funghi iampatrickpilz
+bo3.jpg  https://commons.wikimedia.org/wiki/File:Acorn_Street,_Boston,_United_States_(Unsplash).jpg  Foto: Michael Browning michaelwb
+bo4.jpg  https://commons.wikimedia.org/wiki/File:Boston_city_skyline_(Unsplash).jpg  Foto: Alice Donovan Rouse alicekat
+boh2.jpg  https://commons.wikimedia.org/wiki/File:Norwegerstra%C3%9Fe,_Berlin,_Germany_(Unsplash_CqoSqqHhsuI).jpg  Foto: Roman Kraft romankraft
+cl1.jpg  https://commons.wikimedia.org/wiki/File:Seljalandsfoss_Waterfall.jpg  Foto: Robert Lukeman
+cl2.jpg  https://commons.wikimedia.org/wiki/File:Iceberg_reflection_in_J%C3%B6kuls%C3%A1rl%C3%B3n_(Unsplash).jpg  Foto: Jeremy Bishop tidesinourveins
+cl3.jpg  https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk,_Iceland_(Unsplash_qRCklHI5WI).jpg  Foto: Davide Cantelli cant89
+cl4.jpg  https://commons.wikimedia.org/wiki/File:Black_beach_at_Vik,_Iceland_(Unsplash).jpg  Foto: Jonathan Bean jonathanbean
+dol1.jpg  https://commons.wikimedia.org/wiki/File:Dolomites,_Italy_(Unsplash_5dld7m0ra8M).jpg  Foto: paul morris oldskool2016
+dol2.jpg  https://commons.wikimedia.org/wiki/File:Alpe_di_Siusi,_Compaccio,_Italy_(Unsplash_dVOBmYX-jfQ).jpg  Foto: Carl Cerstrand cerstrand
+dol3.jpg  https://commons.wikimedia.org/wiki/File:Tre_Cime_di_Lavaredo_view_from_Misurina_(Unsplash).jpg  Foto: Pietro Rampazzo peterampazzo
+dol4.jpg  https://commons.wikimedia.org/wiki/File:Lago_di_Braies_(Unsplash).jpg  Foto: Luca Bravo lucabravo
+dol5.jpg  https://commons.wikimedia.org/wiki/File:Alpe_di_Siusi,_Compaccio,_Italy_(Unsplash_qV2p17GHKbs).jpg  Foto: Pietro De Grandi peter_mc_greats
+dol6.jpg  https://commons.wikimedia.org/wiki/File:Blue_coffee_cup_(Unsplash).jpg  Foto: rawpixel.com rawpixel
+dol7.jpg  https://commons.wikimedia.org/wiki/File:Bicycle_with_a_flower_box_(Unsplash).jpg  Foto: ORNELLA BINNI ornellabinni
+fo1.jpg  https://commons.wikimedia.org/wiki/File:Faroe_Islands_(Unsplash_eRwWGWkh0vU).jpg  Foto: Eric Welch eric_welch
+fo2.jpg  https://commons.wikimedia.org/wiki/File:Faroe_Islands_(Unsplash).jpg  Foto: Michael Dam michaeldam
+fo3.jpg  https://commons.wikimedia.org/wiki/File:Landing_Atlantic_Puffin_(Unsplash).jpg  Foto: Ray Hennessy rayhennessy
+fo4.jpg  https://commons.wikimedia.org/wiki/File:Faroe_Islands_(Unsplash_WbIEX9Hq-EI).jpg  Foto: Mike Kosiakov bldskr
+ice1.jpg  https://commons.wikimedia.org/wiki/File:Rainbow_under_Sk%C3%B3gafoss_waterfall_(Unsplash).jpg  Foto: Jeremy Goldberg jeremy
+ice2.jpg  https://commons.wikimedia.org/wiki/File:Seljavallalaug,_Skogar,_Vik_and_Myrdalsjokull,_Iceland_(Unsplash).jpg  Foto: Jonatan Pie r3dmax
+ice3.jpg  https://commons.wikimedia.org/wiki/File:Hallgrimskirkja,_Reykjav%C3%ADk,_Iceland_(Unsplash).jpg  Foto: Ferdinand Stöhr fellowferdi
+ice4.jpg  https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_-_Mi%C3%B0borg_seen_from_Hallgr%C3%ADmskirkja_-_Tim_Wright_2016_(Unsplash).jpg  Foto: Tim Wright timdwright
+ice5.jpg  https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_Waterfall_(Unsplash).jpg  Foto: Rucksack Magazine rucksackmag
+ice6.jpg  https://commons.wikimedia.org/wiki/File:Seljalandsfoss_Waterfall,_Iceland_(Unsplash_TBoYgfj1JlM).jpg  Foto: Taylor Leopold taylorleopold
+ita1.jpg  https://commons.wikimedia.org/wiki/File:Colosseum_colors_(Unsplash).jpg  Foto: Bence Boros benceboros
+ita2.jpg  https://commons.wikimedia.org/wiki/File:M5_espresso_labs,_Cincinnati,_United_States_(Unsplash).jpg  Foto: Matt Hoffman __matthoffman__
+ita3.jpg  https://commons.wikimedia.org/wiki/File:Piazza_Gae_Aulenti_-_Milan_-_Italy_1_(Unsplash).jpg  Foto: Chris Barbalis cbarbalis
+ita4.jpg  https://commons.wikimedia.org/wiki/File:Roman_Forum,_Roma,_Italy_(Unsplash).jpg  Foto: Jace Grandinetti jacegrandinetti
+kop2.jpg  https://commons.wikimedia.org/wiki/File:Haus_der_Kulturen_der_Welt,_Berlin,_Germany_(Unsplash).jpg  Foto: LoboStudio Hamburg lobostudiohamburg
+kop3.jpg  https://commons.wikimedia.org/wiki/File:Botanical_Garden_and_Botanical_Museum,_Berlin,_Germany_(Unsplash).jpg  Foto: Alisa S. saueralisa
+kru1.jpg  https://commons.wikimedia.org/wiki/File:Silhouette_and_bicycle_by_lake_(Unsplash).jpg  Foto: Paul Hansa bigcookie
+lis1.jpg  https://commons.wikimedia.org/wiki/File:Tram_in_Lisbon_(Unsplash).jpg  Foto: Robert Kalinagil/Gunnarson robgun
+lis1b.jpg  https://commons.wikimedia.org/wiki/File:Tram_in_Lisbon_(Unsplash).jpg  Foto: Robert Kalinagil/Gunnarson robgun
+lis2.jpg  https://commons.wikimedia.org/wiki/File:Boca_do_Inferno,_Lisboa,_Portugal_(Unsplash).jpg  Foto: Bruno Luz brunoluz
+lis3.jpg  https://commons.wikimedia.org/wiki/File:Lisbon,_Portugal_(Unsplash_hq8s4zjhj3I).jpg  Foto: Lili Popper lili_popper
+lis4.jpg  https://commons.wikimedia.org/wiki/File:Casa_da_M%C3%BAsica,_Porto,_Portugal_(Unsplash).jpg  Foto: Rosan Harmens rooszan
+mal3.jpg  https://commons.wikimedia.org/wiki/File:Park_Sanssouci,_Potsdam,_Germany_(Unsplash).jpg  Foto: LoboStudio Hamburg lobostudiohamburg
+mt1.jpg  https://commons.wikimedia.org/wiki/File:Montana,_United_States_(Unsplash_L5ewiAXs0S4).jpg  Foto: Matt Jones mattjonesdp
+mt2.jpg  https://commons.wikimedia.org/wiki/File:Buffalo_on_a_dry_prairie_(Unsplash).jpg  Foto: Cameron Kirby ckirby
+mt3.jpg  https://commons.wikimedia.org/wiki/File:Bison_in_the_winter_(Unsplash).jpg  Foto: Markus Spiske markusspiske
+mt4.jpg  https://commons.wikimedia.org/wiki/File:Starry_sky_over_a_mountain_and_a_lake_(Unsplash).jpg  Foto: Priscilla Du Preez artographybyp
+nam1.jpg  https://commons.wikimedia.org/wiki/File:Namib_Desert,_Namibia_(Unsplash).jpg  Foto: Keith Hardy keithhardy2001
+nam2.jpg  https://commons.wikimedia.org/wiki/File:Longmont_star_trails_(Unsplash).jpg  Foto: Jeremy Thomas jeremythomasphoto
+nam3.jpg  https://commons.wikimedia.org/wiki/File:Deadvlei,_Sossusvlei_(Unsplash).jpg  Foto: Marcelo Novais marnovais
+nam4.jpg  https://commons.wikimedia.org/wiki/File:Goanikontes_Oasis_Rest_Camp,_Namibia_(Unsplash).jpg  Foto: Kayla Gibson kayla_gibson
+naz1.jpg  https://commons.wikimedia.org/wiki/File:Nazar%C3%A9_beach_(Unsplash).jpg  Foto: Samuel Zeller samuelzeller
+naz1b.jpg  https://commons.wikimedia.org/wiki/File:Nazar%C3%A9_beach_(Unsplash).jpg  Foto: Samuel Zeller samuelzeller
+naz1c.jpg  https://commons.wikimedia.org/wiki/File:Nazar%C3%A9_beach_(Unsplash).jpg  Foto: Samuel Zeller samuelzeller
+por1.jpg  https://commons.wikimedia.org/wiki/File:Cais_da_Ribeira,_Porto,_Portugal_(Unsplash).jpg  Foto: Mahkeo mahkeo
+sax3.jpg  https://commons.wikimedia.org/wiki/File:Schloss_Park,_Berlin,_Germany_(Unsplash).jpg  Foto: Artem Sapegin sapegin
+sgp1.jpg  https://commons.wikimedia.org/wiki/File:Marina_Bay_skyline_sunset_(Unsplash).jpg  Foto: Peter Nguyen peterng1618
+sgp2.jpg  https://commons.wikimedia.org/wiki/File:Beans_and_Spices_(Unsplash).jpg  Foto: paul morris oldskool2016
+sgp3.jpg  https://commons.wikimedia.org/wiki/File:Supertree_Grove,_Singapore_(Unsplash_57swGzSBG_Q).jpg  Foto: Annie Spratt anniespratt
+sgp4.jpg  https://commons.wikimedia.org/wiki/File:Cameron_Highlands,_Malaysia_(Unsplash).jpg  Foto: Paul-Vincent Roll paviro
+sgp5.jpg  https://commons.wikimedia.org/wiki/File:Amidst_the_Tea_Gardens_(Unsplash).jpg  Foto: Vivek Kumar kumarvivek0811
+sgp6.jpg  https://commons.wikimedia.org/wiki/File:Ripley%27s_Aquarium_of_Canada,_Toronto,_Canada_(Unsplash).jpg  Foto: Marius Masalar mariusmasalar
+st1.jpg  https://commons.wikimedia.org/wiki/File:Airplane_Window_(Unsplash).jpg  Foto: Bambi Corro bambicorro
+st2.jpg  https://commons.wikimedia.org/wiki/File:Moon_over_Vitoria_(Unsplash).jpg  Foto: Marcus Dall Col marcusdallcol
+st3.jpg  https://commons.wikimedia.org/wiki/File:Jack_Russell_puppy_(Unsplash).jpg  Foto: Margo Brodowicz margobr
+st4.jpg  https://commons.wikimedia.org/wiki/File:Bee_on_a_sunflower_(Unsplash).jpg  Foto: Jenni Peterson jennipeterson
+sw1.jpg  https://commons.wikimedia.org/wiki/File:Fern_Leaves_(Unsplash).jpg  Foto: Becky Phan beckyphan
+sw2.jpg  https://commons.wikimedia.org/wiki/File:Cat_napping_by_the_window_(Unsplash).jpg  Foto: Yanko Peyankov peyankov
+sw3.jpg  https://commons.wikimedia.org/wiki/File:A_black_forest_walk_(Unsplash).jpg  Foto: Nicolas Picard artnok
+sw4.jpg  https://commons.wikimedia.org/wiki/File:Forget-me-not_(Unsplash).jpg  Foto: Noah Silliman noahsilliman
+tex1.jpg  https://commons.wikimedia.org/wiki/File:Ameland,_Netherlands_(Unsplash).jpg  Foto: Stephan Wieser kamuffelstef
+tex1b.jpg  https://commons.wikimedia.org/wiki/File:Ameland,_Netherlands_(Unsplash).jpg  Foto: Stephan Wieser kamuffelstef
+tex2.jpg  https://commons.wikimedia.org/wiki/File:Cloudy_sunset_over_the_sand_dunes_(Unsplash).jpg  Foto: Petr Vyšohlíd pvysohlid
+tex3.jpg  https://commons.wikimedia.org/wiki/File:Zandvoort_aan_Zee,_Zandvoort_(Unsplash).jpg  Foto: Kira Laktionov kiralaktionov
+tex4.jpg  https://commons.wikimedia.org/wiki/File:Long_Jetty,_Australia_(Unsplash_A0P3qTZcjJw).jpg  Foto: Brandon Matich bmatich
+tex5.jpg  https://commons.wikimedia.org/wiki/File:Peggy%27s_Cove_Lighthouse_(Unsplash).jpg  Foto: Tim Foster timberfoster
+tex6.jpg  https://commons.wikimedia.org/wiki/File:Sheep_grazing_(Unsplash).jpg  Foto: Martin Bisof mbisof
+usa1.jpg  https://commons.wikimedia.org/wiki/File:Yosemite_Valley,_United_States_(Unsplash_8BFWBUkSqQo).jpg  Foto: Rodrigo Soares rodi01
+usa2.jpg  https://commons.wikimedia.org/wiki/File:Half_Dome_Sunset_(Unsplash).jpg  Foto: John Gibbons johngibbons
+usa3.jpg  https://commons.wikimedia.org/wiki/File:Grand_Canyon_Village,_United_States_(Unsplash_-BKkI_hy9PQ).jpg  Foto: Francisco morais morais
+usa4.jpg  https://commons.wikimedia.org/wiki/File:Antelope_Canyon,_United_States_(Unsplash).jpg  Foto: Justin Luebke jluebke
+usa5.jpg  https://commons.wikimedia.org/wiki/File:Oljato-Monument_Valley,_United_States_(Unsplash_R9S19dOFlcs).jpg  Foto: Dawn Armfield darmfield
+usa6.jpg  https://commons.wikimedia.org/wiki/File:Colorado,_United_States_(Unsplash_okguyPFTmiM).jpg  Foto: Nathan Anderson nathananderson
+usa7.jpg  https://commons.wikimedia.org/wiki/File:Autumn_Colorado_valley_(Unsplash).jpg  Foto: Robbie De Vries 35mmrob

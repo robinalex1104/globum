@@ -11,8 +11,11 @@ let sbSess=(()=>{try{return JSON.parse(localStorage.getItem(SBKEY)||'null')}catc
 function sbKeep(s){sbSess=s?{at:s.access_token,rt:s.refresh_token,exp:Date.now()+(s.expires_in||3600)*1000,uid:s.user?.id||sbSess?.uid}:null;if(fremdTab())return;s?localStorage.setItem(SBKEY,JSON.stringify(sbSess)):localStorage.removeItem(SBKEY)}
 
 async function sbAuth(path,body){if(AUSFALL)return{ok:false,status:0};
+  // Sprache der E-Mails: Der Server liest sie am Konto ab (en = '1' oder leer)
+  const en=SPRACHE==='en';if(en&&(path==='signup'||path==='otp'))body={...body,data:{...body?.data,en:'1'}};
   try{const r=await fetch(SUPA.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SUPA.key,'content-type':'application/json',...(sbSess&&path.startsWith('logout')?{authorization:'Bearer '+sbSess.at}:{})},body:JSON.stringify(body||{})});
-    const j=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,...j}}catch(e){return{ok:false,status:0}}}
+    const j=await r.json().catch(()=>({}));if(j.access_token&&j.user&&!!j.user.user_metadata?.en!==en)await fetch(SUPA.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPA.key,'content-type':'application/json',authorization:'Bearer '+j.access_token},body:JSON.stringify({data:{en:en?'1':''}})}).catch(()=>{});
+    return{ok:r.ok,status:r.status,...j}}catch(e){return{ok:false,status:0}}}
 // Gültiger Zugangsschlüssel, bei Bedarf erneuert (er läuft nach einer Stunde ab)
 let sbNeu=null;
 async function sbToken(){if(!sbSess)return null;if(Date.now()<sbSess.exp-60000)return sbSess.at;

@@ -10220,370 +10220,6 @@ Igreja de São Roque||38.7136|-9.1435|PT|sacred|Lissabon|8997
 Church of Domine Quo Vadis||41.8665|12.5037|IT|sacred|Rom|8998
 Christ Church, Windhoek||-22.5678|17.0872|NA|sacred|Windhoek|8999
 Clérigos Church||41.1459|-8.614|PT|sacred|Porto|9000
-Stadio Marc'Antonio Bentegodi|AC Chievo Verona|45.4354|10.9686|IT|stadium|Verona|9000
-Generali Arena|AC Sparta Praha|50.0997|14.4161|CZ|stadium|Prag|9000
-Stadio Artemio Franchi|ACF Fiorentina|43.7808|11.2823|IT|stadium|Florenz|9000
-AEL FC Arena|AE Larisa|39.6156|22.3995|GR|stadium|Lárisa|9000
-Tsirion Stadium|AEL Limassol|34.7009|33.023|CY|stadium|Limassol|9000
-Friends Arena|AIK Solna|59.3725|18.0|SE|stadium|Stockholm|9000
-Stade de l'Abbé-Deschamps|AJ Auxerre|47.7868|3.5887|FR|stadium|Auxerre|9000
-GSP Stadium|APOEL Nikosia|35.1145|33.3629|CY|stadium|Nicosia|9000
-Stade Louis II|AS Monaco|43.7278|7.4156|FR|stadium|Nice|9000
-Stade Geoffroy-Guichard|AS Saint-Etienne|45.4608|4.39|FR|stadium|Saint-Étienne|9000
-Štadión na Sihoti|AS Trencin|48.8986|18.0447|SK|stadium|Trenčín|9000
-AFAS Stadion|AZ Alkmaar|52.6125|4.7417|NL|stadium|Alkmaar|9000
-Bundesstadion Südstadt|Admira Wien|48.0976|16.3109|AT|stadium|Wien|9000
-Aktobe Central Stadium|Aktobe|50.2914|57.1603|KZ|stadium|Aktobe|9000
-Republican Spartak Stadium|Alania Vladikavkaz|43.0231|44.695|RU|stadium|Vladikavkaz|9000
-Antonis Papadopoulos Stadium|Anorthosis Famagusta|34.9374|33.6209|CY|stadium|Larnaca|9000
-Stadionul Nicolae Dobrin|Arges Pitesti|44.8467|24.8664|RO|stadium|Piteşti|9000
-Astana Arena|Astana|51.1081|71.4017|KZ|stadium|Nur-Sultan|9000
-Villa Park|Aston Villa|52.5092|-1.8847|GB|stadium|Birmingham|9000
-Athlone Town Stadium|Athlone Town|53.4276|-7.9191|IE|stadium|Athlone|9000
-Vicente Calderón Stadium|Atletico Madrid|40.4017|-3.7206|ES|stadium|Madrid|9000
-Kopparvallen|Atvidabergs FF|58.1946|15.9958|SE|stadium|Åtvidaberg|9000
-Generali Arena|Austria Wien|48.1623|16.3867|AT|stadium|Wien|9000
-Borisov Arena|BATE Borisov|54.1931|28.4753|BY|stadium|Barysaw|9000
-Sportforum Hohenschönhausen|BFC Dynamo|52.54|13.4764|DE|stadium|Berlin|9000
-Stade de Suisse|BSC Young Boys|46.9628|7.465|CH|stadium|Bern|9000
-Alfred-Kunze-Sportpark|BSG Chemie Leipzig|51.3581|12.3078|DE|stadium|Leipzig|9000
-Tofiq Bahramov Stadium|Baku|40.3973|49.8524|AZ|stadium|Baku|9000
-Banants Stadium|Banants|40.1714|44.4499|AM|stadium|Yerevan|9000
-Bazaly|Banik Ostrava|49.8451|18.2994|CZ|stadium|Ostrava|9000
-Jenner Park Stadium|Barry Town|51.4108|-3.2653|GB|stadium|Cardiff|9000
-Teddy Stadium|Beitar Jerusalem|31.7512|35.1906|IL|stadium|Jerusalem|9000
-Vodafone Arena|Besiktas|41.0392|28.9947|TR|stadium|Istanbul|9000
-Leigh Sports Village|Blackburn Rovers|53.491|-2.529|GB|stadium|Leigh|9000
-Estádio do Bessa|Boavista|41.1622|-8.6428|PT|stadium|Porto|9000
-Dalymount Park|Bohemians|53.3617|-6.275|IE|stadium|Dublin|9000
-Stadion Evžena Rošického|Bohemians EKD Praha|50.0804|14.3837|CZ|stadium|Prag|9000
-Stadio Renato Dall'Ara|Bologna|44.4922|11.3097|IT|stadium|Bologna|9000
-Gradski stadion|Borac Banja Luka|44.7761|17.1996|BA|stadium|Banja Luka|9000
-Kópavogsvöllur|Breidablik|64.1042|-21.8967|IS|stadium|Reykjavík|9000
-Brøndby Stadium|Brondby IF|55.6489|12.4184|DK|stadium|Kopenhagen|9000
-Bozsik Stadion|Budapest Honved SE|47.4425|19.1551|HU|stadium|Budapest|9000
-Podgorica City Stadium|Buducnost|42.4447|19.2644|ME|stadium|Podgorica|9000
-Turf Moor|Burnley|53.7891|-2.2302|GB|stadium|Burnley|9000
-Bursa Atatürk Stadium|Bursaspor|40.1922|29.0483|TR|stadium|Bursa|9000
-National Arena|CCA Bucuresti|44.4372|26.1525|RO|stadium|Bucharest|9000
-Stadionul Dr. Constantin Rădulescu|CFR Cluj|46.7797|23.5772|RO|stadium|Cluj-Napoca|9000
-Arena CSKA|CSKA Moskva|55.7914|37.5161|RU|stadium|Moskau|9000
-Balgarska Armia Stadium|CSKA Sofia|42.6843|23.3398|BG|stadium|Sofia|9000
-Stadio Is Arenas|Cagliari Calcio|39.2308|9.1819|IT|stadium|Cagliari|9000
-Balaídos|Celta Vigo|42.2119|-8.7403|ES|stadium|Vigo|9000
-Solitude|Cliftonville|54.6195|-5.9473|GB|stadium|Belfast|9000
-Jan Breydel Stadium|Club Brugge|51.1933|3.1813|BE|stadium|Brugge|9000
-The Showgrounds|Coleraine|55.1328|-6.6603|GB|stadium|Coleraine|9000
-Turners Cross|Cork Celtic|51.8855|-8.4678|IE|stadium|Cork|9000
-Seaview|Crusaders|54.6243|-5.9219|GB|stadium|Belfast|9000
-Red Star Stadium|Crvena Zvezda|44.7832|20.4649|RS|stadium|Belgrade|9000
-Cwmbran Stadium|Cwmbran Town|51.6428|-3.02|GB|stadium|Newport|9000
-Stadion Galgenwaard|DOS Utrecht|52.0783|5.1458|NL|stadium|Utrecht|9000
-Všesportovní stadion|DSO Spartak Hradec Kralove|50.2061|15.8453|CZ|stadium|Hradec Králové|9000
-Sportpark Sloten|DWS Amsterdam|52.3389|4.8072|NL|stadium|Amsterdam|9000
-Stadion Oláh Gábor Út|Debreceni VSC|47.5496|21.6389|HU|stadium|Debrecen|9000
-Estadio Municipal de Riazor|Deportivo La Coruna|43.3687|-8.4174|ES|stadium|A Coruña|9000
-Pride Park Stadium|Derby County|52.915|-1.4472|GB|stadium|Derby|9000
-Brandywell Stadium|Derry City|54.9906|-7.336|GB|stadium|Londonderry County Borough|9000
-Tengiz Burjanadze Stadium|Dila Gori|41.983|44.1038|GE|stadium|Gori|9000
-Stadionul Dinamo|Dinamo Bucuresti|44.4551|26.1024|RO|stadium|Bucharest|9000
-Dinamo-Yuni Stadium|Dinamo Minsk|53.9044|27.4166|BY|stadium|Minsk|9000
-Arena Khimki|Dinamo Moskva|55.8853|37.4542|RU|stadium|Moskau|9000
-Dinamo Arena|Dinamo Tbilisi|41.723|44.7897|GE|stadium|Tbilisi|9000
-Qemal Stafa Stadium|Dinamo Tirana|41.3183|19.8241|AL|stadium|Tirana|9000
-Stadion Maksimir|Dinamo Zagreb|45.8189|16.0181|HR|stadium|Zagreb|9000
-Stockholm Olympic Stadium|Djurgardens IF|59.3453|18.0789|SE|stadium|Stockholm|9000
-Spartak Stadium|Dnepr Mogilev|53.9053|30.3406|BY|stadium|Mahilyow|9000
-Hunky Dorys Park|Drogheda United|53.7233|-6.3572|IE|stadium|Drogheda|9000
-Stadion Juliska|Dukla Praha|50.1114|14.3875|CZ|stadium|Prag|9000
-Oriel Park|Dundalk|53.9989|-6.4169|IE|stadium|Dundalk|9000
-Dens Park|Dundee|56.4753|-2.9732|GB|stadium|Dundee|9000
-GSZ Stadium|EPA Larnaca|34.9256|33.5997|CY|stadium|Larnaca|9000
-Eintracht-Stadion|Eintracht Braunschweig|52.29|10.5214|DE|stadium|Braunschweig|9000
-Borås Arena|Elfsborg|57.7346|12.9343|SE|stadium|Borås|9000
-Blue Water Arena|Esbjerg fB|55.4819|8.4394|DK|stadium|Esbjerg|9000
-Ivaylo Stadium|Etar Tarnovo|43.0772|25.6206|BG|stadium|Veliko Tŭrnovo|9000
-Goodison Park|Everton|53.4389|-2.9664|GB|stadium|Liverpool|9000
-Stade Jos Nosbaum|F91 Dudelange|49.4722|6.0847|LU|stadium|Dudelange|9000
-Darius and Girėnas Stadium|FBK Kaunas|54.8972|23.9369|LT|stadium|Kaunas|9000
-Stadion Brügglifeld|FC Aarau|47.3833|8.06|CH|stadium|Aarau|9000
-Ernst-Abbe-Sportfeld|FC Carl Zeiss Jena|50.9158|11.5828|DE|stadium|Jena|9000
-Pori Stadium|FC Jazz|61.4767|21.7744|FI|stadium|Pori|9000
-Lahden kisapuisto|FC Kuusysi|60.9864|25.6503|FI|stadium|Lahti|9000
-Centre Sportif de la Charrière|FC La Chaux-de-Fonds|47.1114|6.8361|CH|stadium|La Chaux-de-Fonds|9000
-Swissporarena|FC Luzern|47.0333|8.3052|CH|stadium|Luzern|9000
-Kadriorg Stadium|FC Norma Tallinn|59.4345|24.7834|EE|stadium|Tallinn|9000
-Stadionul Dan Păltinişanu|FC Politehnica Timisoara|45.7406|21.2442|RO|stadium|Timişoara|9000
-Lahti Stadium|FC Reipas Lahti|60.9831|25.6342|FI|stadium|Lahti|9000
-Estadi Comunal d'Aixovall|FC Santa Coloma|42.4764|1.4877|AD|stadium|Sant Julià de Lòria|9000
-Stadionul Ion Oblemenco|FC Universitatea Craiova|44.3139|23.7842|RO|stadium|Craiova|9000
-Hrazdan Stadium|FC Yerevan|40.1803|44.4944|AM|stadium|Yerevan|9000
-Aukštaitija Stadium|FK Ekranas|55.7392|24.3594|LT|stadium|Panevėžys|9000
-Štadión Pasienky|FK Inter Bratislava|48.1661|17.1411|SK|stadium|Bratislava|9000
-Vrapčići Stadium|FK Leotar|43.3784|17.8544|BA|stadium|Mostar|9000
-Stadion Lugovi|FK Mogren|42.2863|18.8507|ME|stadium|Budva|9000
-FK Obilić Stadium|FK Obilic|44.7916|20.4946|RS|stadium|Belgrade|9000
-Selman Stërmasi Stadium|FK Partizani Tirana|41.319|19.8114|AL|stadium|Tirana|9000
-Gradski stadion|FK Rudar Pljevlja|43.3623|19.3622|ME|stadium|Pljevlja|9000
-Asim Ferhatović Hase Stadium|FK Sarajevo|43.8739|18.4086|BA|stadium|Sarajevo|9000
-Loro Boriçi Stadium|FK Vllaznia|42.07|19.5066|AL|stadium|Shkodër|9000
-LFF Stadium|FK Zalgiris Vilnius|54.6686|25.2944|LT|stadium|Vilnius|9000
-Fenerbahce Sukru Saracoglu Stadium|Fenerbahce|40.9878|29.0367|TR|stadium|Istanbul|9000
-Stadion Albert Flórián|Ferencvaros|47.4753|19.0961|HU|stadium|Budapest|9000
-A. Le Coq Arena|Flora Tallinn|59.4213|24.7321|EE|stadium|Tallinn|9000
-KR-völlur|Fram Reykjavik|64.1457|-21.9677|IS|stadium|Reykjavík|9000
-Türk Telekom Arena|Galatasaray|41.1029|28.9904|TR|stadium|Istanbul|9000
-Jules Ottenstadion|Gent|51.0314|3.7661|BE|stadium|Gent|9000
-Stade Bordeaux-Atlantique|Girondins Bordeaux|44.8969|-0.5633|FR|stadium|Bordeaux|9000
-Mourneview Park|Glenavon FC|54.4539|-6.3364|GB|stadium|Craigavon|9000
-The Oval|Glentoran|54.603|-5.8913|GB|stadium|Belfast|9000
-Central Stadium|Gomel|52.4367|31.0121|BY|stadium|Homyel'|9000
-Ernest Pohl Stadium|Gornik Zabrze|50.2963|18.7686|PL|stadium|Zabrze|9000
-UPC-Arena|Grazer AK|47.0461|15.4544|AT|stadium|Graz|9000
-Op Flohr Stadion|Grevenmacher|49.6869|6.4485|LU|stadium|Grevenmacher|9000
-ETO Park|Gyori ETO|47.6958|17.6638|HU|stadium|Győr|9000
-SEAS-NVE Park|HB Koge|55.4136|12.1342|DK|stadium|Kopenhagen|9000
-Stadion Radnik|HNK Gorica|45.724|16.0732|HR|stadium|Zagreb|9000
-Stadion Kantrida|HNK Rijeka|45.3392|14.381|HR|stadium|Rijeka|9000
-Stadion pod Bijelim Brijegom|HSK Zrinjski Mostar|43.3456|17.7953|BA|stadium|Mostar|9000
-Stadion Poljud|Hajduk Split|43.5194|16.4317|HR|stadium|Split|9000
-Örjans Vall|Halmstads BK|56.6842|12.8664|SE|stadium|Halmstad|9000
-Tele2 Arena|Hammarby|59.2914|18.0853|SE|stadium|Stockholm|9000
-Victor Tedesco Stadium|Hamrun Spartans|35.8873|14.4925|MT|stadium|Qormi|9000
-Kiryat Eliezer Stadium|Hapoel Haifa|32.8273|34.9813|IL|stadium|Haifa|9000
-Kiryat Shmona Municipal Stadium|Hapoel Ironi Kiryat Shmona|33.2079|35.5756|IL|stadium|Qiryat Shemona|9000
-Bloomfield Stadium|Hapoel Tel Aviv|32.0517|34.7616|IL|stadium|Tel Aviv|9000
-Tynecastle Stadium|Heart of Midlothian|55.9392|-3.2322|GB|stadium|Edinburgh|9000
-Olympia|Helsingborgs IF|56.0494|12.7069|SE|stadium|Helsingborg|9000
-Easter Road|Hibernian FC|55.9617|-3.1656|GB|stadium|Edinburgh|9000
-Hibernians Ground|Hibernians|35.8803|14.5128|MT|stadium|Fgura|9000
-Hvidovre Stadion|Hvidovre IF|55.6319|12.4829|DK|stadium|Kopenhagen|9000
-Hásteinsvöllur|IB Vestmannaeyja|63.4394|-20.2879|IS|stadium|Vestmannaeyjar|9000
-Gamla Ullevi|IFK Goteborg|57.7061|11.9806|SE|stadium|Göteborg|9000
-Malmö stadion|IFK Malmo|55.5861|12.9892|SE|stadium|Malmö|9000
-Idrottsparken|IFK Norrkoping|58.5842|16.1731|SE|stadium|Norrköping|9000
-Tampere Stadium|Ilves Tampere|61.4925|23.7642|FI|stadium|Tampere|9000
-Shafa Stadium|Inter Baku PIK|40.411|49.8977|AZ|stadium|Baku|9000
-Veritas Stadion|Inter Turku|60.4428|22.2917|FI|stadium|Turku|9000
-Portman Road|Ipswich Town|52.0551|1.1448|GB|stadium|Ipswich|9000
-Pavlodar Central Stadium|Irtysh Pavlodar|52.2764|76.9497|KZ|stadium|Pavlodar|9000
-Cristal Arena|KRC Genk|51.005|5.5333|BE|stadium|Genk|9000
-Ruzhdi Bizhuta Stadium|KS Elbasani|41.1159|20.092|AL|stadium|Elbasan|9000
-Freethiel Stadion|KSK Beveren|51.2141|4.2439|BE|stadium|Antwerpen|9000
-Argosstadion Achter de Kazerne|KV Mechelen|51.0372|4.4864|BE|stadium|Brüssel|9000
-Almaty Central Stadium|Kairat|43.2383|76.9244|KZ|stadium|Almaty|9000
-Lankaran City Stadium|Khazar Lankaran|38.7472|48.8571|AZ|stadium|Lankaran|9000
-Rugby Park|Kilmarnock|55.6042|-4.5081|GB|stadium|Kilmarnock|9000
-Bonifika Stadium|Koper|45.5424|13.7305|SI|stadium|Koper|9000
-Lokomotíva Stadium|Kosice|48.7408|21.2445|SK|stadium|Košice|9000
-Kuopio Football Stadium|Kuopion PS|62.8844|27.6708|FI|stadium|Kuopio|9000
-Stade Olympique de la Pontaise|Lausanne Sports|46.534|6.625|CH|stadium|Lausanne|9000
-Stadion Miejski|Lech Poznan|52.3972|16.8581|PL|stadium|Poznań|9000
-Elland Road|Leeds United|53.7778|-1.5722|GB|stadium|Leeds|9000
-Polish Army Stadium|Legia Warsaw|52.2205|21.0406|PL|stadium|Warschau|9000
-Georgi Asparuhov Stadium|Levski Sofia|42.7055|23.3632|BG|stadium|Sofia|9000
-Herman Vanderpoortenstadion|Lierse|51.1442|4.5736|BE|stadium|Antwerpen|9000
-Stade Pierre-Mauroy|Lille OSC|50.6119|3.1306|FR|stadium|Lille|9000
-Thomond Park|Limerick FC|52.6742|-8.6425|IE|stadium|Luimneach|9000
-Victoria Stadium|Lincoln Red Imps|36.1494|-5.3503|ES|stadium|La Línea de la Concepción|9000
-Windsor Park|Linfield|54.5825|-5.955|GB|stadium|Belfast|9000
-New Grosvenor Stadium|Lisburn Distillery|54.5359|-6.0037|GB|stadium|Belfast|9000
-Stebonheath Park|Llanelli|51.6839|-4.1476|GB|stadium|Llanelli|9000
-Lokomotiv Stadium|Lokomotiv Moskva|55.8036|37.7412|RU|stadium|Moskau|9000
-Lokomotiv Stadium|Lokomotiv Sofia|42.7376|23.3148|BG|stadium|Sofia|9000
-Cornaredo Stadium|Lugano|46.0236|8.9617|CH|stadium|Lugano|9000
-Lyngby Stadion|Lyngby BK|55.7811|12.5058|DK|stadium|Kopenhagen|9000
-Štadión MFK Ružomberok|MFK Ruzomberok|49.0825|19.2839|SK|stadium|Ružomberok|9000
-Štadión pod Dubňom|MSK Zilina|49.2292|18.7447|SK|stadium|Žilina|9000
-Saviniemi|MYPA|60.7728|26.7903|FI|stadium|Kouvola|9000
-MDCC-Arena|Magdeburg|52.1256|11.6708|DE|stadium|Magdeburg|9000
-La Rosaleda Stadium|Malaga CF|36.7341|-4.4264|ES|stadium|Málaga|9000
-Marsaxlokk Ground|Marsaxlokk|35.8417|14.5447|MT|stadium|Żejtun|9000
-Poladi Stadium|Metalurgi Rustavi|41.541|45.0069|GE|stadium|Tbilisi|9000
-Stade Saint-Symphorien|Metz|49.1098|6.1595|FR|stadium|Metz|9000
-MCH Arena|Midtjylland|56.1167|8.9517|DK|stadium|Herning|9000
-Městský stadion|Mlada Boleslav|50.4271|14.9148|CZ|stadium|Mladá Boleslav|9000
-Fir Park|Motherwell|55.7799|-3.9801|GB|stadium|Glasgow|9000
-Domžale Sports Park|NK Domzale|46.137|14.6023|SI|stadium|Ljubljana|9000
-Ljudski vrt|NK Maribor|46.5625|15.6406|SI|stadium|Maribor|9000
-Stadion Kranjčevićeva|NK Zagreb|45.8047|15.9608|HR|stadium|Zagreb|9000
-Stade de la Beaujoire|Nantes|47.2556|-1.5253|FR|stadium|Nantes|9000
-Eighth Kilometer District Stadium|Neftchi PFC Baku|40.4002|49.944|AZ|stadium|Baku|9000
-Stade de la Maladière|Neuchatel Xamax FC|46.9952|6.944|CH|stadium|Neuchâtel|9000
-St James' Park|Newcastle United|54.9756|-1.6217|GB|stadium|Newcastle upon Tyne|9000
-Farum Park|Nordsjaelland|55.8158|12.3533|DK|stadium|Kopenhagen|9000
-City Ground|Nottingham Forest|52.94|-1.1328|GB|stadium|Nottingham|9000
-Allianz Riviera|OGC Nice|43.7069|7.1944|FR|stadium|Nice|9000
-Raatti Stadium|OPS Oulu|65.0197|25.4658|FI|stadium|Oulu|9000
-EWII Park|Odense BK|55.3978|10.3501|DK|stadium|Odense|9000
-Stožice Stadium|Olimpija Ljubljana|46.0811|14.5214|SI|stadium|Ljubljana|9000
-Karaiskakis Stadium|Olympiacos|37.9462|23.6645|GR|stadium|Athen|9000
-El Sadar Stadium|Osasuna|42.7967|-1.6369|ES|stadium|Pamplona|9000
-Myresjöhus Arena|Osters IF|56.8797|14.7764|SE|stadium|Växjö|9000
-Stadionul Oțelul|Otelul Galati|45.4302|28.0224|RO|stadium|Galaţi|9000
-Toumba Stadium|PAOK|40.6138|22.9724|GR|stadium|Thessaloníki|9000
-Beroe Stadium|PFC Beroe|42.4328|25.6153|BG|stadium|Stara Zagora|9000
-Lovech Stadium|PFC Litex Lovech|43.1426|24.7249|BG|stadium|Lovech|9000
-Lokomotiv Stadium|PFC Lokomotiv Plovdiv|42.1339|24.7717|BG|stadium|Plovdiv|9000
-Ludogorets Arena|PFC Ludogorets Razgrad|43.5336|26.5275|BG|stadium|Razgrad|9000
-Ovcha Kupel Stadium|PFC Slavia Sofia|42.6754|23.272|BG|stadium|Sofia|9000
-Estádio da Mata Real|Pacos de Ferreira|41.2714|-8.3856|PT|stadium|Paços de Ferreira|9000
-Apostolos Nikolaidis Stadium|Panathinaikos|37.9872|23.7542|GR|stadium|Athen|9000
-Partizan Stadium|Partizan Belgrade|44.7886|20.4592|RS|stadium|Belgrade|9000
-Stadionul Ilie Oană|Petrolul Ploiesti|44.9403|26.0333|RO|stadium|Ploieşti|9000
-Stadium FC Petržalka 1898|Petrzalka Akademia|48.1333|17.1167|SK|stadium|Bratislava|9000
-Stadion Edwarda Szymkowiaka|Polonia Bytom|50.3576|18.8987|PL|stadium|Bytom|9000
-Stadion Polonii Warszawa|Polonia Warszawa|52.2555|21.0013|PL|stadium|Warschau|9000
-Shamrock Park|Portadown|54.4131|-6.4578|GB|stadium|Portadown|9000
-Republican Stadium|Pyunik|40.1719|44.5258|AM|stadium|Yerevan|9000
-Guzanli Olympic Complex Stadium|Qarabag FK|40.1567|47.1703|AZ|stadium|Barda|9000
-Stade Félix-Bollaert|RC Lens|50.4328|2.8147|FR|stadium|Lens|9000
-Stade de la Meinau|RC Strasbourg|48.5601|7.755|FR|stadium|Strasbourg|9000
-Iberostar Stadium|RCD Mallorca|39.59|2.63|ES|stadium|Palma|9000
-Constant Vanden Stock Stadium|RSC Anderlecht|50.8342|4.2983|BE|stadium|Brüssel|9000
-Rabat Ajax Football Ground|Rabat Ajax|35.8928|14.4014|MT|stadium|Mosta|9000
-Stadionul Giulești-Valentin Stănescu|Rapid Bucuresti|44.4559|26.0568|RO|stadium|Bucharest|9000
-Estadio Benito Villamarín|Real Betis|37.3564|-5.9816|ES|stadium|Sevilla|9000
-Anoeta Stadium|Real Sociedad|43.3014|-1.9736|ES|stadium|Errenteria|9000
-Belle Vue|Rhyl|53.3189|-3.4761|GB|stadium|Rhyl|9000
-Stadion Essen|Rot-Weiss Essen|51.4867|6.9764|DE|stadium|Essen|9000
-Central Stadium|Rubin Kazan|55.7969|49.0989|RU|stadium|Kazan|9000
-Stadion Ruchu|Ruch Chorzow|50.2822|18.9442|PL|stadium|Katowice|9000
-Linzer Stadion|SK VOEST Linz|48.2933|14.2764|AT|stadium|Linz|9000
-Tivoli-Neu|SSW Innsbruck|47.256|11.4108|AT|stadium|Innsbruck|9000
-Ludwigsparkstadion|Saarbrucken|49.2475|6.9842|DE|stadium|Saarbrücken|9000
-Stadio Luigi Ferraris|Sampdoria|44.4164|8.9524|IT|stadium|Genoa|9000
-Stade de Genève|Servette Geneve|46.1778|6.1275|CH|stadium|Genève|9000
-Estadio Ramón Sánchez Pizjuán|Sevilla|37.3839|-5.9705|ES|stadium|Sevilla|9000
-Shakhtyor Stadium|Shakhter Karagandy|49.8186|73.0751|KZ|stadium|Karagandy|9000
-Tallaght Stadium|Shamrock Rovers|53.2835|-6.3737|IE|stadium|Dublin|9000
-Tolka Park|Shelbourne|53.3675|-6.252|IE|stadium|Dublin|9000
-Gyumri City Stadium|Shirak|40.7858|43.8333|AM|stadium|Gyumri|9000
-Silkeborg Stadion|Silkeborg IF|56.1578|9.5531|DK|stadium|Silkeborg|9000
-Stade Tourbillon|Sion|46.2333|7.3764|CH|stadium|Sitten|9000
-Tamaz Stephania Stadium|Sioni Bolnisi|41.448|44.5352|GE|stadium|Tbilisi|9000
-Sivas 4 Eylül Stadium|Sivasspor|39.741|37.0033|TR|stadium|Sivas|9000
-Skënderbeu Stadium|Skenderbeu Korce|40.6258|20.7828|AL|stadium|Korçë|9000
-Skonto Stadium|Skonto|56.9614|24.1164|LV|stadium|Riga|9000
-Stadion Miejski|Slask Wroclaw|51.1418|16.9441|PL|stadium|Wrocław|9000
-Eden Arena|Slavia Praha|50.0669|14.4714|CZ|stadium|Prag|9000
-Ta' Qali National Stadium|Sliema Wanderers|35.8949|14.4154|MT|stadium|Mosta|9000
-Showgrounds|Sligo Rovers|54.27|-8.4872|IE|stadium|Sligo|9000
-Stadion u Nisy|Slovan Liberec|50.7762|15.05|CZ|stadium|Liberec|9000
-Sparta Stadion Het Kasteel|Sparta Rotterdam|51.9194|4.4333|NL|stadium|Rotterdam|9000
-Otkrytie Arena|Spartak Moskva|55.8175|37.4356|RU|stadium|Moskau|9000
-Todor Diev Stadium|Spartak Plovdiv|42.1317|24.7436|BG|stadium|Plovdiv|9000
-Štadión Antona Malatinského|Spartak TAZ Trnava|48.3733|17.5917|SK|stadium|Trnava|9000
-Estádio Municipal de Braga|Sporting Braga|41.5624|-8.4308|PT|stadium|Braga|9000
-Richmond Park|St Patrick's Athletic|53.3409|-6.3166|IE|stadium|Dublin|9000
-Kybunpark|St. Gallen|47.4083|9.3064|CH|stadium|Sankt Gallen|9000
-Stade Auguste Delaune|Stade Reims|49.2467|4.025|FR|stadium|Reims|9000
-Stadion Stali Mielec|Stal Mielec|50.2986|21.4358|PL|stadium|Mielec|9000
-Stade Maurice Dufrasne|Standard Liege|50.6099|5.5433|BE|stadium|Liège|9000
-Gradski stadion|Sutjeska Niksic|42.7849|18.9537|ME|stadium|Nikšić|9000
-Městský stadion|TJ Vitkovice|49.8041|18.2548|CZ|stadium|Ostrava|9000
-Na Stínadlech|Teplice|50.6401|13.8179|CZ|stadium|Teplice|9000
-Arena Thun|Thun|46.7448|7.6061|CH|stadium|Thun|9000
-Kostanay Central Stadium|Tobol|53.226|63.6366|KZ|stadium|Kostanay|9000
-Ramaz Shengelia Stadium|Torpedo Kutaisi|42.2551|42.6831|GE|stadium|Kutaisi|9000
-Eduard Streltsov Stadium|Torpedo Moskva|55.7164|37.6564|RU|stadium|Moskau|9000
-Stadium Municipal|Toulouse|43.5833|1.4341|FR|stadium|Toulouse|9000
-Hüseyin Avni Aker Stadium|Trabzonspor|41.0037|39.7053|TR|stadium|Trabzon|9000
-De Grolsch Veste|Twente|52.2367|6.8375|NL|stadium|Enschede|9000
-Sportpark De Planeet|Twente|52.7323|6.9911|NL|stadium|Klazienaveen|9000
-Stadionul Francisc von Neumann|UT Arad|46.1925|21.3114|RO|stadium|Arad|9000
-Ferenc Szusza Stadium|Ujpesti Dozsa SC|47.5749|19.0846|HU|stadium|Budapest|9000
-Stadionul Tineretului|Unirea Urziceni|44.7126|26.656|RO|stadium|Urziceni|9000
-Stadionul Municipal|Vaslui|46.6335|27.7333|RO|stadium|Vaslui|9000
-Vejle Stadion|Vejle BK|55.7138|9.5572|DK|stadium|Vejle|9000
-Sóstói Stadion|Videoton|47.1738|18.4154|HU|stadium|Székesfehérvár|9000
-Doosan Arena|Viktoria Plzen|49.75|13.3856|CZ|stadium|Pilsen|9000
-Estadio El Madrigal|Villarreal|39.9442|-0.1036|ES|stadium|Castelló de la Plana|9000
-Karađorđe Stadium|Vojvodina|45.2467|19.8422|RS|stadium|Novi Sad|9000
-Mtskheta Park|WIT Georgia|41.8473|44.7215|GE|stadium|Tbilisi|9000
-Waterford Regional Sports Centre|Waterford AFC|52.2447|-7.1328|IE|stadium|Waterford|9000
-Stadion Widzewa|Widzew Lodz|51.765|19.5117|PL|stadium|Łódź|9000
-Sportklub Stadium|Wiener Sport-Club|48.226|16.3109|AT|stadium|Wien|9000
-Koning Willem II Stadion|Willem II|51.5428|5.0669|NL|stadium|Tilburg|9000
-Stadion Miejski in Kraków|Wisla Krakow|50.0636|19.9119|PL|stadium|Kraków|9000
-Molineux Stadium|Wolverhampton Wanderers|52.5903|-2.1303|GB|stadium|Wolverhampton|9000
-Stadion Zagłębia Lubin|Zaglebie Lubin|51.4133|16.1975|PL|stadium|Lubin|9000
-ZTE Arena|Zalaegerszegi TE|46.8486|16.8486|HU|stadium|Zalaegerszeg|9000
-Městský fotbalový stadion Srbská|Zbrojovka Brno|49.2272|16.5863|CZ|stadium|Brno|9000
-Stadion Grbavica|Zeljeznicar Sarajevo|43.8467|18.3872|BA|stadium|Sarajevo|9000
-Petrovsky Stadium|Zenit St. Petersburg|59.9519|30.2864|RU|stadium|Sankt Petersburg|9000
-David Abashidze Stadium|Zestafoni|42.1112|43.0257|GE|stadium|Kutaisi|9000
-Regenboogstadion|Zulte-Waregem|50.8831|3.4289|BE|stadium|Waregem|9000
-Abe Lenstra Stadion|sc Heerenveen|52.9586|5.9361|NL|stadium|Heerenveen|9000
-Ewood Park|Blackburn Rovers|53.7286|-2.4892|GB|stadium|Blackburn|9000
-Reebok Stadium|Bolton Wanderers|53.5806|-2.5356|GB|stadium|Wigan|9000
-Craven Cottage|Fulham|51.475|-0.2217|GB|stadium|London|9000
-Carrow Road|Norwich City|52.6221|1.3087|GB|stadium|Norwich|9000
-Loftus Road|Queens Park Rangers|51.5092|-0.2322|GB|stadium|London|9000
-Britannia Stadium|Stoke City|52.9883|-2.1756|GB|stadium|Stoke-on-Trent|9000
-Stadium of Light|Sunderland|54.9144|-1.3882|GB|stadium|Sunderland|9000
-Liberty Stadium|Swansea City|51.6422|-3.9351|GB|stadium|Swansea|9000
-The Hawthorns|West Bromwich Albion|52.5092|-1.9639|GB|stadium|Birmingham|9000
-DW Stadium|Wigan Athletic|53.5478|-2.6539|GB|stadium|Wigan|9000
-Oakwell|Barnsley|53.5522|-1.4675|GB|stadium|Sheffield|9000
-St Andrew's Stadium|Birmingham City|52.4757|-1.8682|GB|stadium|Birmingham|9000
-Bloomfield Road|Blackpool|53.8047|-3.0481|GB|stadium|Blackpool|9000
-American Express Community Stadium|Brighton & Hove Albion|50.8618|-0.0833|GB|stadium|Brighton|9000
-Ashton Gate|Bristol City|51.44|-2.6203|GB|stadium|Bristol|9000
-Cardiff City Stadium|Cardiff City|51.4728|-3.2031|GB|stadium|Cardiff|9000
-Ricoh Arena|Coventry City|52.4481|-1.4956|GB|stadium|Coventry|9000
-Selhurst Park|Crystal Palace|51.3983|-0.0856|GB|stadium|London|9000
-Keepmoat Stadium|Doncaster Rovers|53.5097|-1.1139|GB|stadium|Doncaster|9000
-KC Stadium|Hull City|53.7461|-0.3678|GB|stadium|Kingston upon Hull|9000
-King Power Stadium|Leicester City|52.6203|-1.1422|GB|stadium|Leicester|9000
-Riverside Stadium|Middlesbrough|54.5783|-1.2169|GB|stadium|Middlesbrough|9000
-The Den|Millwall|51.486|-0.051|GB|stadium|London|9000
-London Road Stadium|Peterborough United|52.5647|-0.2404|GB|stadium|Peterborough|9000
-Fratton Park|Portsmouth|50.7964|-1.0639|GB|stadium|Portsmouth|9000
-Madejski Stadium|Reading|51.4222|-0.9828|GB|stadium|Reading|9000
-St Mary's Stadium|Southampton|50.9058|-1.3911|GB|stadium|Southampton|9000
-Vicarage Road|Watford|51.6498|-0.4015|GB|stadium|London|9000
-Boleyn Ground|West Ham United|51.5319|0.0394|GB|stadium|London|9000
-Almondvale Stadium|Livingston and Gretna|55.8862|-3.5229|GB|stadium|Livingston|9000
-Caledonian Stadium|Inverness C.T.|57.4947|-4.2175|GB|stadium|Inverness|9000
-East End Park|Dunfermline Athletic|56.0753|-3.4419|GB|stadium|Dunfermline|9000
-Falkirk Stadium|Falkirk|56.0051|-3.7543|GB|stadium|Falkirk|9000
-Firhill Stadium|Partick Thistle|55.8816|-4.2696|GB|stadium|Glasgow|9000
-McDiarmid Park|St. Johnstone|56.4097|-3.4769|GB|stadium|Perth|9000
-New Douglas Park|Hamilton Academical|55.7822|-4.0585|GB|stadium|Glasgow|9000
-Pittodrie Stadium|Aberdeen and Inverness C.T.|57.1592|-2.0889|GB|stadium|Aberdeen|9000
-St. Mirren Park|St. Mirren|55.8506|-4.4439|GB|stadium|Glasgow|9000
-Victoria Park|Ross County|57.5959|-4.4189|GB|stadium|Dingwall|9000
-MAGE SOLAR Stadion|SC Freiburg|47.9889|7.8931|DE|stadium|Freiburg|9000
-Trolli Arena|SpVgg Greuther Fürth|49.4869|10.9992|DE|stadium|Nürnberg|9000
-Estadio del Mediterráneo|Almería|36.84|-2.4353|ES|stadium|Almería|9000
-Martínez Valero|Elche|38.2669|-0.6633|ES|stadium|Elche|9000
-Cornellà-El Prat|Espanyol|41.3479|2.0757|ES|stadium|Barcelona|9000
-Coliseum Alfonso Pérez|Getafe|40.3256|-3.7147|ES|stadium|Madrid|9000
-Nuevo Los Cármenes|Granada|37.153|-3.5957|ES|stadium|Granada|9000
-Ciutat de València|Levante|39.4947|-0.3642|ES|stadium|Valencia|9000
-Campo de Vallecas|Rayo Vallecano|40.3919|-3.659|ES|stadium|Madrid|9000
-Nuevo José Zorrilla|Valladolid|41.6444|-4.7611|ES|stadium|Valladolid|9000
-La Romareda|Zaragoza|41.6366|-0.9018|ES|stadium|Zaragoza|9000
-Stade François Coty|Ajaccio|41.9311|8.7767|FR|stadium|Ajaccio|9000
-Stade Armand Cesari|Bastia|42.6514|9.4426|FR|stadium|Bastia|9000
-Stade Chaban-Delmas|Bordeaux|44.8292|-0.5978|FR|stadium|Bordeaux|9000
-Parc des Sports|Évian|45.9165|6.1181|FR|stadium|Annecy|9000
-Stade du Roudourou|Guingamp|48.5663|-3.1646|FR|stadium|Guingamp|9000
-Stade du Moustoir|Lorient|47.7487|-3.3694|FR|stadium|Lorient|9000
-Stade de Gerland|Lyon|45.7239|4.8322|FR|stadium|Lyon|9000
-Stade de la Mosson|Montpellier|43.6222|3.8119|FR|stadium|Montpellier|9000
-Allianz Riviera|Nice|43.7233|7.2588|FR|stadium|Nice|9000
-Stade de la Route de Lorient|Rennes|48.1075|-1.7128|FR|stadium|Rennes|9000
-Stade Auguste Bonal|Sochaux|47.5124|6.8112|FR|stadium|Montbéliard|9000
-Stade du Hainaut|Valenciennes|50.3481|3.533|FR|stadium|Valenciennes|9000
-Stade Marcel Picot|Nancy|48.6955|6.2107|FR|stadium|Nancy|9000
-Stade Gaston Gérard|Dijon|47.3244|5.0683|FR|stadium|Dijon|9000
-Stade de l'Aube|Troyes|48.3076|4.0985|FR|stadium|Troyes|9000
-Stade Francis-Le Blé|Brest|48.4029|-4.4617|FR|stadium|Brest|9000
-Stade Michel d'Ornano|Caen|49.1795|-0.3968|FR|stadium|Caen|9000
-El Molinón|Sporting de Gijón|43.5361|-5.6372|ES|stadium|Gijón|9000
-Campos de Sport de El Sardinero|Racing de Santander|43.4764|-3.7933|ES|stadium|Santander|9000
 Abbazia di Pomposa||44.8315|12.1762|IT|sacred|Codigoro|9001
 St. Peter’s Church||53.5503|9.9964|DE|sacred|Hamburg|9002
 St Paul's Pro-Cathedral||35.9003|14.5115|MT|sacred|Valletta|9003
@@ -18580,3 +18216,1617 @@ Flughafen Songyuan Chaganhu|YSQ, Qian Gorlos Mongol Autonomous County|44.9311|12
 Flughafen Tonghua Sanyuanpu|TNH, Tonghua|42.0484|125.734|CN|airport|Tonghua|15000
 Flughafen Yanji Chaoyangchuan|YNJ, Yanji|42.8828|129.451|CN|airport|Yanji|15000
 Flughafen Yingkou Lanqi|YKH, Yingkou|40.5425|122.3586|CN|airport|Yingkou|15000
+Narendra Modi Stadium|Gujarat Titans|23.0917|72.5975|IN|stadium|Ahmedabad|9000
+Estádio do Morumbi|FC São Paulo|-23.6001|-46.7202|BR|stadium|São Paulo|9000
+Stade Hassan II|Hassan II Stadium|33.6782|-7.2743|MA|stadium|Casablanca|9000
+Brookside Stadium||41.4524|-81.7177|US|stadium|Cleveland|9000
+Michigan Stadium|Michigan Wolverines|42.2658|-83.7486|US|stadium|Ann Arbor|9000
+Beaver Stadium|Penn State Nittany Lions,Penn State Nittany Lions (Footballteam)|40.8122|-77.8561|US|stadium|State College|9000
+Ohio Stadium|Columbus Crew,Ohio State Buckeyes|40.0017|-83.0197|US|stadium|Columbus|9000
+Kyle Field||30.6099|-96.3405|US|stadium|College Station|9000
+Neyland Stadium|Tennessee Volunteers|35.955|-83.925|US|stadium|Knoxville|9000
+Tiger Stadium|LSU Tigers|30.4119|-91.1856|US|stadium|Baton Rouge|9000
+Bryant-Denny Stadium|Alabama Crimson Tide|33.2078|-87.5506|US|stadium|Tuscaloosa|9000
+Kairo International Stadion|Cairo International Stadium,al-Ahly SC,Zamalek SC|30.0691|31.3123|EG|stadium|Cairo|9000
+New Trafford||53.4653|-2.3022|GB|stadium|Manchester|9000
+Darrell K Royal-Texas Memorial Stadium|Texas Longhorns|30.2837|-97.7326|US|stadium|Austin|9000
+King Salman International Stadium||24.86|46.696|SA|stadium|Riyadh|9000
+Sanford Stadium||33.9497|-83.3733|US|stadium|Athens|9000
+Cotton Bowl|Kansas City Chiefs|32.7797|-96.7597|US|stadium|Dallas|9000
+Education City Stadium||25.3106|51.4243|QA|stadium|Ar Rayyān|9000
+Ben Hill Griffin Stadium|Florida Gators|29.65|-82.3486|US|stadium|Gainesville|9000
+Jordan-Hare Stadium|Auburn Tigers|32.6022|-85.4892|US|stadium|Auburn|9000
+Memorial Stadium|Nebraska Cornhuskers|40.821|-96.7055|US|stadium|Lincoln|9000
+Stadion Borg el-ʿArab|Borg El Arab Stadium,Egyptian Football Association|30.9994|29.7293|EG|stadium|Alexandria|9000
+City of Rock||-22.9789|-43.4|BR|stadium|Rio de Janeiro|9000
+Nationalstadion Bukit Jalil|National Stadium, Bukit Jalil|3.0547|101.6912|MY|stadium|Kuala Lumpur|9000
+Azadi-Stadion|Azadi Stadium,Persepolis FC,Esteghlal Teheran|35.7244|51.2755|IR|stadium|Tehran|9000
+Gaylord Family Oklahoma Memorial Stadium|Oklahoma Sooners|35.2058|-97.4425|US|stadium|Norman|9000
+Jakarta International Stadium|Persija Jakarta|-6.1244|106.8603|ID|stadium|Jakarta|9000
+Memorial Stadium|Memorial Stadium, Clemson,Clemson Tigers|34.6786|-82.8431|US|stadium|Clemson|9000
+Notre Dame Stadium|Notre Dame Fighting Irish,Notre Dame Fighting Irish football|41.6983|-86.2339|US|stadium|South Bend|9000
+Lambeau Field|Green Bay Packers|44.5014|-88.0622|US|stadium|Green Bay|9000
+Atatürk-Olympiastadion|Atatürk Olympic Stadium,Başakşehir FK|41.0745|28.7657|TR|stadium|Istanbul|9000
+Shah Alam Stadium|Selangor FA|3.0823|101.5449|MY|stadium|Shah Alam|9000
+Camp Randall Stadium|Wisconsin Badgers|43.07|-89.4128|US|stadium|Madison|9000
+Williams-Brice Stadium||33.9731|-81.0192|US|stadium|Columbia|9000
+Estadio Monumental U|Universitario de Deportes|-12.0557|-76.936|PE|stadium|Lima|9000
+Guangdong Olympic Stadium|Guangdong Olympic Center,Asienspiele 2010|23.1377|113.4035|CN|stadium|Guangzhou|9000
+Shanghai-Stadion|Shanghai Stadium,Shanghai Shenhua|31.1835|121.4373|CN|stadium|Shanghai|9000
+Nationalstadion Peking|Beijing National Stadium|39.9915|116.3905|CN|stadium|Beijing|9000
+Dalian Sports Center Stadium|Dalian Sports Center,Dalian Shide|39.02|121.564|CN|stadium|Dalian|9000
+Gazprom-Arena|Zenit St. Petersburg|59.973|30.2205|RU|stadium|Saint Petersburg|9000
+Stade des Martyrs|martyrs' stadium|-4.3304|15.31|CD|stadium|Kinshasa|9000
+Doak Campbell Stadium|Florida State Seminoles|30.4381|-84.3044|US|stadium|Tallahassee|9000
+Los Angeles Memorial Coliseum|Olympische Sommerspiele 1984,Los Angeles Chargers|34.0142|-118.2878|US|stadium|Los Angeles|9000
+Arrowhead Stadium|Sporting Kansas City,Kansas City Chiefs|39.0489|-94.4839|US|stadium|Kansas City|9000
+Stade 5 Juillet 1962|USM Algier|36.7599|2.9952|DZ|stadium|Algiers|9000
+Caesars Superdome|Utah Jazz,New Orleans Saints|29.9508|-90.0811|US|stadium|New Orleans|9000
+Spartan Stadium|Michigan State Spartans|42.7281|-84.4847|US|stadium|East Lansing|9000
+Grand Stade de Tanger|Tangier Grand Stadium,IR Tanger|35.7412|-5.8581|MA|stadium|Tangier|9000
+Millennium Stadium|Welsh Rugby Union|51.4781|-3.1825|GB|stadium|Cardiff|9000
+Nissan-Stadion|International Stadium Yokohama,Olympische Sommerspiele 2020,Yokohama F. Marinos|35.51|139.6062|JP|stadium|Yokohama|9000
+Donald W. Reynolds Razorback Stadium|Arkansas Razorbacks|36.0681|-94.1789|US|stadium|Fayetteville|9000
+Farmers Field||34.0431|-118.2698|US|stadium|Los Angeles|9000
+Ralph Wilson Stadium|Buffalo Bills|42.7736|-78.7869|US|stadium|Buffalo|9000
+Legion Field|UAB Blazers|33.5114|-86.8428|US|stadium|Birmingham|9000
+Cleveland Browns Stadium|Huntington Bank Field,Cleveland Browns|41.5061|-81.6994|US|stadium|Cleveland|9000
+Olympiastadion Sevilla|Estadio de La Cartuja|37.4172|-6.0046|ES|stadium|Sevilla|9000
+Reliant Stadium|Houston Texans,Fußball-Weltmeisterschaft 2026|29.6847|-95.4108|US|stadium|Houston|9000
+M&T Bank Stadium|Baltimore Ravens|39.2781|-76.6228|US|stadium|Baltimore|9000
+König-Fahd-Stadion|King Fahd Sports City,al-Hilal,Al-Nasr|24.7882|46.8392|SA|stadium|Riyadh|9000
+Alaska Airlines Field at Husky Stadium|Husky Stadium,Seattle Seahawks,Washington Huskies|47.6503|-122.3017|US|stadium|Seattle|9000
+Nou Mestalla|FC Valencia|39.4894|-0.3964|ES|stadium|Valencia|9000
+Kim-Il-sung-Stadion|Kim Il-sung Stadium,Pyongyang City Sports Club|39.0437|125.7577|KP|stadium|Pyongyang|9000
+Ford Field|Detroit Lions|42.34|-83.0456|US|stadium|Detroit|9000
+U.S. Bank Stadium|Minnesota Vikings|44.9739|-93.2581|US|stadium|Minneapolis|9000
+Franklin Field||39.95|-75.19|US|stadium|Philadelphia|9000
+New Lusaka Stadium||-15.4167|28.2833|ZM|stadium|Lusaka|9000
+Oakbank Racecourse||-34.9769|138.8475|AU|stadium|Adelaide|9000
+Burnden Park|Bolton Wanderers|53.5689|-2.4161|GB|stadium|Bolton|9000
+Izmir Atatürk Stadyumu|İzmir Atatürk Stadium,Göztepe Izmir|38.435|27.1781|TR|stadium|İzmir|9000
+Olympiastadion Seoul|Seoul Olympic Main Stadium|37.5159|127.0727|KR|stadium|Seoul|9000
+Estádio Nacional de Brasília Mané Garrincha|Estádio Nacional de Brasília,Legiaõ FC,Brasília FC|-15.7835|-47.8992|BR|stadium|Brasília|9000
+Stade Prince Moulay Abdallah|Prince Moulay Abdellah Stadium,FAR Rabat|33.9599|-6.8891|MA|stadium|Rabat|9000
+Kinnick Stadium|Iowa Hawkeyes|41.6586|-91.5511|US|stadium|Iowa City|9000
+Al-Bayt-Stadion|Al Bayt Stadium|25.6522|51.4878|QA|stadium|Al Khawr|9000
+Daegu Stadium||35.8297|128.6902|KR|stadium|Daegu|9000
+Yuba Bharati Krirangan|Salt Lake Stadium|22.5689|88.4092|IN|stadium|Kolkata|9000
+Nissan Stadium|National Collegiate Athletic Association,National Football League|36.1664|-86.7714|US|stadium|Nashville|9000
+Estadio Universidad San Marcos|Universidad Nacional Mayor de San Marcos|-12.0579|-77.0836|PE|stadium|Lima|9000
+TIAA Bank Field|EverBank Field,Jacksonville Jaguars|30.3239|-81.6375|US|stadium|Jacksonville|9000
+Murrayfield Stadium|Scottish Rugby Union|55.9422|-3.2409|GB|stadium|Edinburgh|9000
+Lumen Field|Seattle Sounders,Seattle Seahawks|47.5953|-122.3317|US|stadium|Seattle|9000
+Stadion des 11. Juni|Tripoli Stadium International,Al-Ittihad (Tripolis),Al-Ahli Tripolis|32.8599|13.1359|LY|stadium|Tripoli|9000
+Stade Mohammed V|Mohammed V Stadium,Raja Casablanca,Wydad Casablanca|33.5829|-7.6468|MA|stadium|Casablanca|9000
+Yadegar-e-Emam Stadion|Yadegar-e Emam Stadium,Traktor Club|38.0267|46.2958|IR|stadium|Tabriz|9000
+Seoul-World-Cup-Stadion|Seoul World Cup Stadium,FC Seoul|37.5682|126.8972|KR|stadium|Seoul|9000
+Estádio Governador Magalhães Pinto|Mineirão,Cruzeiro Belo Horizonte|-19.8658|-43.9708|BR|stadium|Belo Horizonte|9000
+Edward Jones Dome|The Dome at America's Center,Los Angeles Rams,St. Louis BattleHawks|38.6328|-90.1886|US|stadium|St. Louis|9000
+Raymond James Stadium|Tampa Bay Buccaneers,Tampa Bay Vipers|27.9758|-82.5033|US|stadium|Tampa|9000
+Texas Stadium|Dallas Cowboys|32.8398|-96.9109|US|stadium|Dallas|9000
+Lane Stadium|Virginia Tech Hokies|37.22|-80.4181|US|stadium|Blacksburg|9000
+Paycor Stadium|Cincinnati Bengals|39.0954|-84.516|US|stadium|Cincinnati|9000
+Acrisure Stadium|Pittsburgh Steelers,Pittsburgh Panthers football|40.4467|-80.0158|US|stadium|Pittsburgh|9000
+Florida Citrus Bowl|Camping World Stadium,Orlando City SC,Orlando City|28.5392|-81.4028|US|stadium|Orlando|9000
+Jaber al-Ahmad International Stadium||29.2714|47.9186|KW|stadium|Al Farwānīyah|9000
+Kolosseum|Colosseum|41.8903|12.4922|IT|stadium|Rome|9000
+Alamodome|San Antonio Spurs,UTSA Roadrunners|29.4169|-98.4789|US|stadium|San Antonio|9000
+Stadion des 14. Januar|Olympic Stadium of Radès,Espérance Tunis,Club Africain Tunis|36.7478|10.2728|TN|stadium|Tunis|9000
+Palaran-Stadion|Palaran Stadium,Bali United|-0.5864|117.1314|ID|stadium|Loa Janan|9000
+Jidhe Alnakhla Stadium||30.4399|47.7798|IQ|stadium|Basrah|9000
+New Stadium at RFK Campus|Washington Commanders|38.89|-76.9719|US|stadium|Washington, D.C.|9000
+Estadio Metropolitano Roberto Meléndez|Atlético Junior|10.9269|-74.8007|CO|stadium|Barranquilla|9000
+Sun Devil Stadium|Mountain America Stadium,Arizona Cardinals,Arizona State Sun Devils|33.4264|-111.9325|US|stadium|Phoenix|9000
+Vaught–Hemingway Stadium|Ole Miss Rebels|34.3619|-89.5342|US|stadium|Oxford|9000
+FedExField|Northwest Stadium,Washington Commanders|38.9078|-76.8644|US|stadium|Washington, D.C.|9000
+Saitama Stadium|Saitama Stadium 2002,Olympische Sommerspiele 2020,Urawa Red Diamonds|35.9031|139.7175|JP|stadium|Saitama|9000
+Dalian Suoyuwan Football Stadium|Dalian Zhixing FC|38.9513|121.6198|CN|stadium|Dalian|9000
+LaVell Edwards Stadium|BYU Cougars|40.2575|-111.6544|US|stadium|Provo|9000
+State Farm Stadium|Arizona Cardinals|33.5275|-112.2625|US|stadium|Phoenix|9000
+Estadio Jalisco|Jalisco Stadium,Atlas Guadalajara|20.705|-103.3281|MX|stadium|Guadalajara|9000
+Moses-Mabhida-Stadion|Moses Mabhida Stadium,AmaZulu Durban|-29.829|31.0303|ZA|stadium|Durban|9000
+Ellis-Park-Stadion|Ellis Park Stadium,Lions|-26.1975|28.0608|ZA|stadium|Johannesburg|9000
+Ross-Ade Stadium|Purdue Boilermakers|40.4344|-86.9183|US|stadium|West Lafayette|9000
+Londoner Stadion|London Stadium,West Ham United|51.5386|-0.0164|GB|stadium|London|9000
+California Memorial Stadium|California Golden Bears|37.8711|-122.2508|US|stadium|Oakland|9000
+Lucas Oil Stadium|Indianapolis Colts|39.7601|-86.1638|US|stadium|Indianapolis|9000
+Shanxi Sports Centre Stadium||37.7572|112.53|CN|stadium|Taiyuan|9000
+Faurot Field|Missouri Tigers|38.9358|-92.3331|US|stadium|Columbia|9000
+Scott Stadium|Virginia Cavaliers|38.0311|-78.5136|US|stadium|Charlottesville|9000
+Yale Bowl|Yale Bulldogs|41.3131|-72.9606|US|stadium|New Haven|9000
+Davis Wade Stadium|Mississippi State Bulldogs|33.4564|-88.7936|US|stadium|Starkville|9000
+Kroger Field||38.0228|-84.5053|US|stadium|Lexington-Fayette|9000
+Estadio Benito Villamarín|Betis Sevilla|37.3564|-5.9816|ES|stadium|Sevilla|9000
+Arena do Grêmio|Grêmio Porto Alegre|-29.9734|-51.1944|BR|stadium|Porto Alegre|9000
+Mississippi Veterans Memorial Stadium||32.3296|-90.1798|US|stadium|Jackson|9000
+Abuja National Stadion|Abuja Stadium|9.0379|7.4534|NG|stadium|Abuja|9000
+Jones AT&T Stadium|Galaxy Stadium,Texas Tech Red Raiders|33.5911|-101.873|US|stadium|Lubbock|9000
+Shenzhen Universiade Sports Centre Stadium|Shenzhen Universiade Sports Centre,Sommer-Universiade 2011|22.6971|114.2122|CN|stadium|Shenzhen|9000
+Guangxi Sports Center||22.767|108.388|CN|stadium|Nanning|9000
+Jawaharlal Nehru Stadium|Commonwealth Games 2010|28.5829|77.2344|IN|stadium|Delhi|9000
+Estadio Centenario||-34.8944|-56.1528|UY|stadium|Montevideo|9000
+Boone Pickens Stadium|Oklahoma State Cowboys and Cowgirls|36.1258|-97.0664|US|stadium|Stillwater|9000
+Estádio do Arruda|Santa Cruz FC|-8.0267|-34.8912|BR|stadium|Recife|9000
+Stadion Maksimir|Dinamo Zagreb,Lokomotiva Zagreb|45.8189|16.0181|HR|stadium|Zagreb|9000
+Olympisches Stadion Jinan|Jinan Olympic Sports Center Stadium,Shandong Taishan|36.6566|117.1101|CN|stadium|Jinan|9000
+Tianjin Olympic Centre Stadium|Tianjin Olympic Center Stadium,Tianjin Jinmen Tiger|39.0734|117.1694|CN|stadium|Tianjin|9000
+Olympisches Stadion Shenyang|Shenyang Olympic Sports Center Stadium|41.739|123.4575|CN|stadium|Shenyang|9000
+DSC Multi-Purpose Stadium||25.0433|55.2246|AE|stadium|Dubai|9000
+Damanhour Stadium||31.0375|30.4572|EG|stadium|Damanhūr|9000
+Stade 24 Fevrier 1956|USM Bel-Abbès|35.1849|-0.6216|DZ|stadium|Sidi Bel Abbès|9000
+Estadio Mario Alberto Kempes|Mario Alberto Kempes Stadium,CA Talleres|-31.369|-64.2462|AR|stadium|Córdoba|9000
+Mountaineer Field at Milan Puskar Stadium||39.6503|-79.9547|US|stadium|Morgantown|9000
+Gaddafi Stadium||31.5133|74.3333|PK|stadium|Lahore|9000
+Sportforum Chemnitz||50.8058|12.9347|DE|stadium|Chemnitz|9000
+Haixia Olympic Center Stadium|China Open 2017|25.8532|119.609|CN|stadium|Fuzhou|9000
+National Sports Stadium||-17.8214|30.9947|ZW|stadium|Harare|9000
+Wuhu Olympic Stadium||31.3112|118.376|CN|stadium|Wuhu|9000
+Perth Stadium|Fremantle Football Club,West Coast Eagles|-31.9511|115.8891|AU|stadium|Perth|9000
+Hefei Olympic Sports Center Stadium||31.7978|117.2226|CN|stadium|Hefei|9000
+Rufaro Stadium||-17.8537|31.0376|ZW|stadium|Harare|9000
+Guangxi Sports Centre Stadium||22.7597|108.3931|CN|stadium|Nanning|9000
+National Heroes Stadium||-15.3695|28.2726|ZM|stadium|Lusaka|9000
+Bahir-Dar-Stadion|Bahir Dar Stadium|11.5847|37.3828|ET|stadium|Bahir Dar|9000
+Stade National de la Côte d'Ivoire|Alassane Ouattara Stadium|5.4807|-4.0746|CI|stadium|Abidjan|9000
+Tajiat Olympic Stadium||33.4306|44.2847|IQ|stadium|Baghdad|9000
+Xi’an International Football Center||34.2833|108.7688|CN|stadium|Xianyang|9000
+Moi International Sports Center|Moi International Sports Centre|-1.2281|36.8906|KE|stadium|Nairobi|9000
+Benjamin-Mkapa-Nationalstadion|Benjamin Mkapa National Stadium,Young Africans FC|-6.8535|39.2738|TZ|stadium|Dar es Salaam|9000
+Jawaharlal Nehru Stadium|Jawaharlal Nehru International Stadium,Kerala Blasters|9.9972|76.3011|IN|stadium|Cochin|9000
+Mogadischu-Stadion|Mogadishu Stadium,Somalische Fußballmeisterschaft|2.1167|45.4|SO|stadium|Mogadishu|9000
+Stade Léopold Sédar Senghor||14.7467|-17.452|SN|stadium|Dakar|9000
+Tianhe-Stadion|Tianhe Stadium,Guangzhou FC|23.1405|113.3193|CN|stadium|Guangzhou|9000
+Stadio San Nicola|SSC Bari|41.0847|16.8401|IT|stadium|Bari|9000
+Estádio Plácido Aderaldo Castelo|Castelão,Fortaleza EC,Ceará SC|-3.8073|-38.5225|BR|stadium|Fortaleza|9000
+Carter-Finley Stadium|NC State Wolfpack|35.8008|-78.7194|US|stadium|West Raleigh|9000
+Polo Fields||37.7684|-122.493|US|stadium|San Francisco|9000
+Commonwealth Stadium|Edmonton Drillers,Edmonton Elks|53.5597|-113.4761|CA|stadium|Edmonton|9000
+Strahov-Stadion|Great Strahov Stadium,Sparta Prag,Sparta Prag B|50.0803|14.3879|CZ|stadium|Prague|9000
+Estadio Presidente Perón|El Cilindro,Racing Club de Avellaneda|-34.6675|-58.3686|AR|stadium|Buenos Aires|9000
+Stadion Roter Stern|Rajko Mitić Stadium,FK Roter Stern Belgrad|44.7833|20.4647|RS|stadium|Belgrade|9000
+Gies Memorial Stadium|Chicago Bears|40.0992|-88.2358|US|stadium|Champaign|9000
+World Games Stadion|National Stadium,World Games 2009|22.7028|120.295|TW|stadium|Kaohsiung|9000
+Plovdiv Stadium|Botew Plowdiw|42.1497|24.7197|BG|stadium|Plovdiv|9000
+He Long-Stadion|Helong Stadium|28.1818|112.9773|CN|stadium|Changsha|9000
+Estadio Latinoamericano|Serie Nacional de Béisbol,Industriales|23.1183|-82.3761|CU|stadium|Havana|9000
+Gelora-Bung-Tomo-Stadion|Gelora Bung Tomo Stadium,Persebaya Surabaya|-7.2251|112.6217|ID|stadium|Surabaya|9000
+Bobby Dodd Stadium|Georgia Tech Yellow Jackets,Atlanta United|33.7725|-84.3928|US|stadium|Atlanta|9000
+Cardinal Stadium|L&N Federal Credit Union Stadium,Louisville Cardinals|38.2058|-85.7589|US|stadium|Louisville|9000
+Foro Sol|Estadio GNP Seguros,Tigres de Quintana Roo|19.4049|-99.0959|MX|stadium|Mexico City|9000
+Boris-Paitschadse-Nationalstadion|Dinamo Arena|41.723|44.7897|GE|stadium|Tbilisi|9000
+BC Place Stadium|BC Place,British Columbia Lions,Vancouver Whitecaps|49.2767|-123.1119|CA|stadium|Vancouver|9000
+Stadion Śląski|Silesian Stadium,Ruch Chorzów,Leichtathletik-Team-Europameisterschaft 2023|50.2883|18.9731|PL|stadium|Katowice|9000
+Wuhan-Sports-Center-Stadion|Wuhan Sports Center,Wuhan Yangtze River|30.5023|114.1663|CN|stadium|Wuhan|9000
+Strawberry Arena|AIK Fussball|59.3725|18.0|SE|stadium|Stockholm|9000
+Stadion Hrazdan|Hrazdan Stadium|40.1803|44.4944|AM|stadium|Yerevan|9000
+Estádio Serra Dourada|Goiás EC|-16.6989|-49.2339|BR|stadium|Goiânia|9000
+Busan-Asia-Main-Stadion|Busan Asiad Main Stadium,Busan IPark|35.1901|129.0584|KR|stadium|Busan|9000
+Autzen Stadium||44.0583|-123.0686|US|stadium|Eugene|9000
+Estadio BBVA Bancomer|Estadio Monterrey,CF Monterrey|25.6702|-100.2437|MX|stadium|Guadalupe|9000
+Türk Telekom Stadyumu|Rams Park,Galatasaray Istanbul|41.1034|28.991|TR|stadium|Istanbul|9000
+Estádio Municipal João Havelange|Estádio Parque do Sabiá,Uberlândia EC|-18.9139|-48.2325|BR|stadium|Uberlândia|9000
+Estadio Ciudad de La Plata|Unique Diego Armando Maradona Stadium|-34.9138|-57.989|AR|stadium|La Plata|9000
+EMS Stadium||11.2564|75.7857|IN|stadium|Kozhikode|9000
+Semple Stadium|Tipperary GAA|52.6822|-7.825|IE|stadium|Thurles|9000
+Memorial Stadium|Indiana Hoosiers|39.1808|-86.5256|US|stadium|Bloomington|9000
+Donbass Arena|Schachtar Donezk|48.0208|37.8097|UA|stadium|Donetsk|9000
+Suncorp Stadium|Lang Park,Brisbane Broncos,Brisbane Roar|-27.4647|153.0094|AU|stadium|Brisbane|9000
+AS Roma Stadium|AS Rom|41.8287|12.4255|IT|stadium|Rome|9000
+St James' Park|Newcastle United|54.9756|-1.6217|GB|stadium|Newcastle upon Tyne|9000
+Incheon-Munhak-Stadion|Incheon Munhak Sports Complex,Incheon United|37.435|126.6907|KR|stadium|Incheon|9000
+Huainan Sports Stadium||32.5686|117.0092|CN|stadium|Huainan|9000
+Olympisches Sportzentrum Guiyang|Guiyang Olympic Sports Center,Beijing Renhe|26.6207|106.6057|CN|stadium|Guiyang|9000
+Estadio Monumental de Maturín|Monagas SC|9.71|-63.2677|VE|stadium|Maturín|9000
+Ahmadou-Ahidjo-Stadion|Stade Ahmadou Ahidjo,Canon Yaoundé,Tonnerre Yaoundé|3.8855|11.5405|CM|stadium|Yaoundé|9000
+Newlands-Stadion|Newlands Stadium,Western Province Rugby,Stormers|-33.9703|18.4684|ZA|stadium|Cape Town|9000
+Hampden Park|FC Queen’s Park|55.8259|-4.252|GB|stadium|Glasgow|9000
+SECU Stadium|Maryland Terrapins|38.9903|-76.9472|US|stadium|Washington, D.C.|9000
+Loftus-Versfeld-Stadion|Loftus Versfeld Stadium,Kaizer Chiefs,Blue Bulls|-25.7532|28.223|ZA|stadium|Pretoria|9000
+Aviva Stadium|Football Association of Ireland,Irish Rugby Football Union|53.335|-6.2283|IE|stadium|Dublin|9000
+Sun Bowl Stadium|UTEP Miners|31.773|-106.508|MX|stadium|Juárez|9000
+Shizuoka-Ecopa-Stadion|Shizuoka Stadium,Júbilo Iwata|34.7432|137.9705|JP|stadium|Hamamatsu|9000
+Hangzhou-Dragon-Stadion|Huanglong Sports Center,Zhejiang Professional|30.2683|120.129|CN|stadium|Hangzhou|9000
+Ghadir Stadium|Foolad FC|31.3203|48.6692|IR|stadium|Ahvaz|9000
+Estadio Omnilife|Estadio Akron,Deportivo Guadalajara|20.6817|-103.4628|MX|stadium|Guadalajara|9000
+Huntington Bank Stadium|Minnesota Vikings,Minnesota Golden Gophers|44.9764|-93.2244|US|stadium|Minneapolis|9000
+Chengdu Phoenix Hill Football Stadium||30.7693|104.0758|CN|stadium|Chengdu|9000
+Şükrü-Saracoğlu-Stadion|Şükrü Saracoğlu Stadium,Fenerbahçe Istanbul|40.9875|29.0367|TR|stadium|Istanbul|9000
+Khalifa International Stadium||25.2636|51.4481|QA|stadium|Ar Rayyān|9000
+Coors Field|Colorado Rockies|39.7561|-104.9942|US|stadium|Denver|9000
+The Kirkby Project||53.4793|-2.8897|GB|stadium|Liverpool|9000
+Estadio José María Minella|José María Minella Stadium,Club Atlético Aldosivi,CA Alvarado|-38.0179|-57.5823|AR|stadium|Mar del Plata|9000
+Liberty Bowl Memorial Stadium|Simmons Bank Liberty Stadium,Tennessee Titans,Memphis Rogues|35.1211|-89.9775|US|stadium|Memphis|9000
+Ekana International Cricket Stadium|Ekana Cricket Stadium,Uttar Pradesh cricket team,Lucknow Super Giants|26.8112|81.0168|IN|stadium|Lucknow|9000
+David Booth Kansas Memorial Stadium|Kansas Jayhawks|38.9631|-95.2464|US|stadium|Lawrence|9000
+König-Baudouin-Stadion|King Baudouin Stadium|50.8957|4.3341|BE|stadium|Brussels|9000
+Stade Olympique de la Pontaise|FC Lausanne-Sport|46.534|6.625|CH|stadium|Lausanne|9000
+Pars Stadium|Fajr Sepasi|29.565|52.4914|IR|stadium|Shiraz|9000
+Stade Tata Raphaël|Daring Club Motema Pembe|-4.3381|15.3222|CD|stadium|Kinshasa|9000
+Stade Général Lansana Conté|General Lansana Conté Stadium|9.6242|-13.6267|GN|stadium|Conakry|9000
+Stade du 26 mars|Stade Malien,Cercle Olympique de Bamako|12.6044|-7.9217|ML|stadium|Bamako|9000
+Estadio José Amalfitani|José Amalfitani Stadium,CA Vélez Sársfield,Jaguares|-34.6354|-58.5207|AR|stadium|Buenos Aires|9000
+Hiroshima Big Arch|Sanfrecce Hiroshima|34.4408|132.3942|JP|stadium|Hiroshima|9000
+Sultan Mizan Zainal Abidin Stadium|Terengganu FA|5.3697|103.1056|MY|stadium|Kuala Terengganu|9000
+Harbin International Convention and Exhibition Center Stadium|Harbin Sports City Center Stadium|45.7521|126.7011|CN|stadium|Harbin|9000
+Olympiastadion Phnom Penh|Olympic Stadium,Cambodian League|11.5584|104.9121|KH|stadium|Phnom Penh|9000
+Aloha Stadium|University of Hawaiʻi System,Hawaii Rainbow Warriors|21.3728|-157.93|US|stadium|Honolulu|9000
+Stade Félix Houphouët-Boigny|Felix Houphouet Boigny Stadium,ASEC Mimosas|5.3282|-4.0184|CI|stadium|Abidjan|9000
+The Sevens||24.9894|55.4631|AE|stadium|Dubai|9000
+Jiangxi Olympic Sports Center||28.6744|116.0233|CN|stadium|Nanchang|9000
+Bill Snyder Family Football Stadium||39.2019|-96.5939|US|stadium|Manhattan|9000
+Dowdy–Ficklen Stadium|East Carolina Pirates|35.5964|-77.3653|US|stadium|Greenville|9000
+Stade Abdelkader Khalef|Hocine-Ait Ahmed Stadium,JS Kabylie|36.7289|4.014|DZ|stadium|Tizi Ouzou|9000
+Shaheed Mohtarama Benazir Bhutto International Cricket Stadium||27.6922|68.3364|PK|stadium|Larkana|9000
+Stade Pierre-Mauroy|Pierre Mauroy Stadium,OSC Lille|50.612|3.1306|FR|stadium|Lille|9000
+Kai Tak Sports Park||22.3219|114.1969|HK|stadium|Hong Kong|9000
+Xinjiang Sports Centre||43.8791|87.5583|CN|stadium|Ürümqi|9000
+Estádio 11 de Novembro|CD Primeiro de Agosto|-8.9699|13.2837|AO|stadium|Luanda|9000
+Stade 19 Mai 1956|May 19, 1956 Stadium|36.8858|7.7331|DZ|stadium|Annaba|9000
+Thuwanna-Stadion|Thuwunna Stadium|16.8213|96.1868|MM|stadium|Yangon|9000
+Estadio Pedro Bidegain|Club Atlético San Lorenzo de Almagro,San Lorenzo de Almagro|-34.6521|-58.4401|AR|stadium|Buenos Aires|9000
+Gaelic Grounds||52.6701|-8.6542|IE|stadium|Luimneach|9000
+Levy Mwanawasa Stadium||-12.975|28.6114|ZM|stadium|Ndola|9000
+Estadio Ciudad de Lanús|Estadio Ciudad de Lanús Néstor Díaz Pérez,CA Lanús|-34.7177|-58.3838|AR|stadium|Buenos Aires|9000
+Independence Stadium|Shreveport Steamer|32.4756|-93.7919|US|stadium|Shreveport|9000
+Miyagi Stadium|Q&A Stadium Miyagi,Olympische Sommerspiele 2020,Vegalta Sendai|38.3354|140.9504|JP|stadium|Sendai|9000
+Estádio Beira-Rio|Sport Club Internacional|-30.0656|-51.2361|BR|stadium|Porto Alegre|9000
+Queensland Sport and Athletics Centre|Queensland Maroons|-27.5583|153.0622|AU|stadium|Brisbane|9000
+Estadio Marcelo Bielsa|Marcelo Bielsa Stadium,Newell’s Old Boys|-32.9561|-60.6614|AR|stadium|Rosario|9000
+Oriole Park at Camden Yards|Baltimore Orioles|39.2839|-76.6217|US|stadium|Baltimore|9000
+Estadio Tomás Adolfo Ducó|Club Atlético Huracán|-34.6435|-58.3965|AR|stadium|Buenos Aires|9000
+Rangers Ballpark in Arlington|Choctaw Stadium,Texas Rangers,North Texas SC|32.7514|-97.0828|US|stadium|Arlington|9000
+Ajinomoto-Stadion|Ajinomoto Stadium,FC Tokyo,Olympische Sommerspiele 2020|35.6643|139.5271|JP|stadium|Tokyo|9000
+Vive Claro||4.6502|-74.0972|CO|stadium|Bogotá|9000
+Estadio Modelo Alberto Spencer Herrera||-2.1789|-79.8944|EC|stadium|Guayaquil|9000
+Arena Fonte Nova|EC Bahia|-12.9788|-38.5043|BR|stadium|Salvador|9000
+Nagai Stadium|Yanmar Stadium Nagai,Cerezo Osaka|34.6139|135.5183|JP|stadium|Osaka|9000
+Estadio Cuauhtémoc|Puebla FC,CD Cruz Azul|19.0781|-98.1644|MX|stadium|Puebla|9000
+Arena Corinthians|Neo Química Arena,Novonor,Corinthians São Paulo|-23.5456|-46.474|BR|stadium|São Paulo|9000
+South Riyadh Stadium||24.5588|46.6718|SA|stadium|Riyadh|9000
+Amon G. Carter Stadium||32.7097|-97.3681|US|stadium|Fort Worth|9000
+Rice Stadium|First Community Stadium,Rice Owls|29.7164|-95.4092|US|stadium|Houston|9000
+Estadio Monumental|Estadio Monumental (Chile),CSD Colo-Colo|-33.5066|-70.6059|CL|stadium|Santiago|9000
+Prince Mohammed bin Salman Stadium|Al-Nasr,al-Hilal|24.59|46.528|SA|stadium|Riyadh|9000
+Estádio Nilton Santos|Botafogo FR,Fluminense FC|-22.8932|-43.2923|BR|stadium|Rio de Janeiro|9000
+Sports City Stadium|Fußball-Weltmeisterschaft 2022|25.2804|51.5225|QA|stadium|Doha|9000
+Estadio Nacional de Chile|Julio Martínez Prádanos National Stadium,Club Universidad de Chile|-33.4644|-70.6106|CL|stadium|Santiago|9000
+Aramco Stadium||26.365|50.181|SA|stadium|Dammam|9000
+Qiddiya Coast Stadium||24.7072|46.7894|SA|stadium|Riyadh|9000
+Al-Murabba Stadium||24.811|46.547|SA|stadium|Riyadh|9000
+Estadio Gigante de Arroyito|Gigante de Arroyito Stadium,Rosario Central|-32.914|-60.6746|AR|stadium|Rosario|9000
+Atanasio Girardot Sports Complex|Atlético Nacional|6.2568|-75.5902|CO|stadium|Medellín|9000
+Roshn Stadium||24.46|46.6|SA|stadium|Riyadh|9000
+Estadio Cuscatlán||13.6811|-89.2223|SV|stadium|San Salvador|9000
+Jeddah Central Stadium||21.5402|39.1269|SA|stadium|Jeddah|9000
+King Abdullah Economic City Stadium||22.4|39.0833|SA|stadium|Rābigh|9000
+Reser Stadium|Oregon State Beavers|44.5594|-123.2814|US|stadium|Corvallis|9000
+Estadio Polideportivo Cachamay|Polideportivo Cachamay,AC Mineros de Guayana|8.3125|-62.6967|VE|stadium|Ciudad Guayana|9000
+Wolgograd Arena|Volgograd Arena,Rotor Wolgograd|48.7346|44.5481|RU|stadium|Volgograd|9000
+Arena Pernambuco|Arena Cidade da Copa,Náutico Capibaribe,Fußball-Weltmeisterschaft 2014|-8.0406|-35.0083|BR|stadium|Recife|9000
+Tropicana Field|Tampa Bay Rays,Tampa Bay Lightning|27.7683|-82.6533|US|stadium|St. Petersburg|9000
+Spartak-Stadion|Lukoil Arena,Spartak Moskau,Spartak-2 Moskau|55.8178|37.4403|RU|stadium|Moscow|9000
+Al-Shamal Stadium|Fußball-Weltmeisterschaft 2022|26.14|51.22|QA|stadium|Ar Ruways|9000
+Acrisure Bounce House|UCF Knights|28.6091|-81.1924|US|stadium|Alafaya|9000
+DY Patil Stadium||19.0419|73.0267|IN|stadium|Navi Mumbai|9000
+Estadio Universitario|UANL Tigres|25.7228|-100.3121|MX|stadium|Monterrey|9000
+Stade de Marrakech|Marrakesh Stadium,Kawkab Marrakesch|31.7067|-7.9806|MA|stadium|Marrakesh|9000
+Estadio General Santander|General Santander,Cúcuta Deportivo|7.8945|-72.5017|CO|stadium|Cúcuta|9000
+Mandela National Stadium|Uganda Revenue Authority SC|0.3472|32.6589|UG|stadium|Kampala|9000
+Free-State-Stadion|Free State Stadium,Central Cheetahs|-29.1172|26.2089|ZA|stadium|Bloemfontein|9000
+Kasan-Arena|Ak Bars Arena,Rubin Kasan|55.821|49.161|RU|stadium|Kazan|9000
+Rice-Eccles Stadium|Utah Utes|40.76|-111.8489|US|stadium|Salt Lake City|9000
+Kaliningrad-Stadion|Rostec Arena,Baltika Kaliningrad|54.6981|20.5339|RU|stadium|Kaliningrad|9000
+Estádio Olímpico do Pará|Estádio Estadual Jornalista Edgar Augusto Proença,Clube do Remo|-1.3811|-48.444|BR|stadium|Belém|9000
+Umm Salal Stadium|Fußball-Weltmeisterschaft 2022|25.42|51.4|QA|stadium|Umm Şalāl Muḩammad|9000
+McLane Stadium|Baylor Bears and Lady Bears|31.5582|-97.1157|US|stadium|Waco|9000
+Doha Port Stadium|Stadium 974|25.2887|51.5665|QA|stadium|Doha|9000
+Estádio Kléber Andrade|Rio Branco AC|-20.3328|-40.3853|BR|stadium|Vitória|9000
+Arena das Dunas|América Natal|-5.8268|-35.2124|BR|stadium|Natal|9000
+National-Stadion|National Stadium|8.4796|-13.2491|SL|stadium|Freetown|9000
+Qingdao Guoxin Stadion|Qingdao Conson Stadium,Qingdao FC|36.1033|120.44|CN|stadium|Qingdao|9000
+Rostow Arena|Rostov Arena,FK Rostow|47.2094|39.7378|RU|stadium|Rostov-na-Donu|9000
+Stade Omar Bongo|FC 105 Libreville|0.3918|9.4522|GA|stadium|Libreville|9000
+Kobe Universiade Memorial Stadium|Sommer-Universiade 1985|34.6821|135.0803|JP|stadium|Kobe|9000
+Harapan Bangsa Stadium|Persiraja Banda Aceh|5.5225|95.3236|ID|stadium|Banda Aceh|9000
+Naghsh-e-Jahan-Stadion|Naghsh-e-Jahan Stadium,Sepahan Isfahan|32.7433|51.6862|IR|stadium|Isfahan|9000
+Stadion des Sportzentrums Zibo|Zibo Sports Center Stadium,U-19-Fußball-Asienmeisterschaft 2010|36.8133|117.9829|CN|stadium|Zibo|9000
+Latakia Sports City Stadium||35.5606|35.7447|SY|stadium|Latakia|9000
+Weifang Sports Center Stadium||36.717|119.124|CN|stadium|Weifang|9000
+Celtic Park||53.8525|-9.2975|IE|stadium|Castlebar|9000
+Fès-Stadion|Fez Stadium,Maghreb Fez|34.0028|-4.9689|MA|stadium|Fès|9000
+Stade El Menzah|Club Africain Tunis|36.8398|10.1854|TN|stadium|Tunis|9000
+Mubarak Stadium|Mubarak International Stadium|29.9625|32.5683|EG|stadium|Suez|9000
+Morenão|EC Comercial|-20.5014|-54.6097|BR|stadium|Campo Grande|9000
+Estádio da Machava|Ferroviário Maputo|-25.9174|32.5263|MZ|stadium|Maputo|9000
+Estadio Campeón del Siglo|Peñarol Montevideo|-34.7968|-56.0671|UY|stadium|Montevideo|9000
+Preußenstadion|Preußen Münster|51.9297|7.6246|DE|stadium|Münster|9000
+Kosmos-Arena|Samara Arena,Krylja Sowetow Samara,FK Akron Toljatti|53.2775|50.2377|RU|stadium|Samara|9000
+Stadion Nischni Nowgorod|Nizhny Novgorod Stadium,Wolga Nischni Nowgorod,FK Nizhniy Novgorod|56.3375|43.9633|RU|stadium|Nizhniy Novgorod|9000
+Ahmad bin Ali Stadium|Al-Rayyan SC|25.3305|51.3413|QA|stadium|Ar Rayyān|9000
+Al-Gharafa Stadium|Thani bin Jassim Stadium,Al-Gharafa Sports Club|25.3447|51.4406|QA|stadium|Ar Rayyān|9000
+Alumni Stadium|Boston College Eagles|42.335|-71.1664|US|stadium|Boston|9000
+Mordowia Arena|Mordovia Arena,Mordowia Saransk|54.1828|45.2014|RU|stadium|Saransk|9000
+Estadio Paulo Constantino||-22.0986|-51.415|BR|stadium|Presidente Prudente|9000
+Cần Thơ Stadium|Cần Thơ FC|10.049|105.789|VN|stadium|Cần Thơ|9000
+Toyota-Stadion|Toyota Stadium,Nagoya Grampus|35.0844|137.1708|JP|stadium|Toyota|9000
+Estádio Governador Alberto Tavares Silva|Albertão,EC Flamengo|-5.116|-42.793|BR|stadium|Teresina|9000
+Ulsan-Munsu-Stadion|Ulsan Munsu Football Stadium,Ulsan HD FC|35.5353|129.2594|KR|stadium|Ulsan|9000
+Jos International Stadium||9.9513|8.8664|NG|stadium|Jos|9000
+Suwon-World-Cup-Stadion|Suwon World Cup Stadium,Suwon Samsung Bluewings|37.2864|127.0369|KR|stadium|Suwon|9000
+Riau Main Stadium||0.4836|101.3896|ID|stadium|Pekanbaru|9000
+Timsah Arena|Bursaspor|40.21|29.009|TR|stadium|Bursa|9000
+Estadio Ramón Sánchez Pizjuán|Ramón Sánchez Pizjuán Stadium,FC Sevilla|37.3839|-5.9705|ES|stadium|Sevilla|9000
+Allianz Parque|Palmeiras São Paulo|-23.5276|-46.6784|BR|stadium|São Paulo|9000
+Shandong Provincial Stadium|Shandong Taishan|36.6467|117.0058|CN|stadium|Jinan|9000
+Sydney Cricket Ground|Sydney Swans,Sydney Roosters|-33.8917|151.2247|AU|stadium|Sydney|9000
+Páirc Uí Chaoimh|Cork GAA|51.8997|-8.435|IE|stadium|Cork|9000
+Mbombela-Stadion|Mbombela Stadium|-25.4619|30.9298|ZA|stadium|Nelspruit|9000
+Qatar University Stadium||25.3753|51.4958|QA|stadium|Doha|9000
+Stadio Artemio Franchi|AC Florenz|43.7808|11.2823|IT|stadium|Florence|9000
+Angel Stadium of Anaheim|Los Angeles Angels|33.8003|-117.8828|US|stadium|Anaheim|9000
+Wassil-Lewski-Nationalstadion|Vasil Levski National Stadium,Lewski Sofia|42.6876|23.3354|BG|stadium|Sofia|9000
+Fitzgerald Stadium||52.0664|-9.5081|IE|stadium|Cill Airne|9000
+Estadio Nacional|National Stadium of Peru,Defensor Lima|-12.0671|-77.0337|PE|stadium|Lima|9000
+Zayed-Sports-City-Stadion|Zayed Sports City Stadium|24.4161|54.4536|AE|stadium|Abu Dhabi|9000
+Ullevi|IFK Göteborg,Eisschnelllauf-Sprintweltmeisterschaft 1975|57.7058|11.9872|SE|stadium|Göteborg|9000
+Al-Merrikh Stadium|Al-Merrikh Omdurman|15.6413|32.4716|SD|stadium|Omdurman|9000
+Arena Pantanal|Arena Pantaloneta,Mixto EC,Cuiabá EC|-15.604|-56.1216|BR|stadium|Cuiabá|9000
+Arena da Amazônia|Arena Amazônia,Nacional FC (AM)|-3.0831|-60.0281|BR|stadium|Manaus|9000
+Gwangju-World-Cup-Stadion|Gwangju World Cup Stadium,Gwangju FC,Gwangju Sangmu FC|35.1337|126.8749|KR|stadium|Gwangju|9000
+Stadion Miejski|Enea Stadion,Lech Posen|52.3972|16.8581|PL|stadium|Poznań|9000
+JMA Wireless Dome|Syracuse Orange|43.0361|-76.1364|US|stadium|Syracuse|9000
+Stadion Miejski|Tarczyński Arena Wrocław,Fußball-Europameisterschaft 2012,Śląsk Wrocław|51.1411|16.9436|PL|stadium|Wrocław|9000
+Zhuzhou Stadium||27.8456|113.106|CN|stadium|Zhuzhou|9000
+Villa Park|Aston Villa|52.5092|-1.8847|GB|stadium|Birmingham|9000
+Estadio Polideportivo de Pueblo Nuevo|Deportivo Táchira FC,Atlético San Cristóbal|7.7872|-72.1979|VE|stadium|San Cristóbal|9000
+Jack Trice Stadium|Iowa State Cyclones|42.0142|-93.6358|US|stadium|Ames|9000
+Zentralstadion|Central Stadium Yekaterinburg,Spartak Moskau,Ural Jekaterinburg|56.8324|60.5736|RU|stadium|Yekaterinburg|9000
+Nelson-Mandela-Bay-Stadion|Nelson Mandela Bay Stadium,Southern Kings|-33.9378|25.5989|ZA|stadium|Port Elizabeth|9000
+Jeonju-World-Cup-Stadion|Jeonju World Cup Stadium,Jeonbuk Hyundai Motors|35.8681|127.0645|KR|stadium|Jeonju|9000
+Shaanxi-Provinz-Stadion|Shaanxi Province Stadium,Beijing Renhe|34.2339|108.9375|CN|stadium|Xianyang|9000
+Arena da Baixada|Athletico Paranaense|-25.4483|-49.2769|BR|stadium|Curitiba|9000
+Estadio Defensores del Chaco||-25.2921|-57.6574|PY|stadium|Asunción|9000
+Great American Ball Park|Cincinnati Reds|39.0972|-84.5069|US|stadium|Cincinnati|9000
+PETCO Park|San Diego Padres|32.7073|-117.1569|US|stadium|San Diego|9000
+Tōhoku-Denryoku-Stadion|Denka Big Swan Stadium,Albirex Niigata|37.8825|139.0592|JP|stadium|Niigata|9000
+Konya Büyükşehir Stadı|Konya Büyükşehir Stadium,Konyaspor|37.9462|32.4881|TR|stadium|Konya|9000
+Jeju-World-Cup-Stadion|Jeju World Cup Stadium,Jeju SK FC|33.2462|126.5094|KR|stadium|Seogwipo|9000
+Estadio Anoeta|Anoeta Stadium,Real Sociedad|43.3014|-1.9736|ES|stadium|Errenteria|9000
+Estadio Olímpico Pascual Guerrero|América de Cali|3.4299|-76.5411|CO|stadium|Cali|9000
+Estadio Metropolitano de Mérida|Estudiantes de Mérida|8.5564|-71.2167|VE|stadium|Mérida|9000
+Daejeon-World-Cup-Stadion|Daejeon World Cup Stadium,Daejeon Hana Citizen FC|36.3652|127.3251|KR|stadium|Daejeon|9000
+Olympiastadion Helsinki|Helsinki Olympic Stadium|60.1869|24.9261|FI|stadium|Helsinki|9000
+Daikin Park|Houston Astros|29.7569|-95.3556|US|stadium|Houston|9000
+Al-Jazira-Mohammed-Bin-Zayed-Stadion|Mohammed Bin Zayed Stadium,Al-Jazira Club|24.4528|54.392|AE|stadium|Abu Dhabi|9000
+Royal-Bafokeng-Stadion|Royal Bafokeng Stadium,Platinum Stars|-25.5786|27.1608|ZA|stadium|Rustenburg|9000
+Stade Olympique de Sousse|Étoile Sportive du Sahel|35.8233|10.6128|TN|stadium|Sousse|9000
+Estadio Malvinas Argentinas|Malvinas Argentinas Stadium,CD Godoy Cruz,AC San Martín|-32.8896|-68.88|AR|stadium|Mendoza|9000
+Stade Adrar|Adrar Stadium,Hassania d’Agadir|30.4272|-9.5404|MA|stadium|Agadir|9000
+Estádio Nacional do Zimpeto|Estádio do Zimpeto,Panafrikanische Spiele 2011|-25.8276|32.575|MZ|stadium|Maputo|9000
+Estadio de Monteria||8.7118|-75.8276|CO|stadium|Montería|9000
+MacHale Park||53.8539|-9.2844|IE|stadium|Castlebar|9000
+Al Ahly SC Stadium||30.0858|30.9698|EG|stadium|Cairo|9000
+Estadio Deportivo Cali|Deportivo Cali|3.5216|-76.417|CO|stadium|Cali|9000
+Oracle Park|San Francisco Giants|37.7783|-122.3894|US|stadium|San Francisco|9000
+Vodafone Park|Beşiktaş Stadium,Beşiktaş Istanbul,UEFA Super Cup 2019|41.0392|28.9942|TR|stadium|Istanbul|9000
+Nationals Park|Washington Nationals|38.8725|-77.0078|US|stadium|Washington, D.C.|9000
+Peter-Mokaba-Stadion|Peter Mokaba Stadium,Limpopo,Black Leopards|-23.9247|29.4688|ZA|stadium|Polokwane|9000
+Antalya Arena|New Antalya Stadium,Antalyaspor|36.888|30.668|TR|stadium|Antalya|9000
+Gdańsk Arena|Fußball-Europameisterschaft 2012,Lechia Gdańsk|54.39|18.6403|PL|stadium|Gdańsk|9000
+Estadio Rodrigo Paz Delgado|LDU Quito|-0.1077|-78.4891|EC|stadium|Quito|9000
+Wuyuan River Stadium||20.0264|110.2123|CN|stadium|Haikou|9000
+SHI Stadium||40.5136|-74.4653|US|stadium|New York City|9000
+Medical Park Stadyumu|Papara Park,Trabzonspor|40.9987|39.6463|TR|stadium|Trabzon|9000
+Goyang-Stadion|Goyang Stadium,Goyang Zaicro FC|37.6764|126.7431|KR|stadium|Seoul|9000
+Bingu National Stadium||-13.9438|33.7532|MW|stadium|Lilongwe|9000
+Valley Children's Stadium|Fresno State Bulldogs|36.8144|-119.758|US|stadium|Fresno|9000
+GelreDome|Vitesse Arnheim|51.9625|5.8931|NL|stadium|Arnhem|9000
+Canvas Stadium|Colorado State Rams|40.5698|-105.0879|US|stadium|Fort Collins|9000
+Falcon Stadium|Air Force Falcons|38.9969|-104.8422|US|stadium|Colorado Springs|9000
+Estadio José Encarnación Romero|Estadio José Pachencho Romero,Zulia FC,UA Maracaibo|10.6741|-71.645|VE|stadium|Maracaibo|9000
+Nelson-Mandela-Stadion|Nelson Mandela Stadium|36.6938|3.122|DZ|stadium|Algiers|9000
+Kashima Soccer Stadium|Kashima Antlers,Olympische Sommerspiele 2020|35.9917|140.6405|JP|stadium|Kashima-shi|9000
+Guaranteed Rate Field|Rate Field,Chicago White Sox|41.83|-87.6339|US|stadium|Chicago|9000
+FirstBank Stadium|Tennessee Titans|36.1442|-86.8089|US|stadium|Nashville|9000
+Stage Front Stadium|RCDE Stadium,Espanyol Barcelona|41.3479|2.0757|ES|stadium|Barcelona|9000
+Estadio Monumental de la UNSA|Arequipa Stadium,FBC Melgar|-16.4073|-71.5202|PE|stadium|Arequipa|9000
+Estadio Metropolitano de Fútbol de Lara|Deportivo Lara|9.9935|-69.2199|VE|stadium|Barquisimeto|9000
+Mỹ-Đình-Nationalstadion|My Dinh National Stadium|21.0206|105.7638|VN|stadium|Hanoi|9000
+Goodison Park|FC Everton|53.4389|-2.9664|GB|stadium|Liverpool|9000
+Miloud-Hadefi-Stadion|Miloud Hadefi Stadium|35.7285|-0.5494|DZ|stadium|Oran|9000
+Metalist-Stadion|Metalist Stadium,Metalist Charkiw|49.9809|36.2617|UA|stadium|Kharkiv|9000
+Ōita Stadion|Ōita Stadium,Ōita Trinita|33.2006|131.6575|JP|stadium|Ōita|9000
+Bogyoke-Aung-San-Stadion|Bogyoke Aung San Stadium,FC Yangon United|16.7839|96.1607|MM|stadium|Yangon|9000
+Al-Janoub-Stadion|Al Janoub Stadium,Al-Wakrah SC|25.1598|51.5741|QA|stadium|Doha|9000
+Baba-Yara-Stadion|Baba Yara Stadium,Asante Kotoko|6.6828|-1.605|GH|stadium|Kumasi|9000
+Accra Sports Stadium|Hearts of Oak SC,Afrikaspiele 2023|5.5516|-0.1918|GH|stadium|Accra|9000
+Ali La Pointe Stadium|MC Alger|36.6817|2.9617|DZ|stadium|Algiers|9000
+Stade du 4-Août|Étoile Filante Ouagadougou|12.3687|-1.5534|BF|stadium|Ouagadougou|9000
+Hong Kong Stadium|Hong Kong Rugby Union,Eastern AA|22.2729|114.1884|HK|stadium|Hong Kong|9000
+Stade Bouaké|Stade de la Paix,ASC Bouaké|7.6828|-5.0447|CI|stadium|Bouaké|9000
+Civo Stadium|Civil Service United FC|-13.9782|33.7586|MW|stadium|Lilongwe|9000
+Estadio Monumental Universidad Andina de Juliaca||-15.5348|-70.1213|PE|stadium|Juliaca|9000
+Estadio Monumental José Fierro|Atlético Tucumán|-26.8128|-65.1992|AR|stadium|San Miguel de Tucumán|9000
+Franso-Hariri-Stadion|Franso Hariri Stadium,Erbil SC|36.1726|44.0115|IQ|stadium|Erbil|9000
+Sunan-Stadion|Sunan Stadium|39.2446|125.8661|KP|stadium|Pyongyang|9000
+Stadium Tuanku Abdul Rahman|Tuanku Abdul Rahman Stadium,Negeri Sembilan FA|2.7264|101.9827|MY|stadium|Seremban|9000
+Gachibowli-Stadion|G. M. C. Balayogi Athletic Stadium,Fateh Hyderabad FC|17.4468|78.3447|IN|stadium|Hyderabad|9000
+Hang Jebat Stadium|Melaka United|2.2891|102.2331|MY|stadium|Malacca|9000
+Al-Markhiya Stadium|al-Markhiya SC|25.3322|51.4943|QA|stadium|Doha|9000
+Hauptstadion Aachen|Hauptstadion,CHIO Aachen|50.7956|6.0943|DE|stadium|Aachen|9000
+Olympisches Sportzentrum Peking|National Olympic Sports Centre Stadium|39.9822|116.3931|CN|stadium|Beijing|9000
+Stadion des 28. März|Benghazi International Stadium|32.1018|20.0724|LY|stadium|Benghazi|9000
+Negeri Pulau Pinang Stadium|Penang State Stadium,Penang FA|5.2609|100.4375|MY|stadium|Bukit Mertajam|9000
+stade des Trois Tilleuls|Royal Racing Club de Bruxelles,La Maison de l'Escrime|50.8061|4.4117|BE|stadium|Brussels|9000
+Peoples Football Stadium||24.8586|66.9883|PK|stadium|Karachi|9000
+Sree-Kanteerava-Stadion|Sree Kanteerava Stadium,Bengaluru FC|12.9696|77.5935|IN|stadium|Bengaluru|9000
+Huizhou Olympic Stadium||23.0333|114.447|CN|stadium|Huizhou|9000
+Hyde Road|Belle Vue Aces|53.4639|-2.1947|GB|stadium|Manchester|9000
+Barbourfields Stadium|Highlanders FC|-20.1309|28.5696|ZW|stadium|Bulawayo|9000
+Nippert Stadium|Cincinnati Bengals,Cincinnati Bearcats|39.1311|-84.5161|US|stadium|Cincinnati|9000
+Ahmed Zabana Stadium|MC Oran|35.6833|-0.6362|DZ|stadium|Oran|9000
+Kunming Tuodong Sports Center||25.038|102.7287|CN|stadium|Kunming|9000
+Darul Makmur Stadium|Pahang FA|3.8147|103.3239|MY|stadium|Kuantan|9000
+Sarawak-Stadion|Sarawak Stadium,Sarawak FA|1.5885|110.3602|MY|stadium|Kuching|9000
+TDECU Stadium|Houston Cougars,Houston Roughnecks|29.7219|-95.3492|US|stadium|Houston|9000
+Birsa Munda Football Stadium||23.3928|85.3291|IN|stadium|Ranchi|9000
+Taipeh Dome|Taipei Dome|25.0423|121.5601|TW|stadium|Taipei|9000
+Bao'an Stadium|Bao'an Sports Center,FC Shenzhen|22.561|113.8763|CN|stadium|Shenzhen|9000
+Al-Thumama-Stadion|Al Thumama Stadium|25.2351|51.5321|QA|stadium|Doha|9000
+Sultan Ibrahim Stadium|Johor Darul Ta’zim F.C.|1.4817|103.6192|MY|stadium|Johor Bahru|9000
+Barombong Stadium|PSM Makassar|-5.2019|119.3832|ID|stadium|Makassar|9000
+Gelora Joko Samudro Stadium|Gresik United|-7.1854|112.6508|ID|stadium|Surabaya|9000
+Claremont Showground|Big Day Out|-31.9756|115.7855|AU|stadium|Perth|9000
+Colombo Racecourse|Colombo FC|6.905|79.8639|LK|stadium|Colombo|9000
+Valle Hovin|Bandy-Weltmeisterschaft 1985,Eisschnelllauf-Sprintweltmeisterschaft 1973|59.9186|10.8039|NO|stadium|Oslo|9000
+Joaquin F. Enriquez Memorial Sports Complex||6.9114|122.0622|PH|stadium|Zamboanga|9000
+Howard J. Lamade Stadium|Little League Baseball World Series|41.2303|-76.9806|US|stadium|Williamsport|9000
+Jawaharlal Nehru Stadium|Jawaharlal Nehru Stadium Chennai,Chennaiyin FC|13.0856|80.2717|IN|stadium|Chennai|9000
+Jiangwan Sports Center||31.3081|121.5106|CN|stadium|Shanghai|9000
+Patliputra Sports Complex||25.5956|85.1533|IN|stadium|Patna|9000
+Stade d’Angondjé||0.5222|9.3933|GA|stadium|Libreville|9000
+Orlando Stadium|Orlando Pirates|-26.2319|27.9229|ZA|stadium|Soweto|9000
+Marfin Stadion|Panathinaikos F.C. New Stadium|37.9829|23.6947|GR|stadium|Athens|9000
+Estádio Governador João Castelo|Castelão,Maranhão AC|-2.5486|-44.2597|BR|stadium|São Luís|9000
+Estádio Cidade Universitária|Estádio da Cidadela,Sport Luanda e Benfica|-8.8274|13.2559|AO|stadium|Luanda|9000
+Almeidão|Botafogo Futebol Clube|-7.1675|-34.8728|BR|stadium|João Pessoa|9000
+Independence Stadium||13.4686|-16.6775|GM|stadium|Serekunda|9000
+Jahnstadion|Rheydter SV|51.1747|6.4513|DE|stadium|Mönchengladbach|9000
+Estadio Hernán Ramírez Villegas|Deportivo Pereira|4.8048|-75.7522|CO|stadium|Pereira|9000
+Luoyang Sportzentrum stadion|Luoyang Stadium|34.6211|112.4235|CN|stadium|Luoyang|9000
+Hillsborough Stadium|Sheffield Wednesday|53.4114|-1.5006|GB|stadium|Sheffield|9000
+Suita City Football Stadium|Suita Stadium,Gamba Osaka|34.8025|135.5383|JP|stadium|Osaka|9000
+Estadio Nemesio Camacho|Estadio El Campín,Millonarios FC,Independiente Santa Fe|4.6459|-74.0775|CO|stadium|Bogotá|9000
+Target Field|Minnesota Twins|44.9817|-93.2783|US|stadium|Minneapolis|9000
+Guangzhou University City Stadium|Guangzhou Higher Education Mega Center Central Stadium,Guangzhou City FC|23.058|113.3862|CN|stadium|Guangzhou|9000
+University Stadium|New Mexico Lobos football|35.0669|-106.6283|US|stadium|Albuquerque|9000
+Rogers Centre|Toronto Raptors,Toronto Argonauts|43.6414|-79.3892|CA|stadium|Toronto|9000
+Yutong International Sports Center Stadium|Yutong International Sports Center,Hebei Kungfu FC|38.0413|114.5291|CN|stadium|Shijiazhuang|9000
+Chengdu-Sports-Center-Stadion|Chengdu Sports Centre,Chengdu Blades|30.6656|104.0647|CN|stadium|Chengdu|9000
+Joan C. Edwards Stadium|Marshall Thundering Herd|38.425|-82.4208|US|stadium|Huntington|9000
+Stade Bollaert-Delelis|RC Lens|50.4329|2.8149|FR|stadium|Lens|9000
+Changchun City Stadium|Changchun Yatai|43.8641|125.3369|CN|stadium|Changchun|9000
+Gelora Bandung Lautan Api Stadium|Persib Bandung|-6.9586|107.7114|ID|stadium|Bandung|9000
+Michie Stadium||41.3875|-73.9642|US|stadium|West Point|9000
+König-Abdul-Aziz-Stadion|King Abdulaziz Sports City,Al-Wahda|21.4855|39.9737|SA|stadium|Mecca|9000
+Estadio Hernando Siles|Club The Strongest,Club Bolívar|-16.4994|-68.1228|BO|stadium|La Paz|9000
+Estadio Eduardo Gallardón|Eduardo Gallardón Stadium,CA Los Andes|-34.7578|-58.42|AR|stadium|Buenos Aires|9000
+PNC Park|Pittsburgh Pirates|40.4469|-80.0058|US|stadium|Pittsburgh|9000
+Stadio San Filippo|ACR Messina|38.1614|15.5208|IT|stadium|Messina|9000
+Elland Road|Leeds United|53.7778|-1.5722|GB|stadium|Leeds|9000
+Estádio do Pacaembu|Corinthians São Paulo|-23.5486|-46.6651|BR|stadium|São Paulo|9000
+Stadion Gladbeck|Chemnitzer BC|51.5617|6.9872|DE|stadium|Essen|9000
+Estádio Nacional||38.7088|-9.2608|PT|stadium|Lisbon|9000
+Estadio General José Antonio Anzoátegui|Estadio José Antonio Anzoátegui,Deportivo Anzoátegui|10.1801|-64.6561|VE|stadium|Puerto La Cruz|9000
+Estadio Olímpico Metropolitano||15.4701|-88.0068|HN|stadium|San Pedro Sula|9000
+McMahon Stadium|Calgary Boomers,Calgary Stampeders|51.0703|-114.1214|CA|stadium|Calgary|9000
+Stadio Arechi|U.S. Salernitana 1919|40.645|14.8239|IT|stadium|Salerno|9000
+Stoll Field/McLean Stadium||38.0386|-84.5022|US|stadium|Lexington-Fayette|9000
+Estadio Gran Parque Central|Nacional Montevideo|-34.8845|-56.159|UY|stadium|Montevideo|9000
+Estadio Nacional de Tegucigalpa|Estadio Nacional Jose de la Paz Herrera,CD Motagua,CD Olimpia|14.0984|-87.204|HN|stadium|Tegucigalpa|9000
+Stadion Hoheluft|Hamburg Sea Devils,SC Victoria Hamburg|53.5872|9.9697|DE|stadium|Hamburg|9000
+Sam Boyd Stadium|UNLV Rebels football|36.0864|-115.0167|US|stadium|Henderson|9000
+loanDepot Park|Miami Marlins|25.7781|-80.2197|US|stadium|Miami|9000
+Century Lotus Stadium||22.9698|113.1143|CN|stadium|Foshan|9000
+Osaka Dome|Kyocera Dome Osaka,Osaka Kintetsu Buffaloes,Orix Buffaloes|34.6693|135.4761|JP|stadium|Osaka|9000
+Stadio Renato Dall’Ara|FC Bologna|44.4922|11.3098|IT|stadium|Bologna|9000
+Teixeirão|América Futebol Clube|-20.7972|-49.3589|BR|stadium|São José do Rio Preto|9000
+TEDA Football Stadium|Tianjin Jinmen Tiger|39.0305|117.719|CN|stadium|Tanggu|9000
+Albertsons Stadium|Boise State Broncos|43.6028|-116.196|US|stadium|Boise|9000
+Stadio Renzo Barbera|FC Palermo|38.1528|13.3423|IT|stadium|Palermo|9000
+Krasnodar-Stadion|Krasnodar Stadium,FK Krasnodar|45.0442|39.0294|RU|stadium|Krasnodar|9000
+Stade de Nice|Allianz Riviera,OGC Nizza|43.7051|7.1926|FR|stadium|Nice|9000
+National Stadium Dhaka||23.728|90.4135|BD|stadium|Dhaka|9000
+Xinhua Road Sports Center||30.5889|114.268|CN|stadium|Wuhan|9000
+St Tiernach's Park||54.1856|-7.2328|IE|stadium|Monaghan|9000
+M. M. Roberts Stadium|Southern Miss Golden Eagles and Lady Eagles|31.3289|-89.3314|US|stadium|Hattiesburg|9000
+Faisalabad Hockey Stadium||31.4175|73.1156|PK|stadium|Faisalabad|9000
+Estádio do Café|Londrina EC|-23.2822|-51.165|BR|stadium|Londrina|9000
+Estadio Morelos|Morelos Stadium,Monarcas Morelia|19.7187|-101.2336|MX|stadium|Morelia|9000
+Estadio Olímpico Atahualpa|Universidad Católica del Ecuador,Sociedad Deportivo Quito|-0.1775|-78.4766|EC|stadium|Quito|9000
+Estadio de Bata|Juvenil Reyes Bata|1.82|9.7875|GQ|stadium|Bata|9000
+Estádio Manoel Barradas|Barradão,EC Vitória|-12.9179|-38.4281|BR|stadium|Salvador|9000
+Estadio La Corregidora|Corregidora Stadium,Querétaro Fútbol Club|20.5778|-100.3664|MX|stadium|Santiago de Querétaro|9000
+Metallurg-Stadion|Metallurg Stadium,Krylja Sowetow Samara|53.2383|50.2717|RU|stadium|Samara|9000
+Stade Louis-Fonteneau|Stade de la Beaujoire,FC Nantes|47.2561|-1.5247|FR|stadium|Nantes|9000
+Ludwigsparkstadion|1. FC Saarbrücken,Saarland Hurricanes|49.2475|6.9842|DE|stadium|Saarbrücken|9000
+Hwaseong-Stadion|Hwaseong Sports Town|37.1372|126.9247|KR|stadium|Suwon|9000
+Estadio Ramón Tahuichi Aguilera|Oriente Petrolero|-17.7961|-63.1839|BO|stadium|Santa Cruz de la Sierra|9000
+Estadio Nacional de Costa Rica|Costa Rica National Stadium|9.9364|-84.1078|CR|stadium|San José|9000
+Estadio Azul|Ciudad de los Deportes Stadium,CF Atlante|19.3834|-99.1782|MX|stadium|Mexico City|9000
+Ordos Stadium||39.8325|109.9482|CN|stadium|Ordos|9000
+Estádio Ilha do Retiro|Sport Recife|-8.0629|-34.9029|BR|stadium|Recife|9000
+Kobe Sports Park Baseball Stadium|Orix Buffaloes|34.6807|135.0734|JP|stadium|Kobe|9000
+Birsa Munda Athletics Stadium||23.378|85.3875|IN|stadium|Ranchi|9000
+Larbi Zaouli Stadion|Larbi Zaouli Stadium,TAS Casablanca|33.5971|-7.5467|MA|stadium|Casablanca|9000
+Stade d’Honneur|Honor Stadium,Mouloudia d’Oujda|34.6594|-1.9344|MA|stadium|Oujda-Angad|9000
+CCM Kirumba Stadium||-2.4997|32.8998|TZ|stadium|Mwanza|9000
+Chandrasekharan Nair Stadium||8.5049|76.9507|IN|stadium|Thiruvananthapuram|9000
+Gelora Delta Stadium||-7.4477|112.7059|ID|stadium|Surabaya|9000
+Samen al-Aeme Stadium|emam reeza  Stadium,FC Aboumoslem|36.4259|59.3838|IR|stadium|Mashhad|9000
+Charles Mopeli Stadium|Free State Stars|-28.5807|28.832|ZA|stadium|Phuthaditjhaba|9000
+Estadio Manuel Rivera Sanchez|José Gálvez FBC|-9.1|-78.5602|PE|stadium|Chimbote|9000
+Estadio Nido del Colibri||18.9704|-99.2466|MX|stadium|Cuernavaca|9000
+Tinsulanon Stadium|Tinsulanonda Stadium,Fußball bei den Asienspielen 1998|7.2072|100.5986|TH|stadium|Songkhla|9000
+Suzhou Sports Center Gym|Suzhou Sports Center|31.2965|120.5731|CN|stadium|Suzhou|9000
+Kaesong Youth Stadium||37.9809|126.5611|KP|stadium|Kaesŏng|9000
+Hamhung Stadium||39.9196|127.5389|KP|stadium|Hamhŭng|9000
+Amakhosi Stadium||-26.102|27.778|ZA|stadium|Krugersdorp|9000
+Gajayana Stadium||-7.9755|112.625|ID|stadium|Malang|9000
+Estadio Jesús Bermúdez|CD San José|-17.9462|-67.1116|BO|stadium|Oruro|9000
+MKO-Abiola-Stadion|MKO Abiola Stadium,Gateway United FC|7.1325|3.3553|NG|stadium|Abeokuta|9000
+Elmo-Serejo-Farias-Stadion|Serejão,EC Taguatinga|-15.8361|-48.0807|BR|stadium|Brasília|9000
+Maguwoharjo Stadium|PSS Sleman|-7.7505|110.418|ID|stadium|Yogyakarta|9000
+R. Premadasa Stadium||6.9397|79.872|LK|stadium|Colombo|9000
+Stade Frederic Kibassa Maliba|Tout Puissant Mazembe|-11.7046|27.484|CD|stadium|Lubumbashi|9000
+RKS Skra Stadium||52.215|20.9931|PL|stadium|Warsaw|9000
+Sariwŏn Jugend-Stadion|Sariwon Youth Stadium|38.4967|125.7575|KP|stadium|Sariwŏn|9000
+Jiaxing Stadium||30.7432|120.7565|CN|stadium|Jiaxing|9000
+Zhuhai Sports Center||22.276|113.531|CN|stadium|Zhuhai|9000
+Prinz-Mohamed-bin-Fahd-Stadion|Prince Mohamed bin Fahd Stadium,Al-Qadsiah FC|26.4272|50.1141|SA|stadium|Dammam|9000
+Manahan-Stadion|Manahan Stadium,Persis Surakarta|-7.5556|110.8064|ID|stadium|Surakarta|9000
+Estadio Félix Capriles|Club Jorge Wilstermann,Club Aurora|-17.3793|-66.1618|BO|stadium|Cochabamba|9000
+Arena Barueri|Grêmio Barueri|-23.5131|-46.8994|BR|stadium|São Paulo|9000
+Complexe Sportif Barthélemy Boganda|Barthélemy Boganda Stadium|4.3744|18.5644|CF|stadium|Bangui|9000
+Likas Stadium|Sabah FA|5.9834|116.0955|MY|stadium|Kota Kinabalu|9000
+Stade de l’Amitié||6.386|2.3793|BJ|stadium|Cotonou|9000
+Muhammadu Dikko Stadium||12.9769|7.6381|NG|stadium|Katsina|9000
+Mahinda Rajapaksa International Stadium|Mahinda Rajapaksa International Cricket Stadium|6.3564|81.0264|LK|stadium|Kataragama|9000
+Vysočina Arena||49.5773|16.0533|CZ|stadium|Nové Město na Moravě|9000
+Ansan-Wa~-Stadion|Ansan Wa Stadium,Ansan Greeners FC,Goyang Zaicro FC|37.3193|126.8188|KR|stadium|Ansan-si|9000
+Estadio Nido de los Águilas||32.6557|-115.4443|MX|stadium|Mexicali|9000
+Kobi Jibananda Das Stadium||22.6865|90.3682|BD|stadium|Barisāl|9000
+Ryan Field||42.0875|-87.7006|US|stadium|Chicago|9000
+Estadio Victoria|Victoria Stadium,Necaxa|21.8807|-102.2755|MX|stadium|Aguascalientes|9000
+Paxtakor-Zentral-Stadion|Pakhtakor Markaziy Stadium,Paxtakor Taschkent|41.3155|69.2602|UZ|stadium|Tashkent|9000
+General-Seyni-Kountché-Stadion|Stade Général Seyni Kountché,US Gendarmerie Nationale|13.5273|2.109|NE|stadium|Niamey|9000
+Stadion Poljud|Hajduk Split|43.5194|16.4317|HR|stadium|Split|9000
+Arab Contractors Stadium|Osman Ahmed Osman Stadium,al-Mokawloon al-Arab SC|30.0512|31.297|EG|stadium|Cairo|9000
+Stade Modibo Keïta|AS Real Bamako,AS Korofina|12.6597|-7.9931|ML|stadium|Bamako|9000
+Independence Park||18.0019|-76.7717|JM|stadium|Kingston|9000
+Jahnstadion||51.6609|7.1363|DE|stadium|Marl|9000
+Estádio Governador Ernani Sátyro|Amigão,Campinense Clube|-7.2539|-35.8808|BR|stadium|Campina Grande|9000
+Estádio Nacional de Ombaka|Ombaka National Stadium|-12.5936|13.39|AO|stadium|Benguela|9000
+Samuel Kanyon Doe Sports Complex||6.257|-10.7021|LR|stadium|Monrovia|9000
+Estadio George Capwell|Club Sport Emelec|-2.2066|-79.8938|EC|stadium|Guayaquil|9000
+Sultan Agung Stadium||-7.8753|110.3804|ID|stadium|Yogyakarta|9000
+Estadio Nuevo Francisco Urbano|Nuevo Francisco Urbano Stadium,Deportivo Morón|-34.6619|-58.6317|AR|stadium|Buenos Aires|9000
+Addis-Abeba-Stadion|Addis Ababa Stadium|9.0133|38.7564|ET|stadium|Addis Ababa|9000
+Eskişehir Yeni Atatürk Stadı|New Eskişehir Stadium,Eskişehirspor|39.7625|30.4677|TR|stadium|Eskişehir|9000
+Arena Lwiw|Arena Lviv,Karpaty Lwiw|49.7753|24.0278|UA|stadium|Lviv|9000
+Estádio Major Antônio Couto Pereira|Estádio Couto Pereira,Coritiba FC|-25.4211|-49.2595|BR|stadium|Curitiba|9000
+Estadio Julio César Villagra|Julio Cesar Villagra Stadium,CA Belgrano,Club Atlético Belgrano weiblich|-31.4035|-64.2063|AR|stadium|Córdoba|9000
+Riverside Stadium|FC Middlesbrough|54.5783|-1.2169|GB|stadium|Middlesbrough|9000
+Grotenburg-Stadion|KFC Uerdingen 05|51.3392|6.6036|DE|stadium|Krefeld|9000
+Estadio Garcilaso de la Vega|Estadio Garcilaso,Club Sportivo Cienciano,Deportivo Garcilaso|-13.525|-71.966|PE|stadium|Cusco|9000
+Zentralstadion Tschornomorez|Chornomorets Stadium,Tschornomorez Odessa|46.4806|30.7556|UA|stadium|Odessa|9000
+Yokohama Stadium|Yokohama DeNA BayStars|35.4434|139.6401|JP|stadium|Yokohama|9000
+Athlone-Stadion|Athlone Stadium,Ajax Cape Town,Santos Kapstadt|-33.9619|18.5167|ZA|stadium|Cape Town|9000
+Quanzhou Sports Center||24.9295|118.6563|CN|stadium|Quanzhou|9000
+Bunyodkor-Stadion|Bunyodkor Stadium,Bunyodkor Taschkent|41.2797|69.2125|UZ|stadium|Tashkent|9000
+Navy-Marine Corps Memorial Stadium|Navy Midshipmen,Chesapeake Bayhawks|38.9847|-76.5069|US|stadium|Annapolis|9000
+Wanderers Stadium||-26.1312|28.0574|ZA|stadium|Johannesburg|9000
+Oakland Ballpark|Athletics|37.7957|-122.2833|US|stadium|Oakland|9000
+Glückauf-Kampfbahn|FC Schalke 04|51.53|7.0794|DE|stadium|Essen|9000
+Stadion Rujevica|HNK Rijeka|45.3474|14.4008|HR|stadium|Rijeka|9000
+Wallace Wade Stadium||35.9953|-78.9417|US|stadium|Durham|9000
+Estadio Alejandro Villanueva|Alejandro Villanueva Stadium,Alianza Lima|-12.0685|-77.0229|PE|stadium|Lima|9000
+Samsun 19 Mayıs Stadı|Samsun 19 Mayıs Stadium,Samsunspor|41.2278|36.4575|TR|stadium|Samsun|9000
+Pride Park Stadium|Derby County|52.915|-1.4472|GB|stadium|Derby|9000
+Olympisches Sportzentrum Qinhuangdao|Qinhuangdao Olympic Sports Center Stadium|39.9072|119.5478|CN|stadium|Qinhuangdao|9000
+Gaziantep Arena|Gaziantep Stadium,Gazişehir Gaziantep FK|37.1239|37.3825|TR|stadium|Gaziantep|9000
+Kardinia Park|Geelong Football Club|-38.1581|144.3547|AU|stadium|Geelong|9000
+Ladd–Peebles Stadium||30.673|-88.0778|US|stadium|Mobile|9000
+Toše Proeski Arena|Arena ”Philip II. of Macedonia / Toše Proeski / Todor”,Vardar Skopje,Rabotnički Skopje|42.0057|21.4256|MK|stadium|Skopje|9000
+IG Field|Princess Auto Stadium,Winnipeg Blue Bombers,Valour FC|49.8078|-97.1431|CA|stadium|Winnipeg|9000
+Karaiskakis-Stadion|Karaiskakis Stadium,Olympiakos Piräus|37.9462|23.6645|GR|stadium|Athens|9000
+Stade Jacques-Chaban-Delmas|Stade Chaban-Delmas,Union Bordeaux Bègles|44.8292|-0.5981|FR|stadium|Bordeaux|9000
+Cardiff City Stadium|Cardiff Blues,Cardiff City|51.4728|-3.2031|GB|stadium|Cardiff|9000
+Stadio Luigi Ferraris|CFC Genua,Sampdoria Genua|44.4164|8.9524|IT|stadium|Genoa|9000
+Autostade||45.488|-73.5453|CA|stadium|Montréal|9000
+Stadium Municipal|FC Toulouse,Toulouse OAC|43.5833|1.4341|FR|stadium|Toulouse|9000
+Henryk-Reyman-Stadion|Henryk Reyman Municipal Stadium,Wisła Krakau,Wieczysta Kraków|50.0636|19.9119|PL|stadium|Kraków|9000
+Stadion Alphonse Massemba-Débat|Stade Alphonse Massemba-Débat,CARA Brazzaville,Saint Michel d’Ouenzé|-4.2735|15.2484|CD|stadium|Kinshasa|9000
+Estádio Anísio Haddad|Rio Preto EC|-20.8347|-49.4011|BR|stadium|São José do Rio Preto|9000
+Estádio JK|Itumbiara EC|-18.4086|-49.2436|BR|stadium|Itumbiara|9000
+Mosaic Stadium|Saskatchewan Roughriders|50.4505|-104.633|CA|stadium|Regina|9000
+Markaziy Stadium|Navbahor Namangan|40.9996|71.5938|UZ|stadium|Namangan|9000
+Stade Océane|Le Havre AC|49.4988|0.1697|FR|stadium|Le Havre|9000
+Nationales Fußballstadion|National Football Stadium|53.8794|27.6133|BY|stadium|Minsk|9000
+Stade de la Mosson|HSC Montpellier|43.6206|3.8128|FR|stadium|Montpellier|9000
+Kelly/Shorts Stadium|Central Michigan Chippewas|43.5775|-84.7708|US|stadium|Mount Pleasant|9000
+Kayseri Kadir Has Stadı|Kadir Has Stadium,Kayserispor|38.7369|35.4231|TR|stadium|Kayseri|9000
+Estádio Municipal de Aveiro|Estádio Municipal de Aveiro – Mário Duarte,SC Beira-Mar|40.6475|-8.5936|PT|stadium|Aveiro|9000
+Estadio Sergio León Chávez|CD Irapuato|20.6845|-101.3563|MX|stadium|Irapuato|9000
+Zentralstadion der Gewerkschaften|Tsentralnyi Profsoyuz Stadion,FK Fakel Woronesch|51.6728|39.2042|RU|stadium|Voronezh|9000
+Martin Stadium|Washington State Cougars|46.732|-117.16|US|stadium|Pullman|9000
+Stadion Partizana|Partizan Stadium,FK Partizan|44.7886|20.4592|RS|stadium|Belgrade|9000
+Bramall Lane|Sheffield United,Yorkshire County Cricket Club|53.3703|-1.4708|GB|stadium|Sheffield|9000
+Coventry Building Society Arena|Coventry City,Wasps RFC|52.4481|-1.4956|GB|stadium|Coventry|9000
+Estadio Universitario Alberto Chivo Cordova||19.2852|-99.6761|MX|stadium|Toluca|9000
+Casement Park||54.5733|-5.984|GB|stadium|Belfast|9000
+Chang Arena|Buriram United|14.9667|103.0961|TH|stadium|Buri Ram|9000
+St. Mary’s Stadium|FC Southampton|50.9058|-1.3911|GB|stadium|Southampton|9000
+Juan Domingo Perón Stadium|Instituto Atlético Central Córdoba|-31.3837|-64.1803|AR|stadium|Córdoba|9000
+Shenzhen-Stadion|Shenzhen Stadium,FC Shenzhen|22.5622|114.087|CN|stadium|Shenzhen|9000
+Estadio Nueva España|Nueva España Stadium,Deportivo Español|-34.6579|-58.4645|AR|stadium|Buenos Aires|9000
+Estadio Riazor|Estadio Municipal de Abanca Riazor,Deportivo A Coruña|43.3687|-8.4174|ES|stadium|A Coruña|9000
+Republik-Stadion Spartak|Republican Spartak Stadium,Alanija Wladikawkas|43.0231|44.695|RU|stadium|Vladikavkaz|9000
+Stadio Nereo Rocco|U.S. Triestina Calcio 1918|45.6225|13.7928|IT|stadium|Trieste|9000
+Stadion Zagłębia Lubin|Zagłębie Lubin|51.4133|16.1975|PL|stadium|Lubin|9000
+Stadio Euganeo|Calcio Padova|45.4322|11.8583|IT|stadium|Padova|9000
+Estadio de Gran Canaria|Gran Canaria Stadium,UD Las Palmas|28.1|-15.4567|ES|stadium|Las Palmas de Gran Canaria|9000
+Darul Aman Stadium|Kedah FA|6.136|100.3718|MY|stadium|Alor Setar|9000
+Estadio Miguel Alemán Valdés|Monumental Stadium football Miguel Aleman Valdes,Atlético Celaya|20.535|-100.8183|MX|stadium|Celaya|9000
+Leicester City Stadium|Leicester City,Leicester Tigers|52.6203|-1.1422|GB|stadium|Leicester|9000
+Nantong Stadium||31.9685|120.8905|CN|stadium|Nantong|9000
+Estádio de Pituaçu|EC Bahia|-12.9466|-38.417|BR|stadium|Salvador|9000
+Estadio Nueva Condomina|Real Murcia|38.0422|-1.1447|ES|stadium|Murcia|9000
+Stadion Wankdorf|BSC Young Boys|46.9628|7.465|CH|stadium|Bern|9000
+Wörthersee Stadion|SK Austria Kärnten|46.6088|14.2783|AT|stadium|Klagenfurt am Wörthersee|9000
+Estadio Nilmo Edwards||15.7861|-86.7859|HN|stadium|La Ceiba|9000
+Datianwan Stadium||29.5571|106.5413|CN|stadium|Chongqing|9000
+Ischelandstadion|Brandt Hagen|51.3722|7.4781|DE|stadium|Hagen|9000
+Tai'an Sports Center Stadium||36.2046|117.0633|CN|stadium|Feicheng|9000
+Zabuthiri Stadium||19.7667|96.0727|MM|stadium|Nay Pyi Taw|9000
+Estadio Victor Agustín Ugarte|Club Real Potosi|-19.5786|-65.7611|BO|stadium|Potosí|9000
+Shanxi Provincial Stadium||37.8278|112.561|CN|stadium|Taiyuan|9000
+Hailanjiang Stadium||42.7606|129.3761|CN|stadium|Longjing|9000
+Plenitude Arena|Racing 92|48.8957|2.2296|FR|stadium|Paris|9000
+Khalid ibn al-Walid Stadium|Homs Municipal Stadium,Al-Karama|34.7299|36.6979|SY|stadium|Homs|9000
+Al-Madina-Stadion|Al-Madina Stadium|33.3544|44.4556|IQ|stadium|Baghdad|9000
+Breffni Park||53.9819|-7.3592|IE|stadium|Cavan|9000
+Robert K. Kraft Field at Lawrence A. Wien Stadium|Columbia University|40.8732|-73.9165|US|stadium|New York City|9000
+Weinan Sports Center Stadium||34.5203|109.4547|CN|stadium|Weinan|9000
+Estadio Rommel Fernández||9.0358|-79.4694|PA|stadium|San Miguelito|9000
+Stadion am Schloss Strünkede|SC Westfalia Herne|51.5519|7.2086|DE|stadium|Bochum-Hordel|9000
+Kamuzu-Stadion|Kamuzu Stadium,Mighty Wanderers FC,Nyasa Big Bullets FC|-15.7989|35.0345|MW|stadium|Blantyre|9000
+Marschweg-Stadion|Preußen Münster|53.1292|8.2064|DE|stadium|Oldenburg|9000
+Estadio Jorge "El Mágico" González|Alianza FC|13.6983|-89.2154|SV|stadium|San Salvador|9000
+Estádio Municipal Radialista Mario Helênio|Fußball|-21.7875|-43.3781|BR|stadium|Juiz de Fora|9000
+Brighton Community Stadium|Brighton & Hove Albion|50.8618|-0.0833|GB|stadium|Brighton|9000
+Teddy-Kollek-Stadion|Teddy Stadium,Beitar Jerusalem,Hapoel Jerusalem FC|31.7512|35.1906|IL|stadium|Jerusalem|9000
+Zentralstadion Schachtar|Shakhtar Stadium,Schachtar Donezk|47.9945|37.7857|UA|stadium|Donetsk|9000
+Kuban-Stadion|Kuban Stadium,FK Kuban Krasnodar,FK Krasnodar|45.0253|38.9994|RU|stadium|Krasnodar|9000
+Estadio Palogrande|Once Caldas|5.0562|-75.4898|CO|stadium|Manizales|9000
+Estádio Santa Cruz|Botafogo FC|-21.2025|-47.7892|BR|stadium|Ribeirão Preto|9000
+Cessna Stadium||37.7217|-97.2955|US|stadium|Wichita|9000
+Allegacy Federal Credit Union Stadium||36.1306|-80.2547|US|stadium|Winston-Salem|9000
+José Hernández Amphitheatre||-30.9732|-64.0932|AR|stadium|Jesús María|9000
+Stadio Via del Mare|U.S. Lecce|40.3653|18.2089|IT|stadium|Lecce|9000
+Estadio Manuel Martínez Valero|FC Elche|38.2669|-0.6633|ES|stadium|Elche|9000
+Ewood Park|Blackburn Rovers|53.7286|-2.4892|GB|stadium|Blackburn|9000
+Stadionul Steaua|CSA Steaua București|44.4132|26.0403|RO|stadium|Bucharest|9000
+Ammo Baba stadium||33.4714|44.3736|IQ|stadium|Baghdad|9000
+Tofiq-Bəhramov-Stadion|Tofiq Bahramov Stadium,Qarabağ Ağdam|40.3973|49.8524|AZ|stadium|Baku|9000
+Roazhon Park|Stade Rennes|48.1074|-1.7128|FR|stadium|Rennes|9000
+Stadion Miejski Legii Warszawa im. Marszałka Józefa Piłsudskiego|Polish Army Stadium,Legia Warschau|52.2205|21.0406|PL|stadium|Warsaw|9000
+Agia Sofia-Stadion|Agia Sophia Stadium,Olympiakos Piräus|38.0371|23.7415|GR|stadium|Athens|9000
+Stadio Marcantonio Bentegodi|Chievo Verona,Hellas Verona|45.4354|10.9686|IT|stadium|Verona|9000
+Dniprostadion|Dnipro Arena,Dnipro Dnipropetrowsk|48.4603|35.0325|UA|stadium|Dnipro|9000
+Dalian Jinzhou Stadium|Dalian Shide|39.0953|121.7191|CN|stadium|Dalian|9000
+Gifu Nagaragawa-Stadion|Gifu Nagaragawa Stadium,FC Gifu|35.4413|136.7661|JP|stadium|Gifu-shi|9000
+Cajun Field at Our Lady of Lourdes Stadium|Louisiana Ragin' Cajuns|30.2158|-92.0419|US|stadium|Lafayette|9000
+Birkebeineren-Skistadion|Birkebeineren Ski Stadium,Olympische Winterspiele 1994|61.1341|10.5064|NO|stadium|Lillehammer|9000
+University at Buffalo Stadium||42.9992|-78.7775|US|stadium|Amherst|9000
+Estadio Balaídos|Abanca Balaídos Stadium,Celta Vigo|42.2119|-8.7403|ES|stadium|Vigo|9000
+Stadium Juan Carmelo Stadion|Juan Carmelo Zerillo Stadium,Gimnasia y Esgrima La Plata|-34.91|-57.9325|AR|stadium|La Plata|9000
+Sammy-Ofer-Stadion|Sammy Ofer Stadium,Hapoel Haifa,Maccabi Haifa|32.7831|34.9652|IL|stadium|Haifa|9000
+Ion-Oblemenco-Stadion|Stadionul Ion Oblemenco,FC Universitatea Craiova,CS Universitatea Craiova|44.3139|23.7842|RO|stadium|Craiova|9000
+Molineux Stadium|Wolverhampton Wanderers|52.5903|-2.1303|GB|stadium|Wolverhampton|9000
+Apogee Stadium|DATCU Stadium,North Texas Mean Green|33.2036|-97.1594|US|stadium|Denton|9000
+Estadio Brigadier General Estanislao López|Brigadier General Estanislao López Stadium,CA Colón|-31.6632|-60.7254|AR|stadium|Santa Fe|9000
+Francisco Stédile Stadium|SER Caxias do Sul|-29.165|-51.1967|BR|stadium|Caxias do Sul|9000
+Sichuan Longquanyi|Chengdu Longquanyi Football Stadium|30.6158|104.3078|CN|stadium|Chengdu|9000
+Estadio La Rosaleda|La Rosaleda Stadium,FC Málaga,Málaga CF Femenino|36.7341|-4.4264|ES|stadium|Málaga|9000
+Forsyth Barr Stadium|Otago RFU,Southern United|-45.8692|170.5244|NZ|stadium|Dunedin|9000
+Estadio Olímpico Patria|Universitario de Sucre|-19.0323|-65.2579|BO|stadium|Sucre|9000
+Foolad Arena|Foolad Khuzestan Stadium,Foolad FC|31.2791|48.7797|IR|stadium|Ahvaz|9000
+Achmat Arena|Akhmat-Arena,Achmat Grosny|43.3232|45.7453|RU|stadium|Groznyy|9000
+Sajik Baseball Stadium|Lotte Giants|35.1943|129.0613|KR|stadium|Busan|9000
+Estádio Alfredo Jaconi|EC Juventude|-29.162|-51.176|BR|stadium|Caxias do Sul|9000
+Dignity Health Sports Park|LA Galaxy,Los Angeles Chargers|33.8644|-118.2611|US|stadium|Los Angeles|9000
+Estadio Nuevo Carlos Tartiere|Carlos Tartiere Stadium,Real Oviedo|43.3608|-5.8702|ES|stadium|Oviedo|9000
+Stadium MK|Milton Keynes Dons|52.0094|-0.7333|GB|stadium|Milton Keynes|9000
+Muscat Stadium||34.6207|133.804|JP|stadium|Kurashiki|9000
+Spartan Stadium|CEFCU Stadium,San Jose State Spartans|37.3197|-121.8683|US|stadium|San Jose|9000
+City Ground|Nottingham Forest|52.94|-1.1328|GB|stadium|Nottingham|9000
+Centennial Bank Stadium|Arkansas State Red Wolves|35.8489|-90.6672|US|stadium|Jonesboro|9000
+Aggie Memorial Stadium|New Mexico State Aggies|32.2797|-106.7411|US|stadium|Las Cruces|9000
+Cluj Arena|Universitatea Cluj|46.7683|23.5722|RO|stadium|Cluj-Napoca|9000
+Harvard Stadium|Boston Cannons|42.3667|-71.1268|US|stadium|Boston|9000
+Tianjin Tuanbo Football Stadium|Tianjin Tianhai|38.9696|117.0742|CN|stadium|Tianjin|9000
+Portman Road|Ipswich Town|52.055|1.1453|GB|stadium|Ipswich|9000
+Estádio Algarve|SC Farense,Louletano DC|37.0883|-7.9747|PT|stadium|Faro|9000
+Estádio Municipal de Braga|Sporting Braga|41.5624|-8.4308|PT|stadium|Braga|9000
+Municipal Stadium|Municipal Stadium (Sidi Bennour)|32.6456|-8.4272|MA|stadium|Sidi Bennour|9000
+Stadion Manuel Murillo Toro|Estadio Manuel Murillo Toro,Club Deportes Tolima,Atlético Huila|4.4295|-75.2183|CO|stadium|Ibagué|9000
+Eva Peron "La Ciudadela"||-26.8363|-65.2296|AR|stadium|San Miguel de Tucumán|9000
+Estadio Centenario Dr. José Luis Meiszner|Estadio Centenario Ciudad de Quilmes,Quilmes AC|-34.7418|-58.2519|AR|stadium|Buenos Aires|9000
+Estadio Municipal de Concepción|Estadio Ester Roa Rebolledo,CD Universidad de Concepción|-36.8153|-73.0233|CL|stadium|Concepción|9000
+Waldo Stadium|Western Michigan Broncos|42.2858|-85.6011|US|stadium|Kalamazoo|9000
+Rynearson Stadium||42.2558|-83.6472|US|stadium|Ann Arbor|9000
+Jiangyin Sports Centre||31.9262|120.2883|CN|stadium|Jiangyin|9000
+Takhti-Stadion|Takhti Stadium (Tehran),Naft Teheran FC|35.6701|51.512|IR|stadium|Tehran|9000
+Stadion Asim Ferhatović Hase|Asim Ferhatović Hase Stadium,FK Sarajevo|43.8739|18.4086|BA|stadium|Sarajevo|9000
+Pikara Stadium|Kagawa Marugame Stadium,Kamatamare Sanuki|34.2616|133.7859|JP|stadium|Marugame|9000
+Avnet Arena|1. FC Magdeburg|52.1256|11.6708|DE|stadium|Magdeburg|9000
+Stade de Genève|Servette FC Genève|46.1778|6.1275|CH|stadium|Genève|9000
+Melbourne Rectangular Stadium|Melbourne Victory,Melbourne City FC|-37.8253|144.9839|AU|stadium|Melbourne|9000
+Estádio D. Afonso Henriques|Vitória Guimarães,Vitória Guimarães B|41.4458|-8.301|PT|stadium|Guimarães|9000
+Maurice-Dufrasne-Stadion|Stade Maurice Dufrasne,Standard Lüttich|50.6099|5.5433|BE|stadium|Liège|9000
+Estadio Jorge Luis Hirschi|Estudiantes de La Plata|-34.912|-57.9389|AR|stadium|La Plata|9000
+St. Andrew’s Stadium|St Andrew's,Birmingham City,Birmingham City WFC|52.4757|-1.8682|GB|stadium|Birmingham|9000
+Estadio Tres de Marzo|CD Estudiantes Tecos|20.6939|-103.4161|MX|stadium|Guadalajara|9000
+3Arena|Hammarby IF,Djurgårdens IF Fotbollsförening|59.2914|18.0853|SE|stadium|Stockholm|9000
+Yanggakdo-Stadion|Yanggakdo Stadium|38.9915|125.7435|KP|stadium|Pyongyang|9000
+Jinshan Sports Centre|Shanghai Shenxin|30.7324|121.3358|CN|stadium|Songjiang|9000
+ZOZO Marine Stadium|Chiba Lotte Marines,Pacific League|35.6452|140.0309|JP|stadium|Chiba|9000
+Incheon Asiad Main Stadium|Asienspiele 2014|37.5477|126.6667|KR|stadium|Incheon|9000
+Al Mina'a Stadium|Al-Mina'a SC|30.5524|47.7782|IQ|stadium|Basrah|9000
+Rizal Memorial Stadium||14.5634|120.992|PH|stadium|Manila|9000
+Stade de l'Unité Africaine|GC Mascara|35.3881|0.1594|DZ|stadium|Mascara|9000
+Lal Bahadur Shastri Stadium||17.3993|78.4733|IN|stadium|Hyderabad|9000
+Abbasiden-Stadion|Abbasiyyin Stadium,Al-Wahda,Al-Dschaisch|33.5229|36.32|SY|stadium|Damascus|9000
+Ahmadou-Bello-Stadion|Ahmadu Bello Stadium|10.4994|7.4314|NG|stadium|Kaduna|9000
+Stadion 1. November 1954|1 November 1954 Stadium,JS Kabylie|36.7069|4.0561|DZ|stadium|Tizi Ouzou|9000
+Shahid-Shiroudi-Stadion|Shahid Shiroudi Stadium|35.7103|51.4275|IR|stadium|Tehran|9000
+Botchan Stadium||33.8084|132.7475|JP|stadium|Matsuyama|9000
+Changshu Stadium||31.6579|120.7774|CN|stadium|Changshu City|9000
+Chaohu Stadium||31.6065|117.8347|CN|stadium|Chaohu|9000
+DU Stadium|Denver Pioneers|39.6815|-104.963|US|stadium|Denver|9000
+Dazhou Xiwai Stadium||31.2214|107.47|CN|stadium|Dazhou|9000
+Estádio Fredis Saldívar|CD Sete de Setembro|-22.2442|-54.7819|BR|stadium|Dourados|9000
+East Pyongyang Stadium||39.0016|125.8328|KP|stadium|Pyongyang|9000
+Estadio Agustín Tovar|Zamora FC,Internacional de Barinas|8.6244|-70.2074|VE|stadium|Barinas|9000
+Mandala Stadium|Persipura Jayapura|-2.5306|140.7236|ID|stadium|Jayapura|9000
+Chiba Sports Center Stadium||35.6464|140.1194|JP|stadium|Chiba|9000
+Lake Placid Equestrian Stadium||44.2613|-73.9661|US|stadium|North Elba|9000
+Kiyohara Baseball Stadium||36.5436|139.984|JP|stadium|Utsunomiya|9000
+Estádio Olímpico Colosso da Lagoa|Ypiranga FC (Erechim)|-27.651|-52.265|BR|stadium|Erechim|9000
+Estadio Pedro Marrero|Havanna (Fußballauswahl)|23.1073|-82.4128|CU|stadium|Havana|9000
+Mount Smart Stadium|New Zealand Warriors|-36.9183|174.8125|NZ|stadium|Auckland|9000
+Stadion von Khartum|Khartoum Stadium|15.5984|32.5156|SD|stadium|Khartoum|9000
+Ghazi-Stadion|Ghazi Stadium|34.5186|69.1939|AF|stadium|Kabul|9000
+Tainan Fußballplatz|Tainan County Stadium|23.3211|120.3139|TW|stadium|Tainan|9000
+Taoyuan City Stadium||24.9936|121.324|TW|stadium|Taipei|9000
+Tengzhou Olympic Center Stadium||35.115|117.1771|CN|stadium|Chengtangcun|9000
+Tottori Athletics Stadium||35.4998|134.1838|JP|stadium|Tottori|9000
+Fujian Provincial Sports Centre Stadium||26.1136|119.2989|CN|stadium|Fuzhou|9000
+Guru Nanak Stadium|RoundGlass Punjab FC|30.911|75.8451|IN|stadium|Ludhiāna|9000
+Hakatanomori Athletic Stadium|Sommer-Universiade 1995|33.5845|130.4657|JP|stadium|Fukuoka|9000
+Hengyang Stadium||26.8882|112.6769|CN|stadium|Hengyang|9000
+Stadion des 30. Juni|30 June Stadium|30.0199|31.3737|EG|stadium|Cairo|9000
+Abebe Bikila Stadium|Dedebit FC|9.0431|38.7239|ET|stadium|Addis Ababa|9000
+Gelora 10 November Stadium|Persebaya Surabaya|-7.252|112.7562|ID|stadium|Surabaya|9000
+Kawasaki Stadium|Takahashi Unions,Chiba Lotte Marines|35.5271|139.7097|JP|stadium|Kawasaki|9000
+Kidd Brewer Stadium|Appalachian State Mountaineers|36.2117|-81.6856|US|stadium|Boone|9000
+Kōnoike Athletic Stadium|Nara Club|34.6985|135.8292|JP|stadium|Nara-shi|9000
+Kusanagi Stadium||34.9906|138.4291|JP|stadium|Shizuoka|9000
+Mackay Stadium|Nevada Wolf Pack|39.5469|-119.8175|US|stadium|Reno|9000
+MGR Race Course Stadium||9.9409|78.1381|IN|stadium|Madurai|9000
+William "Dick" Price Stadium||36.847|-76.2601|US|stadium|Norfolk|9000
+Yangsan-Stadion|Yangsan Stadium|35.3447|129.0322|KR|stadium|Busan|9000
+Yiyang Stadium||28.5551|112.3521|CN|stadium|Yiyang|9000
+Yulman Stadium|Tulane Green Wave|29.9448|-90.1168|US|stadium|New Orleans|9000
+Zayyarthiri Stadium|Südostasienspiele 2013|19.8959|96.2487|MM|stadium|Nay Pyi Taw|9000
+Lacerdão|Central SC|-8.2786|-35.9731|BR|stadium|Caruaru|9000
+Stadion des 22. Mai|May 22 Stadium|12.8653|45.0125|YE|stadium|Aden|9000
+Mianyang Stadium||31.4505|104.75|CN|stadium|Mianyang|9000
+Nehru Stadium, Coimbatore||11.0066|76.9695|IN|stadium|Coimbatore|9000
+Najaf Stadium|Al-Najaf SC|32.0662|44.3171|IQ|stadium|Najaf|9000
+Niigata Prefectural Baseball Stadium||37.8794|139.0643|JP|stadium|Niigata|9000
+Paljor Stadium|United Sikkim FC|27.3341|88.612|IN|stadium|Gangtok|9000
+Stade Ahmed Kaïd||35.3619|1.3312|DZ|stadium|Tiaret|9000
+Stade Balibiè|ASEC Koudougou|12.2481|-2.3667|BF|stadium|Koudougou|9000
+Stade Lumumba||0.5212|25.1866|CD|stadium|Kisangani|9000
+Sultan Hassanal Bolkiah Stadium|Hassanal Bolkiah National Stadium|4.929|114.9454|BN|stadium|Bandar Seri Begawan|9000
+Olympiastadion Aşgabat|Olympic Stadium|37.9044|58.3771|TM|stadium|Ashgabat|9000
+Juvilejnyj-Stadion|Yuvileiny Stadium|50.9022|34.7997|UA|stadium|Sumy|9000
+Rajarshi Shahu Stadium|Mumbai FC|16.6931|74.2303|IN|stadium|Kolhāpur|9000
+Rand Stadium|Kaizer Chiefs|-26.2346|28.0516|ZA|stadium|Johannesburg|9000
+Rongcheng Stadium||37.1454|122.4722|CN|stadium|Yatou|9000
+SAGA Sunrise Park Athletic Stadium||33.2767|130.2917|JP|stadium|Saga|9000
+Sector 42 Stadium||30.7289|76.7458|IN|stadium|Chandigarh|9000
+Kamoike Ballpark||31.5646|130.558|JP|stadium|Kagoshima|9000
+Sailen Manna Stadium||22.5834|88.3349|IN|stadium|Kolkata|9000
+Indira Gandhi Athletic Stadium|Sarusajai Stadium|26.1157|91.7603|IN|stadium|Guwahati|9000
+InfoCision Stadium – Summa Field|Akron Zips|41.0723|-81.508|US|stadium|Akron|9000
+Iwate Athletic Stadium||39.7391|141.1209|JP|stadium|Morioka|9000
+Jeonju-Stadion|Jeonju Sports Complex|35.839|127.1264|KR|stadium|Jeonju|9000
+Zhengzhou-Hanghai-Stadion|Zhengzhou Hanghai Stadium,Henan Songshan Longmen|34.7167|113.725|CN|stadium|Zhengzhou|9000
+Stade Sheikh Mohamed Laghdaf|Sheikh Mohamed Laghdaf Stadium,Jeunesse d’El Massira|27.1462|-13.1918|EH|stadium|Laayoune|9000
+Colonel Lotfi Stadium|WA Tlemcen|34.8772|-1.3011|DZ|stadium|Tlemcen|9000
+Stade 1er Novembre 1954|Stade of 1st November 1954,CA Batna|35.5572|6.1878|DZ|stadium|Batna|9000
+Takhti Stadium|Foolad FC|31.3144|48.665|IR|stadium|Ahvaz|9000
+Sultan Muhammad IV Stadium|Sultan Mohammad IV Stadium,Kelantan FC|6.1238|102.2436|MY|stadium|Kota Bharu|9000
+Bobcat Stadium|Texas State Bobcats|29.8911|-97.9256|US|stadium|San Marcos|9000
+Faridpur Stadium||23.6045|89.8434|BD|stadium|Farīdpur|9000
+Fukushima Azuma Baseball Stadium|Olympische Sommerspiele 2020|37.7215|140.3636|JP|stadium|Fukushima|9000
+Khuman Lampak Main Stadium|Shillong Lajong FC|24.8227|93.9524|IN|stadium|Imphal|9000
+Kunshan Stadium||31.3862|120.9052|CN|stadium|Kunshan|9000
+Warna-Stadion|New Varna Stadium,Tscherno More Warna|43.2211|27.9431|BG|stadium|Varna|9000
+Cangzhou-Stadion|Cangzhou Stadium|38.3062|116.7989|CN|stadium|Cangzhou|9000
+Yashwant Stadium||21.1391|79.0816|IN|stadium|Nagpur|9000
+Lal Bahadur Shastri Stadium|Lal Bahadur Shastri Stadium (Kollam)|8.8831|76.599|IN|stadium|Kollam|9000
+Jawahar Municipal Stadium||11.8763|75.3684|IN|stadium|Kannur|9000
+Haihe Educational Football Stadium||39.0069|117.3518|CN|stadium|Tianjin|9000
+Pakansari Stadium||-6.495|106.8335|ID|stadium|Depok|9000
+Karbala International Stadium|Karbala Sports City,Karbala SC|32.5647|44.0045|IQ|stadium|Karbala|9000
+Ulanqab Stadium||40.9876|113.1367|CN|stadium|Jining|9000
+Western Sydney Stadium|Western Sydney Wanderers,Parramatta Eels|-33.8081|150.9997|AU|stadium|Sydney|9000
+Indomilk Arena||-6.2586|106.6042|ID|stadium|Tangerang|9000
+Estadio Único Madre de Ciudades|Club Atlético Mitre,CA Güemes|-27.7658|-64.2696|AR|stadium|Santiago del Estero|9000
+Salah Al Din Stadium||34.6236|43.6262|IQ|stadium|Tikrīt|9000
+Estadio La Ceiba||8.3425|-62.6669|VE|stadium|Ciudad Guayana|9000
+MBI Sports Complex|Perak FA|4.6094|101.1035|MY|stadium|Ipoh|9000
+Tiexi New District Sports Center||41.8105|123.321|CN|stadium|Shenyang|9000
+Bristol City Stadium||51.4358|-2.6293|GB|stadium|Bristol|9000
+Hockey Club of Pakistan||24.8503|67.0381|PK|stadium|Karachi|9000
+Jiangning Sports Center||31.9146|118.8908|CN|stadium|Nanjing|9000
+Trabrennbahn Bahrenfeld||53.5767|9.8922|DE|stadium|Hamburg|9000
+Veterans Memorial Stadium||31.7994|-85.9519|US|stadium|Troy|9000
+Henson Park|Newtown Jets|-33.9046|151.1582|AU|stadium|Sydney|9000
+Owen Delany Park||-38.6692|176.0981|NZ|stadium|Taupo|9000
+Estadio Doroteo Guamuch Flores||14.6258|-90.5105|GT|stadium|Guatemala City|9000
+De Grolsch Veste|FC Twente Enschede|52.2367|6.8375|NL|stadium|Enschede|9000
+Astana Arena|FK Bäiterek,FK Astana|51.1082|71.4026|KZ|stadium|Nur-Sultan|9000
+Billtalstadion||53.4936|10.2261|DE|stadium|Hamburg|9000
+Stade de la Réunification|Union Douala|4.0556|9.7186|CM|stadium|Douala|9000
+Nyayo National Stadium|AFC Leopards|-1.3036|36.8242|KE|stadium|Nairobi|9000
+Estadio Daniel Villa Zapata|Alianza Petrolera|7.0722|-73.8646|CO|stadium|Barrancabermeja|9000
+Larkin Stadium|Tan Sri Dato Haji Hassan Yunos Stadium,Johor Darul Ta’zim F.C.|1.4976|103.7514|MY|stadium|Johor Bahru|9000
+Dasarath Rangasala Stadium||27.6951|85.3148|NP|stadium|Kathmandu|9000
+Estadio 15 de Abril|Unión de Santa Fe|-31.6319|-60.7159|AR|stadium|Santa Fe|9000
+Estadio Hidalgo|Gorda hilda,CF Pachuca|20.1051|-98.7561|MX|stadium|Pachuca de Soto|9000
+Estadio Luis de la Fuente|Estadio Luis "Pirata" Fuente,CD Veracruz|19.1642|-96.125|MX|stadium|Veracruz|9000
+Estadio TSM Corona|Corona Stadium,Santos Laguna|25.6291|-103.3794|MX|stadium|Torreón|9000
+Stadion Hohenhorst|1. FFC Recklinghausen,1. FC Recklinghausen|51.5956|7.1953|DE|stadium|Recklinghausen|9000
+Estadio Héroe de Nacozari|Cimarrones de Sonora|29.1077|-110.9958|MX|stadium|Hermosillo|9000
+Stadion von Kégué|Stade de Kégué|6.2022|1.2397|TG|stadium|Lomé|9000
+Anschi-Arena|Anji Arena,Anschi Machatschkala,FK Dynamo Machatschkala|42.9079|47.6186|RU|stadium|Makhachkala|9000
+Friedrich-Ludwig-Jahn-Stadion|Friedrich-Ludwig-Jahn-Stadium (Herford),Herforder SV|52.1053|8.6881|DE|stadium|Herford|9000
+Olympia Park||-25.6625|27.2219|ZA|stadium|Rustenburg|9000
+Jawaharlal Nehru Stadium, Shillong|Shillong Lajong FC|25.58|91.8943|IN|stadium|Shillong|9000
+El Zamalek Stadium|Al Salam Stadium,al-Ahly SC,El-Entag El-Harby|30.1745|31.435|EG|stadium|Cairo|9000
+Althawra Sports City Stadium|Al-Ahli (Sanaa)|15.4119|44.2014|YE|stadium|Sanaa|9000
+Metalurh-Stadion|Metalurh Stadium|47.8951|33.3925|UA|stadium|Kryvyi Rih|9000
+Estádio Cidade de Coimbra|Académica de Coimbra|40.2033|-8.4078|PT|stadium|Coimbra|9000
+FAU Stadium|Florida Atlantic Owls|26.3753|-80.1003|US|stadium|Boca Raton|9000
+Bloomfield-Stadion|Bloomfield Stadium,Hapoel Tel Aviv,Maccabi Tel Aviv FC|32.0517|34.7615|IL|stadium|Tel Aviv|9000
+El Molinón|El Molinón-Enrique Castro Quini,Sporting Gijón|43.5361|-5.6372|ES|stadium|Gijón|9000
+Georgi-Asparuchow-Stadion|Georgi Asparuhov Stadium,Lewski Sofia|42.7055|23.3632|BG|stadium|Sofia|9000
+War Memorial Stadium|Wyoming Cowboys and Cowgirls|41.3117|-105.5683|US|stadium|Laramie|9000
+Estádio Brinco de Ouro|Guarani FC|-22.9097|-47.0436|BR|stadium|Campinas|9000
+WEB Arena|VEB Arena,PFK ZSKA Moskau|55.7914|37.5161|RU|stadium|Moscow|9000
+Jan-Breydel-Stadion|Jan Breydel Stadium,Club Brugge KV,FC Brügge|51.1933|3.1813|BE|stadium|Brugge|9000
+Estadio Víctor Manuel Reyna|Chiapas FC|16.7628|-93.0964|MX|stadium|Tuxtla|9000
+Brøndby Stadion|Brøndby Stadium,Brøndby IF|55.6489|12.4184|DK|stadium|Copenhagen|9000
+Estadio Centenario de Armenia|Estadio Centenario,Deportes Quindío|4.5153|-75.6984|CO|stadium|Armenia|9000
+11 Nisan Stadyumu|Şanlıurfa 11 Nisan Stadium,Şanlıurfaspor|37.1478|38.8068|TR|stadium|Şanlıurfa|9000
+Atteridgeville Super Stadium|Lucas Masterpieces Moripe Stadium,Supersport United|-25.7759|28.0729|ZA|stadium|Pretoria|9000
+Toughsheet Community Stadium|Bolton Wanderers|53.5806|-2.5356|GB|stadium|Wigan|9000
+Toumba Stadion|Toumba Stadium,PAOK Thessaloniki|40.6138|22.9724|GR|stadium|Thessaloníki|9000
+Joe Albi Stadium||47.705|-117.483|US|stadium|Spokane|9000
+Joe Aillet Stadium|Louisiana Tech Bulldogs and Lady Techsters|32.5322|-92.6558|US|stadium|Ruston|9000
+City of Vicente López Stadium|Club Atlético Platense|-34.5402|-58.4816|AR|stadium|Buenos Aires|9000
+Adem-Jashari-Stadion|Olympic Stadium Adem Jashari,KF Trepça,FK Trepča|42.8816|20.8509|XK|stadium|Mitrovicë|9000
+Ernst-Pohl-Stadion|Ernest Pohl Stadium,Górnik Zabrze|50.2963|18.7686|PL|stadium|Zabrze|9000
+Toyama Stadium|Toyama Athletic Stadium,Kataller Toyama|36.6251|137.1957|JP|stadium|Toyama|9000
+Estádio do Bessa Século. XXI|Estádio do Bessa,Boavista Porto|41.1622|-8.6428|PT|stadium|Porto|9000
+Estádio Olímpico Regional Arnaldo Busatto|Cascavel EC|-24.975|-53.5025|BR|stadium|Cascavel|9000
+Ukrajina|Ukraina Stadium|49.8192|24.0482|UA|stadium|Lviv|9000
+Kensington Oval|West Indies Cricket Team|13.105|-59.6225|BB|stadium|Bridgetown|9000
+Stadionul Republicii||44.4283|26.0819|RO|stadium|Bucharest|9000
+Chi Lang Stadion|Chi Lang Stadium,SHB Đà Nẵng|16.0696|108.2165|VN|stadium|Da Nang|9000
+Estádio 1º de Maio||41.5388|-8.4209|PT|stadium|Braga|9000
+Lạch Tray Stadium|Hải Phòng FC|20.8518|106.6887|VN|stadium|Haiphong|9000
+Gopalganj International Cricket Stadium||23.0101|89.8275|BD|stadium|Khulna|9000
+Estadio Único de Villa Mercedes||-33.6851|-65.4953|AR|stadium|Villa Mercedes|9000
+Rosenaustadion|FC Augsburg|48.3554|10.8761|DE|stadium|Augsburg|9000
+Ullevaal-Stadion|Vålerenga Oslo,Lyn Oslo|59.949|10.7343|NO|stadium|Oslo|9000
+Estadio Antonio Oddone Sarubbi|CA 3 de Febrero|-25.5269|-54.6119|PY|stadium|Ciudad del Este|9000
+Schwelgernstadion|Duisburg Dockers|51.5028|6.7442|DE|stadium|Duisburg|9000
+Atatürk-Stadion Lefkoşa|Nicosia Atatürk Stadium,Çetinkaya TSK|35.2136|33.3378|CY|stadium|Nicosia|9000
+Stadio Renato Curi|AC Perugia Calcio|43.1061|12.3572|IT|stadium|Perugia|9000
+Princeton University Stadium|Princeton Tigers|40.3458|-74.65|US|stadium|Princeton|9000
+Zentralstadion|Central Stadium,Rubin Kasan|55.7969|49.0989|RU|stadium|Kazan|9000
+Britannia Stadium|Stoke City|52.9883|-2.1756|GB|stadium|Stoke-on-Trent|9000
+Nuevo Estadio Municipal José Zorrilla|Estadio Nuevo José Zorrilla,Real Valladolid|41.6444|-4.7611|ES|stadium|Valladolid|9000
+Stadio Erasmo Iacovone|Taranto FC 1927|40.4528|17.27|IT|stadium|Taranto|9000
+Kaftanzoglio-Stadion|Kaftanzoglio National Stadium,Iraklis Thessaloniki|40.6255|22.967|GR|stadium|Thessaloníki|9000
+Prince Abdullah bin Jalawi Stadium|Prince Abdullah bin Jalawi Sports City,Al-Fateh SC|25.3058|49.6128|SA|stadium|Al Hufūf|9000
+Stadio Oreste Granillo|Reggina 1914|38.0928|15.6353|IT|stadium|Reggio Calabria|9000
+Odsal Stadium|Bradford Bulls|53.765|-1.7569|GB|stadium|Bradford|9000
+Estadio Nou Camp|León Stadium,Club León|21.1155|-101.6577|MX|stadium|León de los Aldama|9000
+Skilled Park|Robina Stadium,Gold Coast Titans|-28.0669|153.3789|AU|stadium|Gold Coast|9000
+Estadio Caliente|Caliente Stadium,Club Tijuana|32.5061|-116.9931|MX|stadium|Tijuana|9000
+Lokomotiv-Stadion|RZD Arena,Lokomotive Moskau,Spartak Moskau|55.8036|37.7412|RU|stadium|Moscow|9000
+Carrow Road|Norwich City|52.6222|1.3092|GB|stadium|Norwich|9000
+Micheil-Meschi-Stadion|Mikheil Meskhi Stadium,FC Iberia 1999|41.7096|44.7462|GE|stadium|Tbilisi|9000
+Estadio Atilio Paiva Olivera||-30.9083|-55.5483|UY|stadium|Rivera|9000
+Changwon Stadium||35.234|128.6648|KR|stadium|Changwon|9000
+Estadio de Béisbol Monterrey|Sultanes de Monterrey|25.7185|-100.3157|MX|stadium|Monterrey|9000
+Baoji City Stadium||34.353|107.1468|CN|stadium|Guozhen|9000
+Paloma Mizuho Stadium|Mizuho Athletic Stadium,Nagoya Grampus|35.1227|136.9443|JP|stadium|Nagoya|9000
+Jalak-Harupat-Stadion|Si Jalak Harupat Stadium|-6.9967|107.5297|ID|stadium|Bandung|9000
+Estadio Nacional Rod Carew|Estadio Nacional de Panamá|9.0413|-79.5453|PA|stadium|Panamá|9000
+Prinz Abdullah al-Faisal Stadion|Prince Abdullah Al Faisal Sports City,Al-Ahli,Al-Ittihad|21.4466|39.2517|SA|stadium|Jeddah|9000
+O'Moore Park||53.0261|-7.3022|IE|stadium|Portlaoise|9000
+Ashton Gate Stadium|Bristol City,Bristol Rugby|51.44|-2.6203|GB|stadium|Bristol|9000
+Carl-Benz-Stadion|SV Waldhof Mannheim|49.4794|8.5025|DE|stadium|Mannheim|9000
+Hasely Crawford Stadium|Defence Force FC|10.6615|-61.533|TT|stadium|Port of Spain|9000
+Estadio Feliciano Cáceres|Sportlich Luqueño|-25.2722|-57.4931|PY|stadium|Asunción|9000
+Estadio Francisco Morazán|Estadio General Francisco Morazán,Real España|15.5075|-88.0334|HN|stadium|San Pedro Sula|9000
+Fargodome||46.903|-96.8016|US|stadium|Fargo|9000
+Nu Stadium|Inter Miami|25.7806|-80.2056|US|stadium|Miami|9000
+Stade Saint-Symphorien|FC Metz|49.1099|6.1595|FR|stadium|Metz|9000
+The Oval|Glentoran FC|54.603|-5.8913|GB|stadium|Belfast|9000
+Estadio Chacarita Juniors|Estadio de Chacarita Juniors,Chacarita Juniors|-34.5674|-58.5282|AR|stadium|Buenos Aires|9000
+Malmö Stadion|Malmö FF|55.5861|12.9892|SE|stadium|Malmö|9000
+Thomond Park|Munster Rugby|52.6742|-8.6425|IE|stadium|Luimneach|9000
+Tad Gormley Stadium|Louisiana High School Athletic Association|29.9894|-90.0994|US|stadium|New Orleans|9000
+Hornet Stadium||32.3639|-86.2906|US|stadium|Montgomery|9000
+The Hawthorns|West Bromwich Albion|52.5092|-1.9639|GB|stadium|Birmingham|9000
+Estadio Ciudad de Valencia|Estadi Ciutat de València,Levante UD|39.4947|-0.3642|ES|stadium|Valencia|9000
+Estadio José Dellagiovanna|CA Tigre|-34.4493|-58.5422|AR|stadium|Buenos Aires|9000
+Selhurst Park|Crystal Palace|51.3983|-0.0856|GB|stadium|London|9000
+Pankritio Stadion|Pankritio Stadium,Ergotelis|35.3367|25.1061|GR|stadium|Irákleion|9000
+Pearse Stadium|Galway GAA|53.2633|-9.0842|IE|stadium|Gaillimh|9000
+Meinau-Stadion|Stade de la Meinau,Racing Straßburg|48.5594|7.7574|FR|stadium|Strasbourg|9000
+Abe-Lenstra-Stadion|SC Heerenveen|52.9586|5.9361|NL|stadium|Heerenveen|9000
+Francistown Stadium|Obed Itani Chilume Stadium,TAFIC FC Francistown|-21.1515|27.4787|BW|stadium|Francistown|9000
+Cheonan-Stadion|Cheonan Stadium|36.8188|127.1151|KR|stadium|Cheonan|9000
+Nanchang Bayi Stadium||28.6853|115.9229|CN|stadium|Nanchang|9000
+OSiR Skałka||50.3008|18.9194|PL|stadium|Katowice|9000
+Köpetdag-Stadion|Köpetdag Stadium,Köpetdag Aşgabat|37.9494|58.3702|TM|stadium|Ashgabat|9000
+Rabindra Sarobar Stadium||22.5117|88.3522|IN|stadium|Kolkata|9000
+Folsom Field|Colorado Buffaloes Football|40.0094|-105.2669|US|stadium|Boulder|9000
+Estadio Alfredo Beranger|Alfredo Beranger Stadium,CA Temperley|-34.7823|-58.3995|AR|stadium|Buenos Aires|9000
+TQL Stadium|FC Cincinnati|39.1114|-84.5222|US|stadium|Cincinnati|9000
+Stadio del Conero|SSC Ancona|43.5643|13.5261|IT|stadium|Ancona|9000
+Waikato Stadium|Waikato RU,Chiefs|-37.7811|175.2683|NZ|stadium|Hamilton|9000
+North Sumatra Main Stadium|PSMS Medan|3.6032|98.8222|ID|stadium|Medan|9000
+Estadi Mallorca Son Moix|RCD Mallorca|39.59|2.63|ES|stadium|Palma|9000
+Estadio Alfonso Lastras Ramírez|Estadio Libertad Financiera,Atlético San Luis|22.1387|-100.9509|MX|stadium|San Luis Potosí|9000
+Craven Cottage|FC Fulham|51.475|-0.2217|GB|stadium|London|9000
+Schoellkopf Field||42.4441|-76.4787|US|stadium|Ithaca|9000
+Buxoro Arena|FK Buxoro|39.7685|64.4257|UZ|stadium|Bukhara|9000
+Bragg Memorial Stadium|Florida A&M Rattlers and Lady Rattlers|30.4261|-84.2917|US|stadium|Tallahassee|9000
+Inter&Co Stadium|Orlando City,Orlando City B|28.5411|-81.389|US|stadium|Orlando|9000
+Mersin Arena|Mersin İdman Yurdu|36.8206|34.5389|TR|stadium|Mersin|9000
+MKM Stadium|Hull City,Hull F.C.|53.7461|-0.3678|GB|stadium|Kingston upon Hull|9000
+Dix Stadium|Kent State Golden Flashes|41.1392|-81.3133|US|stadium|Kent|9000
+Stadio Friuli|Udinese Calcio,Pordenone Calcio|46.0816|13.2001|IT|stadium|Udine|9000
+Estadio del Bicentenario|Estadio San Juan del Bicentenario,CA San Martín de San Juan|-31.6119|-68.5275|AR|stadium|San Juan|9000
+Providence Park|Portland Beavers,Portland State Vikings American Football|45.5214|-122.6917|US|stadium|Portland|9000
+Sports Illustrated Stadium|New York Red Bulls,Gotham FC|40.7367|-74.1503|US|stadium|New York City|9000
+Woldiya Stadium||11.8299|39.6002|ET|stadium|Robīt|9000
+Valley Parade|Bradford City|53.8042|-1.759|GB|stadium|Bradford|9000
+DW Stadium|Wigan Athletic,Wigan Warriors|53.5478|-2.6539|GB|stadium|Wigan|9000
+Yongchuan Sports Center||29.3458|105.934|CN|stadium|Yongchuan|9000
+Stade Percival-Molson|Percival Molson Memorial Stadium,Montreal Alouettes|45.5101|-73.5807|CA|stadium|Montréal|9000
+Stadio Antonio Molinari|Campobasso FC|41.5701|14.6309|IT|stadium|Campobasso|9000
+Estadio Domingo Burgueño|Deportivo Maldonado|-34.9144|-54.9553|UY|stadium|Maldonado|9000
+Olimpijski|Olympiysky Sports Complex,Kremlin Cup|55.781|37.6264|RU|stadium|Moscow|9000
+Stade Mohamed Boumezrag|ASO Chlef|36.1615|1.309|DZ|stadium|Chlef|9000
+Independence Stadium||-22.6076|17.091|NA|stadium|Windhoek|9000
+Estadio Reales Tamarindos||-1.0485|-80.454|EC|stadium|Portoviejo|9000
+Nnamdi-Azikiwe-Stadion|Nnamdi Azikiwe Stadium|6.4442|7.4964|NG|stadium|Enugu|9000
+Sues-Stadion|Suez Stadium,Petrojet FC|29.9575|32.5425|EG|stadium|Suez|9000
+Lawson Tama|Lawson Tama Stadium|-9.4367|159.9714|SB|stadium|Honiara|9000
+Abubarkar-Tafawa-Balewa-Stadion|Abubarkar Tafawa Balewa Stadium,Wikki Tourists|10.3194|9.8353|NG|stadium|Bauchi|9000
+Belmore Sports Ground|Sydney Olympic,Canterbury-Bankstown Bulldogs|-33.9167|151.0947|AU|stadium|Sydney|9000
+Bo-Stadion|Bo Stadium|7.96|-11.74|SL|stadium|Bo|9000
+Stade Jules Lemaire|SC Fives|50.638|3.1005|FR|stadium|Lille|9000
+Stade Messaoud-Zougar|MC El Eulma|36.1443|5.7225|DZ|stadium|El Eulma|9000
+TFL National Stadium|HFC Bank Stadium|-18.1501|178.4491|FJ|stadium|Suva|9000
+Cramton Bowl||32.3795|-86.293|US|stadium|Montgomery|9000
+Dubai International Cricket Stadium|DSC Cricket Stadium|25.0467|55.2189|AE|stadium|Dubai|9000
+Iwajlo-Stadion|Ivaylo Stadium,FK Etar Weliko Tarnowo|43.0772|25.6206|BG|stadium|Veliko Tŭrnovo|9000
+U. J. Esuene Stadium||4.9676|8.3269|NG|stadium|Calabar|9000
+King Abdullah Sport City Stadium|Al-Taawoun,Al-Raed|26.3789|43.9478|SA|stadium|Buraydah|9000
+Prince Mohammed bin Abdul Aziz Stadium||18.223|42.4901|SA|stadium|Abha|9000
+Greenfield Stadium|Trelawny Stadium|18.4729|-77.6313|JM|stadium|Falmouth|9000
+Sydney Showground Stadium|Sydney Thunder,Greater Western Sydney Giants|-33.8431|151.0678|AU|stadium|Sydney|9000
+Estadio Juan Carlos Durán|Real Santa Cruz|-17.8054|-63.1657|BO|stadium|Santa Cruz de la Sierra|9000
+The Darlington Arena|FC Darlington|54.5084|-1.5344|GB|stadium|Darlington|9000
+Nationalstadion von Laos|New Laos National Stadium,Südostasienspiele 2009|18.0619|102.7039|LA|stadium|Vientiane|9000
+Sani-Abacha-Stadion|Sani Abacha Stadium,Kano Pillars|11.9997|8.5292|NG|stadium|Kano|9000
+Liberation-Stadion|Yakubu Gowon Stadium,Dolphins FC|4.825|7.0219|NG|stadium|Port Harcourt|9000
+Gəncə-Stadtstadion|Ganja City Stadium,PFK Kəpəz|40.7061|46.3619|AZ|stadium|Ganja|9000
+Giyani Stadium|Black Leopards|-23.3222|30.7189|ZA|stadium|Giyani|9000
+Green Park Stadium||26.4822|80.3479|IN|stadium|Kanpur|9000
+HM Pitje Stadium||-25.7081|28.3389|ZA|stadium|Pretoria|9000
+Kaharudin Nasution Rumbai Stadium||0.5726|101.4307|ID|stadium|Pekanbaru|9000
+Lithuania National Stadium||54.7083|25.2578|LT|stadium|Vilnius|9000
+20 Years of Independence Stadium|FK Khujand|40.2922|69.6142|TJ|stadium|Khujand|9000
+Akita Prefectural Baseball Stadium||39.7261|140.0696|JP|stadium|Akita|9000
+Hasakah Municipal Stadium||36.5038|40.7411|SY|stadium|Al Ḩasakah|9000
+Benteng Stadium||-6.1737|106.6386|ID|stadium|Tangerang|9000
+Asiut University Stadium||27.1892|31.1764|EG|stadium|Asyūţ|9000
+Siliwangi Stadium|Persib Bandung|-6.9103|107.6194|ID|stadium|Bandung|9000
+Sporting Park|Sporting Kansas City,Sporting Kansas City II|39.1218|-94.8237|US|stadium|Kansas City|9000
+Liberty Stadium|Obafemi Awolowo Stadium,Shooting Stars FC|7.3661|3.8742|NG|stadium|Ibadan|9000
+Mandala Krida Stadium||-7.7959|110.3841|ID|stadium|Yogyakarta|9000
+Kochi Haruno Athletic Stadium|Kōchi United SC|33.5111|133.5028|JP|stadium|Kochi|9000
+Takhti Stadium|Takhti Stadium (Tabriz),Machine Sazi FC|38.0674|46.3015|IR|stadium|Tabriz|9000
+Thupatemi Stadion|Thupatemee Stadium,Air Force United|13.9512|100.625|TH|stadium|Bangkok|9000
+Mahabir Stadium||29.1497|75.7173|IN|stadium|Hisar|9000
+Wilis Stadium|Persija Jakarta|-7.631|111.53|ID|stadium|Madiun|9000
+Williams Stadium||37.354|-79.175|US|stadium|West Lynchburg|9000
+Xorazm Stadium|Xorazm FK|41.5661|60.605|UZ|stadium|Urganch|9000
+Estádio Municipal Irmão Gino Maria Rossi||-22.2514|-45.9217|BR|stadium|Pouso Alegre|9000
+Estádio do Junco||-3.6742|-40.3635|BR|stadium|Sobral|9000
+Shuangliu Sports Centre|Chengdu Rongcheng FC|30.5732|103.894|CN|stadium|Chengdu|9000
+Tapic Kenso Hiyagon Stadium|Okinawa Athletic Stadium,FC Ryūkyū|26.3086|127.821|JP|stadium|Okinawa|9000
+TSK stadion||54.6144|39.7361|RU|stadium|Polyany|9000
+Thống Nhất Stadium|Hồ Chí Minh City FC,Sài Gòn FC|10.7607|106.6633|VN|stadium|Ho Chi Minh City|9000
+Queen’s Park Oval|Queen's Park Oval, Port of Spain|10.6674|-61.5237|TT|stadium|Port of Spain|9000
+Petrokimia Stadium|Gresik United|-7.1595|112.639|ID|stadium|Surabaya|9000
+Estadio E. Torres Belón||-15.8369|-70.022|PE|stadium|Puno|9000
+Stadium Merdeka||3.1391|101.7006|MY|stadium|Kuala Lumpur|9000
+Petro Stadion|Petro Sport Stadium,ENPPI SC|30.027|31.446|EG|stadium|Cairo|9000
+GOR Segiri|Segiri Stadium,Bali United|-0.4931|117.1494|ID|stadium|Samarinda|9000
+Chira Nakhon Stadium||7.0206|100.4717|TH|stadium|Hat Yai|9000
+Heriberto Jara Corona Stadium||20.5294|-97.4302|MX|stadium|Poza Rica de Hidalgo|9000
+Petaling Jaya Stadium|FELDA United|3.0987|101.5938|MY|stadium|Petaling Jaya|9000
+Iwate Prefectural Baseball Stadium||39.7305|141.1606|JP|stadium|Morioka|9000
+Heiwadai Athletic Stadium||33.5874|130.3828|JP|stadium|Fukuoka|9000
+Bassel al-Assad Stadium|Bassel al-Assad Stadium (Homs)|34.7164|36.6889|SY|stadium|Homs|9000
+Development Area Stadium|Changchun Yatai,Changchun WFC|43.8369|125.3906|CN|stadium|Changchun|9000
+Amman International Stadium|Al-Faisaly|31.985|35.903|JO|stadium|Amman|9000
+Quân khu 7 Stadion|Quan khu 7 Stadium|10.8019|106.6667|VN|stadium|Ho Chi Minh City|9000
+Stade du 8 Mai 1945|Stade 8 Mai 1945,ES Sétif|36.1869|5.3931|DZ|stadium|Sétif|9000
+Estadio Departamental Libertad|Deportivo Pasto|1.198|-77.2776|CO|stadium|Pasto|9000
+Sugathadasa-Stadion|Sugathadasa Stadium|6.9475|79.8686|LK|stadium|Colombo|9000
+Hazza Bin Zayed Stadium|Al Ain Club|24.2456|55.7166|OM|stadium|Al Buraymī|9000
+Imam-Reza-Stadion|Imam Reza Stadium,Shahr Khodro FC|36.3261|59.5703|IR|stadium|Mashhad|9000
+Shahr-e-Qods City Stadion|Shohada Stadium (Qods),Paykan Teheran|35.7018|51.1096|IR|stadium|Tehran|9000
+Olympia-Skistadion|Stadion|47.4816|11.1175|DE|stadium|Garmisch-Partenkirchen|9000
+Biju Patnaik Hockey Stadium||22.2459|84.8643|IN|stadium|Raurkela|9000
+Stadium Tun Abdul Razak|Tun Abdul Razak Stadium|3.7719|102.546|MY|stadium|Jerantut|9000
+MMArena|stade Marie-Marvingt,Le Mans FC|47.9596|0.2213|FR|stadium|Le Mans|9000
+Stade du Hainaut|FC Valenciennes|50.3485|3.5318|FR|stadium|Valenciennes|9000
+Estadio Libertador Simón Bolívar|Club Bolívar|-16.5125|-68.1411|BO|stadium|La Paz|9000
+Estadio Quisqueya Juan Marichal||18.4882|-69.9264|DO|stadium|Santo Domingo|9000
+Plaza de toros Monumental de Valencia||10.142|-67.9959|VE|stadium|Valencia|9000
+Estadio Juan Demóstenes Arosemena||8.9697|-79.5422|PA|stadium|Panamá|9000
+Victoria de Girón Stadium||23.0381|-81.5883|CU|stadium|Matanzas|9000
+Sports complex Mansiche||-8.1061|-79.0312|PE|stadium|Trujillo|9000
+Nittawela rugby stadium||7.3164|80.6342|LK|stadium|Kandy|9000
+Steel Yard-Stadion|Pohang Steel Yard,Pohang Steelers|35.9977|129.3844|KR|stadium|Pohang|9000
+Estadio Ricardo Saprissa Aymá|Deportivo Saprissa|9.9654|-84.0755|CR|stadium|San José|9000
+Estádio São Januário|CR Vasco da Gama|-22.8909|-43.2283|BR|stadium|Rio de Janeiro|9000
+Stadio Ciro Vigorito|Benevento Calcio|41.1164|14.7811|IT|stadium|Benevento|9000
+Bodenseestadion|SC Konstanz-Wollmatingen|47.6681|9.2133|DE|stadium|Konstanz|9000
+Luminus Arena|Cegeka Arena,KRC Genk,Jong Genk|51.005|5.5333|BE|stadium|Genk|9000
+Changlimithang Stadium|Druk Pol FC,Thimphu City FC|27.4714|89.6411|BT|stadium|Thimphu|9000
+Nogueirão||-5.1856|-37.3569|BR|stadium|Mossoró|9000
+Estadio Alfonso López|Américo Montanini Stadium,Atlético Bucaramanga|7.1366|-73.1166|CO|stadium|Bucaramanga|9000
+Estadio Luis Tróccoli|CA Cerro|-34.8675|-56.2519|UY|stadium|Montevideo|9000
+Skatbank-Arena|SV Motor Altenburg|50.97|12.4356|DE|stadium|Altenburg|9000
+Stade du 28 Septembre||9.5459|-13.6729|GN|stadium|Conakry|9000
+Centennial Stadium, Resistencia||-27.4436|-59.0108|AR|stadium|Resistencia|9000
+Estadio Fragata Presidente Sarmiento|Club Almirante Brown|-34.695|-58.5868|AR|stadium|Buenos Aires|9000
+Unique San Nicolás Stadium||-33.3439|-60.2644|AR|stadium|San Nicolás de los Arroyos|9000
+Estádio Waldemiro Wagner|AC Paranavaí|-23.0739|-52.4681|BR|stadium|Paranavaí|9000
+Etihad Park|New York City FC|40.7581|-73.8433|US|stadium|New York City|9000
+King Saud University Stadium|KSU Stadium,Al-Nasr|24.7293|46.6237|SA|stadium|Riyadh|9000
+Stadion an der Gellertstraße|Chemnitzer FC|50.8422|12.9457|DE|stadium|Chemnitz|9000
+Stadion am Bieberer Berg|Kickers Offenbach|50.0944|8.7986|DE|stadium|Frankfurt am Main|9000
+Al-Hilal Stadion|Al-Hilal Stadium,Al-Hilal Khartum|15.6472|32.475|SD|stadium|Omdurman|9000
+Stadio Flaminio|Lazio Rom,AS Rom|41.9269|12.4722|IT|stadium|Rome|9000
+Stadio Atleti Azzurri d’Italia|Atalanta Bergamo|45.7089|9.6808|IT|stadium|Bergamo|9000
+Alexei-Butowski-Worskla-Stadion|Oleksiy Butovskyi Vorskla Stadium,Worskla Poltawa|49.5948|34.5494|UA|stadium|Poltava|9000
+Estadio José Rico Pérez|Hércules Alicante|38.3572|-0.4925|ES|stadium|Alicante|9000
+John Smith’s Stadium|Kirklees Stadium,Huddersfield Town|53.6542|-1.7683|GB|stadium|Huddersfield|9000
+Deepdale|Preston North End|53.7722|-2.6881|GB|stadium|Preston|9000
+Eintracht-Stadion|Eintracht Braunschweig|52.29|10.5214|DE|stadium|Braunschweig|9000
+Meteorstadion|Stadium Meteor,Dnipro Dnipropetrowsk|48.4356|35.0056|UA|stadium|Dnipro|9000
+Hüseyin-Avni-Aker-Stadion|Hüseyin Avni Aker Stadium,Trabzonspor|41.0037|39.7053|TR|stadium|Trabzon|9000
+Madejski Stadium|FC Reading|51.4222|-0.9828|GB|stadium|Reading|9000
+Nowlan Park||52.6564|-7.2394|IE|stadium|Kilkenny|9000
+Dreisamstadion|SC Freiburg,SC Freiburg II|47.9889|7.8931|DE|stadium|Freiburg|9000
+Estádio Dr. Magalhães Pessoa|União Leiria|39.7486|-8.8131|PT|stadium|Leiria|9000
+Kurt-Wabbel-Stadion|Hallescher FC|51.4653|11.9619|DE|stadium|Halle Neustadt|9000
+Stadio Dino Manuzzi|Cesena F.C.|44.1406|12.2619|IT|stadium|Cesena|9000
+Stadion Galgenwaard|FC Utrecht,Velox Utrecht|52.0783|5.1458|NL|stadium|Utrecht|9000
+Kâzım Karabekir Stadyumu|Kazım Karabekir Stadium|39.911|41.238|TR|stadium|Erzurum|9000
+Pampeloponnisiako Stadio|Pampeloponnisiako Stadium,Panachaiki|38.2218|21.7522|GR|stadium|Pátra|9000
+Estadio El Sadar|El Sadar Stadium,CA Osasuna|42.7967|-1.6369|ES|stadium|Pamplona|9000
+Dr.-Constantin-Rădulescu-Stadion|Stadionul Dr. Constantin Rădulescu,CFR Cluj|46.7797|23.5772|RO|stadium|Cluj-Napoca|9000
+Stadio Angelo Massimino|Catania FC|37.5158|15.0714|IT|stadium|Catania|9000
+Ellenfeldstadion|Borussia Neunkirchen|49.3367|7.1797|DE|stadium|Neunkirchen|9000
+Stade Louis-Dugauguez|CS Sedan|49.6943|4.9383|FR|stadium|Sedan|9000
+Estadio de la Cerámica|FC Villarreal|39.9442|-0.1036|ES|stadium|Castelló de la Plana|9000
+Stadion am Zoo|Wuppertaler SV|51.2391|7.1051|DE|stadium|Wuppertal|9000
+Campos de Sport de El Sardinero|Racing de Santander|43.4764|-3.7933|ES|stadium|Santander|9000
+Army Sports Club Stadium||49.8528|24.0137|UA|stadium|Lviv|9000
+Oakwell Stadium|Oakwell,FC Barnsley|53.5522|-1.4675|GB|stadium|Sheffield|9000
+Nicolae Rainea Stadium|Oțelul Galați|45.4207|28.0237|RO|stadium|Galaţi|9000
+Amphitheater von Nîmes|Amphitheater of Nîmes|43.8349|4.3596|FR|stadium|Nîmes|9000
+Rheinpreußen-Stadion|MSV Moers|51.463|6.6473|DE|stadium|Duisburg|9000
+Schinnik-Stadion|Shinnik Stadium,Schinnik Jaroslawl|57.6287|39.8675|RU|stadium|Yaroslavl|9000
+Mohamed-Hamlaoui-Stadion|Stade Mohamed Hamlaoui,CS Constantine|36.3492|6.6258|DZ|stadium|Constantine|9000
+Duhok Stadium|Duhok SC|36.8519|42.9962|IQ|stadium|Dihok|9000
+Fürstenbergstadion|STV Horst-Emscher|51.5317|7.0183|DE|stadium|Essen|9000
+Kleanthis Vikelidis Stadion|Kleanthis Vikelidis Stadium,Aris Thessaloniki|40.6001|22.9695|GR|stadium|Thessaloníki|9000
+GSP-Stadion|GSP Stadium,APOEL Nikosia,Olympiakos Nikosia|35.1145|33.3629|CY|stadium|Nicosia|9000
+Panthessaliko Stadio|Panthessaliko Stadium,Volos NFC|39.3875|22.9311|GR|stadium|Volos|9000
+Euroborg|FC Groningen|53.2061|6.5914|NL|stadium|Groningen|9000
+Turf Moor|FC Burnley|53.7891|-2.2302|GB|stadium|Burnley|9000
+LEAG Energie Stadion|Energie Cottbus|51.7514|14.3456|DE|stadium|Cottbus|9000
+Air Albania Stadium||41.3183|19.8241|AL|stadium|Tirana|9000
+Sinan Erdem Dome||40.9885|28.8539|TR|stadium|Istanbul|9000
+Národný futbalový štadión|Tehelné pole|48.1636|17.1369|SK|stadium|Bratislava|9000
+Stadion Miejski|Białystok City Stadium,Jagiellonia Białystok|53.1056|23.1489|PL|stadium|Białystok|9000
+Stadio Ennio Tardini|Parma Calcio 1913|44.7949|10.3384|IT|stadium|Parma|9000
+SKA Arena|Shanghai Dragons (Eishockey)|59.8692|30.3419|RU|stadium|Saint Petersburg|9000
+Olympiastadion|Olympic Stadium,Ajax Amsterdam,Blauw Wit Amsterdam|52.3434|4.8542|NL|stadium|Amsterdam|9000
+Stadion Gradski vrt|Gradski Vrt Stadium,NK Osijek|45.545|18.6958|HR|stadium|Osijek|9000
+Balgarska-Armija-Stadion|Balgarska Armia Stadium|42.6843|23.3398|BG|stadium|Sofia|9000
+Vicarage Road|FC Watford|51.6499|-0.4016|GB|stadium|London|9000
+Belite Orli Stadium||43.4069|24.6081|BG|stadium|Pleven|9000
+Stade de la Cavée Verte|Le Havre AC|49.5025|0.1064|FR|stadium|Le Havre|9000
+Dinamo-Stadion|Dinamo Stadium,FK Dinamo Minsk|53.8951|27.5603|BY|stadium|Minsk|9000
+Ewgrapi-Schewardnadse-Stadion|Evgrapi Shevardnadze Stadium,FC Guria Lantschchuti|42.0947|42.0478|GE|stadium|Ozurgeti|9000
+Fossetts Farm Stadium|Southend United|51.5587|0.7212|GB|stadium|Southend-on-Sea|9000
+Celtic Park||54.9933|-7.3336|GB|stadium|Londonderry County Borough|9000
+Lokomotiw-Stadion|Lokomotiv Stadium,Lokomotive Sofia|42.7376|23.3148|BG|stadium|Sofia|9000
+Estadio de los Juegos Mediterráneos|UD Almería|36.84|-2.4353|ES|stadium|Almería|9000
+Konya-Atatürk-Stadion|Konya Atatürk Stadium,Konyaspor|37.8654|32.4833|TR|stadium|Konya|9000
+Pleven Stadium||43.4125|24.6086|BG|stadium|Pleven|9000
+Central Stadium|Polissya Zhytomyr|50.2461|28.6689|UA|stadium|Zhytomyr|9000
+Waldstadion Homburg|FC 08 Homburg|49.3161|7.355|DE|stadium|Homburg|9000
+UWE Stadium|Bristol Rovers|51.4989|-2.5571|GB|stadium|Bristol|9000
+Stade Auguste-Delaune|Stade Reims,Stade de Reims|49.2472|4.0248|FR|stadium|Reims|9000
+Nuevo Colombino|Estadio Nuevo Colombino,Recreativo Huelva|37.2464|-6.9542|ES|stadium|Huelva|9000
+Estadio Nuevo Arcángel|FC Córdoba|37.8723|-4.7646|ES|stadium|Córdoba|9000
+Estadio Nuevo Los Cármenes|Estadio Nuevo Los Cármeness,FC Granada|37.153|-3.5957|ES|stadium|Granada|9000
+Mapei Stadium – Città del Tricolore|US Sassuolo Calcio|44.7147|10.6497|IT|stadium|Reggio nell'Emilia|9000
+Lotto Park|RSC Anderlecht|50.8342|4.2983|BE|stadium|Brussels|9000
+Sportpark Kaalheide|Gemeentelijk Sportpark Kaalheide,Roda JC Kerkrade|50.8608|6.0386|DE|stadium|Aachen|9000
+Hans-Walter-Wild-Stadion|SpVgg Bayreuth|49.9453|11.5869|DE|stadium|Bayreuth|9000
+Estádio Alfredo da Silva||38.6575|-9.0536|PT|stadium|Lisbon|9000
+Lerkendal-Stadion|Rosenborg Trondheim|63.4125|10.405|NO|stadium|Trondheim|9000
+Pittodrie Stadium|FC Aberdeen|57.1592|-2.0889|GB|stadium|Aberdeen|9000
+Stadion Niederrhein|Niederrheinstadion,Rot-Weiß Oberhausen|51.4936|6.8544|DE|stadium|Oberhausen|9000
+Florian-Krygier-Stadion|Stadion Florian Kryger,Pogoń Stettin|53.4366|14.5187|PL|stadium|Szczecin|9000
+Stadio Alberto Braglia|US Sassuolo Calcio,FC Modena|44.6536|10.9233|IT|stadium|Modena|9000
+Fratton Park|FC Portsmouth|50.7964|-1.0639|GB|stadium|Portsmouth|9000
+Stade Michel-d’Ornano|SM Caen|49.1796|-0.3967|FR|stadium|Caen|9000
+Headingley Stadium|Leeds Rhinos|53.8177|-1.582|GB|stadium|Leeds|9000
+Stadion Ramón de Carranza|Estadio Nuevo Mirandilla,FC Cádiz|36.5028|-6.2731|ES|stadium|Cadiz|9000
+New Aberdeen Stadium|FC Aberdeen|57.1051|-2.0999|GB|stadium|Aberdeen|9000
+Stadler Stadion||46.6923|19.2173|HU|stadium|Akasztó|9000
+Dr. Cullen Park||52.8469|-6.9164|IE|stadium|Carlow|9000
+Stadio San Vito – Gigi Marulla|Stadio San Vito,Cosenza Calcio 1914|39.31|16.2308|IT|stadium|Cosenza|9000
+Eden Aréna|Fortuna Arena,Slavia Prag|50.0675|14.4715|CZ|stadium|Prague|9000
+Liberty Stadium|Swansea City,Ospreys|51.6422|-3.9351|GB|stadium|Swansea|9000
+Stadion an der Hafenstraße|Stadion Essen,SGS Essen,Rot-Weiss Essen|51.4867|6.9764|DE|stadium|Essen|9000
+Zdzisław-Krzyszkowiak-Stadion|Zdzisław Krzyszkowiak Stadium,Zawisza Bydgoszcz|53.1456|18.0206|PL|stadium|Bydgoszcz|9000
+Estadio Municipal de Chapín|Deportivo Xerez|36.6892|-6.1203|ES|stadium|Jerez de la Frontera|9000
+Stadio Adriatico|Delfino Pescara 1936|42.4553|14.2294|IT|stadium|Pescara|9000
+Stadion des Friedens|Stadion des Friedens (Leipzig),SG Motor Gohlis-Nord|51.3772|12.3722|DE|stadium|Leipzig|9000
+Easter Road|Hibernian Edinburgh|55.9617|-3.1656|GB|stadium|Edinburgh|9000
+Stade de l’Aube|ES Troyes AC|48.3062|4.0982|FR|stadium|Troyes|9000
+Bruchwegstadion|Stadion am Bruchweg,1. FSV Mainz 05|50.0008|8.2456|DE|stadium|Mainz|9000
+The Den|FC Millwall|51.4858|-0.0508|GB|stadium|London|9000
+Stade Marcel-Picot|AS Nancy,FC Nancy|48.696|6.2122|FR|stadium|Nancy|9000
+Stade des Alpes|Grenoble Foot,FC Grenoble|45.1875|5.7402|FR|stadium|Grenoble|9000
+Stadionul Municipal||44.6386|22.6672|RO|stadium|Drobeta-Turnu Severin|9000
+Arsenalstadion|Arsenal Stadium,Arsenal Tula|54.1742|37.6031|RU|stadium|Tula|9000
+Gürsel-Aksel-Stadion|Gürsel Aksel Stadium,Göztepe Izmir|38.3969|27.0757|TR|stadium|İzmir|9000
+Batumi-Stadion|Batumi Stadium,FC Dinamo Batumi|41.6353|41.6192|GE|stadium|Batumi|9000
+Stade Auguste-Bonal|FC Sochaux|47.5124|6.8112|FR|stadium|Montbéliard|9000
+Nagyerdei-Stadion|Debrecen Stadion,Debreceni Vasutas SC|47.5539|21.6333|HU|stadium|Debrecen|9000
+Stade Charléty|Paris FC,Paris 13 Atletico|48.8172|2.3451|FR|stadium|Paris|9000
+Lanxess Arena|Kölner Haie|50.9384|6.9829|DE|stadium|Köln|9000
+Brentford Community Stadium|FC Brentford,London Irish|51.4908|-0.2887|GB|stadium|London|9000
+Stade de Marchan|IR Tanger|35.7894|-5.8222|MA|stadium|Tangier|9000
+Avanhard Stadium|Weres Riwne|50.6161|26.2408|UA|stadium|Rivne|9000
+The O2 Arena||51.5029|0.0032|GB|stadium|London|9000
+Polonia-Bydgoszcz-Stadion|Polonia Bydgoszcz Stadium,Polonia Bydgoszcz|53.1275|18.0242|PL|stadium|Bydgoszcz|9000
+Hama Municipal Stadium||35.1172|36.7622|SY|stadium|Ḩamāh|9000
+Ghelamco Arena|Planet Group arena,KAA Gent|51.0161|3.7342|BE|stadium|Gent|9000
+Paul-Greifzu-Stadion|SV Dessau 05,1. LAC Dessau|51.824|12.2516|DE|stadium|Dessau|9000
+Stadionul Municipal|Dacia Unirea Brăila|45.2581|27.9472|RO|stadium|Brăila|9000
+Stadion Lublinianki||51.2518|22.5462|PL|stadium|Lublin|9000
+Stadion des 15. Oktobers|Stadium 15 October,Club Athlétique Bizertin|37.2789|9.8656|TN|stadium|Bizerte|9000
+Páirc Esler||54.1631|-6.3347|GB|stadium|Newry|9000
+Habib Bouakeul Stadium|ASM Oran|35.6792|-0.6753|DZ|stadium|Oran|9000
+Stadion Mustapha Ben Jannet|Stade Mustapha Ben Jannet,US Monastir|35.7764|10.8203|TN|stadium|Monastir|9000
+Stade 20 Août 1955|CA Bordj Bou Arréridj|36.0667|4.7667|DZ|stadium|Bordj Bou Arreridj|9000
+Alfred-Kunze-Sportpark|FC Sachsen Leipzig,BSG Chemie Leipzig|51.3581|12.3078|DE|stadium|Leipzig|9000
+Stade de Biathlon Sylvie Becaert|Sylvie Becaert Biathlon Stadium|45.941|6.4313|FR|stadium|Le Grand-Bornand|9000
+Štadión MŠK Považská Bystrica||49.1169|18.4286|SK|stadium|Považská Bystrica|9000
+MEO Arena||38.7686|-9.094|PT|stadium|Lisbon|9000
+Abdelkrim Kerroum Stadium||35.5279|-0.209|DZ|stadium|Sig|9000
+O'Connor Park|Offaly GAA|53.2806|-7.4894|IE|stadium|Tullamore|9000
+Campo da Constituição|FC Porto|41.1634|-8.6076|PT|stadium|Porto|9000
+Wheater's Field||53.494|-2.2652|GB|stadium|Manchester|9000
+Sandheys Park|AFC New Brighton|53.4292|-3.0407|GB|stadium|Liverpool|9000
+Næstved Stadion|Næstved BK|55.2231|11.7664|DK|stadium|Næstved|9000
+Estadio Municipal de La Línea de la Concepción|Real Linense|36.1585|-5.3403|ES|stadium|La Línea de la Concepción|9000
+Stadion Stari plac|Hajduk Split|43.5123|16.4351|HR|stadium|Split|9000
+Dreiflüssestadion|Drei Flüsse Stadion,1. FC Passau|48.5644|13.4228|DE|stadium|Passau|9000
+Parkstad-Limburg-Stadion|Roda JC Kerkrade|50.8569|6.0058|DE|stadium|Aachen|9000
+RSC Lokomotiv Stadion|Lokomotiv Republican Sports Complex,Tawrija Simferopol|44.9436|34.0897|UA|stadium|Simferopol|9000
+Gradski-Stadion|Gradski Stadium,FC Dunaw Russe|43.8481|25.9631|BG|stadium|Ruse|9000
+Estádio do Restelo|Belenenses Lissabon|38.7028|-9.2078|PT|stadium|Lisbon|9000
+Stadio Carlo Castellani|FC Empoli|43.7264|10.955|IT|stadium|Empoli|9000
+Estadio Mendizorrotza|Mendizorrotza Stadium,Deportivo Alavés|42.8371|-2.688|ES|stadium|Miranda de Ebro|9000
+Friedrich-Ludwig-Jahn-Sportpark|BFC Dynamo,VSG Altglienicke|52.5431|13.4053|DE|stadium|Berlin|9000
+Torpedo Stadium|Torpedo Wladimir|56.1235|40.3925|RU|stadium|Vladimir|9000
+Kybunpark|FC St. Gallen|47.4083|9.3064|CH|stadium|Sankt Gallen|9000
+Yenikent-Asaş-Stadion|Osmanlı Stadyumu,Ankaraspor|40.0115|32.5024|TR|stadium|Ankara|9000
+Donaustadion|SSV Ulm 1846|48.4046|10.0096|DE|stadium|Ulm|9000
+Ceres Park & Arena|Aarhus GF|56.1319|10.1964|DK|stadium|Århus|9000
+Stadion Letná|Letná Stadium,Sparta Prag,Sparta Prag B|50.0997|14.4161|CZ|stadium|Prague|9000
+Ryavallen|IF Elfsborg|57.7357|12.9349|SE|stadium|Borås|9000
+AccorHotels Arena|Accor Arena|48.8391|2.3795|FR|stadium|Paris|9000
+Leimbachstadion|Sportfreunde Siegen|50.8522|8.0261|DE|stadium|Siegen|9000
+Stadio della Vittoria||41.1331|16.8397|IT|stadium|Bari|9000
+Štadión Antona Malatinského|FC Spartak Trnava|48.3733|17.5917|SK|stadium|Trnava|9000
+Omladinski stadion|OFK Belgrad|44.8155|20.494|RS|stadium|Belgrade|9000
+Vale Park|Port Vale|53.0497|-2.1925|GB|stadium|Stoke-on-Trent|9000
+Stade du Moustoir|FC Lorient|47.7487|-3.3693|FR|stadium|Lorient|9000
+Max-Reimann-Stadion||51.7393|14.3374|DE|stadium|Cottbus|9000
+Camp del Guinardó||41.4105|2.1675|ES|stadium|Barcelona|9000
+Stadion am Böllenfalltor|SV Darmstadt 98|49.8578|8.6722|DE|stadium|Darmstadt|9000
+Rat-Verlegh-Stadion|NAC Breda|51.5956|4.7503|NL|stadium|Breda|9000
+Maghrebi Unity Stadium|Stade de l'Unité Maghrébine,JSM Béjaïa|36.7494|5.0465|DZ|stadium|Bejaïa|9000
+Stade Robert-Bobin|Sainte-Geneviève Sports,FCF Val d’Orge|48.6222|2.3929|FR|stadium|Paris|9000
+Arena Chimki|Arena Khimki,FK Dynamo Moskau,PFK ZSKA Moskau|55.8853|37.4542|RU|stadium|Moscow|9000
+Steigerwaldstadion|FC Rot-Weiß Erfurt|50.9603|11.0372|DE|stadium|Erfurt|9000
+Markievicz Park||54.2575|-8.4645|IE|stadium|Sligo|9000
+Stade Raoul-Barrière|AS Béziers|43.3363|3.2666|FR|stadium|Béziers|9000
+Stade de l’Abbé-Deschamps|AJ Auxerre|47.7867|3.5887|FR|stadium|Auxerre|9000
+Stade Louis II|AS Monaco|43.7278|7.4156|FR|stadium|Nice|9000
+Healy Park||54.6139|-7.2961|GB|stadium|Omagh|9000
+RDS Arena|Leinster Rugby|53.3256|-6.2294|IE|stadium|Dublin|9000
+Dr. Hyde Park||53.625|-8.1808|IE|stadium|Roscommon|9000
+Sportpark Ronhof|Trolli Arena,SpVgg Greuther Fürth|49.4869|10.9992|DE|stadium|Nürnberg|9000
+Windsor Park|Linfield FC,Irish Football Association|54.5825|-5.955|GB|stadium|Belfast|9000
+Stade des Costières|Olympique Nîmes,FF Nîmes Métropole Gard|43.816|4.3593|FR|stadium|Nîmes|9000
+Stade du Roudourou|Stade de Roudourou,EA Guingamp|48.5652|-3.1655|FR|stadium|Guingamp|9000
+Brunton Park|Carlisle United|54.8956|-2.9137|GB|stadium|Carlisle|9000
+Stadium Lille Métropole|ES Wasquehal,LOSC Lille|50.6311|3.1375|FR|stadium|Lille|9000
+Stadion Čair|Čair Stadium,FK Radnički Niš|43.3155|21.9085|RS|stadium|Niš|9000
+Rugby Park|FC Kilmarnock|55.6042|-4.5081|GB|stadium|Kilmarnock|9000
+Lasur-Stadion|Lazur Stadium|42.5125|27.4703|BG|stadium|Burgas|9000
+Stadion Miejski im. Władysława Króla|Stadion ŁKS,ŁKS Łódź|51.7587|19.4267|PL|stadium|Łódź|9000
+Zentral-Stadion Batumi|Tsentral Stadium,FC Dinamo Batumi|41.6552|41.6372|GE|stadium|Batumi|9000
+Stadionul Victoria-Cetate|Stadionul Cetate,Unirea Alba Iulia|46.0791|23.5666|RO|stadium|Alba Iulia|9000
+Stade Chedli Zouiten|Chedly Zouiten Stadium,JS Omrane|36.8289|10.1701|TN|stadium|Tunis|9000
+Stadionul Municipal|Municipal Stadium in Buzău,Gloria Buzău|45.146|26.8033|RO|stadium|Buzău|9000
+Brewster Park||54.3511|-7.6339|GB|stadium|Enniskillen|9000
+Stade Mohamed Bensaïd|ES Mostaganem|35.9333|0.0833|DZ|stadium|Mostaganem|9000
+Alexander Stadium||52.5303|-1.9056|GB|stadium|Birmingham|9000
+Al-Hamadaniah Stadium|7 April Stadium|36.1856|37.1202|SY|stadium|Aleppo|9000
+Stade Raymond-Kopa|SCO Angers|47.459|-0.5316|FR|stadium|Angers|9000
+Austin Stack Park||52.2693|-9.694|IE|stadium|Tralee|9000
+MacCumhail Park|Donegal GAA|54.801|-7.7784|IE|stadium|Ballybofey|9000
+Wexford Park||52.3325|-6.4758|IE|stadium|Loch Garman|9000
+Ceahlăul-Stadion|Stadionul Ceahlăul,Ceahlăul Piatra Neamț|46.9385|26.3544|RO|stadium|Piatra Neamţ|9000
+Christo-Botew-Stadion|Hristo Botev Stadium,Botew Plowdiw|42.1399|24.7644|BG|stadium|Plovdiv|9000
+Linzer Stadion|LASK|48.2933|14.2764|AT|stadium|Linz|9000
+Stadionul Olimpia|Olimpia Satu Mare|47.7996|22.891|RO|stadium|Satu Mare|9000
+Blue Water Arena|Esbjerg fB|55.4819|8.4394|DK|stadium|Esbjerg|9000
+Eilenriedestadion|Hannover 96,Hannover 96 II|52.3766|9.7729|DE|stadium|Hannover|9000
+Ludwig-Jahn-Stadion|SpVgg 07 Ludwigsburg|48.8925|9.2114|DE|stadium|Stuttgart|9000
+Möslestadion|SC Freiburg,SC Freiburg II|47.9839|7.8812|DE|stadium|Freiburg|9000
+Sportpark Johannisau|Borussia Fulda|50.5405|9.6658|DE|stadium|Fulda|9000
+Stadion am Hünting|1. FC Bocholt|51.855|6.6094|DE|stadium|Bocholt|9000
+Waldstadion Weismain|SC Weismain|50.0893|11.2487|DE|stadium|Weismain|9000
+Lehener Stadion|FC Red Bull Salzburg|47.8133|13.0275|AT|stadium|Salzburg|9000
+Auestadion|KSV Hessen Kassel|51.2986|9.4842|DE|stadium|Kassel|9000
+Home Park|Plymouth Argyle|50.3881|-4.1508|GB|stadium|Plymouth|9000
+Stadio Silvio Piola|Stadio Silvio Piola (Novara),Novara Calcio|45.4358|8.5958|IT|stadium|Novara|9000
+Stadion an der Lohmühle|VfB Lübeck|53.8811|10.6689|DE|stadium|Lübeck|9000
+Lokomotive-Stadion|Lokomotiv Stadium,Wolga Nischni Nowgorod|56.3094|43.9304|RU|stadium|Nizhniy Novgorod|9000
+Stade Léon-Bollée|Le Mans FC|48.0149|0.1933|FR|stadium|Le Mans|9000
+Ta’ Qali-Stadion|Ta' Qali National Stadium,Malta Football Association|35.8949|14.4154|MT|stadium|Mosta|9000
+Generali Arena|FK Austria Wien|48.1623|16.3867|AT|stadium|Vienna|9000
+VfL-Stadion am Elsterweg|VfL Wolfsburg|52.4253|10.7994|DE|stadium|Wolfsburg|9000
+Tynecastle Stadium|Tynecastle Park,Heart of Midlothian|55.9391|-3.2324|GB|stadium|Edinburgh|9000
+Estadio Carlos Belmonte|Albacete Balompié|38.9811|-1.8521|ES|stadium|Albacete|9000
+Parc des Sports|Avignon Sports Ground,AC Arles-Avignon|43.9282|4.8451|FR|stadium|Avignon|9000
+Stadionul Municipal|FCM Bacău|46.5572|26.9133|RO|stadium|Bacău|9000
+Markéta Stadium||50.0836|14.3506|CZ|stadium|Prague|9000
+Stadio Libero Liberati|Ternana Calcio,Ternana Calcio 2020-2021|42.5622|12.6353|IT|stadium|Terni|9000
+Tivoli Stadion Tirol|FC Wacker Innsbruck|47.256|11.4108|AT|stadium|Innsbruck|9000
+Stadion Bazaly|Bazaly,Baník Ostrava|49.8451|18.2994|CZ|stadium|Ostrava|9000
+Estadio Helmántico|Estadio El Helmántico,UD Salamanca|40.9953|-5.665|ES|stadium|Salamanca|9000
+Bloomfield Road|FC Blackpool|53.8047|-3.0481|GB|stadium|Blackpool|9000
+Frankenstadion Heilbronn|FC Heilbronn|49.1349|9.2034|DE|stadium|Heilbronn|9000
+Östgötaporten|Idrottsparken,IK Sleipner,IFK Norrköping DFK|58.5842|16.1731|SE|stadium|Norrköping|9000
+Gradski stadion Smederevo|Smederevo City Stadium,FK Smederevo|44.6606|20.9017|RS|stadium|Smederevo|9000
+Stade Gaston Petit|LB Châteauroux|46.8007|1.7237|FR|stadium|Châteauroux|9000
+AEL FC Arena|AE Larisa|39.6156|22.3995|GR|stadium|Lárisa|9000
+Stadio Brianteo|Inter Mailand U23,AC Monza|45.5828|9.3081|IT|stadium|Milan|9000
+Stadion Na Stínadlech|Na Stínadlech,FK Teplice|50.6401|13.8179|CZ|stadium|Teplice|9000
+Edward Jancarz Stadium|Stal Gorzów Wielkopolski|52.7208|15.2281|PL|stadium|Gorzów Wielkopolski|9000
+AFAS-Stadion|AZ Alkmaar|52.6125|4.7417|NL|stadium|Alkmaar|9000
+Deir ez-Zor Municipal Stadium|Al-Futowa|35.3244|40.1462|SY|stadium|Deir ez-Zor|9000
+Stade Parsemain|FC Istres|43.4682|4.9479|FR|stadium|Istres|9000
+Walsh Park||52.2549|-7.1278|IE|stadium|Waterford|9000
+Jahnstadion|1. SC Göttingen 05 (2012)|51.5192|9.9264|DE|stadium|Göttingen|9000
+Omar-Hammadi-Stadion|Omar Hamadi Stadium,USM Algier|36.8011|3.0481|DZ|stadium|Algiers|9000
+Stadion Nattenberg|Nattenberg-Stadion,Rot-Weiß Lüdenscheid|51.2078|7.6192|DE|stadium|Lüdenscheid|9000
+Stade Jean-Dauger|Aviron Bayonnais|43.4855|-1.4794|FR|stadium|Bayonne|9000
+Walerij-Lobanowskyj-Stadion|Valeriy Lobanovskyi Dynamo Stadium,Dynamo-2-Kiew|50.4504|30.5352|UA|stadium|Kyiv|9000
+Arena Częstochowa||50.8025|19.1536|PL|stadium|Częstochowa|9000
+OSiR Stadium in Olsztyn|OKS Stomil Olsztyn|53.7728|20.5081|PL|stadium|Olsztyn|9000
+Ratina-Stadion|Tampere Stadium,Tampere United|61.4925|23.7642|FI|stadium|Tampere|9000
+Stade André-et-Guy-Boniface|Stade Montois|43.8954|-0.4826|FR|stadium|Mont-de-Marsan|9000
+thermoplan arena|FC Luzern|47.0333|8.3052|CH|stadium|Luzern|9000
+İsmetpaşa-Stadion|İsmetpaşa Stadium,Kocaelispor|40.7631|29.8542|TR|stadium|Derince|9000
+Brann-Stadion|Brann Bergen,SK Brann Kvinner|60.3664|5.3569|NO|stadium|Bergen|9000
+Estadio Multiusos de San Lázaro|SD Compostela|42.8828|-8.516|ES|stadium|Santiago de Compostela|9000
+Bosuilstadion|Royal Antwerpen|51.2322|4.4717|BE|stadium|Antwerpen|9000
+Stadio Ezio Scida|FC Crotone|39.0792|17.1167|IT|stadium|Crotone|9000
+Kristiansand Stadion|Start Kristiansand|58.1475|8.0214|NO|stadium|Kristiansand|9000
+Manisa 19 Mayıs Stadı|Manisa 19 Mayıs Stadium,Manisaspor|38.6233|27.4396|TR|stadium|Manisa|9000
+Stade Aimé-Giral|USA Perpignan|42.7155|2.89|FR|stadium|Perpignan|9000
+Prenton Park|FC Liverpool,Tranmere Rovers|53.3737|-3.0325|GB|stadium|Liverpool|9000
+Saturn-Stadion|Saturn Stadium,Saturn Ramenskoje|55.5772|38.2269|RU|stadium|Moscow|9000
+Athletic Grounds||54.3434|-6.6614|GB|stadium|Armagh|9000
+Coliseum Alfonso Pérez|Estadio Coliseum,FC Getafe|40.3256|-3.7147|ES|stadium|Madrid|9000
+Páirc Uí Rinn|Cork GAA|51.8914|-8.4367|IE|stadium|Cork|9000
+Stade Mayol|RC Toulon|43.119|5.9366|FR|stadium|Toulon|9000
+Unipol Domus|Cagliari Calcio|39.1997|9.1374|IT|stadium|Cagliari|9000
+MOL Aréna|DAC Dunajská Streda|47.9989|17.6183|SK|stadium|Dunajská Streda|9000
+Stade Maurice Trélut|Tarbes Pyrénées Rugby|43.2208|0.0723|FR|stadium|Tarbes|9000
+Stadio Mario Rigamonti|Brescia Calcio,Union Brescia|45.5706|10.2369|IT|stadium|Brescia|9000
+Stade de Tourbillon|FC Sion|46.2333|7.3764|CH|stadium|Sitten|9000
+Lohrheidestadion|SG Wattenscheid 09|51.4856|7.1186|DE|stadium|Essen|9000
+Benito-Stirpe-Stadion|Benito Stirpe Stadium,Frosinone Calcio|41.6343|13.3219|IT|stadium|Frosinone|9000
+Fadil-Vokrri-Stadium|KF Prishtina|42.663|21.1569|XK|stadium|Pristina|9000
+Stadio Paolo Mazza|SPAL Ferrara|44.8397|11.6075|IT|stadium|Ferrara|9000
+Bremer Brücke|Stadion an der Bremer Brücke,VfL Osnabrück|52.2808|8.0711|DE|stadium|Osnabrück|9000
+Stadion Grbavica|FK Željezničar Sarajevo|43.8467|18.3872|BA|stadium|Sarajevo|9000
+Bonchuk Stadium|Marek Dupniza|42.2756|23.1356|BG|stadium|Dupnitsa|9000
+Stadion Stožice|Stožice Stadium,NK Olimpija Ljubljana|46.0811|14.5214|SI|stadium|Ljubljana|9000
+Apostolos-Nikolaidis-Stadion|Apostolos Nikolaidis Stadium,Athens Kallithea FC,Panathinaikos Athen|37.9872|23.7542|GR|stadium|Athens|9000
+Olympia|Helsingborgs IF|56.0494|12.7069|SE|stadium|Helsingborg|9000
+Stade Marcel-Deflandre|Stade Rochelais|46.1583|-1.1784|FR|stadium|La Rochelle|9000
+Zamość Stadion||50.7198|23.2454|PL|stadium|Zamość|9000
+Zeytinburnu Stadium|Zeytinburnuspor|40.994|28.912|TR|stadium|Istanbul|9000
+Estadio Municipal de El Plantío|Estadio El Plantío,FC Burgos|42.3442|-3.6806|ES|stadium|Burgos|9000
+Stade Armand Cesari|SC Bastia|42.652|9.443|FR|stadium|Bastia|9000
+ETO Park|Győri ETO FC|47.6958|17.6638|HU|stadium|Győr|9000
+Herbert-Dröse-Stadion|FC Hanau 93|50.1428|8.8831|DE|stadium|Frankfurt am Main|9000
+Dr. Necmettin-Şeyhoğlu-Stadion|Yenişehir Stadium,Kardemir Karabükspor|41.2044|32.6202|TR|stadium|Karabük|9000
+Estadio Las Gaunas|CD Logroñés,DUX Logroño|42.4533|-2.4533|ES|stadium|Logroño|9000
+Loro Boriçi Stadion|Loro Boriçi Stadium,KS Vllaznia Shkodra|42.07|19.5066|AL|stadium|Shkodër|9000
+Rudolf-Kalweit-Stadion|SV Arminia Hannover|52.3622|9.7806|DE|stadium|Hannover|9000
+Nou Castalia|Nou Estadi Castalia,CD Castellón|39.9961|-0.0388|ES|stadium|Castelló de la Plana|9000
+Stade Gaston Gérard|FCO Dijon|47.3262|5.0676|FR|stadium|Dijon|9000
+Owtscha-Kupel-Stadion|Ovcha Kupel Stadium|42.6754|23.272|BG|stadium|Sofia|9000
+Stadion der Freundschaft||50.8798|12.0673|DE|stadium|Gera|9000
+Olimp-2|FK Rostow|47.243|39.7611|RU|stadium|Rostov-na-Donu|9000
+Balıkesir-Atatürk-Stadion|Balıkesir Atatürk Stadium,Balıkesirspor|39.6415|27.8877|TR|stadium|Balıkesir|9000
+Stade Michel-Amand|Stade Poitiers|46.5947|0.3672|FR|stadium|Poitiers|9000
+Parc des Sports d’Annecy|Parc des Sports, Annecy,F.C. Annecy,Thonon Évian Grand Genève Football Club|45.9172|6.1197|FR|stadium|Annecy|9000
+Pappelstadion|SV Mattersburg|47.7394|16.4064|AT|stadium|Mattersburg|9000
+Erzgebirgsstadion|FC Erzgebirge Aue|50.5975|12.7111|DE|stadium|Aue|9000
+Mykolaiv Central City Stadium|MFK Mykolajiw|46.9714|31.9604|UA|stadium|Mykolayiv|9000
+Odense Stadion|Odense Stadium,Odense BK|55.3978|10.3501|DK|stadium|Odense|9000
+Bilino Polje|Bilino Polje Stadium,NK Čelik Zenica|44.2058|17.9071|BA|stadium|Zenica|9000
+Makario Stadium|Omonia Nikosia,APOEL Nikosia|35.1461|33.3144|CY|stadium|Nicosia|9000
+Dynamo Stadium|Dynamo Stawropol|45.0424|41.97|RU|stadium|Mikhaylovsk|9000
+Çaykur Didi Stadı|Yeni Rize Şehir Stadı,Çaykur Rizespor|41.042|40.5732|TR|stadium|Rize|9000
+Motoarena Toruń||53.0156|18.5511|PL|stadium|Toruń|9000
+Örjans vall|Halmstads BK,IS Halmia|56.6842|12.8664|SE|stadium|Halmstad|9000
+Stadionul Jiul|Stadionul Petre Libardi,Jiul Petroșani|45.4083|23.3675|RO|stadium|Petroşani|9000
+Stadion Miejski|Kielce City Stadium,Korona Kielce|50.8614|20.6247|PL|stadium|Kielce|9000
+Stadion am Quenz|BSV Brandenburg|52.4132|12.5009|DE|stadium|Brandenburg an der Havel|9000
+Ilie-Oană-Stadion|Stadionul Ilie Oană,FC Petrolul Ploiești|44.9403|26.0333|RO|stadium|Ploieşti|9000
+Estádio do Bonfim|Vitória Setúbal|38.5314|-8.8911|PT|stadium|Setúbal|9000
+Başpınar Stadium||39.8397|33.5386|TR|stadium|Kırıkkale|9000
+Ernst-Abbe-Sportfeld|FC Carl Zeiss Jena,FC Carl Zeiss Jena Frauenfußball|50.9158|11.5828|DE|stadium|Jena|9000
+Denizli-Atatürk-Stadion|Denizli Atatürk Stadium,Denizlispor|37.7659|29.0823|TR|stadium|Denizli|9000
+Laugardalsvöllur|Fram Reykjavík|64.1436|-21.879|IS|stadium|Reykjavík|9000
+Bislett-Stadion|Vålerenga Oslo,SK Vidar|59.9247|10.7333|NO|stadium|Oslo|9000
+SR-Bank Arena|Lyse Arena,Viking Stavanger|58.9146|5.7304|NO|stadium|Stavanger|9000
+Merkur Arena|Grazer AK,SK Sturm Graz|47.0461|15.4544|AT|stadium|Graz|9000
+Stadio Artemio Franchi|ACR Siena 1904|43.3217|11.3261|IT|stadium|Siena|9000
+Alsancak-Stadion|Alsancak Mustafa Denizli Stadium,Altay Izmir,Altınordu Izmir|38.4373|27.1508|TR|stadium|İzmir|9000
+S.Dariaus-und-S.Girėno-Stadion|Darius and Girėnas Stadium,FK Kauno Žalgiris,FBK Kaunas|54.8972|23.9369|LT|stadium|Kaunas|9000
+London Road Stadium||52.5647|-0.2404|GB|stadium|Peterborough|9000
+Arena Lublin|Motor Lublin|51.2319|22.5575|PL|stadium|Lublin|9000
+Eco-Power Stadium|Keepmoat Stadium,Doncaster Rovers|53.5097|-1.1139|GB|stadium|Doncaster|9000
+Stadion an der Kreuzeiche|SSV Reutlingen 05|48.4786|9.19|DE|stadium|Reutlingen|9000
+Jahnstadion Regensburg|Arena Regensburg,SSV Jahn Regensburg|48.9909|12.1069|DE|stadium|Regensburg|9000
+Fanny-Blankers-Koen-Stadion|FBK-Games|52.2531|6.8085|NL|stadium|Hengelo|9000
+Halliwell Jones Stadium|Warrington Wolves|53.395|-2.5956|GB|stadium|Warrington|9000
+Arena Zagreb|RK Zagreb|45.7717|15.9428|HR|stadium|Zagreb|9000
+Seppl-Herberger-Stadion|Stadion am Alsenweg,SV Waldhof Mannheim|49.5331|8.4853|DE|stadium|Mannheim|9000
+Stadio Giovanni Zini|US Cremonese|45.1403|10.0347|IT|stadium|Cremona|9000
+Městský stadion – Vítkovice Aréna|Městský stadion,FC Vítkovice|49.8044|18.2558|CZ|stadium|Ostrava|9000
+Roman Shukhevych Ternopil city stadium|Nywa Ternopil|49.5531|25.6092|UA|stadium|Ternopil|9000
+Stadion Miejski|Tychy City Stadium,GKS Tychy|50.1242|18.9906|PL|stadium|Tychy|9000
+GOSiR-Stadion|Stadion Miejski|54.4931|18.5312|PL|stadium|Gdynia|9000
+Stade Georges Pompidou|ASOA Valence,Olympique Valence|44.9456|4.9193|FR|stadium|Valence|9000
+Estadio Cartagonova|FC Cartagena|37.6097|-0.996|ES|stadium|Cartagena|9000
+Stadion Brühl|FC Grenchen|47.1854|7.404|CH|stadium|Grenchen|9000
+Stadion Čika Dača|Čika Dača Stadium,FK Radnički 1923 Kragujevac|44.0209|20.8992|RS|stadium|Kragujevac|9000
+Stade Francis-Le Blé|Stade Brest|48.4029|-4.4615|FR|stadium|Brest|9000
+Stadion Miejski|Podbeskidzie Bielsko-Biała|49.8174|19.0543|PL|stadium|Bielsko-Biala|9000
+Värendsvallen|Östers IF,IFK Växjö|56.8811|14.7719|SE|stadium|Växjö|9000
+Willy-Sachs-Stadion|1. FC Schweinfurt 05|50.0514|10.2031|DE|stadium|Schweinfurt|9000
+Sportpark Unterhaching|Generali Sportpark,SpVgg Unterhaching|48.0736|11.6156|DE|stadium|Munich|9000
+Stadion Miejski|Arena Katowice,GKS Katowice|50.2512|18.9744|PL|stadium|Katowice|9000
+Cracovia-Stadion|Marshal Józef Piłsudski Stadium,KS Cracovia|50.0581|19.9197|PL|stadium|Kraków|9000
+Mommsenstadion|SC Charlottenburg,Tennis Borussia Berlin|52.5008|13.2642|DE|stadium|Berlin|9000
+Kazimierz-Górski-Stadion|Kazimierz Górski Stadium,Wisła Płock|52.562|19.6841|PL|stadium|Płock|9000
+WerkTalent Stadion|ADO Den Haag|52.0628|4.3831|NL|stadium|The Hague|9000
+Fallowfield Stadium||53.4431|-2.2156|GB|stadium|Manchester|9000
+Stadion Goce Delčev|FK Pobeda Prilep|41.3436|21.5619|MK|stadium|Prilep|9000
+Riverbank Arena|Olympische Sommerspiele 2012|51.5494|-0.0206|GB|stadium|London|9000
+Wagener-Stadion|Wagener Stadium,Amsterdamsche Hockey & Bandy Club|52.3194|4.8542|NL|stadium|Amsterdam|9000
+Stade Souidani Boujemaa||36.4689|7.4461|DZ|stadium|Guelma|9000
+Stade 20 Août 1955|CR Belouizdad|36.7456|3.0785|DZ|stadium|Algiers|9000
+Zielona Góra Speedway Stadium|ZKŻ Zielona Góra|51.9296|15.5301|PL|stadium|Zielona Góra|9000
+Solid Park Arena|Hitachi Energy Arena,Västerås SK|59.6275|16.5306|SE|stadium|Västerås|9000
+Stadion Gjilan|City Stadium,KF Gjilani,KF Drita|42.4667|21.4644|XK|stadium|Gjilan|9000
+City Stadium Jastrzębie-Zdrój|GKS Jastrzębie|49.95|18.6119|PL|stadium|Jastrzębie Zdrój|9000
+Czesław-Kobus-Stadion|Chemik Bydgoszcz Stadium,Chemik Bydgoszcz|53.1039|18.0314|PL|stadium|Bydgoszcz|9000
+Aleppo 7 April Stadium||36.2008|37.1356|SY|stadium|Aleppo|9000
+Fana Stadion||60.2904|5.3193|NO|stadium|Bergen|9000
+Langlauf- und Biathlonzentrum Hochfilzen|Hochfilzen Ski and Biathlon Stadium|47.4758|12.6379|AT|stadium|Fieberbrunn|9000
+Alfred Smoczyk Stadium||51.8325|16.5856|PL|stadium|Leszno|9000
+Kanthaugen Freestyleanlegg|Kanthaugen Freestyle Arena,Olympische Winterspiele 1994|61.124|10.49|NO|stadium|Lillehammer|9000
+Erosi-Manjgaladze-Stadion|Erosi Manjgaladze Stadium,FC Samtredia|42.1608|42.3306|GE|stadium|Samtredia|9000
+Kontiolahden ampumahiihtokeskus|Kontiolahti Biathlon Stadium|62.7211|29.8161|FI|stadium|Kontiolahti|9000
+Ecolog Arena|Gradski stadion Tetovo,FK Teteks Tetovo,KF Shkëndija|42.0187|20.9782|MK|stadium|Tetovo|9000
+Stade Bergéyre|Olympique Paris|48.8772|2.3769|FR|stadium|Paris|9000
+Trikala Municipal Stadium|AO Trikala|39.5521|21.777|GR|stadium|Tríkala|9000
+Rotterdam Ahoy||51.8828|4.4881|NL|stadium|Rotterdam|9000
+Mototrek Stadium, Rivne||50.36|26.1604|UA|stadium|Rivne|9000
+Palacio Vistalegre|CB Estudiantes,Real Madrid|40.3861|-3.7389|ES|stadium|Madrid|9000
+Camp d'Esports||41.6213|0.6141|ES|stadium|Lleida|9000
+Stade Chapou||43.6086|1.4192|FR|stadium|Toulouse|9000
+Spartak Stadium||52.7281|41.4525|RU|stadium|Tambov|9000
+Korketrekkeren||59.9689|10.6814|NO|stadium|Oslo|9000
+Molde Idrettspark|SK Træff|62.7405|7.1553|NO|stadium|Molde|9000
+Fraher Field||52.0967|-7.6236|IE|stadium|Dungarvan|9000
+Kooi Stadion|SC Cambuur|53.2006|5.7683|NL|stadium|Leeuwarden|9000
+Stade Mohamed Ouali||35.5828|0.0671|DZ|stadium|Mascara|9000
+Audi-Sportpark|FC Ingolstadt 04|48.7456|11.485|DE|stadium|Ingolstadt|9000
+Wersestadion|Rot Weiss Ahlen|51.7533|7.905|DE|stadium|Ahlen|9000
+Home-Deluxe-Arena|SC Paderborn 07|51.7314|8.7108|DE|stadium|Paderborn|9000
+Stadio di Cornaredo|Cornaredo Stadium,FC Lugano|46.0236|8.9617|CH|stadium|Lugano|9000
+Holstebro Idrætspark||56.3659|8.6317|DK|stadium|Holstebro|9000
+12 Şubat Stadium|Kahramanmaraşspor|37.5741|36.9234|TR|stadium|Kahramanmaraş|9000
+Stade Saniat Rmel|Saniat Rmel,Moghreb Atlético Tetuán|35.5725|-5.3486|MA|stadium|Tétouan|9000
+Stadion Lokomotiva|FK Hvězda Cheb|50.0674|12.3765|CZ|stadium|Cheb|9000
+Münchfeldstadion|FC Rastatt 04|48.8347|8.1972|DE|stadium|Rastatt|9000
+Gradski stadion Jagodina|Jagodina City Stadium,FK Jagodina|43.9689|21.2684|RS|stadium|Jagodina|9000
+Stadio Esseneto||37.3047|13.5869|IT|stadium|Agrigento|9000
+Stadio Santa Giuliana||43.1042|12.3872|IT|stadium|Perugia|9000
+Adnan Menderes Stadı|Adnan Menderes Stadium|37.8447|27.8386|TR|stadium|Aydın|9000
+Çorum City Stadium|Çorum Belediyespor|40.5345|34.9228|TR|stadium|Çorum|9000
+Karşıyaka Zübeyde Hanım Stadium|Karşıyaka SK|38.4517|27.1103|TR|stadium|İzmir|9000
+Karl-Heitz-Stadion||48.4619|7.9405|DE|stadium|Offenburg|9000
+Flyeralarm Arena|Würzburger Kickers|49.7672|9.9329|DE|stadium|Würzburg|9000
+Stimbergstadion|SpVgg Erkenschwick|51.6434|7.2524|DE|stadium|Recklinghausen|9000
+Chiemgau-Arena||47.7144|12.6475|DE|stadium|Ruhpolding|9000
+Stadion Neufeld|YB Frauen,FC Bern|46.9609|7.4313|CH|stadium|Bern|9000
+Weserberglandstadion||52.0935|9.3783|DE|stadium|Hameln|9000
+Südstadion|1. FC Köln,SC Fortuna Köln|50.9175|6.9436|DE|stadium|Köln|9000
+Hänsch-Arena|SV Meppen|52.7081|7.2981|DE|stadium|Meppen|9000
+Mondpalast-Arena|DSC Wanne-Eickel|51.522|7.1719|DE|stadium|Bochum-Hordel|9000
+Centus Arena|Ostalb Arena,VfR Aalen|48.8406|10.0722|DE|stadium|Aalen|9000
+Stadion der Freundschaft|Stralsunder SV 07|54.3099|13.0964|DE|stadium|Stralsund|9000
+Brita-Arena|SV Wehen Wiesbaden|50.0711|8.2567|DE|stadium|Wiesbaden|9000
+Stade de la Tuilière||46.5439|6.6228|CH|stadium|Lausanne|9000
+PSD Bank Arena|Stadion am Bornheimer Hang,FSV Frankfurt,Frankfurt Galaxy|50.1281|8.7233|DE|stadium|Frankfurt am Main|9000
+Jahnstadion|Jahnstadion Regensburg (1926),SSV Jahn Regensburg|49.0156|12.0739|DE|stadium|Regensburg|9000
+Heidewaldstadion|FC Gütersloh 2000|51.8917|8.3883|DE|stadium|Gütersloh|9000
+Röntgen-Stadion|Röntgen stadium,FC Remscheid|51.1896|7.2635|DE|stadium|Wuppertal|9000
+OWL Arena|Heristo Arena,TBV Lemgo,Terra Wortmann Open|52.0631|8.3489|DE|stadium|Bielefeld|9000
+Hardtwaldstadion|SV Sandhausen|49.3321|8.6477|DE|stadium|Heidelberg|9000
+Wullenstadion|Wullen Stadium|51.4461|7.3603|DE|stadium|Dortmund|9000
+Stade Pierre de Coubertin||46.5141|6.6015|CH|stadium|Lausanne|9000
+Städtisches Stadion an der Dantestraße|Dantestadion,Munich Cowboys,München Rangers|48.1681|11.5289|DE|stadium|Munich|9000
+Georg-Gaßmann-Stadion|VfB Marburg,Marburg Mercenaries|50.7978|8.7546|DE|stadium|Marburg an der Lahn|9000
+Stade de la Maladière|Neuchâtel Xamax|46.9952|6.944|CH|stadium|Neuchâtel|9000
+Datenpol Arena|Admira Wacker|48.0976|16.3109|AT|stadium|Vienna|9000
+Casino-Stadion|Casino-Stadion (Bregenz),Schwarz-Weiß Bregenz|47.5034|9.7348|AT|stadium|Bregenz|9000
+Alpenstadion|Kapfenberger SV|47.4439|15.3006|AT|stadium|Hafendorf|9000
+Hermann-Neuberger-Stadion|SV Röchling Völklingen|49.2573|6.8702|DE|stadium|Völklingen|9000
+Stadion Birkenwiese|Stadion Birkenwiese (Dornbirn),FC Dornbirn 1913|47.4164|9.7242|AT|stadium|Dornbirn|9000
+Stadion Rußheide|VfB Fichte Bielefeld|52.0207|8.5627|DE|stadium|Bielefeld|9000
+Zeppelinstadion|VfB Friedrichshafen|47.6683|9.4816|DE|stadium|Friedrichshafen|9000
+Hermann-Löns-Stadion||51.7567|8.7006|DE|stadium|Paderborn|9000
+Waldau-Stadion|Gazi-Stadion auf der Waldau,VfB Stuttgart II,Stuttgarter Kickers|48.7539|9.1884|DE|stadium|Stuttgart|9000
+ESV-Stadion|Tuja-Stadion,Ingolstadt Dukes|48.7444|11.4431|DE|stadium|Ingolstadt|9000
+Hallenstadion|ZSC Lions,WTA Zürich|47.4114|8.5517|CH|stadium|Zürich|9000
+Waldstadion|Alemannia Aachen,DLC Aachen|50.7464|6.0945|DE|stadium|Aachen|9000
+Lotto Thüringen Arena am Rennsteig||50.708|10.6932|DE|stadium|Suhl|9000
+Stadion Luftschiffhafen|1. FFC Turbine Potsdam|52.3784|13.0164|DE|stadium|Berlin|9000
+Stadion Reinshagen|VfB 06/08 Remscheid|51.1667|7.15|DE|stadium|Wuppertal|9000
+Friedrich-Ludwig-Jahn-Stadion|Friedrich-Ludwig-Jahn-Stadium (Hoyerswerda),Hoyerswerdaer FC|51.4452|14.2605|DE|stadium|Hoyerswerda|9000
+Stadio Lido|Stadio del Lido,FC Locarno|46.1627|8.8015|CH|stadium|Locarno|9000
+Günther-Volker-Stadion|TuS Celle FC|52.6207|10.0487|DE|stadium|Celle|9000
+Stadion an der Meldorfer Straße||54.1897|9.0872|DE|stadium|Heide|9000
+Karl-Liebknecht-Stadion|1. FFC Turbine Potsdam,SV Babelsberg 03|52.3991|13.0948|DE|stadium|Berlin|9000
+Gruabn|Grazer SC Straßenbahn|47.0606|15.4494|AT|stadium|Graz|9000
+BELKAW-Arena|SV Bergisch Gladbach 09|50.9939|7.1197|DE|stadium|Köln|9000
+Vogtlandstadion|VFC Plauen|50.5235|12.1259|DE|stadium|Plauen|9000
+Stadion Lachen|FC Thun,Thun Tigers|46.7383|7.6286|CH|stadium|Thun|9000
+Moselstadion|Eintracht Trier|49.7681|6.6478|DE|stadium|Trier|9000
+Sportpark Nord|Bonner SC|50.7481|7.0845|DE|stadium|Bonn|9000
+Jahnstadion|Jahnstadion (Neuss),Schwarz-Weiß Neuss|51.1943|6.6753|DE|stadium|Düsseldorf|9000
+Wiener Neustädter Stadion|Stadion Wiener Neustadt,SC Wiener Neustadt|47.8228|16.2553|AT|stadium|Wiener Neustadt|9000
+Alternburg Stadion|FC Wettingen|47.4639|8.3139|CH|stadium|Wettingen|9000
+Max Aicher Arena|Eisstadion Inzell,Eisschnelllauf-Sprintweltmeisterschaft 1971,Eisschnelllauf-Sprintweltmeisterschaft 1979|47.7524|12.7524|DE|stadium|Inzell|9000
+Weser-Ems-Halle|EWE Baskets Oldenburg|53.1475|8.2278|DE|stadium|Oldenburg|9000
+Hans-Bretz-Stadion||48.9379|8.3936|DE|stadium|Karlsruhe|9000
+Rottal-Stadion|Rottalstadion|48.3928|13.3067|DE|stadium|Pocking|9000
+Weinauparkstadion|VfB Zittau|50.9013|14.838|DE|stadium|Zittau|9000
+Wacker-Arena|Wacker Burghausen|48.1789|12.8364|DE|stadium|Burghausen|9000
+Waldstadion Kaiserlinde|Waldstadion an der Kaiserlinde,SV Elversberg|49.3186|7.1217|DE|stadium|Saarbrücken|9000
+Hammerbachstadion|SpVgg Landshut|48.5322|12.1383|DE|stadium|Landshut|9000
+Friedrich-Moebus-Stadion|Eintracht Bad Kreuznach|49.8528|7.8694|DE|stadium|Bad Kreuznach|9000
+Geberit-Arena|SC Pfullendorf|47.9183|9.2619|DE|stadium|Pfullendorf|9000
+Bezirkssportanlage Paul Renz||48.3949|10.8827|DE|stadium|Augsburg|9000
+Hofbachstadion|VfL Klafeld-Geisweid 08|50.9119|7.9903|DE|stadium|Siegen|9000
+WIRmachenDRUCK Arena|SG Sonnenhof Großaspach|48.9805|9.393|DE|stadium|Stuttgart|9000
+Sepp-Doll-Stadion|Kremser SC|48.4064|15.5981|AT|stadium|Weinzierl bei Krems|9000
+Sportpark Husterhöhe|FK Pirmasens|49.2199|7.6072|DE|stadium|Pirmasens|9000
+Albstadion|FC 07 Albstadt|48.2231|9.0267|DE|stadium|Albstadt|9000
+Poststadion|Minerva 93 Berlin,SV Yeşilyurt Berlin|52.53|13.3594|DE|stadium|Berlin|9000
+Visana Stadion|FC Thun|46.7448|7.6061|CH|stadium|Thun|9000
+Uhlenkrugstadion|Schwarz-Weiß Essen|51.4266|7.0183|DE|stadium|Essen|9000
+Hans-Zoschke-Stadion|SV Lichtenberg 47|52.5167|13.487|DE|stadium|Berlin|9000
+Olching Speedwaybahn||48.2072|11.3236|DE|stadium|Munich|9000
+Stadion Oberwerth|TuS Koblenz|50.3305|7.5866|DE|stadium|Koblenz|9000
+Stadion Brügglifeld|FC Aarau|47.3833|8.06|CH|stadium|Aarau|9000
+Stade Universitaire Saint-Léonard|FC Fribourg|46.817|7.154|CH|stadium|Fribourg|9000
+Stadion Mathias Stinnes|Mathias-Stinnes-Stadion|51.5236|7.0089|DE|stadium|Essen|9000
+Reichshofstadion|SC Austria Lustenau|47.4211|9.6528|AT|stadium|Lustenau|9000
+Stadion Schützenwiese|FC Winterthur,Judo und Ju-Jitsu Club Winterthur|47.5014|8.7164|CH|stadium|Winterthur|9000
+Wiener Sport-Club Platz|Sportklub Stadium,Wiener Sportklub|48.226|16.3109|AT|stadium|Vienna|9000
+Buniamshof|Lübeck Cougars|53.8583|10.6813|DE|stadium|Lübeck|9000
+Cashpoint-Arena|Stadion Schnabelholz,SCR Altach|47.3536|9.6372|AT|stadium|Götzis|9000
+Sportpark Höhenberg|FC Viktoria Köln|50.9452|7.0304|DE|stadium|Köln|9000
+Berformance Arena|FC Schaffhausen|47.7172|8.6667|CH|stadium|Schaffhausen|9000
+Jahnstadion|SC Neubrandenburg|53.5492|13.2605|DE|stadium|Neubrandenburg|9000
+Stadion Grüne Au|SpVgg Bayern Hof|50.3148|11.9313|DE|stadium|Hof|9000
+Stadion Wetzlar|Eintracht Wetzlar|50.5536|8.4947|DE|stadium|Wetzlar|9000
+Stadion an der Feuerbachstraße|TuRU Düsseldorf|51.2086|6.7904|DE|stadium|Düsseldorf|9000
+Bezirkssportanlage Mitte|MTV Ingolstadt|48.7661|11.4133|DE|stadium|Ingolstadt|9000
+Kampfbahn Schwansbell|Lüner SV|51.6066|7.5367|DE|stadium|Dortmund|9000
+Voithplatz|Voith-Platz,VSE St. Pölten|48.1924|15.6267|AT|stadium|Sankt Pölten|9000
+Stadion Schützenmatte|BSC Old Boys Basel|47.5515|7.5713|CH|stadium|Basel|9000
+NV Arena|SKN St. Pölten|48.2209|15.6531|AT|stadium|Sankt Pölten|9000
+Oststadtstadion|OSV Hannover|52.4192|9.7937|DE|stadium|Hannover|9000
+Stadion am Schönbusch|Viktoria Aschaffenburg|49.9703|9.1299|DE|stadium|Aschaffenburg|9000
+Volksstadion Greifswald|Greifswalder SV 04,FC Pommern Greifswald|54.0907|13.4148|DE|stadium|Greifswald|9000
+S-OS Arena|FSV Union Fürstenwalde|52.3666|14.036|DE|stadium|Fürstenwalde|9000
+Adolf-Jäger-Kampfbahn|Altona 93,Hamburg Blue Devils|53.5553|9.9114|DE|stadium|Hamburg|9000
