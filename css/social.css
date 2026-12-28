@@ -537,7 +537,7 @@ h1,h2,h3{overflow-wrap:anywhere}
 #album .filmk .btn:not(.ghost){background:var(--aacc);color:var(--onacc)}#album .filmk .btn.ghost{color:inherit;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--aink) 32%,transparent)}
 .wrow{gap:12px}.wrow .cim{width:58px;height:74px}.wrow .inp{flex:1;min-width:0}.edk .btn{padding-inline:6px;font-size:14.5px}
 /* Meldungen zum Antippen */
-#toast.tipp{pointer-events:none;cursor:pointer;padding-right:14px}#toast.tipp.on{pointer-events:auto}#toast.tipp svg{width:19px;height:19px;vertical-align:-4px;margin-left:8px;flex:none}
+#toast{touch-action:none;user-select:none;-webkit-user-select:none}#toast.on{pointer-events:auto}#toast.tipp{cursor:pointer;padding-right:14px}#toast.tipp svg{width:19px;height:19px;vertical-align:-4px;margin-left:8px;flex:none}
 @keyframes zeigt{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pin) 70%,transparent)}50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--pin) 18%,transparent)}}.zeigt{animation:zeigt 1s ease-in-out 4;outline:3px solid var(--pin);outline-offset:3px}@media(prefers-reduced-motion:reduce){.zeigt{animation:none}}
 .sheet>header .zur{margin-left:-8px}.namf{display:block;margin-top:6px}.namf[hidden]{display:none}
 /* Jahresrückblick */
@@ -749,3 +749,9 @@ html{touch-action:pan-x pan-y}
 #ruhe>div,.ruheweg>div{max-width:440px;width:100%;display:grid;gap:16px;justify-items:center;text-align:center}#ruhe i,.ruheweg i{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--rand)}#ruhe i svg,.ruheweg i svg{width:34px;height:34px}#ruhe h1,.ruheweg h1{font-size:26px;line-height:1.2;margin:0;text-wrap:balance}#ruhe p,.ruheweg p{margin:0}#ruhe .btn,.ruheweg .btn{width:100%;margin-top:8px}.rgn{padding:8px 16px;border-radius:999px;border:1.5px solid var(--rand)}
 .drt2{display:block;min-height:1.4em}
 .prz{display:grid;gap:4px;min-height:3.2em;align-content:start}.prort{margin:0;font-variant-numeric:tabular-nums}.ablage{overflow-wrap:anywhere;font-weight:600}
+/* Wolke am Titelbild: liegt das Album schon in Google Drive? (Robin, 28.12.2026) */
+.wolke{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:rgba(14,17,26,.62);color:#fff;display:grid;place-items:center;transition:opacity .3s}.wolke[hidden]{display:none}.wolke svg{width:19px;height:19px;stroke-width:1.9}.wolke.da{opacity:.72}
+.wolke.lauf::after{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(255,255,255,.28);border-top-color:#fff;animation:wolkenring 1s linear infinite}@keyframes wolkenring{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.wolke.lauf::after{animation:none}}
+/* Freunde: Überschrift mit „Neue Gruppe“ daneben */
+.fkz{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 4px}.fwrap .fkz h3{margin:0 4px}.fkz .grneu{margin:0;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px 0 11px;border-radius:99px;background:var(--card);font-weight:600;font-size:15px}.fkz .grneu svg{width:18px;height:18px}.anfw[hidden]{display:none}
+.frr .where{margin-bottom:14px}
