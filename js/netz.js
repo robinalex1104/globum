@@ -28,7 +28,7 @@ async function netFlush(){const q=NETP().outbox;if(!q?.length)return;const spaet
 // Fremde Alben und Beiträge in die Listen der App einhängen
 function netAlbum(a){if(a.own)netBlob(a.own);a.photos.forEach(netBlob);const al={...a,photos:a.photos.map(p=>({...p})),stays:[],people:[],places:a.places||[]};const i=FR.findIndex(x=>x.id===a.id);if(i>=0)FR[i]=al;else FR.push(al);return al}
 function netPostIn(p){const i=FPOSTS.findIndex(x=>x.id===p.id);if(i>=0)FPOSTS[i]=p;else FPOSTS.push(p);return p}
-function netUser(id,k){if(!/^k[\w-]{1,60}$/.test(id)||!k)return;USERS[id]={...(USERS[id]||{}),gone:0,name:k.name||'?',handle:k.handle||'',bio:k.bio||'',open:k.offen?1:0,av:null,avd:X().net?.av?.[id]?.d||'',n:k.freunde??USERS[id]?.n??0,mod:k.mod?1:0,net:1}}
+function netUser(id,k){if(!/^k[\w-]{1,60}$/.test(id)||!k)return;USERS[id]={...(USERS[id]||{}),gone:0,name:k.name||'?',handle:k.handle||'',bio:k.bio||'',open:k.offen?1:0,av:null,avd:X().net?.av?.[id]?.d||'',n:k.freunde??USERS[id]?.n??0,mod:k.mod?1:0,adm:k.adm?1:0,net:1}}
 
 function netInit(){if(!S.netOn)return;X().net||={id:'k'+uid(),seq:0,albums:[],posts:[],users:{}};const n=NETP();n.albums||=[];n.posts||=[];n.users||={};for(const k of['albums','posts','malbums','mposts'])if(n[k])n[k]=rein(n[k]);
   for(const id in n.users)netUser(id,n.users[id]);n.albums.forEach(netAlbum);(n.malbums||[]).forEach(netAlbum);(n.mposts||[]).forEach(netPostIn);S.albums.forEach(a=>a.photos.forEach(p=>{if(p.d)netBlob(p)}));n.posts.forEach(netPostIn);netMeKey='';clearInterval(netT);netT=setInterval(()=>document.hidden||netPoll(),2500);netPoll()}

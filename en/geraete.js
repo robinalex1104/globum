@@ -61,7 +61,7 @@ function gerSetz(k,v,voll){const x=X(),n=NETP(),p=String(k).split('|'),a=p[0],i=
   if(NURWEG.has(a)){if(!weg)return;if(a==='rq')x.req=x.req.filter(u=>u!==i);if(a==='in')x.inv=(x.inv||[]).filter(q=>q.alb!==i);if(a==='ga'){const al=S.albums.find(q=>q.id===i&&isNet(owner(q)));if(al){delete n.gs?.[i];S.albums=S.albums.filter(q=>q!==al);netGoneAlb(al)}}return}
   if(a==='me'){if(!v)return;const m=x.me;if(!voll)for(const q of['name','handle','bio'])if(typeof v[q]==='string'&&(v[q]||q==='bio'))m[q]=v[q].slice(0,q==='bio'?100:60);if(!voll){m.open=!!v.open;/* Einmal neu melden: Dieses Gerät kann dem Server beim Öffnen noch den alten Namen geschickt haben */netMeKey='';n.handle=m.handle}if(v.hT)m.hT=v.hT;/* Das Rollo reist als ein Text: rein() verwirft alles, was tiefer als neun Ebenen liegt (Robins Tablet, 27.12.2026) */if((!voll||!m.shade)&&typeof v.shade==='string')try{m.shade=rolloRein(JSON.parse(v.shade))||m.shade}catch(e){}return}
   if(a==='av'){if(!voll)n.avHol=Date.now()+12e3;return}
-  if(a==='fb'){const f=x.frf||={};if(!weg&&PFK.includes(v)&&gerU(i)&&!(voll&&f[i]&&!f[i].a)){f[i]={c:v};gerNeu=1}return}
+  if(a==='fb'){const f=x.frf||={};if(!weg&&pfOk(v)&&gerU(i)&&!(voll&&f[i]&&!f[i].a)){f[i]={c:v};gerNeu=1}return}
   if(a==='ge'){(x.gel||={})[i]=Math.max(x.gel[i]||0,+v||0);return}
   if(a==='gs'){const g=grp(i);if(g)g.stumm=!weg;return}
   if(a==='hg'){if(weg){if(!voll){hgWeg(i);chatNeu(i)}}else if(!voll||!x.hg?.[i])hgNimm(i,v);return}

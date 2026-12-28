@@ -47,7 +47,7 @@ const drMuell=id=>drHol('/drive/v3/files/'+id+'?fields=id',{method:'PATCH',heade
 const DRNUR=new Set(['tmp','gal','gid','sa','si','px']),drRein=p=>{const o={};for(const k in p)if(!DRNUR.has(k)&&p[k]!==undefined)o[k]=p[k];return o},DRNICHT=new Set(['photos','stays','film','siT','sfehl','with','id','kto']);
 const drEigen=p=>mineP(p)&&!p.klein&&!p.src;
 function drTeile(a){const p={},s={},m={};for(const x of a.photos)if(drEigen(x))p[x.id]=drRein(x);for(const x of a.stays||[])if(x?.id)s[x.id]={...x,photos:(x.photos||[]).filter(q=>!q.src).map(drRein)};for(const k in a)if(!DRNICHT.has(k)&&a[k]!==undefined)m[k]=k==='own'&&a.own?drRein(a.own):a[k];
-  if(a.with?.length)m.mit=a.with.map(w=>({u:w.u,st:w.st}));const pe=(a.people||[]).map(person).filter(Boolean).map(q=>({id:q.id,name:q.name,col:q.col}));if(pe.length)m.leute=pe;return{p,s,m}}
+  if(a.with?.length)m.mit=a.with.map(w=>({u:w.u,st:w.st}));const pe=(a.people||[]).map(person).filter(Boolean).map(q=>({id:q.id,name:q.name,col:q.col,...(q.eig?{eig:1}:{})}));if(pe.length)m.leute=pe;return{p,s,m}}
 const drFing=t=>({p:gerFing(t.p),s:gerFing(t.s),m:gerFing(t.m)});
 // Welche Dateien gehören dazu? Videos haben zusätzlich -v
 const drKeys=(t,vor=0)=>[...new Set([...Object.values(t.p),...Object.values(t.s).flatMap(x=>x.photos||[]),...(t.m.own?[t.m.own]:[])].flatMap(p=>p?.id?isVid(p)?[p.id,p.id+'-v']:[p.id]:[]))];
@@ -85,7 +85,7 @@ async function drAlbum(id,n,o,F,js,flink){const D=n.dr,b=(D.b||={})[id]||={p:{},
     for(const k in P){const q=P[k],h=alt.get(k);if(h&&drEigen(h)){if(gerHash(q)!==gerHash(L.p[k])){for(const x in h)if(!DRNUR.has(x))delete h[x];Object.assign(h,q)}neu.push(h)}else if(da(q)){neu.push({...q});dazu.push(k)}}
     for(const p of a.photos)if(!neu.includes(p)&&!P[p.id])fort.push(p);a.photos=neu;if(fort.length)dropBlobs(fort);
     a.stays=[...(a.stays||[]).filter(x=>!x?.id),...Object.values(St).map(x=>({...x,photos:(x.photos||[]).filter(da)}))];
-    for(const k in M)if(k==='own'){if(da(M.own))a.own=M.own}else if(k==='leute'){for(const q of Array.isArray(M.leute)?M.leute:[])if(q?.id&&!person(q.id))S.people.push({id:q.id,name:String(q.name||'?').slice(0,60),col:/^#[0-9a-f]{3,8}$/i.test(q.col)?q.col:'#888'})}else if(k!=='mit'&&!DRNICHT.has(k)&&!/^(owner|by|__proto__|constructor|prototype)$/.test(k))a[k]=M[k];for(const k in L.m)if(!(k in M)&&k!=='leute'&&k!=='mit')delete a[k];
+    for(const k in M)if(k==='own'){if(da(M.own))a.own=M.own}else if(k==='leute'){for(const q of Array.isArray(M.leute)?M.leute:[])if(q?.id&&!person(q.id))S.people.push({id:q.id,name:String(q.name||'?').slice(0,60),col:/^#[0-9a-f]{3,8}$/i.test(q.col)?q.col:'#888',...(q.eig?{eig:1}:{})})}else if(k!=='mit'&&!DRNICHT.has(k)&&!/^(owner|by|__proto__|constructor|prototype)$/.test(k))a[k]=M[k];for(const k in L.m)if(!(k in M)&&k!=='leute'&&k!=='mit')delete a[k];
     a.title=String(a.title||'Album').slice(0,60);if(!Array.isArray(a.places))a.places=[];if(!Array.isArray(a.people))a.people=[];sortPhotos(a);if(!a.photos.some(p=>p.id===a.cover))a.cover=a.photos[0]?.id;gerAlbumDa(a,dazu,neuA);
     if(tot&&!l1.e){S.albums=S.albums.filter(q=>q!==a);S.trash.push({a,t:Date.now()});if(cur===a)closeAlbum()}if(!tot&&l1.e){S.trash=S.trash.filter(e=>e!==l1.e);S.albums.push(a)}
     if(vor!==gerHash(drFing(drTeile(a)))||tot!==!!l1.e)gerNeu=1}
