@@ -32,10 +32,10 @@ const isMerk=u=>(X().merk||[]).includes(u),merkPosts=()=>(X().merk||[]).filter(u
 // Umschalter oben neben der Post. Welche Liste gerade offen ist, steht als Überschrift über den Beiträgen
 const feedTabs=()=>EINF()?'':`<div class="ftabs ${feedMode==='m'?'r':''}" role="tablist"><button role="tab" aria-selected="${feedMode==='f'}" data-act="ftab|f" aria-label="Reisen von Freunden" title="Freunde"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5.300a3.500 3.500 0 0 1 0 6.400M18 14c2.200.8 3.500 2.700 3.500 5.500"/></svg></button><button role="tab" aria-selected="${feedMode==='m'}" data-act="ftab|m" aria-label="Merkliste" title="Merkliste"><svg viewBox="0 0 24 24"><path d="M6.500 4h11v16.500L12 16.200 6.500 20.500z"/></svg></button></div>`;
 const postBy=id=>X().posts.find(p=>p.id===id)||FPOSTS.find(p=>p.id===id);
-const stamps=p=>{const s={...p.st};delete s.me;for(const u in s)if(!STAMPS[s[u]]||isBlock(u)||isRep('st'+p.id+u)||X().srm?.includes(p.id+u))delete s[u];const m=X().react[p.id];return m?{me:m,...s}:s};
+const stamps=p=>{const s={...p.st};delete s.me;for(const u in s)if(!daU(u))delete s[u];for(const u in s)if(!STAMPS[s[u]]||isBlock(u)||isRep('st'+p.id+u)||X().srm?.includes(p.id+u))delete s[u];const m=X().react[p.id];return m?{me:m,...s}:s};
 const comments=p=>cmAll(p).filter((c,i,l)=>!c.re||l.some(q=>q.k===c.re));
 // Kommentare nach Zeit. Einträge aus dem Test-Netz haben die Form [Person, Text, Zeit, Kennung, Antwort auf]
-const cmAll=p=>[...(p.cm||[]).map(([u,x,t,id,re])=>({u,x,t:t||0,re,k:id||p.id+u+x})).filter(c=>!isBlock(c.u)&&!isRep(c.k)&&!X().crm?.includes(c.k)),...(X().comm[p.id]||[]).map(c=>({u:'me',x:c.x,t:c.t,re:c.re,k:p.id+'me'+c.t}))].sort((a,b)=>a.t-b.t);
+const cmAll=p=>[...(p.cm||[]).map(([u,x,t,id,re])=>({u,x,t:t||0,re,k:id||p.id+u+x})).filter(c=>daU(c.u)&&!isBlock(c.u)&&!isRep(c.k)&&!X().crm?.includes(c.k)),...(X().comm[p.id]||[]).map(c=>({u:'me',x:c.x,t:c.t,re:c.re,k:p.id+'me'+c.t}))].sort((a,b)=>a.t-b.t);
 const isSaved=id=>X().saved.includes(id);
 const lineHTML=l=>l.map(p=>{try{return postHTML(p)}catch(e){fehlerMerk(e);return''}}).join('');
 function postHTML(p){const a=album(p.alb),ph=sortPhotos(a),cv=cover(a),rest=ph.filter(x=>x.id!==cv?.id),st=stamps(p),cm=comments(p),mine=X().react[p.id],me=isMe(p.by),pal=isFr(p.by)||mems(a).some(isFr),two=rest.slice(0,a.places.length?1:2),more=rest.length-two.length,dia=p.type==='dia',sp=span(a),days=sp?Math.round((D(sp[1])-D(sp[0]))/DAY)+1:0,flip=p.id.charCodeAt(p.id.length-1)%2,jt=joint(a),ms=[...new Set([p.by,...mems(a)])];
@@ -82,7 +82,10 @@ function stampView(id,u0){const p=postBy(id),mineP=isMe(p.by);let u=u0;const key
   let x0=null;s.in.addEventListener('touchstart',e=>x0=e.target.closest('.sbig')?e.touches[0].clientX:null,{passive:true});s.in.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0,us=Object.keys(stamps(p));if(Math.abs(d)>45&&us.length>1){u=us[(us.indexOf(u)+(d<0?1:-1)+us.length)%us.length];draw(d<0?'fromr':'froml')}});
   s.onclose=()=>redrawPost(id);draw()}
 // Mitteilungen
-const notes=()=>[...X().req.map(u=>({id:'r-'+u,by:u,k:'req',t:X().reqT?.[u]||H(20)})),...(X().inv||[]).map(x=>({id:'i-'+x.alb,by:x.u,k:'inv',t:x.t,alb:x.alb})),...(X().nx||[]),...FNOTES.filter(n=>album(n.alb))].filter(n=>!quiet(n.by)&&(n.k!=='vorjahr'||vorDa(n))).sort((a,b)=>b.t-a.t);
+// Die Post zeigt nur, was es noch gibt: Person, Album und Beitrag (Robin, 28.12.2026). Es wird nur ausgeblendet: Kommt etwas zurück (Papierkorb, Blockierung aufgehoben), steht es wieder da. Endgültig räumt restPutz in netz.js auf
+const noteDa=n=>{if(n.k==='jahr')return true;if(n.k==='vorjahr')return vorDa(n);if(!daU(n.by)||n.ck&&X().crm?.includes(n.ck))return false;if(['shared','joined','inv'].includes(n.k))return!!album(n.alb);if(n.k==='reply')return!n.po||!!netFind(n.po);
+  if((n.k==='comment'||n.k==='stamp')&&/^k[0-9a-f]{8}-/.test(n.by))return X().posts.some(p=>p.alb===n.alb)&&!!album(n.alb)||Object.values(NETP()?.gp||{}).some(p=>p.alb===n.alb);return true};
+const notes=()=>[...X().req.map(u=>({id:'r-'+u,by:u,k:'req',t:X().reqT?.[u]||H(20)})),...(X().inv||[]).map(x=>({id:'i-'+x.alb,by:x.u,k:'inv',t:x.t,alb:x.alb})),...(X().nx||[]),...FNOTES.filter(n=>album(n.alb))].filter(n=>!quiet(n.by)&&noteDa(n)).sort((a,b)=>b.t-a.t);
 // Auf breiten Bildschirmen steht die Post im Feed rechts (feedRand in breit.js), dann geht es dorthin statt in ein zweites Fenster
 function notesScreen(){if(postRechts&&BREIT()&&!EINF()&&!$('#sheets').firstElementChild&&!cur){if(tab!=='feed')reiter('feed');if(postRechts.isConnected){postRechts.zeig();return}}const s=page_('Post','','postl');postBlatt(s);s.onclose=drawFeed}
 // Inhalt der Post. s = {el, in}: ein eigener Bildschirm oder die Spalte im Feed (s.spalte)

@@ -28,7 +28,7 @@ async function loadState(){buildFR();
     S=await req(db.transaction('kv').objectStore('kv').get('state'));firstRun=!S;PARK=await req(db.transaction('kv').objectStore('kv').get('park'))||[];parkNeu();
     const st=db.transaction('blobs').objectStore('blobs'),[k,b]=await Promise.all([req(st.getAllKeys()),req(st.getAll())]);k.forEach((id,i)=>urls[id]=URL.createObjectURL(b[i]));
   }catch(e){db=null}
-  S||=freshState();S.sug||=freshSug();migrate();S.dots||=[];S.social||=freshSocial();upgrade();if(OHNE_BEISPIELE)leerStart();S.trash||=[];S.social.posts=S.social.posts.filter(p=>S.albums.some(a=>a.id===p.alb)||S.trash.some(e=>e.a.id===p.alb));
+  S||=freshState();S.sug||=freshSug();migrate();S.dots||=[];S.social||=freshSocial();upgrade();if(OHNE_BEISPIELE)leerStart();S.trash||=[];if(!S.netOn||!S.social.net)S.social.posts=S.social.posts.filter(p=>S.albums.some(a=>a.id===p.alb)||S.trash.some(e=>e.a.id===p.alb));
 }
 // Stand von vorher übernehmen: eigene Alben bleiben, Beispielalben werden durch die neuen ersetzt
 function migrate(){if((S.v|0)>=2)return;const f=freshState(),had=S.albums.some(a=>a.id.startsWith('s-'));S.albums=[...(had?f.albums:[]),...S.albums.filter(a=>!a.id.startsWith('s-'))];
